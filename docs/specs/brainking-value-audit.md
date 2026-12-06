@@ -107,6 +107,19 @@ python3 check_brainking_registry.py --registry /path/to/registry.sqlite3 --outpu
 
 `pilot` 最多评分64条，最长运行10分钟，逐条核验后写入 SQLite，全部通过后导出 `pilot-labels.jsonl`。`run` 复用小批并继续，用一次最多8小时的运行预算，全部完成后导出 `labeled-50000.jsonl`。`Ctrl+C` 后再运行原命令即可续跑，已提交的标签会复用。超时或评分错误时已提交结果仍可查询，失败详情和原生传输日志保存在 `artifacts/data/brainking-50k/2026-12-06/cuda-labels-v1/`。导出保留真人赛果、完整请求、原始教师响应哈希及独立的教师 W/L/D，始终使用 `role=unassigned`。
 
+## 从标签导出准备独立训练材料
+
+导入入口核对 `last-run.json` 的完成状态和导出文件哈希。它逐行核对状态和镜像族，将整个连通分量放入同一集合。训练目标取教师 W/L/D，真人赛果和结束原因仍随样本保存。本批开发集仅用于 BrainKing 独立训练。和旧训练材料合用前，先核对旧评测集合与新训练集的交叉身份。
+
+```sh
+labels=artifacts/data/brainking-50k/2026-12-06/cuda-labels-v1
+.venv/bin/python -B scripts/prepare_brainking_training.py \
+  --source "$labels/labeled-50000.jsonl" --receipt "$labels/last-run.json" \
+  --output artifacts/data/brainking-50k/2026-12-06/standalone-training-v1
+```
+
+实际准备得到44,970条训练样本和5,030条开发样本。两者无来源棋局、分量或镜像族交集。
+
 已有标注库绑定实际运行的提交。续跑同一个库时沿用原冻结工作区。新设备准备新的标签库时，可从已验收教师资产对应的源码提交建独立检出，复制本分支的标注入口和模块，再将两份文件提交到该检出。对本批已有 CUDA 资产，参考以下首次准备步骤。模型、二进制和构建记录按 [CUDA 教师规范](cuda-teacher-dev.md) 在本机备齐。
 
 ```sh
