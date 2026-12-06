@@ -2,6 +2,8 @@
 
 更新日期：2026-12-06。
 
+新增[WSL 的 CPU / CUDA 价值网络训练](wsl-cuda-value-training.md)。记录独立训练环境、BrainKing 整分量划分、F1 GPU 更新、断点恢复及 CPU 权重导出。
+
 新增[BrainKing分布审查与候选预选](brainking-value-audit.md)：复用冻结原文检查、完整重放、来源结束元信息、事件覆盖优先级与稀有层预留、按盘／玩家／对手组合限制；只产生保留真实计步的未标注候选，不直接分配训练与评价。
 
 新增[跨设备教师标签回收](labeled-transfer.md)：ZIP逐文件与原请求绑定、保留真实CUDA身份、TRAIN隔离与嵌套子集；缺失原生响应时只确认结构／来源支持的扩大训练探索。

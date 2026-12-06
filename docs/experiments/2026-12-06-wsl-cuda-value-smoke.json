@@ -1,0 +1,92 @@
+{
+  "schema": "jungle-wsl-cuda-value-smoke-v1",
+  "record_date": "2026-12-06",
+  "source_revision": "3f622cc98adea6eb3c859fb3ed710bb9e4b9e71f",
+  "environment": {
+    "device": "cuda:0",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "python": "3.12.3",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+  },
+  "driver": "621.01",
+  "vram_total_mib": 8188,
+  "requirements_sha256": "3450e69580c33c6994db89899d90e65fa97c21df4cf564a4b21202fc8c3d1cdb",
+  "dataset_sha256": "75cf788199be407ec5f4353bd89721d7397de29157b3f53ececbed837af9c379",
+  "config_sha256": "7334f88aed58f4c36b93be952135b132285d0fc428a3757f8ae5f682b2a21cc4",
+  "dataset_split": {
+    "train": 44970,
+    "dev": 5030
+  },
+  "verified_disjoint_keys": [
+    "source_game_id",
+    "group_id",
+    "board_family"
+  ],
+  "subset_rows": {
+    "train": 4096,
+    "dev": 512
+  },
+  "batch_size": 256,
+  "fp32": true,
+  "cpu_threads": 2,
+  "initial_cpu_gpu_max_probability_delta": 8.940696716308594e-08,
+  "first_loss_delta": 0.0,
+  "cuda_resume_matches_weights_optimizer_rng_and_predictions": true,
+  "cuda_peak_allocated_bytes": 93432832,
+  "training_phase_speedup": 3.0440549550867266,
+  "runs": {
+    "cpu": {
+      "start_step": 0,
+      "completed_steps": 512,
+      "training_seconds": 5.471341862998088,
+      "checkpoint_seconds": 0.056500589998904616,
+      "prepare_seconds": 5.389432065996516,
+      "elapsed_seconds": 11.442732165996858,
+      "positions_per_second_excluding_checkpoints": 24206.06503344494,
+      "portable_probability_max_delta": 8.01382694648467e-08,
+      "final_weights_sha256": "2c2587afea1055e529e9538a0b82dbc59b8955c7bb6f44bf8487f6587bd8d91d",
+      "result_sha256": "1ced3393733de5b1c25b3c2f29c7962520a4e97ce7d6b5f1ce29ace8bf6b6c7d"
+    },
+    "cuda": {
+      "start_step": 0,
+      "completed_steps": 512,
+      "training_seconds": 1.7973860339989187,
+      "checkpoint_seconds": 0.07650918298895704,
+      "prepare_seconds": 5.742716623004526,
+      "elapsed_seconds": 8.130831747002958,
+      "positions_per_second_excluding_checkpoints": 76165.82204768194,
+      "portable_probability_max_delta": 1.0068684808128836e-07,
+      "final_weights_sha256": "d07f4bfb138c8d6da4e90e2f2dffc21b604fcc6d3a4dbe978148159fed20069d",
+      "result_sha256": "e1eb7adab9e7eecb5d2ef7a987863025b951d820fa65d022a291a1b08eebaf9a"
+    },
+    "cuda-half": {
+      "start_step": 0,
+      "completed_steps": 256,
+      "training_seconds": 0.9024662399970111,
+      "checkpoint_seconds": 0.027298837005218957,
+      "prepare_seconds": 5.845058126004005,
+      "elapsed_seconds": 7.334837631002301,
+      "positions_per_second_excluding_checkpoints": 74883.95908709895,
+      "portable_probability_max_delta": 9.401217693216779e-08,
+      "final_weights_sha256": "9118c2f89efbe9508dc85130c29eba3991d6dd30d9becd4844d05fb7d6c832e3",
+      "result_sha256": "85a6bdc1c4051542862e2de755f99e459d11bcd70f078941e5f45dc265bf81a5"
+    },
+    "cuda-resumed": {
+      "start_step": 256,
+      "completed_steps": 512,
+      "training_seconds": 0.9483008379975217,
+      "checkpoint_seconds": 0.027100499995867722,
+      "prepare_seconds": 5.487449197993556,
+      "elapsed_seconds": 7.02272101399285,
+      "positions_per_second_excluding_checkpoints": 71141.96260735884,
+      "portable_probability_max_delta": 1.0068684808128836e-07,
+      "final_weights_sha256": "d07f4bfb138c8d6da4e90e2f2dffc21b604fcc6d3a4dbe978148159fed20069d",
+      "result_sha256": "23a10684aa8b66e3b62ef897878506f7a9f7493f03ec73605ea1062d7c6eee04"
+    }
+  },
+  "artifact_directory": "artifacts/runs/wsl-cuda-value/f1-h512-smoke-v1",
+  "formal_training": false,
+  "self_play": false
+}
