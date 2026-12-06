@@ -69,3 +69,26 @@
   --source artifacts/data/brainking-win/candidate_games.jsonl \
   --output artifacts/runs/brainking-value-audit/2026-12-06/scale-preview
 ```
+
+## 五万条自然局面的准备和交接
+
+`scripts/prepare_brainking.py` 消费冻结的五万条索引及其比较摘要，并与本机旧十万条请求清单比较棋盘族。按源盘核对原网页哈希和完整重放，检查每条候选的状态哈希、镜像族、非终局和无吃子计数。数据包中的 `candidates.jsonl` 保存标准 400/200 下从起局到该手的全部走法及 root/64 请求。`games.jsonl` 承载整盘走法、原网页标识及实际终局。真人 `human_result_wld` 以该局面的行棋方为准，保留平台认输、超时和和棋等原因。它与 `teacher_wld` 两个字段独立，所有请求保持 `role=unassigned`。
+
+```sh
+.venv/bin/python -B scripts/prepare_brainking.py \
+  --audit artifacts/runs/brainking-value-audit/2026-12-06/v3 \
+  --preview artifacts/runs/brainking-value-audit/2026-12-06/scale-preview \
+  --source artifacts/data/brainking-win \
+  --old-tasks artifacts/data/cuda-label-transfer/100k-2026-12-04/input/tasks.jsonl \
+  --output artifacts/data/brainking-50k/2026-12-06/prepared-v2
+```
+
+`mac-history-check.zip` 只包含查询清单、棋盘族对照表和标准库脚本。查询涵盖完整本地候选关联图，包括未入选五万条的局面，以保留间接连接。Mac 解包后运行下面的命令。注册表需与既有十万条原包交接使用的封存身份一致。
+
+```sh
+python3 check_brainking_registry.py --registry /path/to/registry.sqlite3 --output receipt.json
+```
+
+脚本只读打开注册表并生成 `receipt.json`，区分公共族、已保护族或分量及其他重叠。将该文件带回 WSL。`freeze_brainking_tasks.py --pack <准备目录> --receipt <回执> --output <新任务文件>` 核对包和回执的身份，再通过共同旧分量连接本地图。保护传递到合并后的整个分量，命中公共族的候选也从正式请求中排除。输出为现有 `produce_labels.py` 可接受的标准 TRAIN 任务，只覆盖该封存注册表的保护范围。Mac 若另外建立了新版保护集合，须一并核对。作为同批独立评测用的真人对局应在训练选集前另行划分。
+
+准备后先用现有教师的 `--inspect` 检查规则、计步和完整历史接口。真实 GPU 标签由冻结 CUDA 教师另行计算、核验和导出。检查模式无 W/L/D 计算。运行 `test_brainking_prepare.py` 可核对真人标签视角、回执绑定、保护跨分量传递及现有标签队列的输入契约。
