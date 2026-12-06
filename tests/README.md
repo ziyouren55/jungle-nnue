@@ -1,6 +1,8 @@
 # 测试约定与入口
 
-更新日期：2026-12-05。
+更新日期：2026-12-06。
+
+BrainKing价值审查：`PYTHONPATH=src .venv/bin/python -B -m unittest discover -s tests -p 'test_brainking_audit.py' -v`。6项风险检查覆盖来源结果区域／缺失BKR／未转义名称、零吃子合法入穴与公共前缀边界、循环棋盘真实计数保留、预选次序稳定性／隔离／数量与间距、稀有层及玩家／对手配额、冻结输入变更拒绝。仅用小夹具，不读真实归档，不运行教师／训练。全包统计及独立重放按[审查规范](../docs/specs/brainking-value-audit.md)单独执行，结果见[本轮报告](../docs/experiments/2026-12-06-brainking-value-audit.md)。
 
 Misty数据规模复核：`PYTHONPATH=src:tests .venv/bin/python -B -m unittest test_misty_scale test_misty_interface -v`，新增三项检查覆盖九个预选种子身份／缺失与重复拒绝、外来训练核验receipt拒绝，以及独立概率模型与真实优化搜索PV接口。实际288局按[方案](../docs/experiments/misty-scale/plan.md)独立执行，不进入默认单测。
 

@@ -1,6 +1,8 @@
 # 基于 NNUE 的斗兽棋局面评估方法研究与实现
 
-更新日期：2026-12-05。
+更新日期：2026-12-06。
+
+已完成 [BrainKing 分布与价值筛选审查](docs/experiments/2026-12-06-brainking-value-audit.md)：4,946 盘中优先候选 3,286、一般补充 339、安静储备 359；166 盘冲突隔离，另 253 盘重复短谱和 543 盘无前缀后候选暂不取样。实际导出 3,471 盘／10,000 条保留完整历史与真实计步的待标注状态；逐盘 CSV 和筛选口径可查，尚未联合 Mac 历史隔离、标注或训练。复现入口与边界见 [审查规范](docs/specs/brainking-value-audit.md)。
 
 [10万条CUDA正式标注](docs/experiments/2026-12-04-cuda-label-transfer-100k.md)已全部完成、独立核验并导出，failed=0；累计标注工作约11.52小时，约2.411条/秒。逐条持久化、分批导出和中断续跑已验收，[完成证据](docs/experiments/2026-12-05-cuda-label-transfer-100k-complete.json)保留实际结果。
 

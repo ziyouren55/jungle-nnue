@@ -1,0 +1,734 @@
+{
+  "schema": "jungle-brainking-value-audit-v1",
+  "observed_utc": "2026-12-06T02:11:52.483555+00:00",
+  "policy": {
+    "public_prefix_plies": 16,
+    "endgame_max_pieces": 8,
+    "capture_window_radius": 2,
+    "high_capture_game_min_captures": 4,
+    "multiple_capture_choices_min": 2,
+    "preview_target": 10000,
+    "preview_per_game_cap": 6,
+    "preview_min_ply_gap": 3,
+    "preview_den_per_game_cap": 2,
+    "preview_player_pair_row_cap": 60,
+    "preview_player_row_cap": 400,
+    "preview_shares": {
+      "capture": 0.4,
+      "den": 0.2,
+      "endgame": 0.2,
+      "quiet": 0.2
+    },
+    "preview_board_counter_buckets": {
+      "ply": 50,
+      "no_capture": 20
+    },
+    "seed": "brainking-value-audit-2026-12-06-v1"
+  },
+  "input": "artifacts/data/brainking-win",
+  "candidate_sha256": "ce6b06114ac2eaa987bc7c52fe9f7c2d059d436a7619b8111f063b79ae877234",
+  "baseline_evidence": "docs/experiments/2026-12-05-brainking-archive-assessment.json",
+  "baseline_evidence_sha256": "9f69692374cf0296b1151472edbad6982825cdd73917119d2295866cac98f33f",
+  "baseline_inspection_output_sha256": "04d454f81662730ea10b398aad6757b6f5705c2212504492e43b56c9fa319740",
+  "checks": {
+    "raw_hashes_verified": 4946,
+    "compatible_full_replays": 4780,
+    "fresh_replay_matches_baseline": true,
+    "independent_full_replay_game_ids": [
+      "471678",
+      "471723",
+      "471893",
+      "471906",
+      "472650",
+      "472656",
+      "480359",
+      "487149",
+      "494533",
+      "504840",
+      "544806",
+      "661139",
+      "1447023",
+      "2298257",
+      "5572830"
+    ],
+    "both_displayed_players_parsed": 4946,
+    "both_displayed_names_nonempty": 4946,
+    "source_winner_color_parsed": 4708
+  },
+  "games": 4946,
+  "plies": 269724,
+  "length": {
+    "count": 4946,
+    "min": 1,
+    "p25": 25,
+    "median": 49.0,
+    "p75": 75,
+    "p90": 104,
+    "max": 703,
+    "mean": 54.53376465830974
+  },
+  "length_by_termination": {
+    "31-60": {
+      "den_entry": 1022,
+      "resignation": 279,
+      "agreed_draw": 71,
+      "timeout": 195
+    },
+    "17-30": {
+      "den_entry": 368,
+      "resignation": 163,
+      "timeout": 184,
+      "agreed_draw": 16
+    },
+    "61-100": {
+      "den_entry": 884,
+      "resignation": 267,
+      "timeout": 68,
+      "agreed_draw": 84,
+      "all_pieces_lost": 10,
+      "finished_draw": 1
+    },
+    "1-16": {
+      "timeout": 551,
+      "resignation": 231,
+      "agreed_draw": 2,
+      "den_entry": 1
+    },
+    "101-200": {
+      "den_entry": 316,
+      "resignation": 111,
+      "agreed_draw": 54,
+      "finished_draw": 1,
+      "timeout": 29,
+      "all_pieces_lost": 5
+    },
+    "201+": {
+      "agreed_draw": 7,
+      "resignation": 13,
+      "den_entry": 9,
+      "timeout": 2,
+      "finished_draw": 2
+    }
+  },
+  "source_termination": {
+    "den_entry": 2600,
+    "resignation": 1064,
+    "timeout": 1029,
+    "agreed_draw": 234,
+    "finished_draw": 4,
+    "all_pieces_lost": 15
+  },
+  "source_last_move_year": {
+    "2004": 551,
+    "2005": 859,
+    "2011": 273,
+    "2006": 817,
+    "2012": 415,
+    "2007": 501,
+    "2008": 163,
+    "2018": 189,
+    "2009": 294,
+    "2010": 266,
+    "2013": 111,
+    "2015": 64,
+    "2026": 9,
+    "2014": 98,
+    "2016": 17,
+    "2017": 135,
+    "2019": 51,
+    "2021": 24,
+    "2020": 49,
+    "2023": 12,
+    "2022": 18,
+    "2024": 20,
+    "2025": 10
+  },
+  "source_winner_color": {
+    "white": 2524,
+    "black": 2184,
+    "None": 238
+  },
+  "displayed_bkr": {
+    "count": 9451,
+    "min": 500,
+    "p25": 1281,
+    "median": 1516,
+    "p75": 1730,
+    "p90": 1822,
+    "max": 2392,
+    "mean": 1473.1487673262088
+  },
+  "players": {
+    "unique_players": 948,
+    "top20_appearances": [
+      [
+        "3495",
+        285
+      ],
+      [
+        "11657",
+        259
+      ],
+      [
+        "8597",
+        247
+      ],
+      [
+        "23765",
+        225
+      ],
+      [
+        "10078",
+        225
+      ],
+      [
+        "99479",
+        172
+      ],
+      [
+        "12401",
+        154
+      ],
+      [
+        "1586",
+        151
+      ],
+      [
+        "7890",
+        146
+      ],
+      [
+        "21992",
+        137
+      ],
+      [
+        "14325",
+        137
+      ],
+      [
+        "8471",
+        133
+      ],
+      [
+        "4398",
+        114
+      ],
+      [
+        "11174",
+        114
+      ],
+      [
+        "116692",
+        114
+      ],
+      [
+        "5692",
+        109
+      ],
+      [
+        "1871",
+        109
+      ],
+      [
+        "4669",
+        109
+      ],
+      [
+        "12355",
+        102
+      ],
+      [
+        "3570",
+        97
+      ]
+    ],
+    "top1_game_fraction": 0.05762232106752932,
+    "games_involving_top5": 1211,
+    "unique_player_pairs": 2785,
+    "top10_pairs": [
+      [
+        [
+          "3495",
+          "99479"
+        ],
+        126
+      ],
+      [
+        [
+          "12807",
+          "4836"
+        ],
+        70
+      ],
+      [
+        [
+          "106704",
+          "116692"
+        ],
+        56
+      ],
+      [
+        [
+          "3495",
+          "6787"
+        ],
+        23
+      ],
+      [
+        [
+          "111104",
+          "116692"
+        ],
+        23
+      ],
+      [
+        [
+          "30206",
+          "3495"
+        ],
+        22
+      ],
+      [
+        [
+          "4465",
+          "4493"
+        ],
+        21
+      ],
+      [
+        [
+          "17069",
+          "7820"
+        ],
+        21
+      ],
+      [
+        [
+          "10078",
+          "29595"
+        ],
+        18
+      ],
+      [
+        [
+          "10078",
+          "116692"
+        ],
+        18
+      ]
+    ]
+  },
+  "tiers": {
+    "priority": 3286,
+    "regular": 339,
+    "no_post16_states": 543,
+    "quiet_reserve": 359,
+    "quarantine": 166,
+    "duplicate_moves": 253
+  },
+  "tier_observations": {
+    "quiet_reserve": 7291,
+    "regular": 11791,
+    "duplicate_moves": 0,
+    "quarantine": 0,
+    "no_post16_states": 0,
+    "priority": 159310
+  },
+  "compatible_game_captures": {
+    "0": 1226,
+    "1-3": 1811,
+    "4-7": 1523,
+    "8-15": 220
+  },
+  "compatible_no_capture_games": 1226,
+  "compatible_no_capture_den_games": 68,
+  "priority_signals": {
+    "captures_ge4": 1743,
+    "multiple_capture_choices": 2368,
+    "den_opportunity": 2728,
+    "endgame_le8": 217
+  },
+  "post16_observations": 178392,
+  "state_material": {
+    "1-4": 16,
+    "5-8": 1657,
+    "9-12": 25270,
+    "13-16": 151449
+  },
+  "state_strata": {
+    "quiet": 126673,
+    "capture": 44493,
+    "den": 5934,
+    "endgame": 1292
+  },
+  "state_no_capture": {
+    "0-9": 65314,
+    "10-39": 85508,
+    "40-99": 25862,
+    "100-199": 1708
+  },
+  "unique_complete_markov_state_hashes": 177897,
+  "unique_board_families": 175602,
+  "within_game_board_side_repeat_rows": 2263,
+  "local_grouping": {
+    "unique_games": 3984,
+    "board_reflection_families": 175602,
+    "repeated_board_family_rows": 2790,
+    "cross_game_board_links": 535,
+    "connected_components": 3729,
+    "largest_component_rows": 6028,
+    "largest_component_fraction": 0.033790752948562715,
+    "largest_component_games": 115,
+    "top_component_row_counts": [
+      6028,
+      483,
+      439,
+      428,
+      352,
+      343,
+      334,
+      319,
+      256,
+      253
+    ],
+    "scope": "sample only; board-only grouping includes x-reflection and ignores history/context, conservatively"
+  },
+  "filter_scenarios": {
+    "compatible_post16": {
+      "games": 3984,
+      "observations": 178392,
+      "no_capture_den_games": 68
+    },
+    "priority_only": {
+      "games": 3286,
+      "observations": 159310,
+      "no_capture_den_games": 68
+    },
+    "drop_all_timeouts": {
+      "games": 3510,
+      "observations": 164838,
+      "no_capture_den_games": 68
+    },
+    "require_31_plies": {
+      "games": 3264,
+      "observations": 172995,
+      "no_capture_den_games": 30
+    },
+    "require_61_plies": {
+      "games": 1714,
+      "observations": 128734,
+      "no_capture_den_games": 8
+    },
+    "require_4_captures": {
+      "games": 1743,
+      "observations": 107086,
+      "no_capture_den_games": 0
+    },
+    "both_displayed_bkr_ge1600": {
+      "games": 612,
+      "observations": 41135,
+      "no_capture_den_games": 5
+    },
+    "both_displayed_bkr_ge1800": {
+      "games": 98,
+      "observations": 9303,
+      "no_capture_den_games": 0
+    }
+  },
+  "preview": {
+    "rows": 10000,
+    "games": 3471,
+    "strata": {
+      "quiet": 2000,
+      "capture": 5647,
+      "den": 2000,
+      "endgame": 353
+    },
+    "tier_games": {
+      "priority": 3146,
+      "regular": 325
+    },
+    "per_game": {
+      "count": 3471,
+      "min": 1,
+      "p25": 1,
+      "median": 3,
+      "p75": 4,
+      "p90": 5,
+      "max": 6,
+      "mean": 2.881014116969173
+    },
+    "material": {
+      "1-4": 2,
+      "5-8": 407,
+      "9-12": 1811,
+      "13-16": 7780
+    },
+    "no_capture": {
+      "0-9": 6436,
+      "10-39": 2889,
+      "40-99": 647,
+      "100-199": 28
+    },
+    "source_termination_games": {
+      "den_entry": 2346,
+      "resignation": 685,
+      "agreed_draw": 156,
+      "timeout": 268,
+      "all_pieces_lost": 13,
+      "finished_draw": 3
+    },
+    "players": {
+      "unique_players": 793,
+      "top20_appearances": [
+        [
+          "8597",
+          210
+        ],
+        [
+          "23765",
+          173
+        ],
+        [
+          "3495",
+          163
+        ],
+        [
+          "11657",
+          140
+        ],
+        [
+          "1586",
+          134
+        ],
+        [
+          "10078",
+          132
+        ],
+        [
+          "12401",
+          124
+        ],
+        [
+          "14325",
+          110
+        ],
+        [
+          "7890",
+          109
+        ],
+        [
+          "4398",
+          104
+        ],
+        [
+          "4669",
+          102
+        ],
+        [
+          "5692",
+          101
+        ],
+        [
+          "8471",
+          100
+        ],
+        [
+          "21992",
+          100
+        ],
+        [
+          "11174",
+          85
+        ],
+        [
+          "1871",
+          79
+        ],
+        [
+          "4465",
+          73
+        ],
+        [
+          "11146",
+          70
+        ],
+        [
+          "99479",
+          69
+        ],
+        [
+          "3812",
+          68
+        ]
+      ],
+      "top1_game_fraction": 0.06050129645635264,
+      "games_involving_top5": 807,
+      "unique_player_pairs": 2120,
+      "top10_pairs": [
+        [
+          [
+            "12807",
+            "4836"
+          ],
+          36
+        ],
+        [
+          [
+            "3495",
+            "99479"
+          ],
+          28
+        ],
+        [
+          [
+            "106704",
+            "116692"
+          ],
+          28
+        ],
+        [
+          [
+            "30206",
+            "3495"
+          ],
+          22
+        ],
+        [
+          [
+            "3495",
+            "6787"
+          ],
+          20
+        ],
+        [
+          [
+            "17069",
+            "7820"
+          ],
+          20
+        ],
+        [
+          [
+            "4465",
+            "4493"
+          ],
+          19
+        ],
+        [
+          [
+            "109099",
+            "113856"
+          ],
+          14
+        ],
+        [
+          [
+            "11403",
+            "3495"
+          ],
+          13
+        ],
+        [
+          [
+            "10078",
+            "1871"
+          ],
+          12
+        ]
+      ]
+    },
+    "den_now_rows": 850,
+    "max_player_rows": 400,
+    "max_player_pair_rows": 60,
+    "local_components": 3266
+  },
+  "teacher_calls": 0,
+  "training_updates": 0,
+  "roles_assigned": false,
+  "limitations": [
+    "Priority is an observable coverage heuristic, not a playing-strength rating.",
+    "Displayed BKR is a page snapshot, not certified historical strength.",
+    "Baseline source-contract hypothesis is retained; this is not production certification.",
+    "Local board-family grouping has not been joined with Mac historical/protected sets.",
+    "Counter buckets suppress preview repetition only; complete histories/counters remain intact.",
+    "Source results are metadata, never target value labels."
+  ],
+  "code_sha256": {
+    "src/jungle_nnue/data/brainking_audit.py": "da15b7ea32571bf8ce42c5a24c095fdf3a4703f37b0d6314148dd58fa0bc047d",
+    "src/jungle_nnue/data/brainking_collector.py": "a3f9cca0b8b1619e1eaa4b3a9716702acfc7e1659286cea0918d8619253e294c",
+    "src/jungle_nnue/data/standard_dataset.py": "309378e8235f73a80dbd4bd4f7d406b71aa4ebb00c9d5362563f1384fdf5a118",
+    "src/jungle_nnue/data/grouping.py": "a908af5a1b37c8ac7e76586598414f287c0a642e01760e80721a9d9822c50391"
+  },
+  "output": "artifacts/runs/brainking-value-audit/2026-12-06/v3",
+  "output_files": {
+    "duplicate_moves-game-ids.txt": {
+      "sha256": "ac73818532d47a5781d0d2603da23fa2c6277d8ad6babc9ba9d9074500bb2ff3",
+      "bytes": 2021
+    },
+    "games.jsonl": {
+      "sha256": "78bcbe422436196db2d5efaab5058c70ccb25f2ceca0d8406ebe5c812d7d2a26",
+      "bytes": 5011959
+    },
+    "no_post16_states-game-ids.txt": {
+      "sha256": "ed4ac8aa35658fa089e26e2405e21889efd94fa0608e6f8bc9760fb404bb0f38",
+      "bytes": 4287
+    },
+    "observations.jsonl": {
+      "sha256": "7d65c98c0667a281846b79d7d0ef47574cdd9353f7c9ee039c1094688bc5afc6",
+      "bytes": 68066605
+    },
+    "priority-game-ids.txt": {
+      "sha256": "3c8bac629a02b5248b1924ebbb131f5a68370f7614682929c3eb0380f2b3f09c",
+      "bytes": 25276
+    },
+    "quarantine-game-ids.txt": {
+      "sha256": "f9e7abc629c15fa0e335f55387688c4d56c351a6844308e8b4230e316a4c9b87",
+      "bytes": 1287
+    },
+    "quiet_reserve-game-ids.txt": {
+      "sha256": "818bb62f4dca5951e8fe264cd6b2f3bbbca590e2c2ea1b6cc6c9f5b872b1025b",
+      "bytes": 2809
+    },
+    "regular-game-ids.txt": {
+      "sha256": "859fd4adafa9d57bde0a5b611a069d173962fd939a6dea7ba2fe1292f6bf166f",
+      "bytes": 2641
+    },
+    "review.csv": {
+      "sha256": "f03f9e39d0348fe18f4551e6d5ef37b5379d3c43621a85cc5cb674f66902d348",
+      "bytes": 828135
+    },
+    "selected-games.jsonl": {
+      "sha256": "e5048c9dde6cc070773386b862f1fdff0d665a9ff06e32f9480388ea2ae9829f",
+      "bytes": 8252835
+    },
+    "selected-positions.jsonl": {
+      "sha256": "90cd69f87ba4423f20f6b2dac2a76bc7109f5286ab48b33424d9e6a69dcb78f5",
+      "bytes": 8214052
+    }
+  },
+  "elapsed_seconds": 46.61019530500016,
+  "summary_sha256": "55ba11aeb6bf0c7e868f2232bbdc590232f3aef5c22d50249c4bfb10361d493a",
+  "artifact_verification": "artifacts/runs/brainking-value-audit/2026-12-06/v3/artifact-verification.json",
+  "artifact_verification_sha256": "31a7e5fdbc607c425169135e1243112da53e0867267e574eb8bc5b232852b11c",
+  "artifact_verification_results": {
+    "schema": "jungle-brainking-value-audit-artifact-check-v1",
+    "checked_utc": "2026-12-06T02:14:07.231758+00:00",
+    "summary_sha256": "55ba11aeb6bf0c7e868f2232bbdc590232f3aef5c22d50249c4bfb10361d493a",
+    "output_hashes_verified": 11,
+    "code_hashes_verified": 4,
+    "input_candidate_unchanged": true,
+    "games": 4946,
+    "selected_positions": 10000,
+    "selected_games": 3471,
+    "csv_rows": 4946,
+    "position_hashes_verified": 10000,
+    "max_rows_per_game": 6,
+    "max_rows_per_player": 400,
+    "max_rows_per_player_pair": 60,
+    "preview_counter_bucket_duplicates": 0,
+    "roles_assigned": false,
+    "teacher_calls": 0,
+    "training_updates": 0
+  }
+}
