@@ -92,3 +92,32 @@ python3 check_brainking_registry.py --registry /path/to/registry.sqlite3 --outpu
 脚本只读打开注册表并生成 `receipt.json`，区分公共族、已保护族或分量及其他重叠。将该文件带回 WSL。`freeze_brainking_tasks.py --pack <准备目录> --receipt <回执> --output <新任务文件>` 核对包和回执的身份，再通过共同旧分量连接本地图。保护传递到合并后的整个分量，命中公共族的候选也从正式请求中排除。输出为现有 `produce_labels.py` 可接受的标准 TRAIN 任务，只覆盖该封存注册表的保护范围。Mac 若另外建立了新版保护集合，须一并核对。作为同批独立评测用的真人对局应在训练选集前另行划分。
 
 准备后先用现有教师的 `--inspect` 检查规则、计步和完整历史接口。真实 GPU 标签由冻结 CUDA 教师另行计算、核验和导出。检查模式无 W/L/D 计算。运行 `test_brainking_prepare.py` 可核对真人标签视角、回执绑定、保护跨分量传递及现有标签队列的输入契约。
+
+## 从 WSL 单独标注
+
+独立评分先保存未分配角色的标签。以后并入已有训练集、复用旧验证集时再核对对应的保护集。旧十万条查重已完成，Mac 注册表查询用于历史隔离和正式训练任务准备。
+
+在 `nvidia-smi -L` 能看到显卡的 WSL 终端，从仓库根目录运行以下命令。入口转交到本机干净的 `artifacts/worktrees/brainking-labeling`，按提交、固定教师和准备包哈希绑定单独的数据库。
+
+```sh
+.venv/bin/python -B scripts/run_brainking_labels.py pilot
+.venv/bin/python -B scripts/run_brainking_labels.py status
+.venv/bin/python -B scripts/run_brainking_labels.py run
+```
+
+`pilot` 最多评分64条，最长运行10分钟，逐条核验后写入 SQLite，全部通过后导出 `pilot-labels.jsonl`。`run` 复用小批并继续，用一次最多8小时的运行预算，全部完成后导出 `labeled-50000.jsonl`。`Ctrl+C` 后再运行原命令即可续跑，已提交的标签会复用。超时或评分错误时已提交结果仍可查询，失败详情和原生传输日志保存在 `artifacts/data/brainking-50k/2026-12-06/cuda-labels-v1/`。导出保留真人赛果、完整请求、原始教师响应哈希及独立的教师 W/L/D，始终使用 `role=unassigned`。
+
+已有标注库绑定实际运行的提交。续跑同一个库时沿用原冻结工作区。新设备准备新的标签库时，可从已验收教师资产对应的源码提交建独立检出，复制本分支的标注入口和模块，再将两份文件提交到该检出。对本批已有 CUDA 资产，参考以下首次准备步骤。模型、二进制和构建记录按 [CUDA 教师规范](cuda-teacher-dev.md) 在本机备齐。
+
+```sh
+runtime=artifacts/worktrees/brainking-labeling
+git clone --shared --no-checkout -- . "$runtime"
+git -C "$runtime" checkout --detach 20a59c909d306f3f208ddfa61a6e390a74e931fd
+ln -s ../../../data "$runtime/artifacts/data"
+ln -s ../../../runs "$runtime/artifacts/runs"
+cp scripts/run_brainking_labels.py "$runtime/scripts/"
+cp src/jungle_nnue/data/brainking_labels.py "$runtime/src/jungle_nnue/data/"
+git -C "$runtime" add scripts/run_brainking_labels.py src/jungle_nnue/data/brainking_labels.py
+git -C "$runtime" commit -m 'feat(data): 固定 BrainKing GPU 标注入口'
+.venv/bin/python -B scripts/run_brainking_labels.py check
+```
