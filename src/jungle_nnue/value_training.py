@@ -1,7 +1,8 @@
-"""CPU/CUDA F1 value learning, independent of the source of W/L/D targets."""
+"""Train F1 and PT relation-v3 value models with CPU or CUDA."""
 
 from collections import defaultdict
 import argparse
+from functools import partial
 import hashlib
 import json
 import math
@@ -18,10 +19,13 @@ from .data.standard_training_inputs import load
 from .features import FEATURE_SCHEMA
 from .inference import CPUModel
 from .model import F1Network
+from .pikafish_transfer import relation_model, relations_v3
 from .training import equal_group_weights, export_model, metrics, tensors, weighted_loss, write_json
 
 CHECKPOINT = 'jungle-f1-value-learner-checkpoint-v1'
 CONFIG = 'jungle-f1-value-training-v1'
+RELATION_CHECKPOINT = 'jungle-relation-value-learner-checkpoint-v1'
+RELATION_CONFIG = 'jungle-relation-value-training-v1'
 PORTABLE_TOLERANCE = 1e-5
 
 
@@ -93,9 +97,13 @@ def weight_hash(model):
     return digest.hexdigest()
 
 
+def checkpoint_schema(binding):
+    return RELATION_CHECKPOINT if 'relation_spec' in binding else CHECKPOINT
+
+
 def save_checkpoint(path, learner, binding, steps, shuffle):
     temporary = path.with_suffix('.tmp')
-    torch.save({'schema': CHECKPOINT, 'binding': binding, 'steps': steps,
+    torch.save({'schema': checkpoint_schema(binding), 'binding': binding, 'steps': steps,
                 'model': learner.model.state_dict(), 'optimizer': learner.optimizer.state_dict(),
                 'shuffle_state': shuffle.get_state()}, temporary)
     temporary.replace(path)
@@ -103,7 +111,7 @@ def save_checkpoint(path, learner, binding, steps, shuffle):
 
 def restore(path, learner, binding, shuffle):
     checkpoint = torch.load(path, map_location='cpu', weights_only=True)
-    if checkpoint['schema'] != CHECKPOINT or checkpoint['binding'] != binding:
+    if checkpoint['schema'] != checkpoint_schema(binding) or checkpoint['binding'] != binding:
         raise ValueError('Checkpoint is from a different dataset, configuration, code or device.')
     learner.model.load_state_dict(checkpoint['model'], strict=True)
     learner.optimizer.load_state_dict(checkpoint['optimizer'])
@@ -111,11 +119,12 @@ def restore(path, learner, binding, shuffle):
     return checkpoint['steps']
 
 
-def import_weights(path, model):
-    """Start a new optimizer from a reference F1 value checkpoint."""
+def import_weights(path, model, binding):
+    """Start a new optimizer from a matching value model checkpoint."""
     checkpoint = torch.load(path, map_location='cpu', weights_only=True)
-    if checkpoint.get('schema') != CHECKPOINT:
-        raise ValueError('Warm start requires a checkpoint from this value learner.')
+    if (checkpoint.get('schema') != checkpoint_schema(binding)
+            or checkpoint['binding'].get('relation_spec') != binding.get('relation_spec')):
+        raise ValueError('Warm start requires a checkpoint with a matching value model specification.')
     model.load_state_dict(checkpoint['model'], strict=True)
 
 
@@ -133,7 +142,10 @@ def read_config(path):
     ranges = {'hidden': (1, 4096), 'seed': (0, 2**32 - 1), 'threads': (1, 64),
               'batch_size': (1, 8192), 'train_limit': (0, 1000000),
               'dev_limit': (0, 1000000), 'checkpoint_every': (1, 100000)}
-    if (cfg.get('schema') != CONFIG or set(cfg) != set(ranges) | {'schema', 'learning_rate'} or
+    fields = set(ranges) | {'schema', 'learning_rate'}
+    if cfg.get('schema') == RELATION_CONFIG:
+        fields.add('mode')
+    if (cfg.get('schema') not in (CONFIG, RELATION_CONFIG) or set(cfg) != fields or
             any(type(cfg[k]) is not int or not low <= cfg[k] <= high for k, (low, high) in ranges.items()) or
             type(cfg['learning_rate']) not in (int, float) or not 0 < cfg['learning_rate'] < 1):
         raise ValueError('Invalid value training configuration.')
@@ -145,6 +157,9 @@ def train(root, config_path, manifest_path, output, *, name, steps, resume=None,
         raise ValueError('Use a new output directory, positive step target, and at most one checkpoint input.')
     revision = frozen_revision(root)
     cfg = read_config(config_path)
+    relation_spec = None
+    if cfg['schema'] == RELATION_CONFIG:
+        relation_spec = relations_v3.validate_spec({'hidden': cfg['hidden'], 'mode': cfg['mode'], 'mirror': True})
     manifest_raw = manifest_path.read_bytes()
     manifest = json.loads(manifest_raw)
     started = time.perf_counter()
@@ -159,17 +174,26 @@ def train(root, config_path, manifest_path, output, *, name, steps, resume=None,
     binding = {'revision': revision, 'config_sha256': sha256_file(config_path),
                'dataset_sha256': hashlib.sha256(manifest_raw).hexdigest(), 'feature_schema': FEATURE_SCHEMA,
                'target_source': manifest.get('target_source'), 'runtime': runtime}
+    torch.manual_seed(cfg['seed'])
+    if relation_spec is None:
+        model = F1Network(cfg['hidden'])
+        encode_rows, export_portable, portable_type = tensors, export_model, CPUModel
+        result_schema = 'jungle-f1-value-training-result-v1'
+    else:
+        binding.update(feature_schema=relations_v3.FEATURE_SCHEMA, relation_spec=relation_spec)
+        model = relation_model.RelationNetwork(relation_spec, seed=cfg['seed'])
+        encode_rows = partial(relation_model.tensors, spec=relation_spec)
+        export_portable, portable_type = relation_model.export_model, relation_model.RelationCPU
+        result_schema = 'jungle-relation-value-training-result-v1'
     rows = load(manifest_path.parent, manifest)
     for split in ('train', 'dev'):
         rows[split] = bounded_rows(rows[split], cfg[split + '_limit'], cfg['seed'])
-    train_inputs, targets, weights = tensors(rows['train'])
+    train_inputs, targets, weights = encode_rows(rows['train'])
     weights = equal_group_weights(weights, [row['group_id'] for row in rows['train']])
-    dev_inputs, dev_targets, dev_weights = tensors(rows['dev'])
+    dev_inputs, dev_targets, dev_weights = encode_rows(rows['dev'])
 
-    torch.manual_seed(cfg['seed'])
-    model = F1Network(cfg['hidden'])
     if warm_start:
-        import_weights(warm_start, model)
+        import_weights(warm_start, model, binding)
     learner = ValueLearner(model, device, cfg['learning_rate'])
     shuffle = torch.Generator(device='cpu').manual_seed(cfg['seed'])
     start_step = restore(resume, learner, binding, shuffle) if resume else 0
@@ -205,15 +229,15 @@ def train(root, config_path, manifest_path, output, *, name, steps, resume=None,
     probabilities = learner.probabilities(dev_inputs, batch_size=cfg['batch_size'])
     validation = metrics(probabilities, dev_targets, dev_weights, [row['group_id'] for row in rows['dev']])
     portable_path = output / 'model.json'
-    export_model(portable_path, model, {**binding, 'steps': steps, 'weights_sha256': weight_hash(model)})
-    portable = CPUModel.load(portable_path)
+    export_portable(portable_path, model, {**binding, 'steps': steps, 'weights_sha256': weight_hash(model)})
+    portable = portable_type.load(portable_path)
     portable_delta = max(abs(a - b) for row, values in zip(rows['dev'][:32], probabilities[:32].tolist())
                          for a, b in zip(portable.predict(row), values))
     if portable_delta > PORTABLE_TOLERANCE:
         raise ValueError('CPU export differs from PyTorch predictions.')
     updated_steps = steps - start_step
     result = {
-        'schema': 'jungle-f1-value-training-result-v1', 'binding': binding,
+        'schema': result_schema, 'binding': binding,
         'start_step': start_step, 'completed_steps': steps,
         'subset_rows': {split: len(rows[split]) for split in ('train', 'dev')},
         'subset_components': {split: len({r['group_id'] for r in rows[split]}) for split in ('train', 'dev')},

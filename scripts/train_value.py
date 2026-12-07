@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Train an F1 value model on a stable train/dev manifest using CPU or CUDA."""
+"""Train an F1 or PT value model on a train/dev manifest using CPU or CUDA."""
 from pathlib import Path
 import sys
 

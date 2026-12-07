@@ -1,0 +1,12 @@
+{
+  "schema": "jungle-relation-value-training-v1",
+  "mode": "dedup",
+  "hidden": 512,
+  "seed": 1729,
+  "threads": 2,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "train_limit": 4096,
+  "dev_limit": 512,
+  "checkpoint_every": 64
+}
