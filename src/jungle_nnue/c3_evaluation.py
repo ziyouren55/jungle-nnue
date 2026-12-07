@@ -4,6 +4,8 @@ import random
 
 from .c3_rollouts import (bound, opening_exclusions, protected_families, read, rules_families,
                           run_schedule)
+from .data.development import sha256_file
+from .data.supervision_study import committed_config
 from .engine.verification import replay
 from .restart_matches import _binding, _path, _write, make_openings
 
@@ -75,7 +77,7 @@ def native_binding(root, cfg):
         _binding(root, {'path': f'reference-sources/misty-jungle/{path}', 'sha256': sha})
 
 
-def evaluate(root, cfg):
+def evaluate(root, cfg, recovery_path=None):
     base = _path(root, cfg['output'])
     trained = read(base / 'training/result.json')
     if not trained['passed'] or trained['initial_model'] != cfg['model']:
@@ -95,7 +97,33 @@ def evaluate(root, cfg):
     openings = make_openings(settings, opening_exclusions(root, cfg, protected | sampled))
     folder = base / 'evaluation'
     tasks = inventory(settings)
-    results = run_schedule(root, folder, tasks, openings['games'], players, cfg, settings['seconds'])
+    recovery_info = None
+    if recovery_path is None:
+        results = run_schedule(root, folder, tasks, openings['games'], players, cfg, settings['seconds'])
+    else:
+        ref = committed_config(root, recovery_path)
+        source_config = _binding(root, ref['original_config'])
+        if ref['schema'] != 'jungle-c3-evaluation-recovery-v1' or read(source_config) != cfg:
+            raise ValueError('recovery configuration does not match the original experiment')
+        parent_path = folder / 'result.json'
+        parent = read(parent_path)
+        schedule_path = folder / 'schedule.json'
+        schedule = read(schedule_path)['schedule']
+        if (parent['passed'] or parent['schedule_sha256'] != sha256_file(schedule_path)
+                or schedule['tasks'] != tasks or schedule['openings'] != openings['games']
+                or schedule['players'] != players or parent['expected'] != len(tasks)):
+            raise ValueError('recovery requires a matching incomplete original schedule')
+        completed = {item['assignment']['id']: item for item in parent['games']}
+        for item in completed.values():
+            _binding(root, item)
+        pending = [task for task in tasks if task['id'] not in completed]
+        folder = folder / 'recovery'
+        remaining = run_schedule(root, folder, pending, openings['games'], players, cfg, ref['seconds'])
+        recovery_info = {'original': bound(root, parent_path), 'original_complete': len(completed),
+                         'recovered_complete': len(remaining['games']),
+                         'seconds': remaining['wall_seconds'], 'config': bound(root, recovery_path)}
+        results = {**remaining, 'games': parent['games'] + remaining['games'], 'expected': len(tasks),
+                   'wall_seconds': parent['wall_seconds'] + remaining['wall_seconds']}
     aggregates = tally(results['games'], cfg)
     eligible = len(results['games']) == results['expected'] and all(item['complete'] for item in aggregates.values())
     admit = False
@@ -120,5 +148,7 @@ def evaluate(root, cfg):
               'max_portable_pv_error': max((item['audit']['max_error'] for item in results['games']), default=0.0),
               'games_with_later_training_rollout_board_overlap': later_overlap,
               'training': bound(root, base / 'training/result.json')}
+    if recovery_info is not None:
+        report['recovery'] = recovery_info
     _write(folder / 'result.json', report)
     return report

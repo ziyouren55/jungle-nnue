@@ -1,0 +1,9 @@
+{
+  "schema": "jungle-c3-evaluation-recovery-v1",
+  "record_date": "2026-12-08",
+  "original_config": {
+    "path": "configs/experiments/rl-c3/terra-h128-pilot-v1.json",
+    "sha256": "00086d81f663954514f0ef653502a24d9eac1d108a99aa2eee38dfb47efa6c05"
+  },
+  "seconds": 900
+}
