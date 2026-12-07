@@ -1,9 +1,11 @@
 """Terminal labels, exact search targets, and the same-data C1/C3 comparison."""
 import copy
+from collections import Counter
 import unittest
 
 import torch
 
+from jungle_nnue.c3_expansion import evaluation_inventory, rollout_inventory, summarize_games
 from jungle_nnue.c3_rollouts import audit_record, label, search_target
 from jungle_nnue.c3_training import batches, losses
 from jungle_nnue.engine.game import Game
@@ -71,3 +73,21 @@ class C3PilotTests(unittest.TestCase):
         rows = [{'group_id': 'a', 'game_id': 'g1'}, {'group_id': 'b', 'game_id': 'g2'}]
         cfg = {'steps': 4, 'batch_size': 8}
         self.assertTrue(torch.equal(batches(rows, cfg, 1, False), batches(rows, cfg, 1, False)))
+
+    def test_expanded_rollout_matches_each_opponent_by_color(self):
+        settings = {'opponent_games': {'H0': 4, 'H128': 2, 'Pure512': 2}, 'opening_count': 8, 'nodes': 768}
+        tasks = rollout_inventory(settings, 1729)
+        self.assertEqual({task['opening'] for task in tasks}, set(range(8)))
+        self.assertEqual(Counter((task['opponent'], task['swap']) for task in tasks),
+                         {('H0', 0): 2, ('H0', 1): 2, ('H128', 0): 1, ('H128', 1): 1,
+                          ('Pure512', 0): 1, ('Pure512', 1): 1})
+        self.assertTrue(all(task['players'][task['swap']] == 'H0' for task in tasks))
+
+    def test_expanded_score_keeps_color_pairs_together(self):
+        settings = {'opening_count': 2, 'native_opening_count': 1, 'nodes': 960, 'bootstrap_samples': 100}
+        tasks = evaluation_inventory(settings, 1729)
+        entries = [{'assignment': task, 'result': {'winner': 1, 'reason': 'den'}} for task in tasks]
+        complete, result = summarize_games(entries, settings, 1729, len(tasks))
+        self.assertTrue(complete)
+        self.assertTrue(all(pair['score_fraction'] == 0.5 for pair in result.values()))
+        self.assertFalse(summarize_games(entries[:-1], settings, 1729, len(tasks))[0])

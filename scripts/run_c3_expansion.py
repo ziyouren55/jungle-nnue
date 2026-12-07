@@ -23,8 +23,8 @@ def main():
     if cfg['schema'] != 'jungle-c3-width-expansion-v1' or cfg['rules'] != RULES:
         raise ValueError('expanded C3 protocol or rules differ')
     if args.phase == 'train':
-        from jungle_nnue.c3_training import train_expansion
-        result = train_expansion(ROOT, cfg, sha256_file(path))
+        from jungle_nnue.c3_training import train
+        result = train(ROOT, cfg, sha256_file(path))
     elif args.phase == 'collect':
         result = c3_expansion.collect(ROOT, cfg)
     else:
