@@ -9,7 +9,6 @@ sys.path.insert(0, str(ROOT / 'src'))
 
 from jungle_nnue import c3_rollouts
 from jungle_nnue.data.development import sha256_file
-from jungle_nnue.restart_matches import _path
 
 
 def main():

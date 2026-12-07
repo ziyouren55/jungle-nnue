@@ -6,8 +6,9 @@ import gc
 import json
 import math
 import os
-from pathlib import Path
+import subprocess
 import time
+import uuid
 
 from .data.development import sha256_file
 from .data.grouping import GameGroups
@@ -146,8 +147,10 @@ def play_record(root, folder, task, log, models, cfg, deadline):
     turns, status = [], 'terminal'
     stop = lambda: time.time() >= deadline or (folder / 'STOP').exists()
     binary = root / cfg['native_binary']['path']
-    native_path = folder / (task['id'] + '-stderr.txt')
-    resource = Misty(binary, native_path) if 'Misty-D4' in task['players'] else nullcontext()
+    native_path = None
+    if 'Misty-D4' in task['players']:
+        native_path = folder / f"{task['id']}-{uuid.uuid4().hex}-stderr.txt"
+    resource = Misty(binary, native_path) if native_path is not None else nullcontext()
     with resource as engine:
         while adjudicate(game.position) is None:
             if stop():
@@ -171,10 +174,11 @@ def play_record(root, folder, task, log, models, cfg, deadline):
                 raise ValueError('independent game transition differs')
             turns.append({'player': player, 'search': decision})
     result = {'assignment': task, 'status': status, 'log': game.to_dict(), 'turns': turns}
-    if native_path.is_file():
+    if native_path is not None:
         if native_path.stat().st_size:
             raise ValueError('Misty emitted stderr during a C3 evaluation')
         result['native_stderr'] = bound(root, native_path)
+        result['native_handshake'] = engine.handshake
     return result
 
 
@@ -192,6 +196,8 @@ def audit_record(record, task, opening, portable):
         raise ValueError('turn count differs')
     if (record['status'] == 'terminal') != (log['result'] is not None):
         raise ValueError('rule terminal and engineering stop disagree')
+    if 'Misty-D4' in task['players'] and 'id name MistyJungle 0.0.7' not in record['native_handshake']:
+        raise ValueError('saved Misty handshake differs')
     audit = {'moves': 0, 'pv_plies': 0, 'proven_terminal_roots': 0, 'native_responses': 0, 'nodes': 0,
              'max_error': 0.0}
     for move_index, turn in enumerate(record['turns'], offset):
@@ -245,13 +251,17 @@ def run_schedule(root, folder, tasks, openings, players, cfg, seconds):
     folder.mkdir(parents=True, exist_ok=True)
     receipt = folder / 'schedule.json'
     schedule = {'tasks': tasks, 'players': players, 'openings': openings, 'seconds': seconds,
-                'cpus': cfg['cpus'], 'rules': cfg['rules']}
+                'cpus': cfg['cpus'], 'rules': cfg['rules'], 'search_seconds_guard': cfg['search_seconds_guard'],
+                'code': {name: sha256_file(root / name) for name in (
+                    'src/jungle_nnue/c3_rollouts.py', 'src/jungle_nnue/engine/rules.py',
+                    'src/jungle_nnue/engine/verification.py', 'src/jungle_nnue/engine/optimized_search.py')}}
     if receipt.exists():
         saved = read(receipt)
         if saved['schedule'] != schedule:
             raise ValueError('cannot resume a different frozen schedule')
     else:
-        saved = {'schedule': schedule, 'started': time.time(), 'deadline': time.time() + seconds}
+        saved = {'schedule': schedule, 'started': time.time(), 'deadline': time.time() + seconds,
+                 'git_head': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()}
         _write(receipt, saved)
     cpus = cfg['cpus']
     if not set(cpus) <= os.sched_getaffinity(0):
@@ -273,6 +283,7 @@ def run_schedule(root, folder, tasks, openings, players, cfg, seconds):
             records.append({**bound(root, path), 'assignment': task, 'result': record['log']['result'],
                             'audit': audit})
     return {'games': records, 'expected': len(tasks), 'schedule_sha256': sha256_file(receipt),
+            'git_head': saved['git_head'],
             'wall_seconds': time.time() - saved['started']}
 
 
