@@ -62,7 +62,8 @@ def validate_misty(cfg):
             or cfg['students'] != {name: {'model': name, 'search': 'optimized', 'limits': TIMED_SEARCH} for name in players}
             or cfg['tiers'] != TIERS or cfg['match_seconds'] != 3600 or cfg['max_nodes'] != 1000000000
             or cfg['artifact_bytes'] != 100000000 or cfg['probe_seconds'] != 120
-            or cfg['verification_seconds'] != 600 or cfg['seed'] != 1729 or cfg['noise'] != 0):
+            or cfg['verification_seconds'] != 600 or cfg['seed'] != 1729 or cfg['noise'] != 0
+            or type(cfg.get('student_gc_outside_search', False)) is not bool):
         raise ValueError('WSL Misty lane differs from the predeclared matchup or budgets.')
 
 

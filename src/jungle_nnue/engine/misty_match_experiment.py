@@ -1,6 +1,7 @@
 """Predeclared Misty search-budget ladder, with native transport and project referee."""
 import ast
 from collections import Counter
+import gc
 import json
 import math
 from pathlib import Path
@@ -247,6 +248,21 @@ def check_probe(root,cfg,ident):
     return p
 
 
+def student_search(position, evaluator, spec, *, collect_between_moves=False):
+    engine = optimized if spec['search'] == 'optimized' else legacy
+    if not collect_between_moves:
+        return engine(position, evaluator, **spec['limits']).to_dict()
+    enabled = gc.isenabled()
+    gc.disable()
+    try:
+        return engine(position, evaluator, **spec['limits']).to_dict()
+    finally:
+        if enabled:
+            gc.enable()
+        # The recursive search retains a cycle until collection. Reclaim it with no active move clock.
+        gc.collect(0)
+
+
 def matches(root,protocol,cfg):
     base=root/cfg['output'];target=base/'matches.json'
     if target.exists() or (base/'match-progress.json').exists():raise ValueError('preserve existing match batch')
@@ -269,8 +285,8 @@ def matches(root,protocol,cfg):
                         limits=cfg['tiers'][player];s=engine.choose(p,limits,deadline);kind='native_misty'
                     else:
                         spec=cfg['students'][player];limits=spec['limits'];kind=spec['search']
-                        fn=optimized if kind=='optimized' else legacy
-                        s=fn(p,evaluators[spec['model']],**limits).to_dict()
+                        s=student_search(p,evaluators[spec['model']],spec,
+                                         collect_between_moves=cfg.get('student_gc_outside_search',False))
                     used+=s['nodes']
                     if kind!='native_misty' and s['completed_depth']<1:
                         raise ValueError('student did not complete first iteration')
