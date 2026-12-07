@@ -1,0 +1,228 @@
+{
+  "schema": "jungle-misty-pt-scale-v1",
+  "record_date": "2026-12-05",
+  "snapshot_commit": "3b2babb5439104ad991016abf12c1e6edb689dcb",
+  "native_binary": {
+    "path": "artifacts/runs/misty-snapshot-native/jungle-engine",
+    "sha256": "61e8b8201e5430c5ff1a1a7d6c2e7fe36ef3c7777214d7760ba1c39bc1461bcf"
+  },
+  "native_provenance": {
+    "path": "artifacts/runs/misty-snapshot-native/provenance.json",
+    "sha256": "8e7860412a1b143c7383a23759cd72c8f684ad3d2eeebc2c9e81616a5994cc63"
+  },
+  "tiers": {
+    "Misty-D1": {
+      "depth": 1,
+      "movetime": 0,
+      "nodes": 200000
+    },
+    "Misty-D2": {
+      "depth": 2,
+      "movetime": 0,
+      "nodes": 200000
+    },
+    "Misty-D4": {
+      "depth": 4,
+      "movetime": 0,
+      "nodes": 200000
+    },
+    "Misty-T100": {
+      "depth": 24,
+      "movetime": 100,
+      "nodes": 200000
+    }
+  },
+  "referee": "jungle-scoring0-draw-none-v1:400/200/NONE",
+  "native_rule_assumptions": "unmodified snapshot path repetition and no total-ply limit; no reps supplied",
+  "noise": 0,
+  "seed": 1729,
+  "training_result": {
+    "path": "artifacts/runs/large-data/v1/training/result.json",
+    "sha256": "6b3fd5f12bab415d885bebe33921cc822975d68f978c84b5a46bf4a9c2198428"
+  },
+  "training_verification": {
+    "path": "artifacts/runs/large-data/v1/training/verification.json",
+    "sha256": "cee509043dc67cdbd17fdf60877892703e640779481d22466a3e3b116c656a77"
+  },
+  "players": {
+    "PT-H128-C10-L-seed1729": {
+      "path": "artifacts/runs/large-data/v1/training/PT-H128-C10-seed1729/L/model.json",
+      "sha256": "6046c24029c22dd4b74b9d94443d255b67caa76203a1c17b53f40d46ec1addef",
+      "binding": {
+        "protocol_sha256": "5f4f691d840a4038f0448aae27099379437feff25f3890cd1f9b3985c488aa6a",
+        "condition": "PT-H128-C10-L",
+        "seed": 1729,
+        "step": 192
+      },
+      "spec": {
+        "kind": "transfer",
+        "hidden": 128,
+        "relations": "both",
+        "mirror": true
+      },
+      "state_sha256": "a5f0abb9919d81c4e742122c086e4b57a55ae60025bc3685b84fa8ecb50df8c2"
+    },
+    "PT-H128-C100-L-seed1729": {
+      "path": "artifacts/runs/large-data/v1/training/PT-H128-C100-seed1729/L/model.json",
+      "sha256": "487767fe02d84bf6e827691fcff712be16d7f1f3c8530957456e5c239b47ccb3",
+      "binding": {
+        "protocol_sha256": "5f4f691d840a4038f0448aae27099379437feff25f3890cd1f9b3985c488aa6a",
+        "condition": "PT-H128-C100-L",
+        "seed": 1729,
+        "step": 18432
+      },
+      "spec": {
+        "kind": "transfer",
+        "hidden": 128,
+        "relations": "both",
+        "mirror": true
+      },
+      "state_sha256": "d2008faa26f9581ad42385a1e9b64c1ca9eac9577040626ca64b169100358feb"
+    },
+    "PT-H128-C10-L-seed1730": {
+      "path": "artifacts/runs/large-data/v1/training/PT-H128-C10-seed1730/L/model.json",
+      "sha256": "466853030b6ec555bab3c5dee819a5315e40f1a863e6c121b042145ad513c7a9",
+      "binding": {
+        "protocol_sha256": "5f4f691d840a4038f0448aae27099379437feff25f3890cd1f9b3985c488aa6a",
+        "condition": "PT-H128-C10-L",
+        "seed": 1730,
+        "step": 192
+      },
+      "spec": {
+        "kind": "transfer",
+        "hidden": 128,
+        "relations": "both",
+        "mirror": true
+      },
+      "state_sha256": "48f2b3b0d6e59580dc61aec1914264dd00e525ef332d4ea8739e5b946918cb4b"
+    },
+    "PT-H128-C100-L-seed1730": {
+      "path": "artifacts/runs/large-data/v1/training/PT-H128-C100-seed1730/L/model.json",
+      "sha256": "f171bd3438201f65c2a2bd7ff96a5028fb59dc2cfb4b6f5f5cb4dcdd819cfa9a",
+      "binding": {
+        "protocol_sha256": "5f4f691d840a4038f0448aae27099379437feff25f3890cd1f9b3985c488aa6a",
+        "condition": "PT-H128-C100-L",
+        "seed": 1730,
+        "step": 192
+      },
+      "spec": {
+        "kind": "transfer",
+        "hidden": 128,
+        "relations": "both",
+        "mirror": true
+      },
+      "state_sha256": "96003c69de6867a48e6718ddbe7c9d962a3be11e8960d8b797e44d2bbb6db8d1"
+    },
+    "PT-H128-C10-L-seed1731": {
+      "path": "artifacts/runs/large-data/v1/training/PT-H128-C10-seed1731/L/model.json",
+      "sha256": "3444e780981d58fd03e0dcf166eb25b69fc1b00f6efc8928bec9496c852dd915",
+      "binding": {
+        "protocol_sha256": "5f4f691d840a4038f0448aae27099379437feff25f3890cd1f9b3985c488aa6a",
+        "condition": "PT-H128-C10-L",
+        "seed": 1731,
+        "step": 768
+      },
+      "spec": {
+        "kind": "transfer",
+        "hidden": 128,
+        "relations": "both",
+        "mirror": true
+      },
+      "state_sha256": "d57a9cfe1f3caa4028e92872ad3994569a5e57499e3a3fec2222fc185d3eabe7"
+    },
+    "PT-H128-C100-L-seed1731": {
+      "path": "artifacts/runs/large-data/v1/training/PT-H128-C100-seed1731/L/model.json",
+      "sha256": "26c8053f834ec195b9816586d1719c353aedc943dd195129ab96e6a1e44f2c7a",
+      "binding": {
+        "protocol_sha256": "5f4f691d840a4038f0448aae27099379437feff25f3890cd1f9b3985c488aa6a",
+        "condition": "PT-H128-C100-L",
+        "seed": 1731,
+        "step": 9216
+      },
+      "spec": {
+        "kind": "transfer",
+        "hidden": 128,
+        "relations": "both",
+        "mirror": true
+      },
+      "state_sha256": "c4ea5217360821f57ca49e516ad7c290bef87e23358046e868c026d4a03b188c"
+    }
+  },
+  "students": {
+    "PT-H128-C10-L-seed1729": {
+      "model": "PT-H128-C10-L-seed1729",
+      "search": "optimized",
+      "limits": {
+        "max_depth": 64,
+        "max_nodes": 2000000,
+        "time_limit": 0.1
+      }
+    },
+    "PT-H128-C100-L-seed1729": {
+      "model": "PT-H128-C100-L-seed1729",
+      "search": "optimized",
+      "limits": {
+        "max_depth": 64,
+        "max_nodes": 2000000,
+        "time_limit": 0.1
+      }
+    },
+    "PT-H128-C10-L-seed1730": {
+      "model": "PT-H128-C10-L-seed1730",
+      "search": "optimized",
+      "limits": {
+        "max_depth": 64,
+        "max_nodes": 2000000,
+        "time_limit": 0.1
+      }
+    },
+    "PT-H128-C100-L-seed1730": {
+      "model": "PT-H128-C100-L-seed1730",
+      "search": "optimized",
+      "limits": {
+        "max_depth": 64,
+        "max_nodes": 2000000,
+        "time_limit": 0.1
+      }
+    },
+    "PT-H128-C10-L-seed1731": {
+      "model": "PT-H128-C10-L-seed1731",
+      "search": "optimized",
+      "limits": {
+        "max_depth": 64,
+        "max_nodes": 2000000,
+        "time_limit": 0.1
+      }
+    },
+    "PT-H128-C100-L-seed1731": {
+      "model": "PT-H128-C100-L-seed1731",
+      "search": "optimized",
+      "limits": {
+        "max_depth": 64,
+        "max_nodes": 2000000,
+        "time_limit": 0.1
+      }
+    }
+  },
+  "forbidden": {
+    "path": "artifacts/runs/misty-scale/v1/preparation/opening-exclusion.json",
+    "sha256": "264bee767ba673e5a3e151414dc1f182e4f2675436d190d7bdb27af406975287"
+  },
+  "opening_seed": 73151220,
+  "opening_count": 4,
+  "opening_plies": 16,
+  "probe_seconds": 60,
+  "match_seconds": 2340,
+  "verification_seconds": 300,
+  "max_nodes": 600000000,
+  "artifact_bytes": 300000000,
+  "output": "artifacts/runs/misty-pt-scale/v1",
+  "den_extension": false,
+  "primary_comparison": "PT same CUDA C100-L minus nested C10-L; three frozen seeds; no retraining",
+  "previous_matches": [
+    {
+      "path": "artifacts/runs/misty-scale/v1/matches.json",
+      "sha256": "b5afd9f4edcb46874e9ca4da7ea90601581bd5c611c11917ee0340dd6494dbb0"
+    }
+  ]
+}

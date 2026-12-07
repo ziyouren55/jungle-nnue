@@ -1,0 +1,575 @@
+{
+  "schema": "jungle-relation-analysis-v1",
+  "summary": {
+    "none": {
+      "N": {
+        "parameters": 136291,
+        "seeds": [
+          1729,
+          1730,
+          1731
+        ],
+        "selected_steps": [
+          384,
+          384,
+          192
+        ],
+        "domains": {
+          "natural": {
+            "teacher_cross_entropy": 0.3335941497493707,
+            "teacher_entropy": 0.12210859120563507,
+            "teacher_kl": 0.2114855585437356,
+            "utility_mse": 0.13469141276654042
+          },
+          "dev": {
+            "teacher_cross_entropy": 0.7184562142343522,
+            "teacher_entropy": 0.15192746178823907,
+            "teacher_kl": 0.5665287524461131,
+            "utility_mse": 0.2813321588579892
+          }
+        },
+        "dev_ce_seed_sd": 0.013403653008497506,
+        "train_objective_ce": 0.3335941497493707,
+        "dev_minus_training_ce": 0.38486206448498156,
+        "same_inventory_regret": 0.042349840735395106
+      },
+      "C10": {
+        "parameters": 136291,
+        "seeds": [
+          1729,
+          1730,
+          1731
+        ],
+        "selected_steps": [
+          768,
+          768,
+          1152
+        ],
+        "domains": {
+          "natural": {
+            "teacher_cross_entropy": 0.22449021043948655,
+            "teacher_entropy": 0.12210859120563507,
+            "teacher_kl": 0.10238161923385151,
+            "utility_mse": 0.05265439474493252
+          },
+          "dev": {
+            "teacher_cross_entropy": 0.6636499568640634,
+            "teacher_entropy": 0.15192746178823907,
+            "teacher_kl": 0.5117224950758242,
+            "utility_mse": 0.23358125669078866
+          },
+          "restart": {
+            "teacher_cross_entropy": 0.7397430617540223,
+            "teacher_entropy": 0.4315528107842259,
+            "teacher_kl": 0.3081902509697964,
+            "utility_mse": 0.13636600824450437
+          }
+        },
+        "dev_ce_seed_sd": 0.01391502476660914,
+        "train_objective_ce": 0.3533034232681205,
+        "dev_minus_training_ce": 0.3103465335959429,
+        "same_inventory_regret": 0.07011849016865056
+      },
+      "C100": {
+        "parameters": 136291,
+        "seeds": [
+          1729,
+          1730,
+          1731
+        ],
+        "selected_steps": [
+          768,
+          24576,
+          24576
+        ],
+        "domains": {
+          "natural": {
+            "teacher_cross_entropy": 0.1642653044981961,
+            "teacher_entropy": 0.12210859120563507,
+            "teacher_kl": 0.04215671329256105,
+            "utility_mse": 0.02117050365546844
+          },
+          "dev": {
+            "teacher_cross_entropy": 0.6576971420092388,
+            "teacher_entropy": 0.15192746178823907,
+            "teacher_kl": 0.5057696802209997,
+            "utility_mse": 0.2187571844048882
+          },
+          "restart": {
+            "teacher_cross_entropy": 0.6132354954999342,
+            "teacher_entropy": 0.4310041895084404,
+            "teacher_kl": 0.18223130599149376,
+            "utility_mse": 0.07880497720236761
+          }
+        },
+        "dev_ce_seed_sd": 0.01281626334669947,
+        "train_objective_ce": 0.2765078522486306,
+        "dev_minus_training_ce": 0.3811892897606082,
+        "same_inventory_regret": 0.040097224138273664
+      }
+    },
+    "full": {
+      "N": {
+        "parameters": 3742819,
+        "seeds": [
+          1729,
+          1730,
+          1731
+        ],
+        "selected_steps": [
+          96,
+          192,
+          96
+        ],
+        "domains": {
+          "natural": {
+            "teacher_cross_entropy": 0.48383522531445816,
+            "teacher_entropy": 0.12210859120563507,
+            "teacher_kl": 0.36172663410882305,
+            "utility_mse": 0.22892973539091496
+          },
+          "dev": {
+            "teacher_cross_entropy": 0.8708266252895823,
+            "teacher_entropy": 0.15192746178823907,
+            "teacher_kl": 0.7188991635013432,
+            "utility_mse": 0.3776209877912456
+          }
+        },
+        "dev_ce_seed_sd": 0.004919644741198442,
+        "train_objective_ce": 0.48383522531445816,
+        "dev_minus_training_ce": 0.38699139997512416,
+        "same_inventory_regret": 0.07019832436956401
+      },
+      "C10": {
+        "parameters": 3742819,
+        "seeds": [
+          1729,
+          1730,
+          1731
+        ],
+        "selected_steps": [
+          192,
+          192,
+          768
+        ],
+        "domains": {
+          "natural": {
+            "teacher_cross_entropy": 0.3176240371678603,
+            "teacher_entropy": 0.12210859120563507,
+            "teacher_kl": 0.19551544596222523,
+            "utility_mse": 0.1180769269898712
+          },
+          "dev": {
+            "teacher_cross_entropy": 0.833492632854604,
+            "teacher_entropy": 0.15192746178823907,
+            "teacher_kl": 0.681565171066365,
+            "utility_mse": 0.33016991662519163
+          },
+          "restart": {
+            "teacher_cross_entropy": 0.8022907689962387,
+            "teacher_entropy": 0.4315528107842259,
+            "teacher_kl": 0.3707379582120128,
+            "utility_mse": 0.1643815130799241
+          }
+        },
+        "dev_ce_seed_sd": 0.012473279033032553,
+        "train_objective_ce": 0.4387907201249549,
+        "dev_minus_training_ce": 0.39470191272964905,
+        "same_inventory_regret": 0.05899647126182794
+      },
+      "C100": {
+        "parameters": 3742819,
+        "seeds": [
+          1729,
+          1730,
+          1731
+        ],
+        "selected_steps": [
+          18432,
+          192,
+          9216
+        ],
+        "domains": {
+          "natural": {
+            "teacher_cross_entropy": 0.2129051860593015,
+            "teacher_entropy": 0.12210859120563507,
+            "teacher_kl": 0.09079659485366644,
+            "utility_mse": 0.05510771277556606
+          },
+          "dev": {
+            "teacher_cross_entropy": 0.7777273560761587,
+            "teacher_entropy": 0.15192746178823907,
+            "teacher_kl": 0.6257998942879196,
+            "utility_mse": 0.2868155565447632
+          },
+          "restart": {
+            "teacher_cross_entropy": 0.6652979137313338,
+            "teacher_entropy": 0.4310041895084404,
+            "teacher_kl": 0.23429372422289338,
+            "utility_mse": 0.10138780807908603
+          }
+        },
+        "dev_ce_seed_sd": 0.018174964545068766,
+        "train_objective_ce": 0.32600336797730955,
+        "dev_minus_training_ce": 0.45172398809884917,
+        "same_inventory_regret": 0.12179176245409107
+      }
+    },
+    "dedup": {
+      "N": {
+        "parameters": 2488931,
+        "seeds": [
+          1729,
+          1730,
+          1731
+        ],
+        "selected_steps": [
+          192,
+          192,
+          192
+        ],
+        "domains": {
+          "natural": {
+            "teacher_cross_entropy": 0.3268522866980381,
+            "teacher_entropy": 0.12210859120563507,
+            "teacher_kl": 0.204743695492403,
+            "utility_mse": 0.12479264869484903
+          },
+          "dev": {
+            "teacher_cross_entropy": 0.8011812659090874,
+            "teacher_entropy": 0.15192746178823907,
+            "teacher_kl": 0.6492538041208484,
+            "utility_mse": 0.3334447989752632
+          }
+        },
+        "dev_ce_seed_sd": 0.005180331287170603,
+        "train_objective_ce": 0.3268522866980381,
+        "dev_minus_training_ce": 0.47432897921104933,
+        "same_inventory_regret": 0.07787724952680436
+      },
+      "C10": {
+        "parameters": 2488931,
+        "seeds": [
+          1729,
+          1730,
+          1731
+        ],
+        "selected_steps": [
+          192,
+          192,
+          12288
+        ],
+        "domains": {
+          "natural": {
+            "teacher_cross_entropy": 0.2991755157016426,
+            "teacher_entropy": 0.12210859120563507,
+            "teacher_kl": 0.17706692449600756,
+            "utility_mse": 0.11122342851388617
+          },
+          "dev": {
+            "teacher_cross_entropy": 0.7757585240203223,
+            "teacher_entropy": 0.15192746178823907,
+            "teacher_kl": 0.6238310622320832,
+            "utility_mse": 0.30343358601595555
+          },
+          "restart": {
+            "teacher_cross_entropy": 0.7126739215397953,
+            "teacher_entropy": 0.4315528107842259,
+            "teacher_kl": 0.28112111075556934,
+            "utility_mse": 0.12321104280798138
+          }
+        },
+        "dev_ce_seed_sd": 0.01088910300213731,
+        "train_objective_ce": 0.4025501171611807,
+        "dev_minus_training_ce": 0.3732084068591416,
+        "same_inventory_regret": 0.05273064606982198
+      },
+      "C100": {
+        "parameters": 2488931,
+        "seeds": [
+          1729,
+          1730,
+          1731
+        ],
+        "selected_steps": [
+          18432,
+          192,
+          24576
+        ],
+        "domains": {
+          "natural": {
+            "teacher_cross_entropy": 0.21172002872010473,
+            "teacher_entropy": 0.12210859120563507,
+            "teacher_kl": 0.08961143751446966,
+            "utility_mse": 0.05602248496094156
+          },
+          "dev": {
+            "teacher_cross_entropy": 0.7154838094600381,
+            "teacher_entropy": 0.15192746178823907,
+            "teacher_kl": 0.5635563476717991,
+            "utility_mse": 0.2668181763911796
+          },
+          "restart": {
+            "teacher_cross_entropy": 0.6354392941915447,
+            "teacher_entropy": 0.4310041895084404,
+            "teacher_kl": 0.20443510468310425,
+            "utility_mse": 0.08774401773421865
+          }
+        },
+        "dev_ce_seed_sd": 0.031154657283070476,
+        "train_objective_ce": 0.3176498450879647,
+        "dev_minus_training_ce": 0.3978339643720734,
+        "same_inventory_regret": 0.1160531717685202
+      }
+    },
+    "relative": {
+      "N": {
+        "parameters": 250979,
+        "seeds": [
+          1729,
+          1730,
+          1731
+        ],
+        "selected_steps": [
+          192,
+          384,
+          192
+        ],
+        "domains": {
+          "natural": {
+            "teacher_cross_entropy": 0.34236081619440406,
+            "teacher_entropy": 0.12210859120563507,
+            "teacher_kl": 0.22025222498876904,
+            "utility_mse": 0.13965034800298193
+          },
+          "dev": {
+            "teacher_cross_entropy": 0.7597669304068106,
+            "teacher_entropy": 0.15192746178823907,
+            "teacher_kl": 0.6078394686185716,
+            "utility_mse": 0.32242680445573585
+          }
+        },
+        "dev_ce_seed_sd": 0.011241132089012274,
+        "train_objective_ce": 0.34236081619440406,
+        "dev_minus_training_ce": 0.4174061142124066,
+        "same_inventory_regret": 0.0998015789564649
+      },
+      "C10": {
+        "parameters": 250979,
+        "seeds": [
+          1729,
+          1730,
+          1731
+        ],
+        "selected_steps": [
+          2304,
+          9216,
+          384
+        ],
+        "domains": {
+          "natural": {
+            "teacher_cross_entropy": 0.19235766231352178,
+            "teacher_entropy": 0.12210859120563507,
+            "teacher_kl": 0.0702490711078867,
+            "utility_mse": 0.039094780824615365
+          },
+          "dev": {
+            "teacher_cross_entropy": 0.7058395965308103,
+            "teacher_entropy": 0.15192746178823907,
+            "teacher_kl": 0.5539121347425713,
+            "utility_mse": 0.254486758787854
+          },
+          "restart": {
+            "teacher_cross_entropy": 0.6263644892369784,
+            "teacher_entropy": 0.4315528107842259,
+            "teacher_kl": 0.19481167845275257,
+            "utility_mse": 0.08452221673178388
+          }
+        },
+        "dev_ce_seed_sd": 0.02834805579137612,
+        "train_objective_ce": 0.3008593690443859,
+        "dev_minus_training_ce": 0.40498022748642437,
+        "same_inventory_regret": 0.06635857653173378
+      },
+      "C100": {
+        "parameters": 250979,
+        "seeds": [
+          1729,
+          1730,
+          1731
+        ],
+        "selected_steps": [
+          18432,
+          24576,
+          24576
+        ],
+        "domains": {
+          "natural": {
+            "teacher_cross_entropy": 0.12483172141241976,
+            "teacher_entropy": 0.12210859120563507,
+            "teacher_kl": 0.002723130206784686,
+            "utility_mse": 0.0006277137034415093
+          },
+          "dev": {
+            "teacher_cross_entropy": 0.6438893495674738,
+            "teacher_entropy": 0.15192746178823907,
+            "teacher_kl": 0.49196188777923466,
+            "utility_mse": 0.21421340302731062
+          },
+          "restart": {
+            "teacher_cross_entropy": 0.5238343518174661,
+            "teacher_entropy": 0.4310041895084404,
+            "teacher_kl": 0.0928301623090257,
+            "utility_mse": 0.035541536106030794
+          }
+        },
+        "dev_ce_seed_sd": 0.008471024881728108,
+        "train_objective_ce": 0.22458237901368133,
+        "dev_minus_training_ce": 0.41930697055379246,
+        "same_inventory_regret": 0.05958000048386075
+      }
+    },
+    "terrain": {
+      "N": {
+        "parameters": 478819,
+        "seeds": [
+          1729,
+          1730,
+          1731
+        ],
+        "selected_steps": [
+          192,
+          192,
+          192
+        ],
+        "domains": {
+          "natural": {
+            "teacher_cross_entropy": 0.3706052708142487,
+            "teacher_entropy": 0.12210859120563507,
+            "teacher_kl": 0.24849667960861366,
+            "utility_mse": 0.15908886575128536
+          },
+          "dev": {
+            "teacher_cross_entropy": 0.7929537861019799,
+            "teacher_entropy": 0.15192746178823907,
+            "teacher_kl": 0.641026324313741,
+            "utility_mse": 0.33986327126137517
+          }
+        },
+        "dev_ce_seed_sd": 0.009925095207105949,
+        "train_objective_ce": 0.3706052708142487,
+        "dev_minus_training_ce": 0.42234851528773115,
+        "same_inventory_regret": 0.07706844400514105
+      },
+      "C10": {
+        "parameters": 478819,
+        "seeds": [
+          1729,
+          1730,
+          1731
+        ],
+        "selected_steps": [
+          9216,
+          9216,
+          12288
+        ],
+        "domains": {
+          "natural": {
+            "teacher_cross_entropy": 0.12648361736066316,
+            "teacher_entropy": 0.12210859120563507,
+            "teacher_kl": 0.004375026155028098,
+            "utility_mse": 0.0011342486965196163
+          },
+          "dev": {
+            "teacher_cross_entropy": 0.7491881163080117,
+            "teacher_entropy": 0.15192746178823907,
+            "teacher_kl": 0.5972606545197727,
+            "utility_mse": 0.2542433106322724
+          },
+          "restart": {
+            "teacher_cross_entropy": 0.45777320385034076,
+            "teacher_entropy": 0.4315528107842259,
+            "teacher_kl": 0.026220393066114855,
+            "utility_mse": 0.00732313197445138
+          }
+        },
+        "dev_ce_seed_sd": 0.01428176078578621,
+        "train_objective_ce": 0.20930601398308257,
+        "dev_minus_training_ce": 0.5398821023249292,
+        "same_inventory_regret": 0.05627719836979839
+      },
+      "C100": {
+        "parameters": 478819,
+        "seeds": [
+          1729,
+          1730,
+          1731
+        ],
+        "selected_steps": [
+          18432,
+          24576,
+          24576
+        ],
+        "domains": {
+          "natural": {
+            "teacher_cross_entropy": 0.12456908575098974,
+            "teacher_entropy": 0.12210859120563507,
+            "teacher_kl": 0.002460494545354668,
+            "utility_mse": 0.0006114995239208341
+          },
+          "dev": {
+            "teacher_cross_entropy": 0.6166095688784008,
+            "teacher_entropy": 0.15192746178823907,
+            "teacher_kl": 0.4646821070901617,
+            "utility_mse": 0.2023222799992982
+          },
+          "restart": {
+            "teacher_cross_entropy": 0.5215400943884956,
+            "teacher_entropy": 0.4310041895084404,
+            "teacher_kl": 0.09053590488005513,
+            "utility_mse": 0.03446283619897936
+          }
+        },
+        "dev_ce_seed_sd": 0.020552576689830748,
+        "train_objective_ce": 0.22381183791036618,
+        "dev_minus_training_ce": 0.3927977309680346,
+        "same_inventory_regret": 0.03553717331567655
+      }
+    }
+  },
+  "comparisons_dev_ce": {
+    "N": {
+      "full-none": 0.15237041105523008,
+      "dedup-full": -0.06964535938049488,
+      "relative-dedup": -0.0414143355022768,
+      "terrain-relative": 0.033186855695169215
+    },
+    "C10": {
+      "full-none": 0.1698426759905406,
+      "dedup-full": -0.05773410883428165,
+      "relative-dedup": -0.069918927489512,
+      "terrain-relative": 0.043348519777201444
+    },
+    "C100": {
+      "full-none": 0.12003021406691994,
+      "dedup-full": -0.06224354661612064,
+      "relative-dedup": -0.0715944598925643,
+      "terrain-relative": -0.027279780689072997
+    }
+  },
+  "scope": "observed development set; descriptive, no independent confirmation",
+  "verification": {
+    "schema": "jungle-relation-verification-v1",
+    "passed": true,
+    "training_result_sha256": "8542a35c87af2f743622b9670d3daf37e32c9914000789ef1261f63c87e67887",
+    "trajectories": 45,
+    "curve_points_checked": 675,
+    "selected_prediction_rows_checked": 1958880,
+    "portable_forwards": 360,
+    "max_error": 3.800816121279915e-07,
+    "elapsed_seconds": 24.688696958008222
+  },
+  "training_seconds": 3025.70786008297,
+  "optimization_steps": 1105920,
+  "training_result_sha256": "8542a35c87af2f743622b9670d3daf37e32c9914000789ef1261f63c87e67887"
+}

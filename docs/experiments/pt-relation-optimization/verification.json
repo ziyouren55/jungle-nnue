@@ -1,0 +1,11 @@
+{
+  "schema": "jungle-relation-verification-v1",
+  "passed": true,
+  "training_result_sha256": "8542a35c87af2f743622b9670d3daf37e32c9914000789ef1261f63c87e67887",
+  "trajectories": 45,
+  "curve_points_checked": 675,
+  "selected_prediction_rows_checked": 1958880,
+  "portable_forwards": 360,
+  "max_error": 3.800816121279915e-07,
+  "elapsed_seconds": 24.688696958008222
+}

@@ -7,6 +7,7 @@ docs/references/dataset-selfplay.cfg -text
 docs/references/release-text/**/*.cfg -text
 reference-sources/** -text
 # Preserve the user-supplied external plans and companion programs verbatim.
+docs/external-reviews/2026-12-05-ai-review-pt-relation-optimization.md -text
 docs/external-reviews/2026-12-03-ai-review-brainking-data-collection.md -text
 docs/external-reviews/2026-12-03-ai-review-standard-label-production.md -text
 docs/external-reviews/attachments/2026-12-03-data-labeling/*.py -text

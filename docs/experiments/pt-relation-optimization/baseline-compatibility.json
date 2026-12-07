@@ -1,0 +1,103 @@
+{
+  "record_date": "2026-12-05",
+  "old_result_sha256": "6b3fd5f12bab415d885bebe33921cc822975d68f978c84b5a46bf4a9c2198428",
+  "checks": [
+    {
+      "mode": "none",
+      "data": "C10",
+      "seed": 1729,
+      "old_step": 768,
+      "new_step": 768,
+      "state_identical": true
+    },
+    {
+      "mode": "none",
+      "data": "C100",
+      "seed": 1729,
+      "old_step": 768,
+      "new_step": 768,
+      "state_identical": true
+    },
+    {
+      "mode": "none",
+      "data": "C10",
+      "seed": 1730,
+      "old_step": 768,
+      "new_step": 768,
+      "state_identical": true
+    },
+    {
+      "mode": "none",
+      "data": "C100",
+      "seed": 1730,
+      "old_step": 24576,
+      "new_step": 24576,
+      "state_identical": true
+    },
+    {
+      "mode": "none",
+      "data": "C10",
+      "seed": 1731,
+      "old_step": 1152,
+      "new_step": 1152,
+      "state_identical": true
+    },
+    {
+      "mode": "none",
+      "data": "C100",
+      "seed": 1731,
+      "old_step": 24576,
+      "new_step": 24576,
+      "state_identical": true
+    },
+    {
+      "mode": "full",
+      "data": "C10",
+      "seed": 1729,
+      "old_step": 192,
+      "new_step": 192,
+      "state_identical": true
+    },
+    {
+      "mode": "full",
+      "data": "C100",
+      "seed": 1729,
+      "old_step": 18432,
+      "new_step": 18432,
+      "state_identical": true
+    },
+    {
+      "mode": "full",
+      "data": "C10",
+      "seed": 1730,
+      "old_step": 192,
+      "new_step": 192,
+      "state_identical": true
+    },
+    {
+      "mode": "full",
+      "data": "C100",
+      "seed": 1730,
+      "old_step": 192,
+      "new_step": 192,
+      "state_identical": true
+    },
+    {
+      "mode": "full",
+      "data": "C10",
+      "seed": 1731,
+      "old_step": 768,
+      "new_step": 768,
+      "state_identical": true
+    },
+    {
+      "mode": "full",
+      "data": "C100",
+      "seed": 1731,
+      "old_step": 9216,
+      "new_step": 9216,
+      "state_identical": true
+    }
+  ],
+  "all_12_states_identical": true
+}

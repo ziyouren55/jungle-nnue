@@ -2,6 +2,8 @@
 
 更新日期：2026-12-05。
 
+原生对手扩展：options.models含kind（student／native）和description；native会话search_mode=native，think_time_ms=null、depth=null，limits由对手固定。非终局human_wld=null；Misty搜索摘要可有score_cp／score_perspective（落子前行棋方），Dandelion的completed_depth／nodes／value可为null，不能当作零或概率。原生响应不提供完整PV，pv仅落子；resigned=true时棋盘未推进、结果以teacher_resignation单列，undo可撤销。接口版本及既有revision机制保持兼容。
+
 ## 状态与坐标
 
 `jungle-agent-state-v1`为现有服务活动会话的响应投影，不是训练数据格式。`pieces.black/white`列出动物名:坐标；A9=索引0，D9=白穴，D1=黑穴，黑方side=1。走法为 `A3-A4`，CLI转为现有两整数Move，合法性仍由原规则服务判断，不在客户端猜测。

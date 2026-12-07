@@ -1,0 +1,1120 @@
+{
+  "git_head": "6072e64d965373b096b4055cdeccf1773c3e7513",
+  "protocol_sha256": "edf857b0c501bc5a8afb03c403284892a20dd33d933ce80cc6a3f79d76c1ddb7",
+  "code_sha256": {
+    "src/jungle_nnue/__init__.py": "d3c6a303b6da74b382e238047948a376d3de592e9eb961bcdc7bdc6148b47b02",
+    "src/jungle_nnue/accumulators.py": "d16255c3e8e8634a3ffdb1467a8964ef2d46277696c64ae0190e273ab937aa86",
+    "src/jungle_nnue/capacity_restart_matches.py": "d58ff5049ce2cdc886ebe620c04298ad7b679c328ab9a315e3b056cad6e4ed66",
+    "src/jungle_nnue/capacity_restart_training.py": "fb04cccadbd830fd1a3f92c47882ff8d588d734d1259f9694216c2d878697ca2",
+    "src/jungle_nnue/capture_validation.py": "58bdfa18c811f3fe85c934ac1622e834fe5d27bb779f600f09b5e5935f93bb92",
+    "src/jungle_nnue/captures.py": "04b9effaa37cabd04f7405c12352a3c69a3dc1d5205ff0faa94fd4bb6f29c2c4",
+    "src/jungle_nnue/comparison.py": "8ca584cc47f310c9b811f0bc324ffd413b2fde315fc102ab3b908bcf74422805",
+    "src/jungle_nnue/convergence_evaluation.py": "34802c9e0c84310f12c87d351c7563616b0187065de6297de5c161b87317361f",
+    "src/jungle_nnue/convergence_training.py": "f31dc5ae3d59678a035f431559140aa5d6ea1bbd6df011d344ca5a2024aba654",
+    "src/jungle_nnue/dandelion_matches.py": "cef3233b9ee673269da224c31d1c918d4e1b35192656b5db15d3bb3c01eafacb",
+    "src/jungle_nnue/data/__init__.py": "b7de7b6772c175f79021c668a99b2f596986ca466e0db24d018337ed2c8ecccb",
+    "src/jungle_nnue/data/audit.py": "b58fe084fc9d7c59fadc324bdd936f37ce757f712de2f4d3162eea7bfc9e763c",
+    "src/jungle_nnue/data/brainking_collector.py": "a3f9cca0b8b1619e1eaa4b3a9716702acfc7e1659286cea0918d8619253e294c",
+    "src/jungle_nnue/data/cuda_label_dev.py": "f3cc4e66e51f67f26e99d9822a490189626d1c84961eb4446b1b6d67b2f3c8b9",
+    "src/jungle_nnue/data/development.py": "7b12f47f5ef882870c62bbf28abfb20b48bb2cc8aa2cdb51549506e384c136d6",
+    "src/jungle_nnue/data/grouping.py": "a908af5a1b37c8ac7e76586598414f287c0a642e01760e80721a9d9822c50391",
+    "src/jungle_nnue/data/katago_v201.py": "e2dbad6d0760d16d55b57d62e62109f954bf9a64da46cf4961a0c43a5b9f30ee",
+    "src/jungle_nnue/data/label_dev_bundle.py": "e25391740f76c638cc01e2f01c42bfd0b4b1644c70c8c8ffdd9193c51c0f066b",
+    "src/jungle_nnue/data/label_production.py": "0d33907a8d5d46e534605ede6af45c3711d398a8a2336549ce407269fb449474",
+    "src/jungle_nnue/data/label_production_check.py": "126511406df8b0cef57739cd263be8f24fb01f9244737aea21cd654498bab1a5",
+    "src/jungle_nnue/data/label_store.py": "8afaf874fd67f2e57ea8a6190005e3f570d61a071cfb524e0648d1c16b5e6798",
+    "src/jungle_nnue/data/label_transfer.py": "df2be6c1717a77d56e44b0b89a02eafa8377b680301fa1fcba2e5d1cb75ce95f",
+    "src/jungle_nnue/data/label_transfer_pipeline.py": "5e4076b9aac247dbbbf1b8b1efe2673721c6ec4ace7a545d617da91a41fe2f3b",
+    "src/jungle_nnue/data/labeled_transfer.py": "15c45085f816a227d3249ed805b7e56afaf033c3b4104d6ef9d64b5202a44288",
+    "src/jungle_nnue/data/npz_recovery.py": "a5407fe45e067dc32649e57a6b9a816bc3a3984e0608dc83c30d8bf7596fd57b",
+    "src/jungle_nnue/data/npz_recovery_decode.py": "a22e76afc85fe491b3cafdc7cbb4218c97f7bc07bb206906e0691025b9d673bb",
+    "src/jungle_nnue/data/npz_recovery_pipeline.py": "515c7d7d237c1a79a73e35c275e1e19996a3a24a1af877cf8860fcc59c76eb16",
+    "src/jungle_nnue/data/paired_diagnostics.py": "7e11263efe2ce42c0047544d13cc7e6e428601a738d90b0ff24c3a3f1a6367c2",
+    "src/jungle_nnue/data/paired_supervision.py": "ae3cff21641aeaa4b5f85cd9d1a295083cf76b29890f519c4d5ecbd96fae4f92",
+    "src/jungle_nnue/data/pikafish_reserve.py": "0140943a13017477078cbed8271f14a2a2fb990220ec35cbd6a007a91c9b6dc9",
+    "src/jungle_nnue/data/recovery_audit.py": "79b833edba21b9ddf8b8f09afd5491d159787303042d03d4076bcdb48b91e174",
+    "src/jungle_nnue/data/recovery_isolation.py": "4fb223c085e86202bfd9def57964ce2fa4c3fbe90a35f45131a881fbad16a663",
+    "src/jungle_nnue/data/research.py": "70f0a219f29afdc363bd850963712d59c86d9e28b48c23c3744fecf3ccd4bec8",
+    "src/jungle_nnue/data/sampling.py": "087170a6644880cb7448e370ee8b3c24ea33c409542bca454ddcd778c96de235",
+    "src/jungle_nnue/data/scale_dataset.py": "f4b9c1597f11c40dde1cf7df704edf597c9eaab959a45dc3f49f71b0fa43993a",
+    "src/jungle_nnue/data/search_leaf_labels.py": "f304caf35ae5d653690f185d39a09b594c310c8b8300c7a99eae1193d1c8f451",
+    "src/jungle_nnue/data/search_leaf_sampling.py": "0f99d1b08266d8621dbfaef2dd59548fdbac48e7544731b09327a9bbd77fde49",
+    "src/jungle_nnue/data/source_values.py": "6fe7dd6d1452fa226c02d45a0d288963e72a3ad9a41a4da52ed38340080ffe59",
+    "src/jungle_nnue/data/standard_dataset.py": "309378e8235f73a80dbd4bd4f7d406b71aa4ebb00c9d5362563f1384fdf5a118",
+    "src/jungle_nnue/data/standard_dataset_audit.py": "8abdaf85acbe5b5846ad1f15389c376b130d4097dbf98cddc00dbda2df2dc4e9",
+    "src/jungle_nnue/data/standard_readiness_verification.py": "aad6701cb113b43150b36d35a4e99083fe6acd852165f05f7317b7a7f79b5bfc",
+    "src/jungle_nnue/data/standard_teacher.py": "3f5d8d8ffee173272cb6998c07a52f78db7ded21ecff20524523d43fe7010b57",
+    "src/jungle_nnue/data/standard_teacher_stability.py": "5d9b4e6462ae210cb1b91b53c6f13dcba7bd28341e7ca882a3f6400bebee6234",
+    "src/jungle_nnue/data/standard_teacher_subset.py": "40ecb03ab3a9edf45268da9648b960cc1ee89d66c2baa360b750095f6c15a785",
+    "src/jungle_nnue/data/standard_teacher_verification.py": "aa0843e301784697911446e79a9a1ca1ab934451e1106f6b17b5005db57742fd",
+    "src/jungle_nnue/data/standard_training_inputs.py": "ce5270d9373c4f0c58d6ad84f0ecf73e16fe09bb63c40051a1f8184ccf23093d",
+    "src/jungle_nnue/data/supervision_study.py": "afebf4cc9bc267d37a1cf221974d13a71ce458a013f43eb25a990d6f22bbbc37",
+    "src/jungle_nnue/data/supplementary_adaptation.py": "38c6cbd5492365469b22fea3546909c0e303b8fe17c02a83e61837a9b50b08ea",
+    "src/jungle_nnue/data/supplementary_download.py": "ea12989087b00f234c1c1afa2902efd3609b3ce1aad210cf87688ee55652edc1",
+    "src/jungle_nnue/data/teacher_pv_prefix.py": "3333985afbd25b048805de4d484bd5ed2b4f60d884a9cb8ee0d5c0904b927374",
+    "src/jungle_nnue/data/teacher_session.py": "79b4a19fca34cc09e094fe28bae4eb753bdadc0ad1166fa1bf9dae67fb33a309",
+    "src/jungle_nnue/data/teacher_v2_pilot.py": "c606a22b89a83581304e4283de0b06f8bcb7b3d9e9a8de449452f675ad0321e5",
+    "src/jungle_nnue/data/transfer_dataset.py": "bda04928af7a782b5e8ffb71b45a70c5103bf31d4b753f735fe4a9047ae8e3f5",
+    "src/jungle_nnue/data/transitions.py": "62e8e94103cfc0da6b6915f708aff9b9602a681d3064951dee821d4f7ccae998",
+    "src/jungle_nnue/decision_diagnosis.py": "0a800a52f400d114ea2ba6ebdd87f9f0551e1128dc0dd28fb9544e9d8f81ae77",
+    "src/jungle_nnue/decision_leaf_audit.py": "4b2fbbbfbf205bbff7a284b1564605dbcbdf30c09001c99818fa102653780335",
+    "src/jungle_nnue/decision_rank_training.py": "c725dd238f01ac5dfa545b8a976714fffc13ca81fa60964b5442ddd4244834b9",
+    "src/jungle_nnue/decision_selection.py": "54ba4f2398237b09732591578d444748ec2ee687c81373ab8f1c0288230bc136",
+    "src/jungle_nnue/engine/__init__.py": "8f8a63ff4a6854fa5330587653d545c3e4b0885b31f899aaaa6c27964429df52",
+    "src/jungle_nnue/engine/cnn.py": "ca668c63090794be3cec86dcc353f5a85a5694a5ffca004d7c28140b60cf7951",
+    "src/jungle_nnue/engine/cnn_match.py": "4a05c20818eb363138202a8a0e3a212dd198ab3cf6d19ed0ec10be6dd017215d",
+    "src/jungle_nnue/engine/cnn_match_verification.py": "b69085bd6727859e26ea72ab8363132fef91f53c3479f4c12befa773bd6b8dff",
+    "src/jungle_nnue/engine/context.py": "284374bad1671a9f7ec01411c4313ebe61a8eed2cc71e152e2df73ddfa92835d",
+    "src/jungle_nnue/engine/decision_diagnostic.py": "2c169ccad30f16e917704cac32482ee73b2ef7dfd865dde5dc10c0dd48448e7f",
+    "src/jungle_nnue/engine/decision_verification.py": "edac3a253359ecec9b8ecce0d95f60b68965b72a2f25507919af586ec7ccba22",
+    "src/jungle_nnue/engine/den_extension_experiment.py": "4da8c435a029d6e5ed37d75f7beeab6cc7910906af7b9e5a68c69f83bc7a39e1",
+    "src/jungle_nnue/engine/depth_match.py": "4fe94957b99b65609bc8454e4ea6b0934d2d1c6409da2fc147e024221a5425fa",
+    "src/jungle_nnue/engine/depth_match_verification.py": "5fef7bcdf20e5b0816038b9e1569af3c2d134ea4330f60168cd437a55d8aa638",
+    "src/jungle_nnue/engine/diagnostic.py": "b6187d8770923a35cb8097cd6c1034e4a9cb4638f90838f6811a001103b4e399",
+    "src/jungle_nnue/engine/evaluation.py": "987cdf5e2ee6222f86c4e0a9fb66909266a21b5557bce4922feaa7b17c487644",
+    "src/jungle_nnue/engine/export.py": "66db3b66f3231712592b12f104504531183f2bf51fce6af5b536a8d9287405f6",
+    "src/jungle_nnue/engine/game.py": "b4e34d075167578213f9947e50e7ee73de5bb6f4a17454143f1e011acdb4e29f",
+    "src/jungle_nnue/engine/hand_loss_probe.py": "bb726811ca38fc9b135d8b10e06fcda6fb8eea67b174646d6a45eb773d07ba72",
+    "src/jungle_nnue/engine/misty_match_experiment.py": "708752119bd03e74d343aa8d722a3c1c350ed374a9a88f09d120ee0c43d4b0c5",
+    "src/jungle_nnue/engine/native_misty.py": "9e70367fbcf5dcb322768ce303959d040594aa757c1e20b53f7c2a77c4d3a9cc",
+    "src/jungle_nnue/engine/optimized_search.py": "d14ba0d1b7b52abc0ac5932654416b0dfd7c706bfafa04c73c959cca66cd12a5",
+    "src/jungle_nnue/engine/reference_check.py": "ad58b7f6c3389a577171895bc67ab7efdb22901491576dc7c9a8290589f42d00",
+    "src/jungle_nnue/engine/relation_misty.py": "aa51accb47912cf3f1e3174f9efb65ad9fe0bd2b17f71a52f847431e2c37e338",
+    "src/jungle_nnue/engine/rules.py": "b179ee76f99bd20749524ec0c9b9381ebdc22391505c7d2060804ded26ac27f3",
+    "src/jungle_nnue/engine/search.py": "6253f5c55a403a03333a2d365eef0af39dae7160aba17dcd845184ae8b08ec7b",
+    "src/jungle_nnue/engine/search_experiment.py": "a7110e58e5508d4b5ca9db7d8d9836213d0f4df27255657e7290a6e3f17d79c5",
+    "src/jungle_nnue/engine/teacher.py": "6df2f3d9ea609b5d0a1302216bc1d4c8f48c6575cb7d5d9df197c4a9404a2410",
+    "src/jungle_nnue/engine/teacher_cuda.py": "62173a396d3bc2aee1578bbeec217bba0be4ff68c32cdbacae5e8e2d8e2147ee",
+    "src/jungle_nnue/engine/teacher_v2.py": "572dc5b0bde59e784736d83cc03a588ba899c6f1d7cea4a036c89cec9f906902",
+    "src/jungle_nnue/engine/teacher_verification.py": "c4d05cfc1342e6049d35d0e2dacdcd1c550a5a828596c9c118451b2a99663d3c",
+    "src/jungle_nnue/engine/verification.py": "f4e57f0f89f5834ac54542c73838b6acbe2c4999fde2642e655f393071c7f602",
+    "src/jungle_nnue/features.py": "275e2e97a961d0ec1183c4af641ef06850a2970ddec4e33ee2a1874fba5cf633",
+    "src/jungle_nnue/holdout.py": "c6ac9a2e18cc623b2c58344f94c25b7f490eb01de68d2428adfa12db0c8f6ad2",
+    "src/jungle_nnue/incremental_comparison.py": "0f675ea90bbb21d5f6706c765def3340401c3d75d287d2860d42fa971f0b3cf5",
+    "src/jungle_nnue/inference.py": "85519c6c8e205601640dad5e07cf6865a52a3affd046c5971632e925adedf04f",
+    "src/jungle_nnue/large_data_matches.py": "519068696136cf91cc25bbdece6cd07b9fe5accfeef3e0d87d665550ec4e1140",
+    "src/jungle_nnue/large_data_training.py": "679cab360203c270c7b93c2a4908b30a2b70dfbe203b523c209999a72925fce1",
+    "src/jungle_nnue/leaf_teacher_check.py": "e5150d96431cf060de69b0dea85e0d7261890aa8f94466755ac7c4a5e3e5ac38",
+    "src/jungle_nnue/leaf_transfer_analysis.py": "a0f806da7c9ff0f5776248be2581dff13b6ce8a15a51389689e93d143da256e4",
+    "src/jungle_nnue/leaf_transfer_confirmation.py": "9b7236106c50060839fe71f255ae9ac7dd6947a1f892f5b239b86132149567c7",
+    "src/jungle_nnue/leaf_transfer_matches.py": "c92d8d72f292d6bd3a9303ed5ce849802d2d43c77c313b4f0d768b1cb9483ec6",
+    "src/jungle_nnue/leaf_transfer_preflight.py": "8bc3a6911a314176fa18587063f0a973768de6c87020ba2edaaa43daf59d4619",
+    "src/jungle_nnue/leaf_transfer_recovery.py": "a45f218b9c5ed54992d4f4511ca20b4e74c99c7f8db0a47289600bd5614cccf3",
+    "src/jungle_nnue/leaf_transfer_training.py": "c98c1624f2c6303cbbb4e4e1381f120c9d8060d4d00ca2b5407e4a69f4a443c0",
+    "src/jungle_nnue/method_transfer.py": "ae93f64cc856b59450c22941b742a4cf907de981ec1430ef6698755acce5e4dd",
+    "src/jungle_nnue/model.py": "fbc1c574a484d75eba9269104e7f3b3747feafa495a910d007c6ec7ac3e44c26",
+    "src/jungle_nnue/paired_evaluation.py": "65655b1c937f35e1a31583c6d49c97a1f6087cb2b4fc9ba9251a940400a35f34",
+    "src/jungle_nnue/paired_metrics.py": "57cc9fdb536084c0aa949723a6232c0cc3ec529d3845b7881add1a344b86afdc",
+    "src/jungle_nnue/paired_training.py": "3d89b2316cec7918b9a7e51c8c1235af7125e941d108e0a052f55954aa48abfc",
+    "src/jungle_nnue/piece_sharing.py": "399a38d46b2eaa21fd79b0c062886a6f7d6260ea80f221333732c08da39c5130",
+    "src/jungle_nnue/piece_sharing_study.py": "ed4859f230587f4ab70b22ea3eda0a46ce4f6cfecefe499f2ee93add1ab210f5",
+    "src/jungle_nnue/pikafish_features.py": "f655ea324e84c2203b677e54947fbd7a08bb855629cbeab5cfe90a0bf95b99b6",
+    "src/jungle_nnue/pikafish_holdout.py": "317c101844c12416981f8e9cdc6d05b9b6777a020708ffb8b2a6a9f86e7fce47",
+    "src/jungle_nnue/pikafish_inference.py": "d6ef272f53090e01023b5d327c93acaa7a498b98e8e4ff1500038991145016ef",
+    "src/jungle_nnue/pikafish_model.py": "1652caaadb244d9e4534696d85c3be1b38a4e9572325d052cb9fb2277bd1aff5",
+    "src/jungle_nnue/pikafish_training.py": "51c5437ec2db64edfb0e80ec653f77b2581cec8e66fd65638f92b082c92a486a",
+    "src/jungle_nnue/pikafish_transfer/__init__.py": "360abee4a41e7124fbb3b133d7dba03c9d3f5a8900be82aa292333242f906cad",
+    "src/jungle_nnue/pikafish_transfer/export.py": "39db376bef2fcb7092374779d3f34855508f48df92fd609a928a87d0c8026f54",
+    "src/jungle_nnue/pikafish_transfer/features.py": "8200c763cf54a17fefced86626a8257958e1a70b9fafecbf3628506a0ec397a3",
+    "src/jungle_nnue/pikafish_transfer/geometry.py": "35527e9f4d2fca9181a744c26758b7359ba49a3c8fe6a6a48476aad6ec7d0f26",
+    "src/jungle_nnue/pikafish_transfer/inference.py": "a5a37c355ff3e77c9b36cbe515887dad0c119c57e4b7619a8d9fd259b1a11af5",
+    "src/jungle_nnue/pikafish_transfer/model.py": "475d9a19c679d590725c3875cfbae8bd54884d2f72732b56d14e4a49fdf94303",
+    "src/jungle_nnue/pikafish_transfer/relation_evaluator.py": "71bb36c7cd6ddeb44eeedbf73a3ca7bb5e08a30e8b82849a6baa08c8e6bc5a28",
+    "src/jungle_nnue/pikafish_transfer/relation_model.py": "72845c34999de3e97c49e0c6b8ef01a27d1c4ef4158a49e3a95dc173753010ef",
+    "src/jungle_nnue/pikafish_transfer/relations_v3.py": "03acb48595b2d3957e953a5363fab0f0bcae23a7e50b3962ac28b24add4d31de",
+    "src/jungle_nnue/pikafish_transfer/vocabulary.py": "571f97051885e0c0071d43490ea2d8be2872256640081030c1aa67e8a602f27b",
+    "src/jungle_nnue/playground.py": "7e5e19734001a1ddc8ee7ce52c800d8227744a7da2f71815f10731986c984153",
+    "src/jungle_nnue/playground_agent.py": "d2e06d7b07d3588127208ce28bd0f051b14415cf21db93e3e9d03cbb4c052f61",
+    "src/jungle_nnue/playground_opponents.py": "a93065f5053de89414ed7bfc40c2d3b6943a47238b7ee75ae9792309b81be912",
+    "src/jungle_nnue/relation_study.py": "6bec0ca2e364dc082c2fe833a8eda85c2546ceb7633ff987c95eec6a9e35d0f2",
+    "src/jungle_nnue/relation_study_evaluation.py": "fd74fcd9b5b6cb0d06a85c988fde5e2749369a71bf815c5a52aa7dfb0bbea414",
+    "src/jungle_nnue/restart_matches.py": "91b3531e47e51a8c36b839e59da612c1f3caa19cd50341d5ac3ec2904ee82765",
+    "src/jungle_nnue/restart_training.py": "3e801c6ae9e2b89aae16033153c661d08ded31fff8c93abd116a1ab0f2126812",
+    "src/jungle_nnue/scale_preflight.py": "2d00c3c1fd291eb50d81d10f05c4d3e6fa365e8600361f5fb0352402bb59cd0e",
+    "src/jungle_nnue/scale_training.py": "e24d3db7d45bc373f3464f22ba21bc189311aefad4784a6a09b4b71457313d57",
+    "src/jungle_nnue/screening.py": "e6691508598217e6f91b95cf98c2c191cb5d90c2a3bc3b838061c8c800ce824c",
+    "src/jungle_nnue/signal_diagnostics.py": "e813fa1edc005d29d051c8eee5a7df3d9b6b3b3d5d993bf3066f7e0efa3779ff",
+    "src/jungle_nnue/signal_training.py": "c0aed868b9065ee9d35f83b97105a9520834ff9e429d13e9feefe3a1493775c4",
+    "src/jungle_nnue/stability_diagnostics.py": "bd70fb41b7fed81b9978922adf6a346dcd3f4e4e0a9394ce2b469230693aeac6",
+    "src/jungle_nnue/stability_inference.py": "24390795db1577e6c76ed437907f13dfaa8085b0e44eb7366d0f1d5b2da126a1",
+    "src/jungle_nnue/stability_model.py": "a26154fd89a70781f5431ceae9017b51c3a7f14557b041eadf62aea3880653cd",
+    "src/jungle_nnue/stability_spec.py": "4ef721f1dcdc33a0114032f9d563074db770fbfefa359453630fe7019347ee7e",
+    "src/jungle_nnue/stability_training.py": "1c93db28a34b2553c7157b3dc3a7abcd4008c4f4c9d7fef23219116a6677ed76",
+    "src/jungle_nnue/standard_confirmation.py": "e14213499e0fa085d270641732af6996af0658528026732074f4668480f496a1",
+    "src/jungle_nnue/standard_confirmation_recovery.py": "b0faac9e3347c879667554b23ebf08649249dd2d62a65fa9f8dd30c90abe3f31",
+    "src/jungle_nnue/standard_evaluation.py": "5d9be2cf37bd47b7b75a23f479eb41471698ff5ec413b3bb9f41ef5e6c7c50d9",
+    "src/jungle_nnue/standard_matches.py": "06041aefb4badf29bae4d72bd8cd2b79b4570e40448910f5d0ab6a8ffeb2f6d9",
+    "src/jungle_nnue/standard_training.py": "c066e71566dc5c7d8622449b15395f34ae69017551cb412ba80a0431048ff176",
+    "src/jungle_nnue/standard_training_verification.py": "9b561bc891ea197e511e7f24868527b161a01e7588df5cb76ae5cbb10aab11fe",
+    "src/jungle_nnue/supervision_training.py": "8c1e555df370eefb6ab21165301e852284483847d93092172ecb3f7bab34d481",
+    "src/jungle_nnue/training.py": "fdfb6c1135f5360c010c27969a38ab1ecbf04ae4976f1c5951c3a18159effaf6",
+    "src/jungle_nnue/transfer_analysis.py": "b53e65e9cfce7bfcaab563c4d9c5ff000eaaaef1c5a6aad5e77283a60c2221a0",
+    "src/jungle_nnue/transfer_depth_plan.py": "0f8ab08c48fcc2ab31c20bf5cc8e28607855e1612854c1213f490fc88086507f",
+    "src/jungle_nnue/transfer_domains.py": "3d8a1c807d5623846345ad1c8447eeb0fa93263499a4fb941b3fed4fd8b1ae26",
+    "src/jungle_nnue/transfer_evaluation.py": "6f825731577a0836984eee8862c6182899daa63dd511f584adb62e3d12af4eb9",
+    "src/jungle_nnue/transfer_plan.py": "59cd06d92e6084a5655c718e1246fc8ca20aa572badf4a70537e8cb2de2ed060"
+  },
+  "python": "3.12.10",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "native_binary": {
+    "path": "artifacts/runs/misty-snapshot-native/jungle-engine",
+    "sha256": "61e8b8201e5430c5ff1a1a7d6c2e7fe36ef3c7777214d7760ba1c39bc1461bcf"
+  },
+  "native_provenance": {
+    "path": "artifacts/runs/misty-snapshot-native/provenance.json",
+    "sha256": "8e7860412a1b143c7383a23759cd72c8f684ad3d2eeebc2c9e81616a5994cc63"
+  },
+  "snapshot_commit": "3b2babb5439104ad991016abf12c1e6edb689dcb",
+  "native_source_sha256": {
+    "jungle-engine/src/main.rs": "fbab2549553f707daea8225917f9c25d4c37ff867598dd43a3d77950ec7fc939",
+    "jungle_rust/src/engine.rs": "c48399eff618403f795c00de9dd630b78af9aa4fb42561b86aef0c299f266e4f",
+    "LICENSE": "3019a951b219438e6f5cc996d37b7653e59184fe46df9ec89497ebdc9566c491",
+    ".reference-provenance.json": "e8538c52c69c4c986f77a40be10b46076c9992bb0d9daf88cd55d0ceb68738ba"
+  },
+  "oracle_source_sha256": "774146ba6adcc66dbb9dbad47e235b9ac5e22fc9d0663e491dd4ef8e32dc5a97",
+  "schema": "jungle-misty-ladder-matches-v1",
+  "record_date": "2026-12-06",
+  "complete": true,
+  "expected_games": 32,
+  "protocol": {
+    "snapshot_commit": "3b2babb5439104ad991016abf12c1e6edb689dcb",
+    "native_binary": {
+      "path": "artifacts/runs/misty-snapshot-native/jungle-engine",
+      "sha256": "61e8b8201e5430c5ff1a1a7d6c2e7fe36ef3c7777214d7760ba1c39bc1461bcf"
+    },
+    "native_provenance": {
+      "path": "artifacts/runs/misty-snapshot-native/provenance.json",
+      "sha256": "8e7860412a1b143c7383a23759cd72c8f684ad3d2eeebc2c9e81616a5994cc63"
+    },
+    "referee": "jungle-scoring0-draw-none-v1:400/200/NONE",
+    "native_rule_assumptions": "unmodified snapshot path repetition and no total-ply limit; no reps supplied",
+    "noise": 0,
+    "seed": 1729,
+    "schema": "jungle-misty-terrain-one-second-v1",
+    "record_date": "2026-12-06",
+    "training_result": {
+      "path": "artifacts/runs/pt-relation-optimization/v1/training/result.json",
+      "sha256": "8542a35c87af2f743622b9670d3daf37e32c9914000789ef1261f63c87e67887"
+    },
+    "training_verification": {
+      "path": "artifacts/runs/pt-relation-optimization/v1/verification.json",
+      "sha256": "398d3825bab9931d0ecf446d1a97281d24259a404a4d8df9dd55b88b18d4ce86"
+    },
+    "players": {
+      "P-C100-seed1729": {
+        "path": "artifacts/runs/pt-relation-optimization/v1/training/none-C100-seed1729/model.json",
+        "sha256": "3e1f6b7cd52b8fc0e37e5ec2b3b1f27aaae307d9d6426905ce9b86cfd696030c",
+        "binding": {
+          "protocol_sha256": "330a3c608180d371d35aea72ee4119752cb87f8ac0900f5fc2b34dd5d22a5616",
+          "mode": "none",
+          "condition": "C100",
+          "seed": 1729,
+          "step": 768
+        },
+        "spec": {
+          "kind": "relation-v3",
+          "hidden": 128,
+          "mode": "none",
+          "mirror": true
+        },
+        "state_sha256": "42cded2a3aa7acf0dbde8ba64f60f2c37df5e4f7bb268e1ce946803e47e380b1"
+      },
+      "PT-full-C100-seed1729": {
+        "path": "artifacts/runs/pt-relation-optimization/v1/training/full-C100-seed1729/model.json",
+        "sha256": "5cbab2dbfd8a76a5eb50203504c3496a458700aadab327edf82c773639d66ee3",
+        "binding": {
+          "protocol_sha256": "330a3c608180d371d35aea72ee4119752cb87f8ac0900f5fc2b34dd5d22a5616",
+          "mode": "full",
+          "condition": "C100",
+          "seed": 1729,
+          "step": 18432
+        },
+        "spec": {
+          "kind": "relation-v3",
+          "hidden": 128,
+          "mode": "full",
+          "mirror": true
+        },
+        "state_sha256": "d2008faa26f9581ad42385a1e9b64c1ca9eac9577040626ca64b169100358feb"
+      },
+      "PT-terrain-C100-seed1729": {
+        "path": "artifacts/runs/pt-relation-optimization/v1/training/terrain-C100-seed1729/model.json",
+        "sha256": "f6e4166e16cef268f12a1d09f1a0acc883c82fbb7a958578b14907a72ffd6209",
+        "binding": {
+          "protocol_sha256": "330a3c608180d371d35aea72ee4119752cb87f8ac0900f5fc2b34dd5d22a5616",
+          "mode": "terrain",
+          "condition": "C100",
+          "seed": 1729,
+          "step": 18432
+        },
+        "spec": {
+          "kind": "relation-v3",
+          "hidden": 128,
+          "mode": "terrain",
+          "mirror": true
+        },
+        "state_sha256": "9dfe0947449e8ae51b012f6e0eee521cd74cc8c78a5eb73bc39dd4cf82d84dcd"
+      }
+    },
+    "students": {
+      "PT-terrain-C100-seed1729": {
+        "model": "PT-terrain-C100-seed1729",
+        "search": "optimized",
+        "limits": {
+          "max_depth": 64,
+          "max_nodes": 2000000,
+          "time_limit": 1.0
+        }
+      }
+    },
+    "tiers": {
+      "Misty-D1": {
+        "depth": 1,
+        "movetime": 0,
+        "nodes": 200000
+      },
+      "Misty-D2": {
+        "depth": 2,
+        "movetime": 0,
+        "nodes": 200000
+      },
+      "Misty-D4": {
+        "depth": 4,
+        "movetime": 0,
+        "nodes": 200000
+      },
+      "Misty-T100": {
+        "depth": 24,
+        "movetime": 100,
+        "nodes": 200000
+      }
+    },
+    "forbidden": {
+      "path": "artifacts/runs/pt-relations-misty/v1/preparation/opening-exclusion.json",
+      "sha256": "89b94e2ef566e6a21ff40873ba4adf38a210170bfae79d5d737107e56154daea"
+    },
+    "opening_seed": 73151262,
+    "opening_count": 4,
+    "opening_plies": 16,
+    "probe_seconds": 90,
+    "match_seconds": 7200,
+    "verification_seconds": 300,
+    "max_nodes": 2000000000,
+    "artifact_bytes": 300000000,
+    "output": "artifacts/runs/pt-terrain-misty-1s/v1",
+    "den_extension": false,
+    "primary_comparison": "frozen terrain C100 seed1729 at 1s versus unchanged Misty tiers; 16 old paired conditions plus 16 fresh games",
+    "preparation_protocol": {
+      "path": "configs/experiments/relation-misty-exclusions-v1.json",
+      "sha256": "62fbe12971e40952a470bf48ac6283bf89acec93699612863a900b34cbada453"
+    },
+    "paired_opening_count": 2,
+    "timing_baseline": {
+      "result": {
+        "path": "docs/experiments/pt-relations-misty/matches.json",
+        "sha256": "80bb4a26423b2b2edf26f4c122546e9110cbc74ad1c1bdf965f7a54e674d4e72"
+      },
+      "verification": {
+        "path": "docs/experiments/pt-relations-misty/verification.json",
+        "sha256": "d6da410b3e6677a0bc1ceac1b8988db98f67d11edf74820b7d38b3d3c9049618"
+      },
+      "openings": {
+        "path": "docs/experiments/pt-relations-misty/openings.json",
+        "sha256": "8e44e567765703a1dded010767078826ab6019f27fc2340abd9cbe4125514ca4"
+      }
+    }
+  },
+  "games": [
+    {
+      "id": "o0-Misty-D1-PT-terrain-C100-seed1729-swap0",
+      "opening_index": 0,
+      "tier": "Misty-D1",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 0,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-D1"
+      ],
+      "black": "PT-terrain-C100-seed1729",
+      "white": "Misty-D1",
+      "complete": true,
+      "result": {
+        "winner": -1,
+        "reason": "den"
+      },
+      "turns": 56,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o0-Misty-D1-PT-terrain-C100-seed1729-swap0.json",
+      "sha256": "ee6229c1a2e30f87e6ee72996f192e3667adc809c82b7986e06c976769ab7852",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o0-Misty-D1-PT-terrain-C100-seed1729-swap0-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o0-Misty-D1-PT-terrain-C100-seed1729-swap1",
+      "opening_index": 0,
+      "tier": "Misty-D1",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 1,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-D1"
+      ],
+      "black": "Misty-D1",
+      "white": "PT-terrain-C100-seed1729",
+      "complete": true,
+      "result": {
+        "winner": -1,
+        "reason": "den"
+      },
+      "turns": 28,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o0-Misty-D1-PT-terrain-C100-seed1729-swap1.json",
+      "sha256": "3c00d7ebf99fc4a5c6428ae8e697b40551164df5def89780b6eedb08175b8adc",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o0-Misty-D1-PT-terrain-C100-seed1729-swap1-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o0-Misty-D2-PT-terrain-C100-seed1729-swap0",
+      "opening_index": 0,
+      "tier": "Misty-D2",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 0,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-D2"
+      ],
+      "black": "PT-terrain-C100-seed1729",
+      "white": "Misty-D2",
+      "complete": true,
+      "result": {
+        "winner": -1,
+        "reason": "den"
+      },
+      "turns": 76,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o0-Misty-D2-PT-terrain-C100-seed1729-swap0.json",
+      "sha256": "26647e383e050826cec8c97cbfe32a28dceba2e1bdc623ebb8d2767a9da987fb",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o0-Misty-D2-PT-terrain-C100-seed1729-swap0-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o0-Misty-D2-PT-terrain-C100-seed1729-swap1",
+      "opening_index": 0,
+      "tier": "Misty-D2",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 1,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-D2"
+      ],
+      "black": "Misty-D2",
+      "white": "PT-terrain-C100-seed1729",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "no_capture"
+      },
+      "turns": 269,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o0-Misty-D2-PT-terrain-C100-seed1729-swap1.json",
+      "sha256": "954d39f0d8dd4f4b8f9fc0a45f91ed22189f2b13b593dd1f2b59e1b223c657bd",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o0-Misty-D2-PT-terrain-C100-seed1729-swap1-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o0-Misty-D4-PT-terrain-C100-seed1729-swap0",
+      "opening_index": 0,
+      "tier": "Misty-D4",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 0,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-D4"
+      ],
+      "black": "PT-terrain-C100-seed1729",
+      "white": "Misty-D4",
+      "complete": true,
+      "result": {
+        "winner": -1,
+        "reason": "den"
+      },
+      "turns": 42,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o0-Misty-D4-PT-terrain-C100-seed1729-swap0.json",
+      "sha256": "714cdda5de9e02929e36122909e8f1e29db4343c687ce59b35d64208431e54c9",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o0-Misty-D4-PT-terrain-C100-seed1729-swap0-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o0-Misty-D4-PT-terrain-C100-seed1729-swap1",
+      "opening_index": 0,
+      "tier": "Misty-D4",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 1,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-D4"
+      ],
+      "black": "Misty-D4",
+      "white": "PT-terrain-C100-seed1729",
+      "complete": true,
+      "result": {
+        "winner": -1,
+        "reason": "den"
+      },
+      "turns": 176,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o0-Misty-D4-PT-terrain-C100-seed1729-swap1.json",
+      "sha256": "88d10bf57596cba6f4178478c978cfe7ff4680eaa3636806b1fe77285cdbe486",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o0-Misty-D4-PT-terrain-C100-seed1729-swap1-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o0-Misty-T100-PT-terrain-C100-seed1729-swap0",
+      "opening_index": 0,
+      "tier": "Misty-T100",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 0,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-T100"
+      ],
+      "black": "PT-terrain-C100-seed1729",
+      "white": "Misty-T100",
+      "complete": true,
+      "result": {
+        "winner": -1,
+        "reason": "den"
+      },
+      "turns": 74,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o0-Misty-T100-PT-terrain-C100-seed1729-swap0.json",
+      "sha256": "23dd517081aa27c66ebf1bae6c6179a621fef96fbce68108a71bfea1276806c4",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o0-Misty-T100-PT-terrain-C100-seed1729-swap0-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o0-Misty-T100-PT-terrain-C100-seed1729-swap1",
+      "opening_index": 0,
+      "tier": "Misty-T100",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 1,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-T100"
+      ],
+      "black": "Misty-T100",
+      "white": "PT-terrain-C100-seed1729",
+      "complete": true,
+      "result": {
+        "winner": 1,
+        "reason": "den"
+      },
+      "turns": 141,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o0-Misty-T100-PT-terrain-C100-seed1729-swap1.json",
+      "sha256": "a28b577acfef895f3a6299ffd94a8035adad206dd69e2ce081778c5473edc84e",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o0-Misty-T100-PT-terrain-C100-seed1729-swap1-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o1-Misty-D1-PT-terrain-C100-seed1729-swap0",
+      "opening_index": 1,
+      "tier": "Misty-D1",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 0,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-D1"
+      ],
+      "black": "PT-terrain-C100-seed1729",
+      "white": "Misty-D1",
+      "complete": true,
+      "result": {
+        "winner": 1,
+        "reason": "den"
+      },
+      "turns": 33,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o1-Misty-D1-PT-terrain-C100-seed1729-swap0.json",
+      "sha256": "885ee175282cfe750eff71f5207c8ae45b93db312562cfb692d1a1a538229ce1",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o1-Misty-D1-PT-terrain-C100-seed1729-swap0-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o1-Misty-D1-PT-terrain-C100-seed1729-swap1",
+      "opening_index": 1,
+      "tier": "Misty-D1",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 1,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-D1"
+      ],
+      "black": "Misty-D1",
+      "white": "PT-terrain-C100-seed1729",
+      "complete": true,
+      "result": {
+        "winner": 1,
+        "reason": "den"
+      },
+      "turns": 55,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o1-Misty-D1-PT-terrain-C100-seed1729-swap1.json",
+      "sha256": "ac80a777897460cb4796bb852a88947840a3cb63154bd8cf97a23570a858e3bc",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o1-Misty-D1-PT-terrain-C100-seed1729-swap1-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o1-Misty-D2-PT-terrain-C100-seed1729-swap0",
+      "opening_index": 1,
+      "tier": "Misty-D2",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 0,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-D2"
+      ],
+      "black": "PT-terrain-C100-seed1729",
+      "white": "Misty-D2",
+      "complete": true,
+      "result": {
+        "winner": 1,
+        "reason": "den"
+      },
+      "turns": 29,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o1-Misty-D2-PT-terrain-C100-seed1729-swap0.json",
+      "sha256": "f5d93d30ffe1841efafb165b605ef40135b900a4bdc9ac84859974f283c5a027",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o1-Misty-D2-PT-terrain-C100-seed1729-swap0-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o1-Misty-D2-PT-terrain-C100-seed1729-swap1",
+      "opening_index": 1,
+      "tier": "Misty-D2",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 1,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-D2"
+      ],
+      "black": "Misty-D2",
+      "white": "PT-terrain-C100-seed1729",
+      "complete": true,
+      "result": {
+        "winner": 1,
+        "reason": "den"
+      },
+      "turns": 55,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o1-Misty-D2-PT-terrain-C100-seed1729-swap1.json",
+      "sha256": "d83c63dec91e14044eacf8f03fca64a2b4b2930bb009187d65490aa50d8f1654",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o1-Misty-D2-PT-terrain-C100-seed1729-swap1-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o1-Misty-D4-PT-terrain-C100-seed1729-swap0",
+      "opening_index": 1,
+      "tier": "Misty-D4",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 0,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-D4"
+      ],
+      "black": "PT-terrain-C100-seed1729",
+      "white": "Misty-D4",
+      "complete": true,
+      "result": {
+        "winner": -1,
+        "reason": "den"
+      },
+      "turns": 52,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o1-Misty-D4-PT-terrain-C100-seed1729-swap0.json",
+      "sha256": "d4d900796847c62d182e67c35bc2c57534b25d2198bbfe72e3d5d4984342e2da",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o1-Misty-D4-PT-terrain-C100-seed1729-swap0-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o1-Misty-D4-PT-terrain-C100-seed1729-swap1",
+      "opening_index": 1,
+      "tier": "Misty-D4",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 1,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-D4"
+      ],
+      "black": "Misty-D4",
+      "white": "PT-terrain-C100-seed1729",
+      "complete": true,
+      "result": {
+        "winner": 1,
+        "reason": "den"
+      },
+      "turns": 39,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o1-Misty-D4-PT-terrain-C100-seed1729-swap1.json",
+      "sha256": "3b47a68fd898ea9d3141639a125b1a82bac711ecced24cfdb87d365a41d0bd43",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o1-Misty-D4-PT-terrain-C100-seed1729-swap1-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o1-Misty-T100-PT-terrain-C100-seed1729-swap0",
+      "opening_index": 1,
+      "tier": "Misty-T100",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 0,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-T100"
+      ],
+      "black": "PT-terrain-C100-seed1729",
+      "white": "Misty-T100",
+      "complete": true,
+      "result": {
+        "winner": -1,
+        "reason": "den"
+      },
+      "turns": 122,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o1-Misty-T100-PT-terrain-C100-seed1729-swap0.json",
+      "sha256": "b879879887962423180d713e3614d64d6f8bc97e261d840110aaa980d3aaf612",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o1-Misty-T100-PT-terrain-C100-seed1729-swap0-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o1-Misty-T100-PT-terrain-C100-seed1729-swap1",
+      "opening_index": 1,
+      "tier": "Misty-T100",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 1,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-T100"
+      ],
+      "black": "Misty-T100",
+      "white": "PT-terrain-C100-seed1729",
+      "complete": true,
+      "result": {
+        "winner": 1,
+        "reason": "den"
+      },
+      "turns": 71,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o1-Misty-T100-PT-terrain-C100-seed1729-swap1.json",
+      "sha256": "e8dbc82e5b4da3940af7bdf639d6fe696efb3f94884e8a125d1f8ce700d0ac29",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o1-Misty-T100-PT-terrain-C100-seed1729-swap1-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o2-Misty-D1-PT-terrain-C100-seed1729-swap0",
+      "opening_index": 2,
+      "tier": "Misty-D1",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 0,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-D1"
+      ],
+      "black": "PT-terrain-C100-seed1729",
+      "white": "Misty-D1",
+      "complete": true,
+      "result": {
+        "winner": 1,
+        "reason": "den"
+      },
+      "turns": 57,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o2-Misty-D1-PT-terrain-C100-seed1729-swap0.json",
+      "sha256": "c9912d4de6409c04bc6c940dd2f11594f18d6d392a13ff493a4b355df1bb332c",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o2-Misty-D1-PT-terrain-C100-seed1729-swap0-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o2-Misty-D1-PT-terrain-C100-seed1729-swap1",
+      "opening_index": 2,
+      "tier": "Misty-D1",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 1,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-D1"
+      ],
+      "black": "Misty-D1",
+      "white": "PT-terrain-C100-seed1729",
+      "complete": true,
+      "result": {
+        "winner": -1,
+        "reason": "den"
+      },
+      "turns": 162,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o2-Misty-D1-PT-terrain-C100-seed1729-swap1.json",
+      "sha256": "ef822237dabe3c1b49443517400dec69dfbb68d8ea29f0d98c175e46bf66f7ea",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o2-Misty-D1-PT-terrain-C100-seed1729-swap1-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o2-Misty-D2-PT-terrain-C100-seed1729-swap0",
+      "opening_index": 2,
+      "tier": "Misty-D2",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 0,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-D2"
+      ],
+      "black": "PT-terrain-C100-seed1729",
+      "white": "Misty-D2",
+      "complete": true,
+      "result": {
+        "winner": 1,
+        "reason": "den"
+      },
+      "turns": 67,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o2-Misty-D2-PT-terrain-C100-seed1729-swap0.json",
+      "sha256": "356285e77fd5fb26d193e97c61f3c84a7e2862569729cda1de7c946e503ca191",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o2-Misty-D2-PT-terrain-C100-seed1729-swap0-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o2-Misty-D2-PT-terrain-C100-seed1729-swap1",
+      "opening_index": 2,
+      "tier": "Misty-D2",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 1,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-D2"
+      ],
+      "black": "Misty-D2",
+      "white": "PT-terrain-C100-seed1729",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "max_plies"
+      },
+      "turns": 384,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o2-Misty-D2-PT-terrain-C100-seed1729-swap1.json",
+      "sha256": "fb98c135ebdfff01dcc58da00240ac98d2e1f10b1c8458b8125f93756a27dc1a",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o2-Misty-D2-PT-terrain-C100-seed1729-swap1-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o2-Misty-D4-PT-terrain-C100-seed1729-swap0",
+      "opening_index": 2,
+      "tier": "Misty-D4",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 0,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-D4"
+      ],
+      "black": "PT-terrain-C100-seed1729",
+      "white": "Misty-D4",
+      "complete": true,
+      "result": {
+        "winner": 1,
+        "reason": "den"
+      },
+      "turns": 111,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o2-Misty-D4-PT-terrain-C100-seed1729-swap0.json",
+      "sha256": "ebc386270d766605616a8fedbd2b241b2c5af6ce984185dc2dffcaa0806de351",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o2-Misty-D4-PT-terrain-C100-seed1729-swap0-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o2-Misty-D4-PT-terrain-C100-seed1729-swap1",
+      "opening_index": 2,
+      "tier": "Misty-D4",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 1,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-D4"
+      ],
+      "black": "Misty-D4",
+      "white": "PT-terrain-C100-seed1729",
+      "complete": true,
+      "result": {
+        "winner": 1,
+        "reason": "den"
+      },
+      "turns": 45,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o2-Misty-D4-PT-terrain-C100-seed1729-swap1.json",
+      "sha256": "2b7eac4ddc90a5894ae6946a6924d0065aef0163f237458b1046d8e7a98026e0",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o2-Misty-D4-PT-terrain-C100-seed1729-swap1-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o2-Misty-T100-PT-terrain-C100-seed1729-swap0",
+      "opening_index": 2,
+      "tier": "Misty-T100",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 0,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-T100"
+      ],
+      "black": "PT-terrain-C100-seed1729",
+      "white": "Misty-T100",
+      "complete": true,
+      "result": {
+        "winner": -1,
+        "reason": "den"
+      },
+      "turns": 94,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o2-Misty-T100-PT-terrain-C100-seed1729-swap0.json",
+      "sha256": "e622ca98ae89ab311dd795438d6ca3a8484c4dadd99610a569413004c9dfa22d",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o2-Misty-T100-PT-terrain-C100-seed1729-swap0-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o2-Misty-T100-PT-terrain-C100-seed1729-swap1",
+      "opening_index": 2,
+      "tier": "Misty-T100",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 1,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-T100"
+      ],
+      "black": "Misty-T100",
+      "white": "PT-terrain-C100-seed1729",
+      "complete": true,
+      "result": {
+        "winner": 1,
+        "reason": "den"
+      },
+      "turns": 185,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o2-Misty-T100-PT-terrain-C100-seed1729-swap1.json",
+      "sha256": "4dd9b6a0cc4bf48988df8c8c2d77a3ff7ccb5f47d063c14fc084ad5bf17000c7",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o2-Misty-T100-PT-terrain-C100-seed1729-swap1-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o3-Misty-D1-PT-terrain-C100-seed1729-swap0",
+      "opening_index": 3,
+      "tier": "Misty-D1",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 0,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-D1"
+      ],
+      "black": "PT-terrain-C100-seed1729",
+      "white": "Misty-D1",
+      "complete": true,
+      "result": {
+        "winner": 1,
+        "reason": "den"
+      },
+      "turns": 47,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o3-Misty-D1-PT-terrain-C100-seed1729-swap0.json",
+      "sha256": "00a474d73489a0586edc551524d09d932cf3a4bb0b206309cff49f05ac0c8701",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o3-Misty-D1-PT-terrain-C100-seed1729-swap0-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o3-Misty-D1-PT-terrain-C100-seed1729-swap1",
+      "opening_index": 3,
+      "tier": "Misty-D1",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 1,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-D1"
+      ],
+      "black": "Misty-D1",
+      "white": "PT-terrain-C100-seed1729",
+      "complete": true,
+      "result": {
+        "winner": -1,
+        "reason": "den"
+      },
+      "turns": 96,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o3-Misty-D1-PT-terrain-C100-seed1729-swap1.json",
+      "sha256": "730ffeba43f526368e9039a6f8abd2fddbef8a75c09b0a65e57f0378ce4a37ab",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o3-Misty-D1-PT-terrain-C100-seed1729-swap1-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o3-Misty-D2-PT-terrain-C100-seed1729-swap0",
+      "opening_index": 3,
+      "tier": "Misty-D2",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 0,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-D2"
+      ],
+      "black": "PT-terrain-C100-seed1729",
+      "white": "Misty-D2",
+      "complete": true,
+      "result": {
+        "winner": 1,
+        "reason": "den"
+      },
+      "turns": 47,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o3-Misty-D2-PT-terrain-C100-seed1729-swap0.json",
+      "sha256": "97fab1d7e77aef97e1f921fb44cc88d9d1fe0f1798b6bf8a13fe8c8e8454833b",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o3-Misty-D2-PT-terrain-C100-seed1729-swap0-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o3-Misty-D2-PT-terrain-C100-seed1729-swap1",
+      "opening_index": 3,
+      "tier": "Misty-D2",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 1,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-D2"
+      ],
+      "black": "Misty-D2",
+      "white": "PT-terrain-C100-seed1729",
+      "complete": true,
+      "result": {
+        "winner": -1,
+        "reason": "den"
+      },
+      "turns": 96,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o3-Misty-D2-PT-terrain-C100-seed1729-swap1.json",
+      "sha256": "f480c1b2e5b1a9c00fbd67b4fda6204ff14fdc827b02ab99c8f80c322ef57e73",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o3-Misty-D2-PT-terrain-C100-seed1729-swap1-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o3-Misty-D4-PT-terrain-C100-seed1729-swap0",
+      "opening_index": 3,
+      "tier": "Misty-D4",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 0,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-D4"
+      ],
+      "black": "PT-terrain-C100-seed1729",
+      "white": "Misty-D4",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "max_plies"
+      },
+      "turns": 384,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o3-Misty-D4-PT-terrain-C100-seed1729-swap0.json",
+      "sha256": "398c7ac91869aa43f17aefa46a4058a4756716484a6de46d1dcdb11521208b01",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o3-Misty-D4-PT-terrain-C100-seed1729-swap0-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o3-Misty-D4-PT-terrain-C100-seed1729-swap1",
+      "opening_index": 3,
+      "tier": "Misty-D4",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 1,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-D4"
+      ],
+      "black": "Misty-D4",
+      "white": "PT-terrain-C100-seed1729",
+      "complete": true,
+      "result": {
+        "winner": -1,
+        "reason": "den"
+      },
+      "turns": 68,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o3-Misty-D4-PT-terrain-C100-seed1729-swap1.json",
+      "sha256": "64c94cfaad2330a02f397e179980c9c5d1c45ab490a0d14b39d626ca7064d341",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o3-Misty-D4-PT-terrain-C100-seed1729-swap1-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o3-Misty-T100-PT-terrain-C100-seed1729-swap0",
+      "opening_index": 3,
+      "tier": "Misty-T100",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 0,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-T100"
+      ],
+      "black": "PT-terrain-C100-seed1729",
+      "white": "Misty-T100",
+      "complete": true,
+      "result": {
+        "winner": -1,
+        "reason": "den"
+      },
+      "turns": 258,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o3-Misty-T100-PT-terrain-C100-seed1729-swap0.json",
+      "sha256": "db3996d287d6657a116935bdac54b51e554a76f91219a734718ba65f054807d8",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o3-Misty-T100-PT-terrain-C100-seed1729-swap0-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "o3-Misty-T100-PT-terrain-C100-seed1729-swap1",
+      "opening_index": 3,
+      "tier": "Misty-T100",
+      "student": "PT-terrain-C100-seed1729",
+      "swap": 1,
+      "pair": [
+        "PT-terrain-C100-seed1729",
+        "Misty-T100"
+      ],
+      "black": "Misty-T100",
+      "white": "PT-terrain-C100-seed1729",
+      "complete": true,
+      "result": {
+        "winner": 1,
+        "reason": "den"
+      },
+      "turns": 357,
+      "path": "artifacts/runs/pt-terrain-misty-1s/v1/o3-Misty-T100-PT-terrain-C100-seed1729-swap1.json",
+      "sha256": "673949151181446bfb2927a412fb3cace275aa36be3dd65a626bd9840763e23a",
+      "stderr_path": "artifacts/runs/pt-terrain-misty-1s/v1/o3-Misty-T100-PT-terrain-C100-seed1729-swap1-stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "stop_reason": null,
+  "nodes": 142465994,
+  "seconds": 1876.2978909170488,
+  "summary": {
+    "PT-terrain-C100-seed1729 / Misty-D1": {
+      "games": 8,
+      "wins": 6,
+      "draws": 0,
+      "losses": 2,
+      "score_fraction": 0.75,
+      "mean_played_plies": 66.75,
+      "terminal_reasons": {
+        "den": 8
+      }
+    },
+    "PT-terrain-C100-seed1729 / Misty-D2": {
+      "games": 8,
+      "wins": 4,
+      "draws": 2,
+      "losses": 2,
+      "score_fraction": 0.625,
+      "mean_played_plies": 127.875,
+      "terminal_reasons": {
+        "den": 6,
+        "no_capture": 1,
+        "max_plies": 1
+      }
+    },
+    "PT-terrain-C100-seed1729 / Misty-D4": {
+      "games": 8,
+      "wins": 3,
+      "draws": 1,
+      "losses": 4,
+      "score_fraction": 0.4375,
+      "mean_played_plies": 114.625,
+      "terminal_reasons": {
+        "den": 7,
+        "max_plies": 1
+      }
+    },
+    "PT-terrain-C100-seed1729 / Misty-T100": {
+      "games": 8,
+      "wins": 0,
+      "draws": 0,
+      "losses": 8,
+      "score_fraction": 0.0,
+      "mean_played_plies": 162.75,
+      "terminal_reasons": {
+        "den": 8
+      }
+    }
+  },
+  "openings_sha256": "81f125f0ab2c548db529bcc357a9bcd3a971c55ab8d79ac5e19d6ece2d5be77b",
+  "teacher_calls": 0,
+  "training_steps": 0
+}

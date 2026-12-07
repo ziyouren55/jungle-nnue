@@ -42,6 +42,7 @@
           <div id="play-settings" role="tabpanel" aria-labelledby="play-tab">
             <h2>和模型下一局</h2>
             <label class="field"><span class="field-label">选择对手</span><select id="model" class="select" disabled><option>正在读取模型…</option></select></label>
+            <p id="opponent-info" class="estimate"></p>
             <div class="split-fields"><label class="field"><span class="field-label">先后手</span><select id="human-side" class="select"><option value="1">我先手 · 黑方</option><option value="-1">AI 先手 · 黑方</option></select></label><label class="field"><span class="field-label">思考档位</span><select id="depth" class="select"><option value="time100">按时 · 0.1 秒</option><option value="time500">按时 · 0.5 秒</option><option value="time1000" selected>按时 · 1 秒</option><option value="time3000">按时 · 3 秒</option><option value="2">原搜索 · 2 层</option><option value="4">原搜索 · 最多 4 层</option></select></label></div>
             <button id="new-game" class="primary full" disabled>新开一局</button>
             <div class="button-row"><button id="undo" class="secondary" disabled>↶ 悔棋</button><button id="export" class="secondary" disabled>导出棋谱</button></div>
@@ -79,6 +80,7 @@
       const choice=$('depth').value;
       return choice.startsWith('time') ? {search_mode:'time',think_time_ms:Number(choice.slice(4))} : {search_mode:'depth',depth:Number(choice)};
     }
+    const selectedOpponent = () => app.options?.models.find(model => model.id === (app.mode==='replay'?$('branch-model').value:$('model').value));
     const el = (tag, className, text) => {const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;};
     function currentPosition() {return app.mode === 'play' ? app.session?.position : app.replay?.positions[app.replayIndex];}
     function currentResult() {return app.mode === 'play' ? app.session?.result : app.replay && app.replayIndex === app.replay.positions.length - 1 ? app.replay.result : null;}
@@ -187,7 +189,7 @@
       $('estimate').hidden=!wld || !!result;
       if(wld)$('estimate').textContent='模型估计 · 你方 胜 '+Math.round(wld[0]*100)+'% / 和 '+Math.round(wld[2]*100)+'% / 负 '+Math.round(wld[1]*100)+'%';
       const search=app.mode==='play'?app.session?.last_search:null;$('search-details').hidden=!search;
-      if(search){const lines=[(search.search_mode==='time'?'每手预算 '+(search.think_time_ms/1000)+' 秒':'原搜索 · 最多 '+app.session.depth+' 层'),'完成 '+search.completed_depth+' 层 · 实际 '+Number(search.seconds).toFixed(2)+' 秒'];if(search.pv?.length)lines.push('预想走法：'+search.pv.map(move=>coord(move[0])+' → '+coord(move[1])).join('，'));$('search-info').textContent=lines.join('\n');}
+      if(search){const lines=[search.search_mode==='native'?modelName(app.session.model):search.search_mode==='time'?'每手预算 '+(search.think_time_ms/1000)+' 秒':'原搜索 · 最多 '+app.session.depth+' 层'];lines.push((search.completed_depth===null?'':('完成 '+search.completed_depth+' 层 · '))+'实际 '+Number(search.seconds).toFixed(2)+' 秒');if(search.score_cp!==undefined)lines.push('Misty 上一手搜索分 '+search.score_cp+'（落子前行棋方视角）');if(search.pv?.length)lines.push((search.search_mode==='native'?'引擎落子：':'预想走法：')+search.pv.map(move=>coord(move[0])+' → '+coord(move[1])).join('，'));$('search-info').textContent=lines.join('\n');}
       const rules=position?.rules || app.options?.rules;
       if(rules){const limits=[];if(rules.max_plies)limits.push('总计 '+rules.max_plies+' 个半步');if(rules.max_no_capture)limits.push('连续 '+rules.max_no_capture+' 个半步未吃子');$('rule-limits').textContent=(limits.length?limits.join('或')+'时和棋。':'不设步数和棋上限。')+'每方走子记 1 个半步。本局不按重复或追逐自动裁决。';}
     }
@@ -212,6 +214,8 @@
       $('play-settings').hidden=!play;$('replay-settings').hidden=play;
       $('play-tab').disabled=busy;$('replay-tab').disabled=busy;$('flip').disabled=busy;
       for(const id of ['model','human-side','depth','branch-model'])$(id).disabled=busy || !hasModels;
+      const opponent=selectedOpponent();$('depth').disabled=busy || !hasModels || opponent?.kind==='native';
+      $('opponent-info').textContent=opponent?.description || '';
       $('new-game').disabled=busy || !hasModels;$('undo').disabled=busy || !app.session?.can_undo;$('export').disabled=busy || !app.session;
       $('replay-select').disabled=busy || !app.games.length;
       const end=app.replay?app.replay.positions.length-1:0;
@@ -268,7 +272,7 @@
           const state=await api('/api/state?id='+encodeURIComponent(identifier));
           if(!acceptState(state,serial))return;
           app.flipped=state.human_side===-1;$('model').value=state.model;$('human-side').value=String(state.human_side);
-          $('depth').value=state.search_mode==='time'?'time'+state.think_time_ms:String(state.depth);
+          $('depth').value=state.search_mode==='native'?'time1000':state.search_mode==='time'?'time'+state.think_time_ms:String(state.depth);
           if(state.needs_ai)app.error='当前轮到 AI，可以点击下方按钮继续落子。';
           render();
         });
@@ -305,6 +309,7 @@
       if(event.key==='ArrowLeft'){event.preventDefault();jumpReplay(app.replayIndex-1);}if(event.key==='ArrowRight'){event.preventDefault();jumpReplay(app.replayIndex+1);}
     });
     document.addEventListener('visibilitychange',()=>{if(document.hidden && app.timer){stopAutoplay();renderControls();}});
+    for(const id of ['model','branch-model'])$(id).addEventListener('change',renderControls);
     render();void initialize();
   </script>
 </body>

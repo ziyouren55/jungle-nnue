@@ -11,6 +11,6 @@ if __name__ == '__main__':
     if FROZEN.is_file():
         os.execv(sys.executable, [sys.executable, '-B', str(FROZEN), *sys.argv[1:]])
     sys.path.insert(0, str(ROOT / 'src'))
-    from jungle_nnue.data.brainking_labels import main
+    from jungle_nnue.data.brainking_label_production import main
 
     raise SystemExit(main())

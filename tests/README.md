@@ -1,6 +1,6 @@
 # 测试约定与入口
 
-更新日期：2026-12-06。
+更新日期：2026-12-07。
 
 BrainKing 训练转换使用 `PYTHONPATH=src:tests artifacts/envs/wsl-cuda-train/bin/python -B -m unittest test_brainking_training test_standard_training_inputs test_features test_f1_training -v`。覆盖整分量划分、镜像泄漏拒绝、教师和真人结果分别存放、现有 F1 特征、短训练和 CPU 导出。实际 GPU 验收见 [WSL 训练说明](../docs/specs/wsl-cuda-value-training.md#本机验收)。
 
@@ -8,7 +8,11 @@ BrainKing价值审查：`PYTHONPATH=src .venv/bin/python -B -m unittest discover
 
 BrainKing 五万条准备通过 `PYTHONPATH=src:tests .venv/bin/python -B -m unittest test_brainking_prepare -v` 检查真人赛果视角、只读访问封存注册表、保护通过共同旧分量传播、回执绑定，以及现有标准任务校验接口。测试使用临时 SQLite 夹具。
 
-BrainKing 独立标注使用 `PYTHONPATH=src:tests .venv/bin/python -B -m unittest test_brainking_labels -v` 验证中断后复用已提交标签、试跑完成门以及真人和教师标签分别导出。测试使用内置替代教师和临时 SQLite，真实 GPU 运行按[规范](../docs/specs/brainking-value-audit.md#从-wsl-单独标注)执行。
+BrainKing 独立标注使用 `PYTHONPATH=src:tests .venv/bin/python -B -m unittest test_brainking_label_production -v` 验证中断后复用已提交标签、试跑完成门以及真人和教师标签分别导出。测试使用内置替代教师和临时 SQLite，真实 GPU 运行按[规范](../docs/specs/brainking-value-audit.md#从-wsl-单独标注)执行。
+
+BrainKing标签／Terra混合对照：入口为 `PYTHONPATH=src:tests .venv/bin/python -B -m unittest test_brainking_labels test_brainking_terra_study test_brainking_terra_matches -v`。3项导入风险、5项训练风险和8项比赛风险覆盖完整前缀／供应别名／传递保护、分量等权与固定域配额、相同采样流／不重复乘权、完整分量探针、独立换方regret及非有限回执、18份权重身份／8组互战／六学生四档／同开局配对。实现时分别通过，关联19项旧width／Misty回归通过；真实12条训练和32＋96盘对局按[冻结协议](../docs/experiments/brainking-terra/protocol.md)独立执行，不加入日常单测。
+
+Misty关系表示对照：`PYTHONPATH=src:tests .venv/bin/python -B -m unittest test_relation_misty test_misty_scale test_misty_interface -v`，风险检查覆盖45轨迹完整身份／固定十万种子选择、外来核验拒绝、共同搜索／档位／数量预算，以及独立的一秒32盘协议和旧开局配对／新开局排除。真实v3加载前向、原生探针与完整棋谱／PV核验另作独立阶段，不加入默认单测。
 
 Misty数据规模复核：`PYTHONPATH=src:tests .venv/bin/python -B -m unittest test_misty_scale test_misty_interface -v`，新增三项检查覆盖九个预选种子身份／缺失与重复拒绝、外来训练核验receipt拒绝，以及独立概率模型与真实优化搜索PV接口。实际288局按[方案](../docs/experiments/misty-scale/plan.md)独立执行，不进入默认单测。
 

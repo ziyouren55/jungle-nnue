@@ -1,0 +1,68 @@
+{
+  "schema": "jungle-brainking-label-import-v1",
+  "passed": true,
+  "ready_for_exploratory_training": true,
+  "input_rows": 50000,
+  "retained_rows": 49987,
+  "source_games": 3982,
+  "retained_source_games": 3981,
+  "retained_components": 3728,
+  "quarantined_rows": 13,
+  "protected_game_ids": [
+    "9163046"
+  ],
+  "direct_protected_game_ids": [
+    "9163046"
+  ],
+  "public_family_rows_excluded": 0,
+  "all_prefix_moves_replayed": 240685,
+  "nonpublic_history_families": 174195,
+  "registry_matched_families": 2,
+  "registry_hits": {
+    "495d476ec1cc8ea7bc02a55b83b74515e6c688c70e4fee5eb5dce3ca1e498ebf": {
+      "family_protected": false,
+      "canonical": "00001d546c1fc62fb4509e71bf2046ae",
+      "game_protected": true
+    },
+    "b1a32aa41c4960be8feae4943a8804845fba038d97fadbacd788493bacecb8ed": {
+      "family_protected": false,
+      "canonical": "00001d546c1fc62fb4509e71bf2046ae",
+      "game_protected": true
+    }
+  },
+  "seal_sha256": "0c1987382c959034592d3cb40ba04b4a48444069ba8f83309c2e1542ab769253",
+  "protection_sha256": "f9859b0d0d0c815240905a9e4359c3f9273ae01ef2556ac09f4c7c4db05f069c",
+  "registry_hash_recomputed": false,
+  "source_sampling_counts": {
+    "selection": {
+      "base_10000": 10000,
+      "spread": 23896,
+      "full_game": 14998,
+      "small_material": 1106
+    },
+    "stratum": {
+      "quiet": 31064,
+      "capture": 14065,
+      "endgame": 1292,
+      "den": 3579
+    },
+    "source_termination": {
+      "finished_draw": 28,
+      "den_entry": 33294,
+      "agreed_draw": 3045,
+      "resignation": 9123,
+      "timeout": 4243,
+      "all_pieces_lost": 267
+    }
+  },
+  "overlap_family_counts": {
+    "natural": 0,
+    "dev": 0,
+    "c100000": 0
+  },
+  "raw_teacher_responses_available": false,
+  "whole_source_games_available": false,
+  "teacher_calls": 0,
+  "confirmation_opened": false,
+  "elapsed_seconds": 31.670231166062877
+}

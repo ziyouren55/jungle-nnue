@@ -16,10 +16,10 @@ NUMERICS = {"front_clip": 255.0 / 128.0, "product_divisor": 4.0,
             "skip": "fc0[-2]-fc0[-1];W+s,L-s,D"}
 
 
-def weight_shapes(spec):
-    spec = validate_spec(spec)
+def weight_shapes(spec, *, spec_validator=validate_spec, dimensions=feature_dimensions):
+    spec = spec_validator(spec)
     h = spec["hidden"]
-    return {"pieces.weight": (feature_dimensions(spec), h), "hidden_bias": (h,),
+    return {"pieces.weight": (dimensions(spec), h), "hidden_bias": (h,),
             "fc0.weight": (32, h + 17), "fc0.bias": (32,),
             "fc1.weight": (32, 64), "fc1.bias": (32,),
             "fc2.weight": (3, 128), "fc2.bias": (3,)}
@@ -31,17 +31,17 @@ def _array(value):
     return value
 
 
-def numpy_logits(model, inputs):
+def numpy_logits(model, inputs, *, spec_validator=validate_spec, dimensions=feature_dimensions):
     """Independent equations, consuming the model state and already checked batch."""
     import numpy as np
-    spec = validate_spec(model["spec"] if isinstance(model, dict) else model.spec)
+    spec = spec_validator(model["spec"] if isinstance(model, dict) else model.spec)
     source = model["weights"] if isinstance(model, dict) else model.state_dict()
     w = {k: np.asarray(_array(v), dtype=np.float64) for k, v in source.items()}
     ids, mask, context = [np.asarray(_array(v)) for v in inputs]
     if (ids.ndim != 3 or ids.shape[1] != 2 or mask.shape != ids.shape
             or context.shape != (ids.shape[0], 17)
             or not np.issubdtype(ids.dtype, np.integer)
-            or np.any(ids < 0) or np.any(ids >= feature_dimensions(spec))
+            or np.any(ids < 0) or np.any(ids >= dimensions(spec))
             or not np.isfinite(mask).all() or not np.isfinite(context).all()):
         raise ValueError("invalid independent transfer batch")
     a = (w["pieces.weight"][ids] * mask[..., None]).sum(2) + w["hidden_bias"]
@@ -62,9 +62,9 @@ def numpy_logits(model, inputs):
     return logits
 
 
-def numpy_probabilities(model, inputs):
+def numpy_probabilities(model, inputs, **encoding):
     import numpy as np
-    logits = numpy_logits(model, inputs)
+    logits = numpy_logits(model, inputs, **encoding)
     exponents = np.exp(logits - logits.max(1, keepdims=True))
     return exponents / exponents.sum(1, keepdims=True)
 
@@ -80,20 +80,27 @@ def paired_activation(values, scale):
 
 
 class TransferCPU:
+    model_schema = MODEL_SCHEMA
+    feature_schema = FEATURE_SCHEMA
+    spec_validator = staticmethod(validate_spec)
+    dimensions = staticmethod(feature_dimensions)
+    table = staticmethod(lambda spec: vocabulary(spec["relations"]))
+    extract = staticmethod(extract)
+
     def __init__(self, document):
-        if (document.get("schema") != MODEL_SCHEMA
-                or document.get("feature_schema") != FEATURE_SCHEMA
+        if (document.get("schema") != self.model_schema
+                or document.get("feature_schema") != self.feature_schema
                 or document.get("classes") != ["win", "loss", "draw"]
                 or document.get("numerics") != NUMERICS
                 or not isinstance(document.get("provenance"), dict)):
             raise ValueError("unsupported portable transfer document")
-        self.spec = validate_spec(document["spec"])
-        table = vocabulary(self.spec["relations"])
+        self.spec = self.spec_validator(document["spec"])
+        table = self.table(self.spec)
         if (document.get("vocabulary_sha256") != table.sha256
-                or document.get("dimensions") != feature_dimensions(self.spec)):
+                or document.get("dimensions") != self.dimensions(self.spec)):
             raise ValueError("portable transfer vocabulary differs")
         self.weights = document["weights"]
-        shapes = weight_shapes(self.spec)
+        shapes = weight_shapes(self.spec, spec_validator=self.spec_validator, dimensions=self.dimensions)
         if set(self.weights) != set(shapes):
             raise ValueError("portable transfer weight names differ")
         for key, shape in shapes.items():
@@ -119,7 +126,7 @@ class TransferCPU:
         return cls(json.loads(raw))
 
     def logits(self, record):
-        item = extract(record, self.spec)
+        item = self.extract(record, self.spec)
         w = self.weights
         h = self.spec["hidden"]; half = h // 2; product = []
         for active in item.views:

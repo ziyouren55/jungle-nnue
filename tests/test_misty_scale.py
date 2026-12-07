@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 from jungle_nnue.data.development import sha256_file
-from jungle_nnue.engine.misty_match_experiment import scale_players, load_scale_models
+from jungle_nnue.engine.misty_match_experiment import scale_players, load_scale_models, long_players
 from jungle_nnue.engine.search_experiment import line_audit
 from jungle_nnue.engine.optimized_search import search
 from jungle_nnue.engine.rules import Position
@@ -31,6 +31,21 @@ def training():
 
 
 class MistyScaleTests(unittest.TestCase):
+    def test_long_selection_requires_both_pools_and_every_seed(self):
+        result = training()
+        for trial in result['trials']:
+            trial['architecture'] = 'PT-H128'
+            item = trial['selections']['L']
+            item['condition'] = item['condition'].replace('F1-H512', 'PT-H128')
+            item['binding']['condition'] = item['condition']
+        self.assertEqual(len(long_players(result, 'PT-H128')), 6)
+        for changes in ('missing', 'duplicate', 'wrong_seed'):
+            changed = copy.deepcopy(result)
+            if changes == 'missing': changed['trials'].pop()
+            elif changes == 'duplicate': changed['trials'].append(changed['trials'][0])
+            else: changed['trials'][0]['selections']['L']['binding']['seed'] = 1731
+            with self.assertRaises(ValueError): long_players(changed, 'PT-H128')
+
     def test_missing_duplicate_or_mislabeled_seed_cannot_be_silently_selected(self):
         result = training(); players = scale_players(result)
         self.assertEqual(len(players), 9)

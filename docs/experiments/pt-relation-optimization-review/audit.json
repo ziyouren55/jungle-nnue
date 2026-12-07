@@ -1,0 +1,167 @@
+{
+  "schema": "jungle-pt-relation-review-audit-v1",
+  "record_date": "2026-12-05",
+  "scope": "proposal audit only; no production v3 implementation or training",
+  "git_head": "abd6b00feab2a57b2566207f3afe96c7d4439eeb",
+  "python": "3.12.10",
+  "audit_script_sha256": "90ad92199b1474066f431cdd514ee197159acec91f8f66b1e68e0b870c58cd48",
+  "source_sha256": {
+    "src/jungle_nnue/captures.py": "04b9effaa37cabd04f7405c12352a3c69a3dc1d5205ff0faa94fd4bb6f29c2c4",
+    "src/jungle_nnue/engine/rules.py": "b179ee76f99bd20749524ec0c9b9381ebdc22391505c7d2060804ded26ac27f3",
+    "src/jungle_nnue/pikafish_transfer/vocabulary.py": "571f97051885e0c0071d43490ea2d8be2872256640081030c1aa67e8a602f27b",
+    "src/jungle_nnue/pikafish_transfer/geometry.py": "35527e9f4d2fca9181a744c26758b7359ba49a3c8fe6a6a48476aad6ec7d0f26",
+    "src/jungle_nnue/pikafish_transfer/features.py": "8200c763cf54a17fefced86626a8257958e1a70b9fafecbf3628506a0ec397a3"
+  },
+  "old": {
+    "t_rows": 28176,
+    "enemy": 11264,
+    "friendly": 16912,
+    "sha256": "982c9959be407ad4c2ee30260052991b07f76ef14e4c1b8c5e946eed07f8e2a5",
+    "parameters_h128": 3742819,
+    "category_counts": {
+      "friendly_adjacent": 16352,
+      "enemy_adjacent": 10744,
+      "friendly_jump": 560,
+      "enemy_jump": 520
+    }
+  },
+  "modes": {
+    "dedup": {
+      "t_rows": 18380,
+      "enemy": 9684,
+      "friendly": 8696,
+      "p_plus_t": 19388,
+      "parameters_h128": 2488931,
+      "review_keys_sha256": "323e478fbdf2826ad9fa8ef7257afacde6a73e013972e3a188c5a3af72fc2fc1",
+      "old_to_new_mapping_sha256": "b8632ef55d221ab4842dc56177e269bcdf5ad84eeff352c6168bc0601755a300"
+    },
+    "relative": {
+      "t_rows": 896,
+      "enemy": 568,
+      "friendly": 328,
+      "p_plus_t": 1904,
+      "parameters_h128": 250979,
+      "review_keys_sha256": "b3e7f8b0bead2fbf9c9f593904e5ca84c0f9593175096a2d2fa25af07bc8732d",
+      "old_to_new_mapping_sha256": "f724d556dfd16838cfaf54cb455527ea112668069f77cdc93155b350928d140e"
+    },
+    "terrain": {
+      "t_rows": 2676,
+      "enemy": 1340,
+      "friendly": 1336,
+      "p_plus_t": 3684,
+      "parameters_h128": 478819,
+      "review_keys_sha256": "af058aa784f53b0f9c9ac720a6d97ef4f2cf60fbf6078dd1deb6d40b05b5a7d1",
+      "old_to_new_mapping_sha256": "63d0568bb936cb1221037e63dc04f7956747a0d67c79078c4a695e3cdc5f0910"
+    },
+    "pair": {
+      "t_rows": 216,
+      "enemy": 136,
+      "friendly": 80,
+      "p_plus_t": 1224,
+      "parameters_h128": 163939,
+      "review_keys_sha256": "2461cd3130f4fcc2049c7ae3f79a551fde40e6639d00b261b6e5a2f3906f29cf",
+      "old_to_new_mapping_sha256": "2d51f7e2d9dc826b713a3b414164a49626de89c4524a1610d7882dd035c46fb7"
+    }
+  },
+  "dedup_category_counts": {
+    "friendly_adjacent": 8176,
+    "enemy_adjacent": 9204,
+    "friendly_jump": 520,
+    "enemy_jump": 480
+  },
+  "verification": {
+    "mutual_endpoint_cases": 9796,
+    "rat_blocker_cases": 384,
+    "endpoint_plus_blocker_cases": 10180,
+    "synthetic_boards": 512,
+    "synthetic_reachability_claimed": false,
+    "seed": 20261205,
+    "integer_width": 8,
+    "integer_weight_range": [
+      -7,
+      7
+    ],
+    "saved_games": [
+      {
+        "file": "o0-Misty-D1-PT-H128-C10-L-seed1729-swap0.json",
+        "sha256": "ac43c67b06d5553b216d70f6c49317b1012f3ec07796903fc30863c8689b8ca6",
+        "plies": 200
+      },
+      {
+        "file": "o0-Misty-D1-PT-H128-C100-L-seed1729-swap0.json",
+        "sha256": "cf1a1edb84742283a974458185fccad84e5c5a11b98754e126599b5198998865",
+        "plies": 106
+      },
+      {
+        "file": "o0-Misty-D2-PT-H128-C10-L-seed1729-swap0.json",
+        "sha256": "3d952ed544ba4a8068d72acd428ae343d39bb8bbaef57c20cd160e5d1bb1b336",
+        "plies": 200
+      },
+      {
+        "file": "o0-Misty-D2-PT-H128-C100-L-seed1729-swap0.json",
+        "sha256": "ebdb10f48e53642fa2193da5307410667870e94efccccda56d97b5b4875adb88",
+        "plies": 333
+      },
+      {
+        "file": "o0-Misty-D4-PT-H128-C10-L-seed1729-swap0.json",
+        "sha256": "bbe54c1bc6026a6c80a9627db07503a2e7830cd208db21a926d3bf83620f2cfb",
+        "plies": 76
+      },
+      {
+        "file": "o0-Misty-D4-PT-H128-C100-L-seed1729-swap0.json",
+        "sha256": "33344868fe14805d9a6855bca8943ef8375610a2d135df1922a0a0e7ae81b502",
+        "plies": 82
+      },
+      {
+        "file": "o0-Misty-T100-PT-H128-C10-L-seed1729-swap0.json",
+        "sha256": "4127cc20c15c5da41424bb5995cf685acba18d487d75c3292c61d87898d2469f",
+        "plies": 64
+      },
+      {
+        "file": "o0-Misty-T100-PT-H128-C100-L-seed1729-swap0.json",
+        "sha256": "11498ca53d8de08f029f6e6225ec034b0a6cfd8681e37e6b32f3415cdd9ecd96",
+        "plies": 76
+      }
+    ],
+    "saved_replay_states": 1145,
+    "checked_boards": 1657,
+    "checked_view_evaluations": 6628,
+    "mutual_closure_passed": true,
+    "shared_ids_unique_passed": true,
+    "integer_accumulator_folding_passed": true,
+    "whole_board_mirror_passed": true
+  },
+  "active_t_ranges": {
+    "full": {
+      "min": 0,
+      "max": 29
+    },
+    "dedup": {
+      "min": 0,
+      "max": 15
+    },
+    "relative": {
+      "min": 0,
+      "max": 15
+    },
+    "terrain": {
+      "min": 0,
+      "max": 15
+    },
+    "pair": {
+      "min": 0,
+      "max": 15
+    }
+  },
+  "not_verified": [
+    "external 8000-board run",
+    "FP32/FP64 full logits",
+    "trained checkpoint folding",
+    "new schemas/loaders",
+    "training gradients",
+    "data support coverage",
+    "learning/generalization",
+    "speed/chess strength"
+  ],
+  "elapsed_seconds": 1.1915441669989377
+}

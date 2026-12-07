@@ -2,9 +2,13 @@
 
 规范日期：2026-12-05。
 
-更新日期：2026-12-05。[四档96局验收](../experiments/misty-ladder/results.md)已完成，77合法着集合／32真实探针与全部保存记录通过；Mac本机运行已验证，Linux／WSL接口实机仍待验证。
+更新日期：2026-12-06。[四档96局验收](../experiments/misty-ladder/results.md)已完成，77合法着集合／32真实探针与全部保存记录通过；Mac本机运行已验证，Linux／WSL接口实机仍待验证。
 
 接入固定3b2babb源码快照的纯手工CLI，复用MIT来源，原快照与Linux发行资产保持不变。本机二进制来源与版本见[运行审查](../references/2026-12-05-misty-native-review.md)。此接口当前适用于Mac／Linux／WSL的标准库子进程管道。
+
+2026-12-06完成[地形共享PT一秒32盘](../experiments/pt-terrain-misty-1s/results.md)：学生改为每手1秒，Misty原四档与协议保持不变；77合法着集合／32探针响应和全部1,889实际原生响应／3,776真实半步／7,729学生PV半步独立核验通过。原生时间未增加，T100比较不是双方同时间；旧两开局的时间配对与新两开局单列。
+
+2026-12-05新增[十万v3关系模型同期48盘](../experiments/pt-relations-misty/results.md)：P／完整PT／地形共享PT接入相同原生接口和学生100毫秒预算，43合法着集合／16响应／12前向及全部真实棋谱／学生PV通过独立核验；原生协议、规则假设和来源快照未改。模型加载按v3版本、便携权重与已核验选点绑定，比赛配置为jungle-misty-relations-v1。
 
 每局启动一个原生进程，核对uci名称、progress200、contempt80和classical_skill；每手传最新完整FEN，再发go depth／movetime／nodes／noise 0／seed 1729。不使用moves后缀，不发送历史reps；原生内部路径重复假设仍保留。数字格索引相同，项目负白映射原生red／大写，项目正黑映射black／小写；原生a7a6对应项目[42,35]、页面A3→A4。
 

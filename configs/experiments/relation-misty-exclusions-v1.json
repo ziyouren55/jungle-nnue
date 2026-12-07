@@ -1,0 +1,40 @@
+{
+  "schema": "jungle-misty-relations-exclusions-v1",
+  "record_date": "2026-12-05",
+  "base": {
+    "path": "artifacts/runs/misty-scale/v1/preparation/opening-exclusion.json",
+    "sha256": "264bee767ba673e5a3e151414dc1f182e4f2675436d190d7bdb27af406975287"
+  },
+  "sources": [
+    {
+      "kind": "native_misty",
+      "result": {
+        "path": "artifacts/runs/misty-scale/v1/matches.json",
+        "sha256": "b5afd9f4edcb46874e9ca4da7ea90601581bd5c611c11917ee0340dd6494dbb0"
+      },
+      "verification": {
+        "path": "artifacts/runs/misty-scale/v1/verification.json",
+        "sha256": "300efce249147233fba26ffefcdf8863590ff870dbc6fa44dfce20397fb00d1a"
+      }
+    },
+    {
+      "kind": "native_misty",
+      "result": {
+        "path": "artifacts/runs/misty-pt-scale/v1/matches.json",
+        "sha256": "bb7faf782ed3922e9f183e442ab1fad3462816b49a56b09c66880c1a21dea425"
+      },
+      "verification": {
+        "path": "artifacts/runs/misty-pt-scale/v1/verification.json",
+        "sha256": "6190685e139aa48cbbd07804ed0ffaeaedf9caf78114c27d0e87703326d7fe42"
+      }
+    },
+    {
+      "kind": "relations",
+      "result": {
+        "path": "artifacts/runs/pt-relation-optimization/v1/matches/result.json",
+        "sha256": "af5c660c7b9dece316ea0788fb01e2cf00b49eed8a3e64cb4c85d338afbaf7a3"
+      }
+    }
+  ],
+  "output": "artifacts/runs/pt-relations-misty/v1/preparation/opening-exclusion.json"
+}

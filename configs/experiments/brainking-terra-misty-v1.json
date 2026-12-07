@@ -1,0 +1,501 @@
+{
+  "record_date": "2026-12-06",
+  "training_protocol": {
+    "path": "configs/experiments/brainking-terra-v1.json",
+    "sha256": "61c6c8fc2711b5b62a00823feeee49a9eec38deb2115f2522830d224f4548f63"
+  },
+  "training_result": {
+    "path": "artifacts/runs/brainking-terra/v1/training/result.json",
+    "sha256": "a1d88618828863663ce66b3197eed0f3d4218295a8824d3ab7fd823eaae5fdb9"
+  },
+  "training_verification": {
+    "path": "artifacts/runs/brainking-terra/v1/verification.json",
+    "sha256": "16c1a36078c842a084371d93d36ed16495c707a52b70d02d529bd78d2d3f41fd"
+  },
+  "baselines": {
+    "128": {
+      "result": {
+        "path": "artifacts/runs/pt-relation-optimization/v1/training/result.json",
+        "sha256": "8542a35c87af2f743622b9670d3daf37e32c9914000789ef1261f63c87e67887"
+      },
+      "verification": {
+        "path": "artifacts/runs/pt-relation-optimization/v1/verification.json",
+        "sha256": "398d3825bab9931d0ecf446d1a97281d24259a404a4d8df9dd55b88b18d4ce86"
+      }
+    },
+    "512": {
+      "result": {
+        "path": "artifacts/runs/pt-relation-width/v1/training/result.json",
+        "sha256": "6b3f48f720ee41f6997711c3ff975c62d17416debe0e8d6486f6e33c5f2e1ba6"
+      },
+      "verification": {
+        "path": "artifacts/runs/pt-relation-width/v1/verification.json",
+        "sha256": "45d7dcd61ef2cf841b95444b7476bd685aef1531614a62094c31d4858edc7060"
+      }
+    }
+  },
+  "data_manifest": {
+    "path": "artifacts/data/brainking-labeled/v1/manifest.json",
+    "sha256": "cef76c031b44904331527b9b0903a0bad040efafbc6ac60c81aff208e31f987b"
+  },
+  "opening_exclusion": {
+    "path": "artifacts/data/brainking-labeled/v1/opening-exclusion.json",
+    "sha256": "73b412e838f457a33d2d9ee60d48a28e843c16dc96d3fb6a49a4f0475bd57348",
+    "bytes": 28789040
+  },
+  "opening_seed": 73151280,
+  "opening_count": 2,
+  "opening_plies": 16,
+  "referee": "jungle-scoring0-draw-none-v1:400/200/NONE",
+  "noise": 0,
+  "seed": 1729,
+  "den_extension": false,
+  "players": {
+    "PT-Terra-H128-B50-seed1729": {
+      "path": "artifacts/runs/brainking-terra/v1/training/terrain-H128-B50-seed1729/model.json",
+      "sha256": "5df4e5d3d71ad50a2952dee9287084cb613ad8b5d19aa3001ad5dc1a96725da9",
+      "binding": {
+        "protocol_sha256": "61c6c8fc2711b5b62a00823feeee49a9eec38deb2115f2522830d224f4548f63",
+        "mode": "terrain",
+        "hidden": 128,
+        "condition": "B50",
+        "seed": 1729,
+        "step": 1536
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 128,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "7c8d677c1fef427485723ca77850d97c45fbe07b1338596fa9f0d8fe5d1e82b2"
+    },
+    "PT-Terra-H128-B50C100-seed1729": {
+      "path": "artifacts/runs/brainking-terra/v1/training/terrain-H128-B50C100-seed1729/model.json",
+      "sha256": "7464508477c2049b5c5ec6f7b33e60ca4f7a20604bb6272b304ddb8b70d53a29",
+      "binding": {
+        "protocol_sha256": "61c6c8fc2711b5b62a00823feeee49a9eec38deb2115f2522830d224f4548f63",
+        "mode": "terrain",
+        "hidden": 128,
+        "condition": "B50C100",
+        "seed": 1729,
+        "step": 4608
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 128,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "407753aff04e1f9bc5133791a42b096c07c0df73ad02706ec094fc4d4809fe44"
+    },
+    "PT-Terra-H128-B50-seed1730": {
+      "path": "artifacts/runs/brainking-terra/v1/training/terrain-H128-B50-seed1730/model.json",
+      "sha256": "1ababe7cfd1b5768011e2ec4811db280d798410856eb9f4418f15ab0e36042e4",
+      "binding": {
+        "protocol_sha256": "61c6c8fc2711b5b62a00823feeee49a9eec38deb2115f2522830d224f4548f63",
+        "mode": "terrain",
+        "hidden": 128,
+        "condition": "B50",
+        "seed": 1730,
+        "step": 1152
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 128,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "47327a16cb3b32b0212ed94c1d9ee2d9ffb83a3e5ab60166cc0cfb1f6fd0ad04"
+    },
+    "PT-Terra-H128-B50C100-seed1730": {
+      "path": "artifacts/runs/brainking-terra/v1/training/terrain-H128-B50C100-seed1730/model.json",
+      "sha256": "b017870a5464360b85b263d0a452545164d8a1a7da05562048a213122e1ded64",
+      "binding": {
+        "protocol_sha256": "61c6c8fc2711b5b62a00823feeee49a9eec38deb2115f2522830d224f4548f63",
+        "mode": "terrain",
+        "hidden": 128,
+        "condition": "B50C100",
+        "seed": 1730,
+        "step": 9216
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 128,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "385411c71044edf104c6a765bb1f2df293fad1bdccbf2aebff4fca0868e42787"
+    },
+    "PT-Terra-H128-B50-seed1731": {
+      "path": "artifacts/runs/brainking-terra/v1/training/terrain-H128-B50-seed1731/model.json",
+      "sha256": "57cf92dfdc8b93e4589ec5cf54441bb0ba553a956292d8ff3fc6265d4ff7618b",
+      "binding": {
+        "protocol_sha256": "61c6c8fc2711b5b62a00823feeee49a9eec38deb2115f2522830d224f4548f63",
+        "mode": "terrain",
+        "hidden": 128,
+        "condition": "B50",
+        "seed": 1731,
+        "step": 384
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 128,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "33becaee10643d9fd12b65b32ab317a7063788adbd618b904d0ac21f6dacc446"
+    },
+    "PT-Terra-H128-B50C100-seed1731": {
+      "path": "artifacts/runs/brainking-terra/v1/training/terrain-H128-B50C100-seed1731/model.json",
+      "sha256": "1ca99b784322add8ae776b3156f26ec4c63d7bb87fe97e65dbcb3728b54a91da",
+      "binding": {
+        "protocol_sha256": "61c6c8fc2711b5b62a00823feeee49a9eec38deb2115f2522830d224f4548f63",
+        "mode": "terrain",
+        "hidden": 128,
+        "condition": "B50C100",
+        "seed": 1731,
+        "step": 24576
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 128,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "68a23533f52b51597914870f250c8d69a6381eb02f43e1a2b4748adcbb0696bc"
+    },
+    "PT-Terra-H512-B50-seed1729": {
+      "path": "artifacts/runs/brainking-terra/v1/training/terrain-H512-B50-seed1729/model.json",
+      "sha256": "98aedc32b0a88b8c170fb036813be75d946f6861ad5860cb646b367c8b01fe35",
+      "binding": {
+        "protocol_sha256": "61c6c8fc2711b5b62a00823feeee49a9eec38deb2115f2522830d224f4548f63",
+        "mode": "terrain",
+        "hidden": 512,
+        "condition": "B50",
+        "seed": 1729,
+        "step": 768
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 512,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "ff4b9250498a3a74e12752db370b68e55ed5da96ffb8195156318bcbad16802a"
+    },
+    "PT-Terra-H512-B50C100-seed1729": {
+      "path": "artifacts/runs/brainking-terra/v1/training/terrain-H512-B50C100-seed1729/model.json",
+      "sha256": "b9e277a2c3d363d773cb40a6243d76099b3026c3a3617af8a628a4de4bbe8f27",
+      "binding": {
+        "protocol_sha256": "61c6c8fc2711b5b62a00823feeee49a9eec38deb2115f2522830d224f4548f63",
+        "mode": "terrain",
+        "hidden": 512,
+        "condition": "B50C100",
+        "seed": 1729,
+        "step": 6144
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 512,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "7b6664a402913598ecae625eced86a360505ceb6e239d2e4e6b3ae82f67de6ca"
+    },
+    "PT-Terra-H512-B50-seed1730": {
+      "path": "artifacts/runs/brainking-terra/v1/training/terrain-H512-B50-seed1730/model.json",
+      "sha256": "1f5ba5e9640f465e745f04cefb0a89e1498f6d23a35789a9f3b18b513034c371",
+      "binding": {
+        "protocol_sha256": "61c6c8fc2711b5b62a00823feeee49a9eec38deb2115f2522830d224f4548f63",
+        "mode": "terrain",
+        "hidden": 512,
+        "condition": "B50",
+        "seed": 1730,
+        "step": 6144
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 512,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "f4911a9ab5109c420c0f4a7effe59295dd41c8e56acb002967c0c80d70f2f443"
+    },
+    "PT-Terra-H512-B50C100-seed1730": {
+      "path": "artifacts/runs/brainking-terra/v1/training/terrain-H512-B50C100-seed1730/model.json",
+      "sha256": "415b1888675cbc4848157d499a3b7996f930e4202d998918256c63f6d168f65b",
+      "binding": {
+        "protocol_sha256": "61c6c8fc2711b5b62a00823feeee49a9eec38deb2115f2522830d224f4548f63",
+        "mode": "terrain",
+        "hidden": 512,
+        "condition": "B50C100",
+        "seed": 1730,
+        "step": 9216
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 512,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "c5cceade1d1a1ee878c785624965473c8bee96cb338bac21a675d15ed6a8c632"
+    },
+    "PT-Terra-H512-B50-seed1731": {
+      "path": "artifacts/runs/brainking-terra/v1/training/terrain-H512-B50-seed1731/model.json",
+      "sha256": "6c5004c34a95597790529d761a15f8c39c6044beec1941e754c521805d14ceae",
+      "binding": {
+        "protocol_sha256": "61c6c8fc2711b5b62a00823feeee49a9eec38deb2115f2522830d224f4548f63",
+        "mode": "terrain",
+        "hidden": 512,
+        "condition": "B50",
+        "seed": 1731,
+        "step": 384
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 512,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "f7c53d771dee186401e8212a1ce31f95043edb3e8d085dd906957d104ea9a44d"
+    },
+    "PT-Terra-H512-B50C100-seed1731": {
+      "path": "artifacts/runs/brainking-terra/v1/training/terrain-H512-B50C100-seed1731/model.json",
+      "sha256": "d405d2723d482328752da1e385e6f058b1f5ea3b862dca44569456af15bafab5",
+      "binding": {
+        "protocol_sha256": "61c6c8fc2711b5b62a00823feeee49a9eec38deb2115f2522830d224f4548f63",
+        "mode": "terrain",
+        "hidden": 512,
+        "condition": "B50C100",
+        "seed": 1731,
+        "step": 12288
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 512,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "3aaebf76308c2899c555beab091598619bd3042f996ed29cd62ab820a1d795d3"
+    },
+    "PT-Terra-H128-C100-seed1731": {
+      "path": "artifacts/runs/pt-relation-optimization/v1/training/terrain-C100-seed1731/model.json",
+      "sha256": "f24ccfb9a113b1f6ca052a25f3dbed0c88155bea96f66187d5566d8df9c3ecf5",
+      "binding": {
+        "protocol_sha256": "330a3c608180d371d35aea72ee4119752cb87f8ac0900f5fc2b34dd5d22a5616",
+        "mode": "terrain",
+        "condition": "C100",
+        "seed": 1731,
+        "step": 24576
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 128,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "e4b5334541cf80a4ed76c5873b3d86bd4212b21489370aa699038b78e9b87f84"
+    },
+    "PT-Terra-H128-C100-seed1730": {
+      "path": "artifacts/runs/pt-relation-optimization/v1/training/terrain-C100-seed1730/model.json",
+      "sha256": "a3a28cd92784b17fff43e508a3fba0679210392bae45dc8e6bd21a8ce432514a",
+      "binding": {
+        "protocol_sha256": "330a3c608180d371d35aea72ee4119752cb87f8ac0900f5fc2b34dd5d22a5616",
+        "mode": "terrain",
+        "condition": "C100",
+        "seed": 1730,
+        "step": 24576
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 128,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "1e5ddf381d6250aae8b9c4eecb96377e61a3e08650e45b5ecf561a52ebb2619d"
+    },
+    "PT-Terra-H128-C100-seed1729": {
+      "path": "artifacts/runs/pt-relation-optimization/v1/training/terrain-C100-seed1729/model.json",
+      "sha256": "f6e4166e16cef268f12a1d09f1a0acc883c82fbb7a958578b14907a72ffd6209",
+      "binding": {
+        "protocol_sha256": "330a3c608180d371d35aea72ee4119752cb87f8ac0900f5fc2b34dd5d22a5616",
+        "mode": "terrain",
+        "condition": "C100",
+        "seed": 1729,
+        "step": 18432
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 128,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "9dfe0947449e8ae51b012f6e0eee521cd74cc8c78a5eb73bc39dd4cf82d84dcd"
+    },
+    "PT-Terra-H512-C100-seed1731": {
+      "path": "artifacts/runs/pt-relation-width/v1/training/terrain-C100-seed1731/model.json",
+      "sha256": "1630330a6eacbafa46a921c1bf0914c954cc7480fc837634720888ad4e6206fd",
+      "binding": {
+        "protocol_sha256": "ba6d012cd0640c85fdabcd4357affa9e8cbaa29acb2e9e83aec74bd6e3a96143",
+        "mode": "terrain",
+        "condition": "C100",
+        "seed": 1731,
+        "step": 12288,
+        "hidden": 512
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 512,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "ae657759f39116e6543fd146a43f8e08d759c23db0aab5c031abc51a7e2daf93"
+    },
+    "PT-Terra-H512-C100-seed1729": {
+      "path": "artifacts/runs/pt-relation-width/v1/training/terrain-C100-seed1729/model.json",
+      "sha256": "cfcdff33d230b00e91e8a3d9087e5322012e0607225e728a26f421b1001dc7f1",
+      "binding": {
+        "protocol_sha256": "ba6d012cd0640c85fdabcd4357affa9e8cbaa29acb2e9e83aec74bd6e3a96143",
+        "mode": "terrain",
+        "condition": "C100",
+        "seed": 1729,
+        "step": 24576,
+        "hidden": 512
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 512,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "0cfce501c9e59b7146dced874277776d71efcd65593d2c9f14a230bf30d12859"
+    },
+    "PT-Terra-H512-C100-seed1730": {
+      "path": "artifacts/runs/pt-relation-width/v1/training/terrain-C100-seed1730/model.json",
+      "sha256": "be4b92d236d390716dad40bb4617f31e58f73d8b4ce1e27da64224eb2cc372ac",
+      "binding": {
+        "protocol_sha256": "ba6d012cd0640c85fdabcd4357affa9e8cbaa29acb2e9e83aec74bd6e3a96143",
+        "mode": "terrain",
+        "condition": "C100",
+        "seed": 1730,
+        "step": 24576,
+        "hidden": 512
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 512,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "37fada70fd0e1e1a987d8a255fd84a93623196cfbdbe3e636a8263cd2a175d33"
+    }
+  },
+  "forbidden": {
+    "path": "artifacts/runs/brainking-terra/v1/preparation/opening-exclusion.json",
+    "sha256": "6ca972e94b18c3292a48a230877dd4fc230e1b1da7c41b65b95f321a5c155cff"
+  },
+  "openings": {
+    "path": "artifacts/runs/brainking-terra/v1/preparation/openings.json",
+    "sha256": "b1506fb684b4a2a20fa824cc9fe06fdae8c5bf05bfd3327b13792c52059389a6"
+  },
+  "preparation": {
+    "path": "artifacts/runs/brainking-terra/v1/preparation/prepared.json",
+    "sha256": "2e39a2035f33a80de7951d9b7d6fff523b7ba7a4ce9b8231b8ada03cbe903451"
+  },
+  "schema": "jungle-misty-brainking-terra-v1",
+  "snapshot_commit": "3b2babb5439104ad991016abf12c1e6edb689dcb",
+  "native_binary": {
+    "path": "artifacts/runs/misty-snapshot-native/jungle-engine",
+    "sha256": "61e8b8201e5430c5ff1a1a7d6c2e7fe36ef3c7777214d7760ba1c39bc1461bcf"
+  },
+  "native_provenance": {
+    "path": "artifacts/runs/misty-snapshot-native/provenance.json",
+    "sha256": "8e7860412a1b143c7383a23759cd72c8f684ad3d2eeebc2c9e81616a5994cc63"
+  },
+  "native_rule_assumptions": "unmodified snapshot path repetition and no total-ply limit; no reps supplied",
+  "students": {
+    "PT-Terra-H128-B50-seed1729": {
+      "model": "PT-Terra-H128-B50-seed1729",
+      "search": "optimized",
+      "limits": {
+        "max_depth": 64,
+        "max_nodes": 2000000,
+        "time_limit": 1.0
+      }
+    },
+    "PT-Terra-H128-B50C100-seed1729": {
+      "model": "PT-Terra-H128-B50C100-seed1729",
+      "search": "optimized",
+      "limits": {
+        "max_depth": 64,
+        "max_nodes": 2000000,
+        "time_limit": 1.0
+      }
+    },
+    "PT-Terra-H128-C100-seed1729": {
+      "model": "PT-Terra-H128-C100-seed1729",
+      "search": "optimized",
+      "limits": {
+        "max_depth": 64,
+        "max_nodes": 2000000,
+        "time_limit": 1.0
+      }
+    },
+    "PT-Terra-H512-B50-seed1729": {
+      "model": "PT-Terra-H512-B50-seed1729",
+      "search": "optimized",
+      "limits": {
+        "max_depth": 64,
+        "max_nodes": 2000000,
+        "time_limit": 1.0
+      }
+    },
+    "PT-Terra-H512-B50C100-seed1729": {
+      "model": "PT-Terra-H512-B50C100-seed1729",
+      "search": "optimized",
+      "limits": {
+        "max_depth": 64,
+        "max_nodes": 2000000,
+        "time_limit": 1.0
+      }
+    },
+    "PT-Terra-H512-C100-seed1729": {
+      "model": "PT-Terra-H512-C100-seed1729",
+      "search": "optimized",
+      "limits": {
+        "max_depth": 64,
+        "max_nodes": 2000000,
+        "time_limit": 1.0
+      }
+    }
+  },
+  "tiers": {
+    "Misty-D1": {
+      "depth": 1,
+      "movetime": 0,
+      "nodes": 200000
+    },
+    "Misty-D2": {
+      "depth": 2,
+      "movetime": 0,
+      "nodes": 200000
+    },
+    "Misty-D4": {
+      "depth": 4,
+      "movetime": 0,
+      "nodes": 200000
+    },
+    "Misty-T100": {
+      "depth": 24,
+      "movetime": 100,
+      "nodes": 200000
+    }
+  },
+  "probe_seconds": 120,
+  "match_seconds": 10800,
+  "verification_seconds": 600,
+  "max_nodes": 6000000000,
+  "artifact_bytes": 500000000,
+  "output": "artifacts/runs/brainking-terra/v1/misty"
+}

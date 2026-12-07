@@ -1,6 +1,22 @@
 # 实验组织
 
-更新日期：2026-12-05。
+更新日期：2026-12-07。
+
+新增[十万标签之后的完整实验总览与强化学习评审材料](2026-12-07-supervised-to-rl-review.md)：汇总同源C10/C100、五种关系表示、Terra一秒搜索、Dedup／Terra H512三档和BrainKing五万／联合来源全部实验，补齐一万标签、0028、教师与搜索诊断背景及未完成延伸。核心99条新训练／1,156盘新完整比赛，32复用比较另计；逐轮列原问题、配方、拟合／排序／实战、曝光、核验和限制。提供RL设施盘点、监督数据聚合／价值型RL／策略与MCTS候选区别及12项外部评审问题；只是整理，不启动新训练或决定进入RL。
+
+2026-12-06完成[BrainKing五万标签Terra整体验收](brainking-terra/results.md)：实际49,987条／3,981盘，12新轨迹、六旧C100控制、32互战及96Misty全部核验。H128 B50／联合／旧C100菜单得分50%／62.5%／37.5%，H512为53.125%／65.625%／46.875%；联合组平均CE0.561370／0.548611，优于各自旧C100，联合组对自身旧控制互战H128为3胜1和、H512为2胜1和1负。但联合组H512对H128为0胜3和1负，不能全面升格宽度。训练20.90分钟／Misty109.05分钟，全部保存记录核验；[训练结果](brainking-terra/training-results.md)、[96盘CSV](brainking-terra/misty-games.csv)、[配对CSV](brainking-terra/misty-paired-comparisons.csv)与[核验](brainking-terra/misty-verification.json)可查。本轮收束，两开局／seed1729、已观察dev、无新教师／独立确认。
+
+2026-12-06完成[Dedup／Terra H512三档训练](pt-relation-width/training-results.md)及[36盘互战／96盘Misty](pt-relation-width/results.md)，全部核验通过。18轨迹／三种子中，Dedup十万平均CE由0.715484降至0.700333；Terra一万由0.749188降至0.712753，十万由0.616610升至0.625930。H512对各自H128共同两层合计1胜16和7负；1秒Misty三档菜单得分Dedup37.5%／40.625%／37.5%，Terra34.375%／34.375%／46.875%，十万Terra本批最高但直接对十万Dedup四负，不能据CE或单菜单认定全面最强。[逐种子宽度差值](pt-relation-width/width-seed-comparisons.csv)、[曝光诊断](pt-relation-width/training-diagnostics.csv)、[Misty分析](pt-relation-width/misty-analysis.json)、[核验](pt-relation-width/misty-verification.json)及[96盘CSV](pt-relation-width/misty-games.csv)可查；本轮收束，仅两开局／seed1729，无新教师／独立确认。
+
+2026-12-06完成[地形共享PT一秒Misty32盘](pt-terrain-misty-1s/results.md)：固定权重、学生1秒、原四档对手；两旧开局16条件配对25%→28.125%，完成深度中位2→4，4改善／9相同／3退化。新增两开局16盘62.5%，本轮32盘合计13胜3和16负／45.3125%，T100八负；全量独立核验通过，不能将新旧总分差全部归因时间。[方案](pt-terrain-misty-1s/plan.md)、[时间配对CSV](pt-terrain-misty-1s/timing-pairs.csv)、[32盘CSV](pt-terrain-misty-1s/games.csv)、[分析证据](pt-terrain-misty-1s/evidence.json)、[核验](pt-terrain-misty-1s/verification.json)和[源码不变对照](pt-terrain-misty-1s/control-check.json)可查，无新训练／教师。
+
+2026-12-05完成[十万关系模型Misty同期48盘](pt-relations-misty/results.md)：P／完整PT／地形共享PT，四档、两新开局、固定1729种子、同100毫秒；菜单得分15.625%／12.5%／25%。地形D4独有一胜，D2完整PT更高，T100三组各4负；全部原生响应／实际步／学生PV核验通过，无新训练或教师。[方案](pt-relations-misty/plan.md)、[配对与搜索证据](pt-relations-misty/evidence.json)、[48盘CSV](pt-relations-misty/games.csv)、[三模型CSV](pt-relations-misty/models.csv)及[核验](pt-relations-misty/verification.json)可查；仍只支持两开局小样本观察，不作Elo／人类认证。
+
+2026-12-05完成[三档PT关系粒度实验](pt-relation-optimization/results.md)：五表示×原始／加一万／加十万×三种子45新轨迹、675曲线点及48盘共同两层全部核验。原始／一万P平均CE最低，十万地形共享0.616610／相对0.643889低于P0.657697，完整PT0.777727；地形十万对P3胜1和，完整PT也3胜1负，拟合与实战分开解释。附[协议](pt-relation-optimization/protocol.md)、[675点CSV](pt-relation-optimization/learning-curves.csv)、[曝光与末点诊断](pt-relation-optimization/training-diagnostics.csv)、[48盘CSV](pt-relation-optimization/games.csv)及[比赛核验](pt-relation-optimization/matches.json)。旧dev／两开局／单比赛种子，互反有效Adam尺度仍待单独隔离，无新教师或确认。
+
+新增[PT关系优化方案本地审查](2026-12-05-pt-relation-optimization-assessment.md)：外部原件归档，复算去重／相对／地形T18,380／896／2,676，10,180互反／阻跳组合及512合成棋盘、八份旧实战1,145状态通过。补清去重的推理无损与重训差异、最新十万及192盘背景、低／高数据研究与版本接入；[审计脚本](pt-relation-optimization-review/audit.py)和[JSON证据](pt-relation-optimization-review/audit.json)可查。只有审查，尚无新编码、训练、教师或对局。
+
+2026-12-05完成[PT三种子一万／十万Misty192盘](misty-pt-scale/results.md)：得分10.42%→18.23%，主要D2改善，D4相同；两个种子改善、1730略降，T100十万0胜2和22负。77合法着集合／32探针／48前向及全部14,265实际步／19,374学生PV核验通过，冻结权重与搜索、无新训练或教师标注。[协议](misty-pt-scale/protocol.md)、[配对证据](misty-pt-scale/evidence.json)、[192盘CSV](misty-pt-scale/games.csv)、[六模型CSV](misty-pt-scale/models.csv)及[独立核验](misty-pt-scale/verification.json)已归档。四开局只支持有限改善，不认证普通人水平；棋牌室15个对手的[交互验收](2026-12-05-playground-opponents-verification.json)另存。
 
 新增 [BrainKing短局和结束类型抽查](2026-12-05-brainking-sample-inspection.md)：冻结4,178份导出、20份原文／记谱／网页棋盘核对，确认早认输／超时和短入穴局并存；现行提示遗漏和棋／吃光棋子，两个长局与项目计步规则冲突。只作来源诊断，无新教师或训练；原文证据与角色边界保留。
 

@@ -1,0 +1,15 @@
+{
+  "schema": "jungle-brainking-terra-verification-v1",
+  "passed": true,
+  "trajectories": 12,
+  "training_result_sha256": "a1d88618828863663ce66b3197eed0f3d4218295a8824d3ab7fd823eaae5fdb9",
+  "curve_points_checked": 180,
+  "selected_prediction_rows_checked": 1282212,
+  "portable_forwards": 126,
+  "max_error": 3.6898657029826865e-07,
+  "selected_and_full_sampling_verified": true,
+  "historical_controls_verified": 6,
+  "confirmation_opened": false,
+  "new_teacher_calls": 0,
+  "elapsed_seconds": 16.351156124961562
+}

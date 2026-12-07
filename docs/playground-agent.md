@@ -19,6 +19,8 @@
 
 新局返回 `id`、`revision`、双方棋子、合法走法及 `view_url`。以下ID须替换为实际返回值；初始合法走法A3-A4是下方象前进一步。
 
+`options`列出15个接入选项：四种结构的CUDA一万／十万长预算选点、两份旧R10、Misty四档和Dandelion。以实际返回ID作为`new --model`参数，例如`--model PT-H128-C100-L-seed1729`、`--model Misty-D4`、`--model Dandelion-V201-root64`。本机资产在开局时校验；外部对手忽略学生时间／层数参数，返回`search_mode=native`及自身固定limits。CLI每请求最多等75秒以容纳Dandelion启动、60秒请求和退出；超时后先读status。
+
 ```sh
 .venv/bin/python scripts/play_jungle_agent.py --url http://127.0.0.1:8767 move --id SESSION_ID --revision 0 --move A3-A4 --reply
 .venv/bin/python scripts/play_jungle_agent.py --url http://127.0.0.1:8767 status --id SESSION_ID

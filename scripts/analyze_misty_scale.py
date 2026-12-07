@@ -1,5 +1,6 @@
 """Summarize verified saved Misty games; never rerun search or read labels."""
 from collections import Counter, defaultdict
+import argparse
 import csv
 import json
 from pathlib import Path
@@ -10,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 from jungle_nnue.data.development import sha256_file
 from jungle_nnue.engine.verification import replay
-from jungle_nnue.restart_matches import _binding, _write, make_openings
+from jungle_nnue.restart_matches import _binding, _write
+from jungle_nnue.engine.misty_match_experiment import load_openings
 
 
 def score(item):
@@ -25,7 +27,10 @@ def summary(rows):
 
 
 def condition(item):
-    return item['student'].split('F1-H512-', 1)[1].split('-seed', 1)[0]
+    name = item['student'].rsplit('-seed', 1)[0]
+    for value in ('C100-L', 'C10-L', 'R10'):
+        if name.endswith('-' + value): return value
+    raise ValueError('unexpected scale condition')
 
 
 def paired(rows, other):
@@ -53,17 +58,25 @@ def paired(rows, other):
 
 
 def main():
-    base = ROOT / 'artifacts/runs/misty-scale/v1'; target = base / 'analysis.json'
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--config', default='configs/experiments/misty-scale-v1.json')
+    args = parser.parse_args(); protocol = ROOT / args.config
+    configuration = json.loads(protocol.read_text())
+    base = ROOT / configuration['output']; target = base / 'analysis.json'
     if target.exists():
         raise ValueError('preserve previous analysis')
     result_path = base / 'matches.json'; receipt_path = base / 'verification.json'
     result = json.loads(result_path.read_text()); receipt = json.loads(receipt_path.read_text())
     if not receipt['verified_saved_records'] or receipt['result_sha256'] != sha256_file(result_path):
         raise ValueError('require matching saved verification')
-    cfg = result['protocol']; rows = result['games']; groups = ('C100-L', 'C10-L', 'R10')
+    cfg = result['protocol']; rows = result['games']
+    if cfg != configuration or result['protocol_sha256'] != sha256_file(protocol):
+        raise ValueError('analysis protocol differs from saved match')
+    architecture = 'PT-H128' if cfg['schema'] == 'jungle-misty-pt-scale-v1' else 'F1-H512'
+    groups = ('C100-L', 'C10-L') if architecture == 'PT-H128' else ('C100-L', 'C10-L', 'R10')
     exclusion = json.loads(_binding(ROOT, cfg['forbidden']).read_text())
     saved_openings = json.loads((base / 'openings.json').read_text())
-    if make_openings(cfg, set(exclusion['families'])) != saved_openings:
+    if load_openings(ROOT, cfg) != saved_openings:
         raise ValueError('saved openings differ from frozen metadata/RNG recipe')
     for k, student in cfg['students'].items():
         if receipt['summary'][k + ' / Misty-D1']['games'] != summary([
@@ -112,19 +125,22 @@ def main():
                  'node_capped_calls': b['node_caps']} for k, b in buckets.items()}
     training = json.loads(_binding(ROOT, cfg['training_result']).read_text()); model_rows = []
     for t in training['trials'] + training['historical']:
-        if t['architecture'] != 'F1-H512':
+        if t['architecture'] != architecture:
             continue
         s = t['selections']['L'] if 'selections' in t else t; name = f"{s['condition']}-seed{t['seed']}"
+        if name not in cfg['students']:
+            continue
         model_rows.append({'model': name, 'seed': t['seed'], 'selected_step': s['binding']['step'],
             'dev_kl': s['scores']['dev']['metrics']['teacher_kl'],
             'selected_restart_unique_rows': s['exposure']['restart']['unique_rows_seen'] if 'selections' in t else None,
             'historical_exposure_scope': None if 'selections' in t else 'full training trajectory; selected exposure unavailable',
             **summary([g for g in rows if g['student'] == name])})
     analysis = {'schema': 'jungle-misty-scale-analysis-v1', 'record_date': '2026-12-05',
-        'complete': result['complete'], 'result_sha256': sha256_file(result_path),
+        'complete': result['complete'], 'architecture': architecture, 'result_sha256': sha256_file(result_path),
         'verification_sha256': sha256_file(receipt_path), 'analyzer_sha256': sha256_file(Path(__file__)),
         'run_git_head': result['git_head'], 'opening_seeds': [o['seed'] for o in saved_openings['games']],
         'exclusion_families': len(exclusion['families']), 'independent_opening_recipe_verified': True,
+        'additional_previous_matches_excluded': cfg.get('previous_matches', []),
         'groups': {c: {'overall': summary([g for g in rows if condition(g) == c]),
             'tiers': {tier: summary([g for g in rows if condition(g) == c and g['tier'] == tier]) for tier in cfg['tiers']},
             'seeds': {str(seed): summary([g for g in rows if condition(g) == c and g['student'].endswith(f'seed{seed}')])
@@ -132,7 +148,7 @@ def main():
             'openings': {str(o): summary([g for g in rows if condition(g) == c and g['opening_index'] == o]) for o in range(4)},
             'terminal_reasons': dict(Counter(g['result']['reason'] for g in rows if condition(g) == c and g['complete']))}
                    for c in groups},
-        'paired': {c: paired(rows, c) for c in ('C10-L', 'R10')},
+        'paired': {c: paired(rows, c) for c in groups if c != 'C100-L'},
         'search_stats': stats, 'capture_events': {k: dict(v) for k, v in events.items()},
         'losses': losses, 'models': model_rows, 'played_moves': played, 'nodes': nodes,
         'match_seconds': result['seconds'], 'probe_seconds': json.loads((base / 'probe.json').read_text())['seconds'],

@@ -1,0 +1,17 @@
+tier,opening,swap,current_game,baseline_game,current_score,baseline_score,score_delta
+Misty-D1,0,0,o0-Misty-D1-PT-terrain-C100-seed1729-swap0,o0-Misty-D1-PT-terrain-C100-seed1729-swap0,0.0,0.0,0.0
+Misty-D1,0,1,o0-Misty-D1-PT-terrain-C100-seed1729-swap1,o0-Misty-D1-PT-terrain-C100-seed1729-swap1,1.0,1.0,0.0
+Misty-D2,0,0,o0-Misty-D2-PT-terrain-C100-seed1729-swap0,o0-Misty-D2-PT-terrain-C100-seed1729-swap0,0.0,0.0,0.0
+Misty-D2,0,1,o0-Misty-D2-PT-terrain-C100-seed1729-swap1,o0-Misty-D2-PT-terrain-C100-seed1729-swap1,0.5,0.0,0.5
+Misty-D4,0,0,o0-Misty-D4-PT-terrain-C100-seed1729-swap0,o0-Misty-D4-PT-terrain-C100-seed1729-swap0,0.0,0.0,0.0
+Misty-D4,0,1,o0-Misty-D4-PT-terrain-C100-seed1729-swap1,o0-Misty-D4-PT-terrain-C100-seed1729-swap1,1.0,0.0,1.0
+Misty-T100,0,0,o0-Misty-T100-PT-terrain-C100-seed1729-swap0,o0-Misty-T100-PT-terrain-C100-seed1729-swap0,0.0,0.0,0.0
+Misty-T100,0,1,o0-Misty-T100-PT-terrain-C100-seed1729-swap1,o0-Misty-T100-PT-terrain-C100-seed1729-swap1,0.0,0.0,0.0
+Misty-D1,1,0,o1-Misty-D1-PT-terrain-C100-seed1729-swap0,o1-Misty-D1-PT-terrain-C100-seed1729-swap0,1.0,0.0,1.0
+Misty-D1,1,1,o1-Misty-D1-PT-terrain-C100-seed1729-swap1,o1-Misty-D1-PT-terrain-C100-seed1729-swap1,0.0,1.0,-1.0
+Misty-D2,1,0,o1-Misty-D2-PT-terrain-C100-seed1729-swap0,o1-Misty-D2-PT-terrain-C100-seed1729-swap0,1.0,0.0,1.0
+Misty-D2,1,1,o1-Misty-D2-PT-terrain-C100-seed1729-swap1,o1-Misty-D2-PT-terrain-C100-seed1729-swap1,0.0,1.0,-1.0
+Misty-D4,1,0,o1-Misty-D4-PT-terrain-C100-seed1729-swap0,o1-Misty-D4-PT-terrain-C100-seed1729-swap0,0.0,0.0,0.0
+Misty-D4,1,1,o1-Misty-D4-PT-terrain-C100-seed1729-swap1,o1-Misty-D4-PT-terrain-C100-seed1729-swap1,0.0,1.0,-1.0
+Misty-T100,1,0,o1-Misty-T100-PT-terrain-C100-seed1729-swap0,o1-Misty-T100-PT-terrain-C100-seed1729-swap0,0.0,0.0,0.0
+Misty-T100,1,1,o1-Misty-T100-PT-terrain-C100-seed1729-swap1,o1-Misty-T100-PT-terrain-C100-seed1729-swap1,0.0,0.0,0.0

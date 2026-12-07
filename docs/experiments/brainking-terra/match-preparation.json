@@ -1,0 +1,595 @@
+{
+  "record_date": "2026-12-06",
+  "training_protocol": {
+    "path": "configs/experiments/brainking-terra-v1.json",
+    "sha256": "61c6c8fc2711b5b62a00823feeee49a9eec38deb2115f2522830d224f4548f63"
+  },
+  "training_result": {
+    "path": "artifacts/runs/brainking-terra/v1/training/result.json",
+    "sha256": "a1d88618828863663ce66b3197eed0f3d4218295a8824d3ab7fd823eaae5fdb9"
+  },
+  "training_verification": {
+    "path": "artifacts/runs/brainking-terra/v1/verification.json",
+    "sha256": "16c1a36078c842a084371d93d36ed16495c707a52b70d02d529bd78d2d3f41fd"
+  },
+  "baselines": {
+    "128": {
+      "result": {
+        "path": "artifacts/runs/pt-relation-optimization/v1/training/result.json",
+        "sha256": "8542a35c87af2f743622b9670d3daf37e32c9914000789ef1261f63c87e67887"
+      },
+      "verification": {
+        "path": "artifacts/runs/pt-relation-optimization/v1/verification.json",
+        "sha256": "398d3825bab9931d0ecf446d1a97281d24259a404a4d8df9dd55b88b18d4ce86"
+      }
+    },
+    "512": {
+      "result": {
+        "path": "artifacts/runs/pt-relation-width/v1/training/result.json",
+        "sha256": "6b3f48f720ee41f6997711c3ff975c62d17416debe0e8d6486f6e33c5f2e1ba6"
+      },
+      "verification": {
+        "path": "artifacts/runs/pt-relation-width/v1/verification.json",
+        "sha256": "45d7dcd61ef2cf841b95444b7476bd685aef1531614a62094c31d4858edc7060"
+      }
+    }
+  },
+  "data_manifest": {
+    "path": "artifacts/data/brainking-labeled/v1/manifest.json",
+    "sha256": "cef76c031b44904331527b9b0903a0bad040efafbc6ac60c81aff208e31f987b"
+  },
+  "opening_exclusion": {
+    "path": "artifacts/data/brainking-labeled/v1/opening-exclusion.json",
+    "sha256": "73b412e838f457a33d2d9ee60d48a28e843c16dc96d3fb6a49a4f0475bd57348",
+    "bytes": 28789040
+  },
+  "opening_seed": 73151280,
+  "opening_count": 2,
+  "opening_plies": 16,
+  "referee": "jungle-scoring0-draw-none-v1:400/200/NONE",
+  "noise": 0,
+  "seed": 1729,
+  "den_extension": false,
+  "players": {
+    "PT-Terra-H128-B50-seed1729": {
+      "path": "artifacts/runs/brainking-terra/v1/training/terrain-H128-B50-seed1729/model.json",
+      "sha256": "5df4e5d3d71ad50a2952dee9287084cb613ad8b5d19aa3001ad5dc1a96725da9",
+      "binding": {
+        "protocol_sha256": "61c6c8fc2711b5b62a00823feeee49a9eec38deb2115f2522830d224f4548f63",
+        "mode": "terrain",
+        "hidden": 128,
+        "condition": "B50",
+        "seed": 1729,
+        "step": 1536
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 128,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "7c8d677c1fef427485723ca77850d97c45fbe07b1338596fa9f0d8fe5d1e82b2"
+    },
+    "PT-Terra-H128-B50C100-seed1729": {
+      "path": "artifacts/runs/brainking-terra/v1/training/terrain-H128-B50C100-seed1729/model.json",
+      "sha256": "7464508477c2049b5c5ec6f7b33e60ca4f7a20604bb6272b304ddb8b70d53a29",
+      "binding": {
+        "protocol_sha256": "61c6c8fc2711b5b62a00823feeee49a9eec38deb2115f2522830d224f4548f63",
+        "mode": "terrain",
+        "hidden": 128,
+        "condition": "B50C100",
+        "seed": 1729,
+        "step": 4608
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 128,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "407753aff04e1f9bc5133791a42b096c07c0df73ad02706ec094fc4d4809fe44"
+    },
+    "PT-Terra-H128-B50-seed1730": {
+      "path": "artifacts/runs/brainking-terra/v1/training/terrain-H128-B50-seed1730/model.json",
+      "sha256": "1ababe7cfd1b5768011e2ec4811db280d798410856eb9f4418f15ab0e36042e4",
+      "binding": {
+        "protocol_sha256": "61c6c8fc2711b5b62a00823feeee49a9eec38deb2115f2522830d224f4548f63",
+        "mode": "terrain",
+        "hidden": 128,
+        "condition": "B50",
+        "seed": 1730,
+        "step": 1152
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 128,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "47327a16cb3b32b0212ed94c1d9ee2d9ffb83a3e5ab60166cc0cfb1f6fd0ad04"
+    },
+    "PT-Terra-H128-B50C100-seed1730": {
+      "path": "artifacts/runs/brainking-terra/v1/training/terrain-H128-B50C100-seed1730/model.json",
+      "sha256": "b017870a5464360b85b263d0a452545164d8a1a7da05562048a213122e1ded64",
+      "binding": {
+        "protocol_sha256": "61c6c8fc2711b5b62a00823feeee49a9eec38deb2115f2522830d224f4548f63",
+        "mode": "terrain",
+        "hidden": 128,
+        "condition": "B50C100",
+        "seed": 1730,
+        "step": 9216
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 128,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "385411c71044edf104c6a765bb1f2df293fad1bdccbf2aebff4fca0868e42787"
+    },
+    "PT-Terra-H128-B50-seed1731": {
+      "path": "artifacts/runs/brainking-terra/v1/training/terrain-H128-B50-seed1731/model.json",
+      "sha256": "57cf92dfdc8b93e4589ec5cf54441bb0ba553a956292d8ff3fc6265d4ff7618b",
+      "binding": {
+        "protocol_sha256": "61c6c8fc2711b5b62a00823feeee49a9eec38deb2115f2522830d224f4548f63",
+        "mode": "terrain",
+        "hidden": 128,
+        "condition": "B50",
+        "seed": 1731,
+        "step": 384
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 128,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "33becaee10643d9fd12b65b32ab317a7063788adbd618b904d0ac21f6dacc446"
+    },
+    "PT-Terra-H128-B50C100-seed1731": {
+      "path": "artifacts/runs/brainking-terra/v1/training/terrain-H128-B50C100-seed1731/model.json",
+      "sha256": "1ca99b784322add8ae776b3156f26ec4c63d7bb87fe97e65dbcb3728b54a91da",
+      "binding": {
+        "protocol_sha256": "61c6c8fc2711b5b62a00823feeee49a9eec38deb2115f2522830d224f4548f63",
+        "mode": "terrain",
+        "hidden": 128,
+        "condition": "B50C100",
+        "seed": 1731,
+        "step": 24576
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 128,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "68a23533f52b51597914870f250c8d69a6381eb02f43e1a2b4748adcbb0696bc"
+    },
+    "PT-Terra-H512-B50-seed1729": {
+      "path": "artifacts/runs/brainking-terra/v1/training/terrain-H512-B50-seed1729/model.json",
+      "sha256": "98aedc32b0a88b8c170fb036813be75d946f6861ad5860cb646b367c8b01fe35",
+      "binding": {
+        "protocol_sha256": "61c6c8fc2711b5b62a00823feeee49a9eec38deb2115f2522830d224f4548f63",
+        "mode": "terrain",
+        "hidden": 512,
+        "condition": "B50",
+        "seed": 1729,
+        "step": 768
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 512,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "ff4b9250498a3a74e12752db370b68e55ed5da96ffb8195156318bcbad16802a"
+    },
+    "PT-Terra-H512-B50C100-seed1729": {
+      "path": "artifacts/runs/brainking-terra/v1/training/terrain-H512-B50C100-seed1729/model.json",
+      "sha256": "b9e277a2c3d363d773cb40a6243d76099b3026c3a3617af8a628a4de4bbe8f27",
+      "binding": {
+        "protocol_sha256": "61c6c8fc2711b5b62a00823feeee49a9eec38deb2115f2522830d224f4548f63",
+        "mode": "terrain",
+        "hidden": 512,
+        "condition": "B50C100",
+        "seed": 1729,
+        "step": 6144
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 512,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "7b6664a402913598ecae625eced86a360505ceb6e239d2e4e6b3ae82f67de6ca"
+    },
+    "PT-Terra-H512-B50-seed1730": {
+      "path": "artifacts/runs/brainking-terra/v1/training/terrain-H512-B50-seed1730/model.json",
+      "sha256": "1f5ba5e9640f465e745f04cefb0a89e1498f6d23a35789a9f3b18b513034c371",
+      "binding": {
+        "protocol_sha256": "61c6c8fc2711b5b62a00823feeee49a9eec38deb2115f2522830d224f4548f63",
+        "mode": "terrain",
+        "hidden": 512,
+        "condition": "B50",
+        "seed": 1730,
+        "step": 6144
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 512,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "f4911a9ab5109c420c0f4a7effe59295dd41c8e56acb002967c0c80d70f2f443"
+    },
+    "PT-Terra-H512-B50C100-seed1730": {
+      "path": "artifacts/runs/brainking-terra/v1/training/terrain-H512-B50C100-seed1730/model.json",
+      "sha256": "415b1888675cbc4848157d499a3b7996f930e4202d998918256c63f6d168f65b",
+      "binding": {
+        "protocol_sha256": "61c6c8fc2711b5b62a00823feeee49a9eec38deb2115f2522830d224f4548f63",
+        "mode": "terrain",
+        "hidden": 512,
+        "condition": "B50C100",
+        "seed": 1730,
+        "step": 9216
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 512,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "c5cceade1d1a1ee878c785624965473c8bee96cb338bac21a675d15ed6a8c632"
+    },
+    "PT-Terra-H512-B50-seed1731": {
+      "path": "artifacts/runs/brainking-terra/v1/training/terrain-H512-B50-seed1731/model.json",
+      "sha256": "6c5004c34a95597790529d761a15f8c39c6044beec1941e754c521805d14ceae",
+      "binding": {
+        "protocol_sha256": "61c6c8fc2711b5b62a00823feeee49a9eec38deb2115f2522830d224f4548f63",
+        "mode": "terrain",
+        "hidden": 512,
+        "condition": "B50",
+        "seed": 1731,
+        "step": 384
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 512,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "f7c53d771dee186401e8212a1ce31f95043edb3e8d085dd906957d104ea9a44d"
+    },
+    "PT-Terra-H512-B50C100-seed1731": {
+      "path": "artifacts/runs/brainking-terra/v1/training/terrain-H512-B50C100-seed1731/model.json",
+      "sha256": "d405d2723d482328752da1e385e6f058b1f5ea3b862dca44569456af15bafab5",
+      "binding": {
+        "protocol_sha256": "61c6c8fc2711b5b62a00823feeee49a9eec38deb2115f2522830d224f4548f63",
+        "mode": "terrain",
+        "hidden": 512,
+        "condition": "B50C100",
+        "seed": 1731,
+        "step": 12288
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 512,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "3aaebf76308c2899c555beab091598619bd3042f996ed29cd62ab820a1d795d3"
+    },
+    "PT-Terra-H128-C100-seed1731": {
+      "path": "artifacts/runs/pt-relation-optimization/v1/training/terrain-C100-seed1731/model.json",
+      "sha256": "f24ccfb9a113b1f6ca052a25f3dbed0c88155bea96f66187d5566d8df9c3ecf5",
+      "binding": {
+        "protocol_sha256": "330a3c608180d371d35aea72ee4119752cb87f8ac0900f5fc2b34dd5d22a5616",
+        "mode": "terrain",
+        "condition": "C100",
+        "seed": 1731,
+        "step": 24576
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 128,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "e4b5334541cf80a4ed76c5873b3d86bd4212b21489370aa699038b78e9b87f84"
+    },
+    "PT-Terra-H128-C100-seed1730": {
+      "path": "artifacts/runs/pt-relation-optimization/v1/training/terrain-C100-seed1730/model.json",
+      "sha256": "a3a28cd92784b17fff43e508a3fba0679210392bae45dc8e6bd21a8ce432514a",
+      "binding": {
+        "protocol_sha256": "330a3c608180d371d35aea72ee4119752cb87f8ac0900f5fc2b34dd5d22a5616",
+        "mode": "terrain",
+        "condition": "C100",
+        "seed": 1730,
+        "step": 24576
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 128,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "1e5ddf381d6250aae8b9c4eecb96377e61a3e08650e45b5ecf561a52ebb2619d"
+    },
+    "PT-Terra-H128-C100-seed1729": {
+      "path": "artifacts/runs/pt-relation-optimization/v1/training/terrain-C100-seed1729/model.json",
+      "sha256": "f6e4166e16cef268f12a1d09f1a0acc883c82fbb7a958578b14907a72ffd6209",
+      "binding": {
+        "protocol_sha256": "330a3c608180d371d35aea72ee4119752cb87f8ac0900f5fc2b34dd5d22a5616",
+        "mode": "terrain",
+        "condition": "C100",
+        "seed": 1729,
+        "step": 18432
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 128,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "9dfe0947449e8ae51b012f6e0eee521cd74cc8c78a5eb73bc39dd4cf82d84dcd"
+    },
+    "PT-Terra-H512-C100-seed1731": {
+      "path": "artifacts/runs/pt-relation-width/v1/training/terrain-C100-seed1731/model.json",
+      "sha256": "1630330a6eacbafa46a921c1bf0914c954cc7480fc837634720888ad4e6206fd",
+      "binding": {
+        "protocol_sha256": "ba6d012cd0640c85fdabcd4357affa9e8cbaa29acb2e9e83aec74bd6e3a96143",
+        "mode": "terrain",
+        "condition": "C100",
+        "seed": 1731,
+        "step": 12288,
+        "hidden": 512
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 512,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "ae657759f39116e6543fd146a43f8e08d759c23db0aab5c031abc51a7e2daf93"
+    },
+    "PT-Terra-H512-C100-seed1729": {
+      "path": "artifacts/runs/pt-relation-width/v1/training/terrain-C100-seed1729/model.json",
+      "sha256": "cfcdff33d230b00e91e8a3d9087e5322012e0607225e728a26f421b1001dc7f1",
+      "binding": {
+        "protocol_sha256": "ba6d012cd0640c85fdabcd4357affa9e8cbaa29acb2e9e83aec74bd6e3a96143",
+        "mode": "terrain",
+        "condition": "C100",
+        "seed": 1729,
+        "step": 24576,
+        "hidden": 512
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 512,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "0cfce501c9e59b7146dced874277776d71efcd65593d2c9f14a230bf30d12859"
+    },
+    "PT-Terra-H512-C100-seed1730": {
+      "path": "artifacts/runs/pt-relation-width/v1/training/terrain-C100-seed1730/model.json",
+      "sha256": "be4b92d236d390716dad40bb4617f31e58f73d8b4ce1e27da64224eb2cc372ac",
+      "binding": {
+        "protocol_sha256": "ba6d012cd0640c85fdabcd4357affa9e8cbaa29acb2e9e83aec74bd6e3a96143",
+        "mode": "terrain",
+        "condition": "C100",
+        "seed": 1730,
+        "step": 24576,
+        "hidden": 512
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 512,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "37fada70fd0e1e1a987d8a255fd84a93623196cfbdbe3e636a8263cd2a175d33"
+    }
+  },
+  "forbidden": {
+    "path": "artifacts/runs/brainking-terra/v1/preparation/opening-exclusion.json",
+    "sha256": "6ca972e94b18c3292a48a230877dd4fc230e1b1da7c41b65b95f321a5c155cff"
+  },
+  "openings": {
+    "path": "artifacts/runs/brainking-terra/v1/preparation/openings.json",
+    "sha256": "b1506fb684b4a2a20fa824cc9fe06fdae8c5bf05bfd3327b13792c52059389a6"
+  },
+  "schema": "jungle-brainking-terra-match-preparation-v1",
+  "passed": true,
+  "models_bound": 18,
+  "new_trajectories": 12,
+  "baseline_trajectories": 6,
+  "sources": [
+    {
+      "kind": "direct",
+      "result": {
+        "path": "artifacts/runs/pt-relation-width/v1/direct/result.json",
+        "sha256": "b0df3f22587ce63617ce0b43a67af362fe1f0978c26cc7407589359f8bc81165"
+      },
+      "verification": {
+        "path": "docs/experiments/pt-relation-width/direct-analysis.json",
+        "sha256": "2d3370049c9e9ca720fac9046b2187beed4db65bc64bfaddd0f963a33a03567e"
+      }
+    },
+    {
+      "kind": "misty",
+      "result": {
+        "path": "docs/experiments/pt-relation-width/misty-matches.json",
+        "sha256": "f9d1ba28ce78dabbb4730c7500ef561d930a1708b8ddf4ce0c9ec542cebb037b"
+      },
+      "verification": {
+        "path": "docs/experiments/pt-relation-width/misty-verification.json",
+        "sha256": "a6858ea353d601dcb669fee771b50d0a26e529af2c30d5df70437c7a2cbb07d9"
+      }
+    }
+  ],
+  "native_protocol": {
+    "path": "configs/experiments/pt-relation-width-misty-v1.json",
+    "sha256": "b7c8df3505529ecdac5797becdbde2ab8dd17cf2c81cc7bec9d4f7a65c6e969f"
+  },
+  "seconds": 2.4519447090569884,
+  "teacher_calls": 0,
+  "label_files_read": 0,
+  "code_sha256": {
+    "src/jungle_nnue/__init__.py": "d3c6a303b6da74b382e238047948a376d3de592e9eb961bcdc7bdc6148b47b02",
+    "src/jungle_nnue/accumulators.py": "d16255c3e8e8634a3ffdb1467a8964ef2d46277696c64ae0190e273ab937aa86",
+    "src/jungle_nnue/brainking_terra_matches.py": "86463adcd60d0858dfe3607deed5ff543fbe00f7f0d2a743033c2c056bbf2778",
+    "src/jungle_nnue/brainking_terra_study.py": "fd805383dc8cb9d8ceb78602e078cf1f0ae7549af93451d20dc22505ec31fb11",
+    "src/jungle_nnue/capacity_restart_matches.py": "d58ff5049ce2cdc886ebe620c04298ad7b679c328ab9a315e3b056cad6e4ed66",
+    "src/jungle_nnue/capacity_restart_training.py": "fb04cccadbd830fd1a3f92c47882ff8d588d734d1259f9694216c2d878697ca2",
+    "src/jungle_nnue/capture_validation.py": "58bdfa18c811f3fe85c934ac1622e834fe5d27bb779f600f09b5e5935f93bb92",
+    "src/jungle_nnue/captures.py": "04b9effaa37cabd04f7405c12352a3c69a3dc1d5205ff0faa94fd4bb6f29c2c4",
+    "src/jungle_nnue/comparison.py": "8ca584cc47f310c9b811f0bc324ffd413b2fde315fc102ab3b908bcf74422805",
+    "src/jungle_nnue/convergence_evaluation.py": "34802c9e0c84310f12c87d351c7563616b0187065de6297de5c161b87317361f",
+    "src/jungle_nnue/convergence_training.py": "f31dc5ae3d59678a035f431559140aa5d6ea1bbd6df011d344ca5a2024aba654",
+    "src/jungle_nnue/dandelion_matches.py": "cef3233b9ee673269da224c31d1c918d4e1b35192656b5db15d3bb3c01eafacb",
+    "src/jungle_nnue/data/__init__.py": "b7de7b6772c175f79021c668a99b2f596986ca466e0db24d018337ed2c8ecccb",
+    "src/jungle_nnue/data/audit.py": "b58fe084fc9d7c59fadc324bdd936f37ce757f712de2f4d3162eea7bfc9e763c",
+    "src/jungle_nnue/data/brainking_collector.py": "a3f9cca0b8b1619e1eaa4b3a9716702acfc7e1659286cea0918d8619253e294c",
+    "src/jungle_nnue/data/brainking_labels.py": "5fb1829b05629a90d83d0e503607e72b6a78355d5e5b4ee97b3cad1c7b789cc1",
+    "src/jungle_nnue/data/cuda_label_dev.py": "f3cc4e66e51f67f26e99d9822a490189626d1c84961eb4446b1b6d67b2f3c8b9",
+    "src/jungle_nnue/data/development.py": "7b12f47f5ef882870c62bbf28abfb20b48bb2cc8aa2cdb51549506e384c136d6",
+    "src/jungle_nnue/data/grouping.py": "a908af5a1b37c8ac7e76586598414f287c0a642e01760e80721a9d9822c50391",
+    "src/jungle_nnue/data/katago_v201.py": "e2dbad6d0760d16d55b57d62e62109f954bf9a64da46cf4961a0c43a5b9f30ee",
+    "src/jungle_nnue/data/label_dev_bundle.py": "e25391740f76c638cc01e2f01c42bfd0b4b1644c70c8c8ffdd9193c51c0f066b",
+    "src/jungle_nnue/data/label_production.py": "0d33907a8d5d46e534605ede6af45c3711d398a8a2336549ce407269fb449474",
+    "src/jungle_nnue/data/label_production_check.py": "126511406df8b0cef57739cd263be8f24fb01f9244737aea21cd654498bab1a5",
+    "src/jungle_nnue/data/label_store.py": "8afaf874fd67f2e57ea8a6190005e3f570d61a071cfb524e0648d1c16b5e6798",
+    "src/jungle_nnue/data/label_transfer.py": "df2be6c1717a77d56e44b0b89a02eafa8377b680301fa1fcba2e5d1cb75ce95f",
+    "src/jungle_nnue/data/label_transfer_pipeline.py": "5e4076b9aac247dbbbf1b8b1efe2673721c6ec4ace7a545d617da91a41fe2f3b",
+    "src/jungle_nnue/data/labeled_transfer.py": "15c45085f816a227d3249ed805b7e56afaf033c3b4104d6ef9d64b5202a44288",
+    "src/jungle_nnue/data/npz_recovery.py": "a5407fe45e067dc32649e57a6b9a816bc3a3984e0608dc83c30d8bf7596fd57b",
+    "src/jungle_nnue/data/npz_recovery_decode.py": "a22e76afc85fe491b3cafdc7cbb4218c97f7bc07bb206906e0691025b9d673bb",
+    "src/jungle_nnue/data/npz_recovery_pipeline.py": "515c7d7d237c1a79a73e35c275e1e19996a3a24a1af877cf8860fcc59c76eb16",
+    "src/jungle_nnue/data/paired_diagnostics.py": "7e11263efe2ce42c0047544d13cc7e6e428601a738d90b0ff24c3a3f1a6367c2",
+    "src/jungle_nnue/data/paired_supervision.py": "ae3cff21641aeaa4b5f85cd9d1a295083cf76b29890f519c4d5ecbd96fae4f92",
+    "src/jungle_nnue/data/pikafish_reserve.py": "0140943a13017477078cbed8271f14a2a2fb990220ec35cbd6a007a91c9b6dc9",
+    "src/jungle_nnue/data/recovery_audit.py": "79b833edba21b9ddf8b8f09afd5491d159787303042d03d4076bcdb48b91e174",
+    "src/jungle_nnue/data/recovery_isolation.py": "4fb223c085e86202bfd9def57964ce2fa4c3fbe90a35f45131a881fbad16a663",
+    "src/jungle_nnue/data/research.py": "70f0a219f29afdc363bd850963712d59c86d9e28b48c23c3744fecf3ccd4bec8",
+    "src/jungle_nnue/data/sampling.py": "087170a6644880cb7448e370ee8b3c24ea33c409542bca454ddcd778c96de235",
+    "src/jungle_nnue/data/scale_dataset.py": "f4b9c1597f11c40dde1cf7df704edf597c9eaab959a45dc3f49f71b0fa43993a",
+    "src/jungle_nnue/data/search_leaf_labels.py": "f304caf35ae5d653690f185d39a09b594c310c8b8300c7a99eae1193d1c8f451",
+    "src/jungle_nnue/data/search_leaf_sampling.py": "0f99d1b08266d8621dbfaef2dd59548fdbac48e7544731b09327a9bbd77fde49",
+    "src/jungle_nnue/data/source_values.py": "6fe7dd6d1452fa226c02d45a0d288963e72a3ad9a41a4da52ed38340080ffe59",
+    "src/jungle_nnue/data/standard_dataset.py": "309378e8235f73a80dbd4bd4f7d406b71aa4ebb00c9d5362563f1384fdf5a118",
+    "src/jungle_nnue/data/standard_dataset_audit.py": "8abdaf85acbe5b5846ad1f15389c376b130d4097dbf98cddc00dbda2df2dc4e9",
+    "src/jungle_nnue/data/standard_readiness_verification.py": "aad6701cb113b43150b36d35a4e99083fe6acd852165f05f7317b7a7f79b5bfc",
+    "src/jungle_nnue/data/standard_teacher.py": "3f5d8d8ffee173272cb6998c07a52f78db7ded21ecff20524523d43fe7010b57",
+    "src/jungle_nnue/data/standard_teacher_stability.py": "5d9b4e6462ae210cb1b91b53c6f13dcba7bd28341e7ca882a3f6400bebee6234",
+    "src/jungle_nnue/data/standard_teacher_subset.py": "40ecb03ab3a9edf45268da9648b960cc1ee89d66c2baa360b750095f6c15a785",
+    "src/jungle_nnue/data/standard_teacher_verification.py": "aa0843e301784697911446e79a9a1ca1ab934451e1106f6b17b5005db57742fd",
+    "src/jungle_nnue/data/standard_training_inputs.py": "ce5270d9373c4f0c58d6ad84f0ecf73e16fe09bb63c40051a1f8184ccf23093d",
+    "src/jungle_nnue/data/supervision_study.py": "afebf4cc9bc267d37a1cf221974d13a71ce458a013f43eb25a990d6f22bbbc37",
+    "src/jungle_nnue/data/supplementary_adaptation.py": "38c6cbd5492365469b22fea3546909c0e303b8fe17c02a83e61837a9b50b08ea",
+    "src/jungle_nnue/data/supplementary_download.py": "ea12989087b00f234c1c1afa2902efd3609b3ce1aad210cf87688ee55652edc1",
+    "src/jungle_nnue/data/teacher_pv_prefix.py": "3333985afbd25b048805de4d484bd5ed2b4f60d884a9cb8ee0d5c0904b927374",
+    "src/jungle_nnue/data/teacher_session.py": "79b4a19fca34cc09e094fe28bae4eb753bdadc0ad1166fa1bf9dae67fb33a309",
+    "src/jungle_nnue/data/teacher_v2_pilot.py": "c606a22b89a83581304e4283de0b06f8bcb7b3d9e9a8de449452f675ad0321e5",
+    "src/jungle_nnue/data/transfer_dataset.py": "bda04928af7a782b5e8ffb71b45a70c5103bf31d4b753f735fe4a9047ae8e3f5",
+    "src/jungle_nnue/data/transitions.py": "62e8e94103cfc0da6b6915f708aff9b9602a681d3064951dee821d4f7ccae998",
+    "src/jungle_nnue/decision_diagnosis.py": "0a800a52f400d114ea2ba6ebdd87f9f0551e1128dc0dd28fb9544e9d8f81ae77",
+    "src/jungle_nnue/decision_leaf_audit.py": "4b2fbbbfbf205bbff7a284b1564605dbcbdf30c09001c99818fa102653780335",
+    "src/jungle_nnue/decision_rank_training.py": "c725dd238f01ac5dfa545b8a976714fffc13ca81fa60964b5442ddd4244834b9",
+    "src/jungle_nnue/decision_selection.py": "54ba4f2398237b09732591578d444748ec2ee687c81373ab8f1c0288230bc136",
+    "src/jungle_nnue/engine/__init__.py": "8f8a63ff4a6854fa5330587653d545c3e4b0885b31f899aaaa6c27964429df52",
+    "src/jungle_nnue/engine/cnn.py": "ca668c63090794be3cec86dcc353f5a85a5694a5ffca004d7c28140b60cf7951",
+    "src/jungle_nnue/engine/cnn_match.py": "4a05c20818eb363138202a8a0e3a212dd198ab3cf6d19ed0ec10be6dd017215d",
+    "src/jungle_nnue/engine/cnn_match_verification.py": "b69085bd6727859e26ea72ab8363132fef91f53c3479f4c12befa773bd6b8dff",
+    "src/jungle_nnue/engine/context.py": "284374bad1671a9f7ec01411c4313ebe61a8eed2cc71e152e2df73ddfa92835d",
+    "src/jungle_nnue/engine/decision_diagnostic.py": "2c169ccad30f16e917704cac32482ee73b2ef7dfd865dde5dc10c0dd48448e7f",
+    "src/jungle_nnue/engine/decision_verification.py": "edac3a253359ecec9b8ecce0d95f60b68965b72a2f25507919af586ec7ccba22",
+    "src/jungle_nnue/engine/den_extension_experiment.py": "4da8c435a029d6e5ed37d75f7beeab6cc7910906af7b9e5a68c69f83bc7a39e1",
+    "src/jungle_nnue/engine/depth_match.py": "4fe94957b99b65609bc8454e4ea6b0934d2d1c6409da2fc147e024221a5425fa",
+    "src/jungle_nnue/engine/depth_match_verification.py": "5fef7bcdf20e5b0816038b9e1569af3c2d134ea4330f60168cd437a55d8aa638",
+    "src/jungle_nnue/engine/diagnostic.py": "b6187d8770923a35cb8097cd6c1034e4a9cb4638f90838f6811a001103b4e399",
+    "src/jungle_nnue/engine/evaluation.py": "987cdf5e2ee6222f86c4e0a9fb66909266a21b5557bce4922feaa7b17c487644",
+    "src/jungle_nnue/engine/export.py": "66db3b66f3231712592b12f104504531183f2bf51fce6af5b536a8d9287405f6",
+    "src/jungle_nnue/engine/game.py": "b4e34d075167578213f9947e50e7ee73de5bb6f4a17454143f1e011acdb4e29f",
+    "src/jungle_nnue/engine/hand_loss_probe.py": "bb726811ca38fc9b135d8b10e06fcda6fb8eea67b174646d6a45eb773d07ba72",
+    "src/jungle_nnue/engine/misty_match_experiment.py": "6c530028da772a43d96fd0d861ac1334d8f922230b2ae8d722a32ce029862c73",
+    "src/jungle_nnue/engine/native_misty.py": "9e70367fbcf5dcb322768ce303959d040594aa757c1e20b53f7c2a77c4d3a9cc",
+    "src/jungle_nnue/engine/optimized_search.py": "d14ba0d1b7b52abc0ac5932654416b0dfd7c706bfafa04c73c959cca66cd12a5",
+    "src/jungle_nnue/engine/reference_check.py": "ad58b7f6c3389a577171895bc67ab7efdb22901491576dc7c9a8290589f42d00",
+    "src/jungle_nnue/engine/relation_misty.py": "aa51accb47912cf3f1e3174f9efb65ad9fe0bd2b17f71a52f847431e2c37e338",
+    "src/jungle_nnue/engine/rules.py": "b179ee76f99bd20749524ec0c9b9381ebdc22391505c7d2060804ded26ac27f3",
+    "src/jungle_nnue/engine/search.py": "6253f5c55a403a03333a2d365eef0af39dae7160aba17dcd845184ae8b08ec7b",
+    "src/jungle_nnue/engine/search_experiment.py": "a7110e58e5508d4b5ca9db7d8d9836213d0f4df27255657e7290a6e3f17d79c5",
+    "src/jungle_nnue/engine/teacher.py": "6df2f3d9ea609b5d0a1302216bc1d4c8f48c6575cb7d5d9df197c4a9404a2410",
+    "src/jungle_nnue/engine/teacher_cuda.py": "62173a396d3bc2aee1578bbeec217bba0be4ff68c32cdbacae5e8e2d8e2147ee",
+    "src/jungle_nnue/engine/teacher_v2.py": "572dc5b0bde59e784736d83cc03a588ba899c6f1d7cea4a036c89cec9f906902",
+    "src/jungle_nnue/engine/teacher_verification.py": "c4d05cfc1342e6049d35d0e2dacdcd1c550a5a828596c9c118451b2a99663d3c",
+    "src/jungle_nnue/engine/verification.py": "f4e57f0f89f5834ac54542c73838b6acbe2c4999fde2642e655f393071c7f602",
+    "src/jungle_nnue/features.py": "275e2e97a961d0ec1183c4af641ef06850a2970ddec4e33ee2a1874fba5cf633",
+    "src/jungle_nnue/holdout.py": "c6ac9a2e18cc623b2c58344f94c25b7f490eb01de68d2428adfa12db0c8f6ad2",
+    "src/jungle_nnue/incremental_comparison.py": "0f675ea90bbb21d5f6706c765def3340401c3d75d287d2860d42fa971f0b3cf5",
+    "src/jungle_nnue/inference.py": "85519c6c8e205601640dad5e07cf6865a52a3affd046c5971632e925adedf04f",
+    "src/jungle_nnue/large_data_matches.py": "519068696136cf91cc25bbdece6cd07b9fe5accfeef3e0d87d665550ec4e1140",
+    "src/jungle_nnue/large_data_training.py": "679cab360203c270c7b93c2a4908b30a2b70dfbe203b523c209999a72925fce1",
+    "src/jungle_nnue/leaf_teacher_check.py": "e5150d96431cf060de69b0dea85e0d7261890aa8f94466755ac7c4a5e3e5ac38",
+    "src/jungle_nnue/leaf_transfer_analysis.py": "a0f806da7c9ff0f5776248be2581dff13b6ce8a15a51389689e93d143da256e4",
+    "src/jungle_nnue/leaf_transfer_confirmation.py": "9b7236106c50060839fe71f255ae9ac7dd6947a1f892f5b239b86132149567c7",
+    "src/jungle_nnue/leaf_transfer_matches.py": "c92d8d72f292d6bd3a9303ed5ce849802d2d43c77c313b4f0d768b1cb9483ec6",
+    "src/jungle_nnue/leaf_transfer_preflight.py": "8bc3a6911a314176fa18587063f0a973768de6c87020ba2edaaa43daf59d4619",
+    "src/jungle_nnue/leaf_transfer_recovery.py": "a45f218b9c5ed54992d4f4511ca20b4e74c99c7f8db0a47289600bd5614cccf3",
+    "src/jungle_nnue/leaf_transfer_training.py": "c98c1624f2c6303cbbb4e4e1381f120c9d8060d4d00ca2b5407e4a69f4a443c0",
+    "src/jungle_nnue/method_transfer.py": "ae93f64cc856b59450c22941b742a4cf907de981ec1430ef6698755acce5e4dd",
+    "src/jungle_nnue/model.py": "fbc1c574a484d75eba9269104e7f3b3747feafa495a910d007c6ec7ac3e44c26",
+    "src/jungle_nnue/paired_evaluation.py": "65655b1c937f35e1a31583c6d49c97a1f6087cb2b4fc9ba9251a940400a35f34",
+    "src/jungle_nnue/paired_metrics.py": "57cc9fdb536084c0aa949723a6232c0cc3ec529d3845b7881add1a344b86afdc",
+    "src/jungle_nnue/paired_training.py": "3d89b2316cec7918b9a7e51c8c1235af7125e941d108e0a052f55954aa48abfc",
+    "src/jungle_nnue/piece_sharing.py": "399a38d46b2eaa21fd79b0c062886a6f7d6260ea80f221333732c08da39c5130",
+    "src/jungle_nnue/piece_sharing_study.py": "ed4859f230587f4ab70b22ea3eda0a46ce4f6cfecefe499f2ee93add1ab210f5",
+    "src/jungle_nnue/pikafish_features.py": "f655ea324e84c2203b677e54947fbd7a08bb855629cbeab5cfe90a0bf95b99b6",
+    "src/jungle_nnue/pikafish_holdout.py": "317c101844c12416981f8e9cdc6d05b9b6777a020708ffb8b2a6a9f86e7fce47",
+    "src/jungle_nnue/pikafish_inference.py": "d6ef272f53090e01023b5d327c93acaa7a498b98e8e4ff1500038991145016ef",
+    "src/jungle_nnue/pikafish_model.py": "1652caaadb244d9e4534696d85c3be1b38a4e9572325d052cb9fb2277bd1aff5",
+    "src/jungle_nnue/pikafish_training.py": "51c5437ec2db64edfb0e80ec653f77b2581cec8e66fd65638f92b082c92a486a",
+    "src/jungle_nnue/pikafish_transfer/__init__.py": "360abee4a41e7124fbb3b133d7dba03c9d3f5a8900be82aa292333242f906cad",
+    "src/jungle_nnue/pikafish_transfer/export.py": "39db376bef2fcb7092374779d3f34855508f48df92fd609a928a87d0c8026f54",
+    "src/jungle_nnue/pikafish_transfer/features.py": "8200c763cf54a17fefced86626a8257958e1a70b9fafecbf3628506a0ec397a3",
+    "src/jungle_nnue/pikafish_transfer/geometry.py": "35527e9f4d2fca9181a744c26758b7359ba49a3c8fe6a6a48476aad6ec7d0f26",
+    "src/jungle_nnue/pikafish_transfer/inference.py": "a5a37c355ff3e77c9b36cbe515887dad0c119c57e4b7619a8d9fd259b1a11af5",
+    "src/jungle_nnue/pikafish_transfer/model.py": "475d9a19c679d590725c3875cfbae8bd54884d2f72732b56d14e4a49fdf94303",
+    "src/jungle_nnue/pikafish_transfer/relation_evaluator.py": "71bb36c7cd6ddeb44eeedbf73a3ca7bb5e08a30e8b82849a6baa08c8e6bc5a28",
+    "src/jungle_nnue/pikafish_transfer/relation_model.py": "72845c34999de3e97c49e0c6b8ef01a27d1c4ef4158a49e3a95dc173753010ef",
+    "src/jungle_nnue/pikafish_transfer/relations_v3.py": "03acb48595b2d3957e953a5363fab0f0bcae23a7e50b3962ac28b24add4d31de",
+    "src/jungle_nnue/pikafish_transfer/vocabulary.py": "571f97051885e0c0071d43490ea2d8be2872256640081030c1aa67e8a602f27b",
+    "src/jungle_nnue/playground.py": "7e5e19734001a1ddc8ee7ce52c800d8227744a7da2f71815f10731986c984153",
+    "src/jungle_nnue/playground_agent.py": "d2e06d7b07d3588127208ce28bd0f051b14415cf21db93e3e9d03cbb4c052f61",
+    "src/jungle_nnue/playground_opponents.py": "a93065f5053de89414ed7bfc40c2d3b6943a47238b7ee75ae9792309b81be912",
+    "src/jungle_nnue/relation_study.py": "93087f5953e464f76af25d35a83a2a85c98c8ea853a9801da16e3870dd215cea",
+    "src/jungle_nnue/relation_study_evaluation.py": "1efb4d664b64b9cbeba9324ae4a5753f2a3ccb3c6b68662163625cd197d42340",
+    "src/jungle_nnue/relation_width_matches.py": "11f40164f341a85357e941b0c3089108e14588baf4d8199f4c16d410a69c11c7",
+    "src/jungle_nnue/restart_matches.py": "91b3531e47e51a8c36b839e59da612c1f3caa19cd50341d5ac3ec2904ee82765",
+    "src/jungle_nnue/restart_training.py": "3e801c6ae9e2b89aae16033153c661d08ded31fff8c93abd116a1ab0f2126812",
+    "src/jungle_nnue/scale_preflight.py": "2d00c3c1fd291eb50d81d10f05c4d3e6fa365e8600361f5fb0352402bb59cd0e",
+    "src/jungle_nnue/scale_training.py": "e24d3db7d45bc373f3464f22ba21bc189311aefad4784a6a09b4b71457313d57",
+    "src/jungle_nnue/screening.py": "e6691508598217e6f91b95cf98c2c191cb5d90c2a3bc3b838061c8c800ce824c",
+    "src/jungle_nnue/signal_diagnostics.py": "e813fa1edc005d29d051c8eee5a7df3d9b6b3b3d5d993bf3066f7e0efa3779ff",
+    "src/jungle_nnue/signal_training.py": "c0aed868b9065ee9d35f83b97105a9520834ff9e429d13e9feefe3a1493775c4",
+    "src/jungle_nnue/stability_diagnostics.py": "bd70fb41b7fed81b9978922adf6a346dcd3f4e4e0a9394ce2b469230693aeac6",
+    "src/jungle_nnue/stability_inference.py": "24390795db1577e6c76ed437907f13dfaa8085b0e44eb7366d0f1d5b2da126a1",
+    "src/jungle_nnue/stability_model.py": "a26154fd89a70781f5431ceae9017b51c3a7f14557b041eadf62aea3880653cd",
+    "src/jungle_nnue/stability_spec.py": "4ef721f1dcdc33a0114032f9d563074db770fbfefa359453630fe7019347ee7e",
+    "src/jungle_nnue/stability_training.py": "1c93db28a34b2553c7157b3dc3a7abcd4008c4f4c9d7fef23219116a6677ed76",
+    "src/jungle_nnue/standard_confirmation.py": "e14213499e0fa085d270641732af6996af0658528026732074f4668480f496a1",
+    "src/jungle_nnue/standard_confirmation_recovery.py": "b0faac9e3347c879667554b23ebf08649249dd2d62a65fa9f8dd30c90abe3f31",
+    "src/jungle_nnue/standard_evaluation.py": "5d9be2cf37bd47b7b75a23f479eb41471698ff5ec413b3bb9f41ef5e6c7c50d9",
+    "src/jungle_nnue/standard_matches.py": "06041aefb4badf29bae4d72bd8cd2b79b4570e40448910f5d0ab6a8ffeb2f6d9",
+    "src/jungle_nnue/standard_training.py": "c066e71566dc5c7d8622449b15395f34ae69017551cb412ba80a0431048ff176",
+    "src/jungle_nnue/standard_training_verification.py": "9b561bc891ea197e511e7f24868527b161a01e7588df5cb76ae5cbb10aab11fe",
+    "src/jungle_nnue/supervision_training.py": "8c1e555df370eefb6ab21165301e852284483847d93092172ecb3f7bab34d481",
+    "src/jungle_nnue/training.py": "fdfb6c1135f5360c010c27969a38ab1ecbf04ae4976f1c5951c3a18159effaf6",
+    "src/jungle_nnue/transfer_analysis.py": "b53e65e9cfce7bfcaab563c4d9c5ff000eaaaef1c5a6aad5e77283a60c2221a0",
+    "src/jungle_nnue/transfer_depth_plan.py": "0f8ab08c48fcc2ab31c20bf5cc8e28607855e1612854c1213f490fc88086507f",
+    "src/jungle_nnue/transfer_domains.py": "3d8a1c807d5623846345ad1c8447eeb0fa93263499a4fb941b3fed4fd8b1ae26",
+    "src/jungle_nnue/transfer_evaluation.py": "6f825731577a0836984eee8862c6182899daa63dd511f584adb62e3d12af4eb9",
+    "src/jungle_nnue/transfer_plan.py": "59cd06d92e6084a5655c718e1246fc8ca20aa572badf4a70537e8cb2de2ed060"
+  }
+}

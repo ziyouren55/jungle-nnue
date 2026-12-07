@@ -1,0 +1,20 @@
+{
+  "record_date": "2026-12-05",
+  "implementation_commit": "fef1ddc",
+  "formal_experiment": false,
+  "quick_regression_tests": 25,
+  "real_opponents": 15,
+  "api_seconds": 22.121362834004685,
+  "browser_checks": 24,
+  "browser_exceptions": 0,
+  "manual_dandelion_requests": 3,
+  "url": "http://127.0.0.1:8768",
+  "artifacts": {
+    "artifacts/runs/playground/opponents-check/api.json": "b7f3498e2dd9a768965f5ac7d61a436ad0e7ef34ee61826060957046df95399f",
+    "artifacts/runs/playground/opponents-check/actual/browser.json": "cd69a3032ac1f10db0b02353c94eb57b60f283712689db8e60b0d01abe37fce7",
+    "artifacts/runs/playground/opponents-check/actual/page.png": "337a102a803f80066d1bec9e17f6fd2c32326d36019e2406cd258ada4ee33c1f",
+    "artifacts/runs/playground/opponents-check/browser.mjs": "79077f6314878498372173ef5a276ca520ee44e0f8a5a5530829e5dbec0c0b1a",
+    "artifacts/runs/playground/opponents-check/api.py": "b9c8cd5cfdc421fae8d574f3cd37a67f4241eefabbb224736e98cbe4d5077286"
+  },
+  "scope": "15 opponents each made a real legal move; native full-history and undo; browser Misty-D4/Dandelion/PT-C100 reply, export, undo and 390px layout. Mac only; no human strength certification."
+}

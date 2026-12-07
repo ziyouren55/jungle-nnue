@@ -1,0 +1,484 @@
+{
+  "schema": "jungle-misty-ladder-verification-v1",
+  "record_date": "2026-12-06",
+  "verified_saved_records": true,
+  "complete": true,
+  "games": 96,
+  "result_sha256": "94a1f59c7ca5da77d797bcee071d97c8a1aba5bb331ad0bc65a11576d6a9f53e",
+  "played_moves": 13239,
+  "native_responses": 6620,
+  "student_searches": 6619,
+  "student_pv_plies": 28703,
+  "max_portable_pv_error": 6.661338147750939e-16,
+  "stats": {
+    "PT-Terra-H128-B50-seed1729": {
+      "moves": 1348,
+      "nodes": 13690432,
+      "seconds": 1318.3095343495952,
+      "depths": {
+        "4": 634,
+        "5": 519,
+        "3": 40,
+        "6": 117,
+        "7": 15,
+        "10": 1,
+        "1": 6,
+        "25": 1,
+        "64": 5,
+        "2": 6,
+        "8": 1,
+        "9": 2,
+        "16": 1
+      },
+      "median_seconds": 1.0000854170066305,
+      "max_seconds": 1.0493196250172332,
+      "median_depth": 4.0
+    },
+    "Misty-D1": {
+      "moves": 1536,
+      "nodes": 60553,
+      "seconds": 0.28846912586595863,
+      "depths": {
+        "1": 1536
+      },
+      "median_seconds": 0.00017772900173440576,
+      "max_seconds": 0.0010093339951708913,
+      "median_depth": 1.0
+    },
+    "PT-Terra-H128-B50C100-seed1729": {
+      "moves": 896,
+      "nodes": 8347120,
+      "seconds": 867.8307791048428,
+      "depths": {
+        "4": 594,
+        "5": 235,
+        "3": 39,
+        "7": 3,
+        "64": 1,
+        "1": 8,
+        "6": 9,
+        "2": 4,
+        "9": 2,
+        "8": 1
+      },
+      "median_seconds": 1.0000837710103951,
+      "max_seconds": 1.0474391659954563,
+      "median_depth": 4.0
+    },
+    "PT-Terra-H128-C100-seed1729": {
+      "moves": 978,
+      "nodes": 8682647,
+      "seconds": 952.3246205619071,
+      "depths": {
+        "4": 733,
+        "3": 41,
+        "6": 9,
+        "8": 2,
+        "5": 178,
+        "1": 4,
+        "2": 8,
+        "64": 1,
+        "9": 2
+      },
+      "median_seconds": 1.0000928124645725,
+      "max_seconds": 1.0398960409220308,
+      "median_depth": 4.0
+    },
+    "PT-Terra-H512-B50-seed1729": {
+      "moves": 1280,
+      "nodes": 12814358,
+      "seconds": 1248.7586317604873,
+      "depths": {
+        "4": 409,
+        "5": 590,
+        "6": 219,
+        "7": 15,
+        "3": 25,
+        "1": 6,
+        "64": 4,
+        "8": 6,
+        "2": 5,
+        "11": 1
+      },
+      "median_seconds": 1.0000838534906507,
+      "max_seconds": 1.041664250078611,
+      "median_depth": 5.0
+    },
+    "PT-Terra-H512-B50C100-seed1729": {
+      "moves": 1242,
+      "nodes": 10626160,
+      "seconds": 1209.6346942499513,
+      "depths": {
+        "4": 873,
+        "3": 62,
+        "5": 271,
+        "6": 17,
+        "9": 1,
+        "1": 9,
+        "2": 4,
+        "22": 1,
+        "64": 2,
+        "7": 2
+      },
+      "median_seconds": 1.000095813011285,
+      "max_seconds": 1.0469035420101136,
+      "median_depth": 4.0
+    },
+    "PT-Terra-H512-C100-seed1729": {
+      "moves": 875,
+      "nodes": 7566190,
+      "seconds": 848.04374091723,
+      "depths": {
+        "4": 662,
+        "3": 74,
+        "5": 108,
+        "6": 13,
+        "7": 2,
+        "16": 1,
+        "64": 2,
+        "2": 7,
+        "1": 6
+      },
+      "median_seconds": 1.0000862090382725,
+      "max_seconds": 1.0448123749811202,
+      "median_depth": 4
+    },
+    "Misty-D2": {
+      "moves": 1849,
+      "nodes": 268722,
+      "seconds": 0.41811679711099714,
+      "depths": {
+        "2": 1847,
+        "1": 2
+      },
+      "median_seconds": 0.00021341699175536633,
+      "max_seconds": 0.0008511249907314777,
+      "median_depth": 2
+    },
+    "Misty-D4": {
+      "moves": 1946,
+      "nodes": 3795922,
+      "seconds": 1.5873259955551475,
+      "depths": {
+        "4": 1925,
+        "2": 11,
+        "1": 10
+      },
+      "median_seconds": 0.0007635829388163984,
+      "max_seconds": 0.021474708919413388,
+      "median_depth": 4.0
+    },
+    "Misty-T100": {
+      "moves": 1289,
+      "nodes": 241505243,
+      "seconds": 85.0916071292013,
+      "depths": {
+        "8": 442,
+        "7": 61,
+        "9": 356,
+        "4": 21,
+        "2": 21,
+        "1": 21,
+        "10": 250,
+        "11": 87,
+        "6": 11,
+        "12": 7,
+        "13": 8,
+        "14": 1,
+        "15": 2,
+        "16": 1
+      },
+      "median_seconds": 0.07061741698998958,
+      "max_seconds": 0.10045079200062901,
+      "median_depth": 9
+    }
+  },
+  "summary": {
+    "PT-Terra-H128-B50-seed1729 / Misty-D1": {
+      "games": 4,
+      "wins": 3,
+      "draws": 1,
+      "losses": 0,
+      "score_fraction": 0.875,
+      "mean_played_plies": 118.25,
+      "terminal_reasons": {
+        "no_capture": 1,
+        "den": 3
+      }
+    },
+    "PT-Terra-H128-B50-seed1729 / Misty-D2": {
+      "games": 4,
+      "wins": 3,
+      "draws": 1,
+      "losses": 0,
+      "score_fraction": 0.875,
+      "mean_played_plies": 202.75,
+      "terminal_reasons": {
+        "max_plies": 1,
+        "den": 3
+      }
+    },
+    "PT-Terra-H128-B50-seed1729 / Misty-D4": {
+      "games": 4,
+      "wins": 0,
+      "draws": 2,
+      "losses": 2,
+      "score_fraction": 0.25,
+      "mean_played_plies": 212.25,
+      "terminal_reasons": {
+        "den": 2,
+        "no_capture": 1,
+        "max_plies": 1
+      }
+    },
+    "PT-Terra-H128-B50-seed1729 / Misty-T100": {
+      "games": 4,
+      "wins": 0,
+      "draws": 0,
+      "losses": 4,
+      "score_fraction": 0.0,
+      "mean_played_plies": 141.0,
+      "terminal_reasons": {
+        "den": 4
+      }
+    },
+    "PT-Terra-H128-B50C100-seed1729 / Misty-D1": {
+      "games": 4,
+      "wins": 3,
+      "draws": 1,
+      "losses": 0,
+      "score_fraction": 0.875,
+      "mean_played_plies": 74.25,
+      "terminal_reasons": {
+        "no_capture": 1,
+        "den": 3
+      }
+    },
+    "PT-Terra-H128-B50C100-seed1729 / Misty-D2": {
+      "games": 4,
+      "wins": 3,
+      "draws": 1,
+      "losses": 0,
+      "score_fraction": 0.875,
+      "mean_played_plies": 129.75,
+      "terminal_reasons": {
+        "no_capture": 1,
+        "den": 3
+      }
+    },
+    "PT-Terra-H128-B50C100-seed1729 / Misty-D4": {
+      "games": 4,
+      "wins": 2,
+      "draws": 2,
+      "losses": 0,
+      "score_fraction": 0.75,
+      "mean_played_plies": 188.5,
+      "terminal_reasons": {
+        "den": 2,
+        "no_capture": 2
+      }
+    },
+    "PT-Terra-H128-B50C100-seed1729 / Misty-T100": {
+      "games": 4,
+      "wins": 0,
+      "draws": 0,
+      "losses": 4,
+      "score_fraction": 0.0,
+      "mean_played_plies": 55.5,
+      "terminal_reasons": {
+        "den": 4
+      }
+    },
+    "PT-Terra-H128-C100-seed1729 / Misty-D1": {
+      "games": 4,
+      "wins": 1,
+      "draws": 2,
+      "losses": 1,
+      "score_fraction": 0.5,
+      "mean_played_plies": 177.0,
+      "terminal_reasons": {
+        "no_capture": 2,
+        "den": 2
+      }
+    },
+    "PT-Terra-H128-C100-seed1729 / Misty-D2": {
+      "games": 4,
+      "wins": 3,
+      "draws": 1,
+      "losses": 0,
+      "score_fraction": 0.875,
+      "mean_played_plies": 137.25,
+      "terminal_reasons": {
+        "no_capture": 1,
+        "den": 3
+      }
+    },
+    "PT-Terra-H128-C100-seed1729 / Misty-D4": {
+      "games": 4,
+      "wins": 0,
+      "draws": 1,
+      "losses": 3,
+      "score_fraction": 0.125,
+      "mean_played_plies": 110.5,
+      "terminal_reasons": {
+        "den": 3,
+        "no_capture": 1
+      }
+    },
+    "PT-Terra-H128-C100-seed1729 / Misty-T100": {
+      "games": 4,
+      "wins": 0,
+      "draws": 0,
+      "losses": 4,
+      "score_fraction": 0.0,
+      "mean_played_plies": 65.0,
+      "terminal_reasons": {
+        "den": 4
+      }
+    },
+    "PT-Terra-H512-B50-seed1729 / Misty-D1": {
+      "games": 4,
+      "wins": 3,
+      "draws": 1,
+      "losses": 0,
+      "score_fraction": 0.875,
+      "mean_played_plies": 110.25,
+      "terminal_reasons": {
+        "den": 3,
+        "no_capture": 1
+      }
+    },
+    "PT-Terra-H512-B50-seed1729 / Misty-D2": {
+      "games": 4,
+      "wins": 2,
+      "draws": 2,
+      "losses": 0,
+      "score_fraction": 0.75,
+      "mean_played_plies": 148.0,
+      "terminal_reasons": {
+        "den": 2,
+        "no_capture": 2
+      }
+    },
+    "PT-Terra-H512-B50-seed1729 / Misty-D4": {
+      "games": 4,
+      "wins": 1,
+      "draws": 1,
+      "losses": 2,
+      "score_fraction": 0.375,
+      "mean_played_plies": 201.0,
+      "terminal_reasons": {
+        "den": 3,
+        "no_capture": 1
+      }
+    },
+    "PT-Terra-H512-B50-seed1729 / Misty-T100": {
+      "games": 4,
+      "wins": 0,
+      "draws": 1,
+      "losses": 3,
+      "score_fraction": 0.125,
+      "mean_played_plies": 180.75,
+      "terminal_reasons": {
+        "no_capture": 1,
+        "den": 3
+      }
+    },
+    "PT-Terra-H512-B50C100-seed1729 / Misty-D1": {
+      "games": 4,
+      "wins": 3,
+      "draws": 1,
+      "losses": 0,
+      "score_fraction": 0.875,
+      "mean_played_plies": 112.75,
+      "terminal_reasons": {
+        "no_capture": 1,
+        "den": 3
+      }
+    },
+    "PT-Terra-H512-B50C100-seed1729 / Misty-D2": {
+      "games": 4,
+      "wins": 3,
+      "draws": 1,
+      "losses": 0,
+      "score_fraction": 0.875,
+      "mean_played_plies": 183.75,
+      "terminal_reasons": {
+        "den": 3,
+        "no_capture": 1
+      }
+    },
+    "PT-Terra-H512-B50C100-seed1729 / Misty-D4": {
+      "games": 4,
+      "wins": 2,
+      "draws": 1,
+      "losses": 1,
+      "score_fraction": 0.625,
+      "mean_played_plies": 189.75,
+      "terminal_reasons": {
+        "den": 3,
+        "max_plies": 1
+      }
+    },
+    "PT-Terra-H512-B50C100-seed1729 / Misty-T100": {
+      "games": 4,
+      "wins": 1,
+      "draws": 0,
+      "losses": 3,
+      "score_fraction": 0.25,
+      "mean_played_plies": 134.25,
+      "terminal_reasons": {
+        "den": 4
+      }
+    },
+    "PT-Terra-H512-C100-seed1729 / Misty-D1": {
+      "games": 4,
+      "wins": 2,
+      "draws": 2,
+      "losses": 0,
+      "score_fraction": 0.75,
+      "mean_played_plies": 177.0,
+      "terminal_reasons": {
+        "no_capture": 1,
+        "max_plies": 1,
+        "den": 2
+      }
+    },
+    "PT-Terra-H512-C100-seed1729 / Misty-D2": {
+      "games": 4,
+      "wins": 1,
+      "draws": 1,
+      "losses": 2,
+      "score_fraction": 0.375,
+      "mean_played_plies": 124.0,
+      "terminal_reasons": {
+        "no_capture": 1,
+        "den": 3
+      }
+    },
+    "PT-Terra-H512-C100-seed1729 / Misty-D4": {
+      "games": 4,
+      "wins": 2,
+      "draws": 0,
+      "losses": 2,
+      "score_fraction": 0.5,
+      "mean_played_plies": 70.5,
+      "terminal_reasons": {
+        "den": 4
+      }
+    },
+    "PT-Terra-H512-C100-seed1729 / Misty-T100": {
+      "games": 4,
+      "wins": 1,
+      "draws": 0,
+      "losses": 3,
+      "score_fraction": 0.25,
+      "mean_played_plies": 65.75,
+      "terminal_reasons": {
+        "den": 4
+      }
+    }
+  },
+  "seconds": 12.631223750067875,
+  "scope": "Independent transitions, native transport, student PV values; no native full-PV/proven-score assertion."
+}

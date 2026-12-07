@@ -1,0 +1,1804 @@
+{
+  "schema": "jungle-relation-matches-v1",
+  "games": [
+    {
+      "id": "pair0-opening0-swap0",
+      "pair": [
+        "full-N",
+        "none-N"
+      ],
+      "opening_index": 0,
+      "swap": 0,
+      "black": "full-N",
+      "white": "none-N",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "max_plies"
+      },
+      "turns": 384,
+      "nodes": 54992,
+      "seconds": 5.56119044998195,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 384
+      },
+      "board_side_repeats": 324,
+      "sha256": "b1637bc511f361252d8516d3f15daf6a444fef6fc9725067cf68b36e0d6ae116"
+    },
+    {
+      "id": "pair0-opening0-swap1",
+      "pair": [
+        "full-N",
+        "none-N"
+      ],
+      "opening_index": 0,
+      "swap": 1,
+      "black": "none-N",
+      "white": "full-N",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "max_plies"
+      },
+      "turns": 384,
+      "nodes": 49391,
+      "seconds": 5.227665711543523,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 384
+      },
+      "board_side_repeats": 327,
+      "sha256": "fb0530f743c02b9d1fe21e14f22738459923d2c72b6788065ee5c08957056ac4"
+    },
+    {
+      "id": "pair0-opening1-swap0",
+      "pair": [
+        "full-N",
+        "none-N"
+      ],
+      "opening_index": 1,
+      "swap": 0,
+      "black": "full-N",
+      "white": "none-N",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "max_plies"
+      },
+      "turns": 384,
+      "nodes": 43348,
+      "seconds": 4.343669126392342,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 384
+      },
+      "board_side_repeats": 293,
+      "sha256": "b9208361cd97e3b4d6a54023f1208d59b8c8f35eab914de09dc31308917c3c44"
+    },
+    {
+      "id": "pair0-opening1-swap1",
+      "pair": [
+        "full-N",
+        "none-N"
+      ],
+      "opening_index": 1,
+      "swap": 1,
+      "black": "none-N",
+      "white": "full-N",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "max_plies"
+      },
+      "turns": 384,
+      "nodes": 56609,
+      "seconds": 5.802433999138884,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 384
+      },
+      "board_side_repeats": 288,
+      "sha256": "ffbe7997da2706dfc96c330ba09069e7b025aa6bff853e468c70cdc0022f7601"
+    },
+    {
+      "id": "pair1-opening0-swap0",
+      "pair": [
+        "dedup-N",
+        "none-N"
+      ],
+      "opening_index": 0,
+      "swap": 0,
+      "black": "dedup-N",
+      "white": "none-N",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "no_capture"
+      },
+      "turns": 184,
+      "nodes": 26032,
+      "seconds": 2.676800293964334,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 184
+      },
+      "board_side_repeats": 152,
+      "sha256": "f26b595bf914bd5cfdda1bc0d3ed8d98a4b19bc740cd6e4c2aaeccae8543c42a"
+    },
+    {
+      "id": "pair1-opening0-swap1",
+      "pair": [
+        "dedup-N",
+        "none-N"
+      ],
+      "opening_index": 0,
+      "swap": 1,
+      "black": "none-N",
+      "white": "dedup-N",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "no_capture"
+      },
+      "turns": 227,
+      "nodes": 27404,
+      "seconds": 2.8683748370967805,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 227
+      },
+      "board_side_repeats": 177,
+      "sha256": "c28f8f0a7c590109f4b5c9b3ebc782ef5f2c8d6c5a71ad23a4196b7f49b9c46b"
+    },
+    {
+      "id": "pair1-opening1-swap0",
+      "pair": [
+        "dedup-N",
+        "none-N"
+      ],
+      "opening_index": 1,
+      "swap": 0,
+      "black": "dedup-N",
+      "white": "none-N",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "no_capture"
+      },
+      "turns": 221,
+      "nodes": 47421,
+      "seconds": 5.387503665289842,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 221
+      },
+      "board_side_repeats": 175,
+      "sha256": "201591d6ae533aa1e8ed689ce8ea75c2e1ee64b7f99062ee5e78d585776e9357"
+    },
+    {
+      "id": "pair1-opening1-swap1",
+      "pair": [
+        "dedup-N",
+        "none-N"
+      ],
+      "opening_index": 1,
+      "swap": 1,
+      "black": "none-N",
+      "white": "dedup-N",
+      "complete": true,
+      "result": {
+        "winner": 1,
+        "reason": "den"
+      },
+      "turns": 307,
+      "nodes": 38436,
+      "seconds": 4.156006388831884,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 306,
+        "1": 1
+      },
+      "board_side_repeats": 247,
+      "sha256": "f18afac09588e57f56599fcc7737113ce367b65610a92a3dfcc5ba078da28984"
+    },
+    {
+      "id": "pair2-opening0-swap0",
+      "pair": [
+        "relative-N",
+        "none-N"
+      ],
+      "opening_index": 0,
+      "swap": 0,
+      "black": "relative-N",
+      "white": "none-N",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "max_plies"
+      },
+      "turns": 384,
+      "nodes": 55636,
+      "seconds": 6.274286371306516,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 384
+      },
+      "board_side_repeats": 304,
+      "sha256": "2639855bb6971afa46240b282cf7673c5dddc552a4fc34f13a58eb5d41fd7997"
+    },
+    {
+      "id": "pair2-opening0-swap1",
+      "pair": [
+        "relative-N",
+        "none-N"
+      ],
+      "opening_index": 0,
+      "swap": 1,
+      "black": "none-N",
+      "white": "relative-N",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "no_capture"
+      },
+      "turns": 184,
+      "nodes": 22186,
+      "seconds": 2.6004249608376995,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 184
+      },
+      "board_side_repeats": 146,
+      "sha256": "688c7bf7fefd1e2fdea2ed4ee7fcfddd40851714f2485c0c739008ca8f82896c"
+    },
+    {
+      "id": "pair2-opening1-swap0",
+      "pair": [
+        "relative-N",
+        "none-N"
+      ],
+      "opening_index": 1,
+      "swap": 0,
+      "black": "relative-N",
+      "white": "none-N",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "max_plies"
+      },
+      "turns": 384,
+      "nodes": 69142,
+      "seconds": 8.03736975591164,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 384
+      },
+      "board_side_repeats": 314,
+      "sha256": "4715ebac4172de5ed83be799f548887442013ece7bdca609b04c4fdefffe195b"
+    },
+    {
+      "id": "pair2-opening1-swap1",
+      "pair": [
+        "relative-N",
+        "none-N"
+      ],
+      "opening_index": 1,
+      "swap": 1,
+      "black": "none-N",
+      "white": "relative-N",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "no_capture"
+      },
+      "turns": 184,
+      "nodes": 30225,
+      "seconds": 3.420148162986152,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 184
+      },
+      "board_side_repeats": 149,
+      "sha256": "f490a0eceb44e16f49736dec5d4fee306f8522f93918c958512eba36634ab2e9"
+    },
+    {
+      "id": "pair3-opening0-swap0",
+      "pair": [
+        "terrain-N",
+        "none-N"
+      ],
+      "opening_index": 0,
+      "swap": 0,
+      "black": "terrain-N",
+      "white": "none-N",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "no_capture"
+      },
+      "turns": 184,
+      "nodes": 30329,
+      "seconds": 3.5879265839466825,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 184
+      },
+      "board_side_repeats": 144,
+      "sha256": "4185048e57fde9d91d4cc6847e5b73ff510b4f68dc89b0e6be153ee51fe44076"
+    },
+    {
+      "id": "pair3-opening0-swap1",
+      "pair": [
+        "terrain-N",
+        "none-N"
+      ],
+      "opening_index": 0,
+      "swap": 1,
+      "black": "none-N",
+      "white": "terrain-N",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "max_plies"
+      },
+      "turns": 384,
+      "nodes": 56474,
+      "seconds": 6.572927531786263,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 384
+      },
+      "board_side_repeats": 307,
+      "sha256": "33e2e8e1211a42606774f08ac1d7258ff5045adae13cbdd6f5e7c3cf4313cb5d"
+    },
+    {
+      "id": "pair3-opening1-swap0",
+      "pair": [
+        "terrain-N",
+        "none-N"
+      ],
+      "opening_index": 1,
+      "swap": 0,
+      "black": "terrain-N",
+      "white": "none-N",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "max_plies"
+      },
+      "turns": 384,
+      "nodes": 55305,
+      "seconds": 6.616239549010061,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 384
+      },
+      "board_side_repeats": 312,
+      "sha256": "fe753ac2809aaf67ad1d0a86f5595d31a1c1fe40217a5ba8cfc9bf0103c8ddf5"
+    },
+    {
+      "id": "pair3-opening1-swap1",
+      "pair": [
+        "terrain-N",
+        "none-N"
+      ],
+      "opening_index": 1,
+      "swap": 1,
+      "black": "none-N",
+      "white": "terrain-N",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "no_capture"
+      },
+      "turns": 184,
+      "nodes": 24099,
+      "seconds": 2.7204139180248603,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 184
+      },
+      "board_side_repeats": 147,
+      "sha256": "7b05529f089be5b42a7ef586e7cc6a321a15d0a74f900d3ee4ffb3cc3e29b122"
+    },
+    {
+      "id": "pair4-opening0-swap0",
+      "pair": [
+        "full-C10",
+        "none-C10"
+      ],
+      "opening_index": 0,
+      "swap": 0,
+      "black": "full-C10",
+      "white": "none-C10",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "max_plies"
+      },
+      "turns": 384,
+      "nodes": 46932,
+      "seconds": 4.83527336246334,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 384
+      },
+      "board_side_repeats": 305,
+      "sha256": "04c028d2c0bc4426d413ac3278c84c2126175b4b4ca919527c9aad359a08adbd"
+    },
+    {
+      "id": "pair4-opening0-swap1",
+      "pair": [
+        "full-C10",
+        "none-C10"
+      ],
+      "opening_index": 0,
+      "swap": 1,
+      "black": "none-C10",
+      "white": "full-C10",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "max_plies"
+      },
+      "turns": 384,
+      "nodes": 37723,
+      "seconds": 3.8943899931618944,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 384
+      },
+      "board_side_repeats": 308,
+      "sha256": "ecf84a8090623533f40f8fc7647afb955774dda209d4b000b9d02e9a2fbbf7bb"
+    },
+    {
+      "id": "pair4-opening1-swap0",
+      "pair": [
+        "full-C10",
+        "none-C10"
+      ],
+      "opening_index": 1,
+      "swap": 0,
+      "black": "full-C10",
+      "white": "none-C10",
+      "complete": true,
+      "result": {
+        "winner": -1,
+        "reason": "den"
+      },
+      "turns": 242,
+      "nodes": 42314,
+      "seconds": 4.352436960325576,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 241,
+        "1": 1
+      },
+      "board_side_repeats": 176,
+      "sha256": "c4fb1592b147a3184000eef44a6f84769816ca12bf863e31cd21edec995775eb"
+    },
+    {
+      "id": "pair4-opening1-swap1",
+      "pair": [
+        "full-C10",
+        "none-C10"
+      ],
+      "opening_index": 1,
+      "swap": 1,
+      "black": "none-C10",
+      "white": "full-C10",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "no_capture"
+      },
+      "turns": 222,
+      "nodes": 31556,
+      "seconds": 3.1931178320664912,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 222
+      },
+      "board_side_repeats": 177,
+      "sha256": "5d3269e205b3533e1c5c437a07a26fc075adc22963d529d3e2b36be1dad84d39"
+    },
+    {
+      "id": "pair5-opening0-swap0",
+      "pair": [
+        "dedup-C10",
+        "none-C10"
+      ],
+      "opening_index": 0,
+      "swap": 0,
+      "black": "dedup-C10",
+      "white": "none-C10",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "max_plies"
+      },
+      "turns": 384,
+      "nodes": 63889,
+      "seconds": 7.192251325934194,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 384
+      },
+      "board_side_repeats": 302,
+      "sha256": "33dc9e9df9faeaf6a63f12191cce067b6d92d44692470422ef0c8d02634d00e4"
+    },
+    {
+      "id": "pair5-opening0-swap1",
+      "pair": [
+        "dedup-C10",
+        "none-C10"
+      ],
+      "opening_index": 0,
+      "swap": 1,
+      "black": "none-C10",
+      "white": "dedup-C10",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "no_capture"
+      },
+      "turns": 184,
+      "nodes": 31545,
+      "seconds": 4.2749938782071695,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 184
+      },
+      "board_side_repeats": 157,
+      "sha256": "23e10571673cbc9b7f34112c72f151244263567f3ea73049a49e800cc7541294"
+    },
+    {
+      "id": "pair5-opening1-swap0",
+      "pair": [
+        "dedup-C10",
+        "none-C10"
+      ],
+      "opening_index": 1,
+      "swap": 0,
+      "black": "dedup-C10",
+      "white": "none-C10",
+      "complete": true,
+      "result": {
+        "winner": 1,
+        "reason": "den"
+      },
+      "turns": 113,
+      "nodes": 15562,
+      "seconds": 1.8700116307009012,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 112,
+        "1": 1
+      },
+      "board_side_repeats": 71,
+      "sha256": "f60719784ae47dc934e7c9dc2b038e267c4a8e318988ba69cce0e7d96887c5c7"
+    },
+    {
+      "id": "pair5-opening1-swap1",
+      "pair": [
+        "dedup-C10",
+        "none-C10"
+      ],
+      "opening_index": 1,
+      "swap": 1,
+      "black": "none-C10",
+      "white": "dedup-C10",
+      "complete": true,
+      "result": {
+        "winner": 1,
+        "reason": "den"
+      },
+      "turns": 33,
+      "nodes": 3790,
+      "seconds": 0.40269949787762016,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 32,
+        "1": 1
+      },
+      "board_side_repeats": 0,
+      "sha256": "133679c21a1a71bb0e15181be63c91dfe15a2aba86c1cc6ed4f0b67db8ffd831"
+    },
+    {
+      "id": "pair6-opening0-swap0",
+      "pair": [
+        "relative-C10",
+        "none-C10"
+      ],
+      "opening_index": 0,
+      "swap": 0,
+      "black": "relative-C10",
+      "white": "none-C10",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "no_capture"
+      },
+      "turns": 184,
+      "nodes": 34958,
+      "seconds": 4.09270541195292,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 184
+      },
+      "board_side_repeats": 157,
+      "sha256": "3ed1c07b170022f2f09ac58f1017e3c94c3c2565afe810421f31ae2f66b44c35"
+    },
+    {
+      "id": "pair6-opening0-swap1",
+      "pair": [
+        "relative-C10",
+        "none-C10"
+      ],
+      "opening_index": 0,
+      "swap": 1,
+      "black": "none-C10",
+      "white": "relative-C10",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "no_capture"
+      },
+      "turns": 287,
+      "nodes": 28685,
+      "seconds": 2.724991717026569,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 287
+      },
+      "board_side_repeats": 213,
+      "sha256": "8d452e73a2afd9ae77e98ff166c821a57587789f3aacd0ded1331bfb1e126276"
+    },
+    {
+      "id": "pair6-opening1-swap0",
+      "pair": [
+        "relative-C10",
+        "none-C10"
+      ],
+      "opening_index": 1,
+      "swap": 0,
+      "black": "relative-C10",
+      "white": "none-C10",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "no_capture"
+      },
+      "turns": 345,
+      "nodes": 59455,
+      "seconds": 6.941503235488199,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 345
+      },
+      "board_side_repeats": 262,
+      "sha256": "6a139c497ca8ee2b5a91f9f1f40dab99b30cb49482d14f803975a469cf5238b6"
+    },
+    {
+      "id": "pair6-opening1-swap1",
+      "pair": [
+        "relative-C10",
+        "none-C10"
+      ],
+      "opening_index": 1,
+      "swap": 1,
+      "black": "none-C10",
+      "white": "relative-C10",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "no_capture"
+      },
+      "turns": 214,
+      "nodes": 29456,
+      "seconds": 3.1655776178231463,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 214
+      },
+      "board_side_repeats": 164,
+      "sha256": "526ea494cf117013e39255997ea99b8d6e49d92b0c83f432ede7c3a6376e2ed4"
+    },
+    {
+      "id": "pair7-opening0-swap0",
+      "pair": [
+        "terrain-C10",
+        "none-C10"
+      ],
+      "opening_index": 0,
+      "swap": 0,
+      "black": "terrain-C10",
+      "white": "none-C10",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "no_capture"
+      },
+      "turns": 184,
+      "nodes": 26565,
+      "seconds": 3.444581789430231,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 184
+      },
+      "board_side_repeats": 133,
+      "sha256": "654aff9f8a6f2a51e2a5b84444cd036b513a3949fdd3b5e909db0f6ba4de4ab3"
+    },
+    {
+      "id": "pair7-opening0-swap1",
+      "pair": [
+        "terrain-C10",
+        "none-C10"
+      ],
+      "opening_index": 0,
+      "swap": 1,
+      "black": "none-C10",
+      "white": "terrain-C10",
+      "complete": true,
+      "result": {
+        "winner": -1,
+        "reason": "den"
+      },
+      "turns": 272,
+      "nodes": 36308,
+      "seconds": 4.068402605364099,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 271,
+        "1": 1
+      },
+      "board_side_repeats": 163,
+      "sha256": "66c4d4469e6393a6aa4fa954284ae753cf1a26613249ce2fd1a5fe8355acbe24"
+    },
+    {
+      "id": "pair7-opening1-swap0",
+      "pair": [
+        "terrain-C10",
+        "none-C10"
+      ],
+      "opening_index": 1,
+      "swap": 0,
+      "black": "terrain-C10",
+      "white": "none-C10",
+      "complete": true,
+      "result": {
+        "winner": -1,
+        "reason": "den"
+      },
+      "turns": 282,
+      "nodes": 44795,
+      "seconds": 5.107350836507976,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 281,
+        "1": 1
+      },
+      "board_side_repeats": 195,
+      "sha256": "b56f1686fa6d2290594db03af57117c80d177179a3a0b1fb3494d4fbd68cf071"
+    },
+    {
+      "id": "pair7-opening1-swap1",
+      "pair": [
+        "terrain-C10",
+        "none-C10"
+      ],
+      "opening_index": 1,
+      "swap": 1,
+      "black": "none-C10",
+      "white": "terrain-C10",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "no_capture"
+      },
+      "turns": 250,
+      "nodes": 37923,
+      "seconds": 4.809217746951617,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 250
+      },
+      "board_side_repeats": 191,
+      "sha256": "0aeabee214b27965ffa48b34ee21a924780e9eac8ca148e20625f30adc83fca7"
+    },
+    {
+      "id": "pair8-opening0-swap0",
+      "pair": [
+        "full-C100",
+        "none-C100"
+      ],
+      "opening_index": 0,
+      "swap": 0,
+      "black": "full-C100",
+      "white": "none-C100",
+      "complete": true,
+      "result": {
+        "winner": -1,
+        "reason": "den"
+      },
+      "turns": 298,
+      "nodes": 38321,
+      "seconds": 3.834994873497635,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 297,
+        "1": 1
+      },
+      "board_side_repeats": 215,
+      "sha256": "5e99a5b8365f87c75d0ec7b2c6b9b8959ee0e6a795e0ad4176af476098215c76"
+    },
+    {
+      "id": "pair8-opening0-swap1",
+      "pair": [
+        "full-C100",
+        "none-C100"
+      ],
+      "opening_index": 0,
+      "swap": 1,
+      "black": "none-C100",
+      "white": "full-C100",
+      "complete": true,
+      "result": {
+        "winner": -1,
+        "reason": "den"
+      },
+      "turns": 182,
+      "nodes": 25761,
+      "seconds": 2.720370292663574,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 181,
+        "1": 1
+      },
+      "board_side_repeats": 153,
+      "sha256": "1eef4a2f12332febd48c545be99b7b0f123a1678d0c1a4b7c38cf8f7ebc3bbed"
+    },
+    {
+      "id": "pair8-opening1-swap0",
+      "pair": [
+        "full-C100",
+        "none-C100"
+      ],
+      "opening_index": 1,
+      "swap": 0,
+      "black": "full-C100",
+      "white": "none-C100",
+      "complete": true,
+      "result": {
+        "winner": 1,
+        "reason": "den"
+      },
+      "turns": 253,
+      "nodes": 30586,
+      "seconds": 3.0385337829357013,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 252,
+        "1": 1
+      },
+      "board_side_repeats": 164,
+      "sha256": "db774d82ad75b44bdb7503ed2c6b6939d3fa7e4623ad3ecb6478c8a9d8fcae1e"
+    },
+    {
+      "id": "pair8-opening1-swap1",
+      "pair": [
+        "full-C100",
+        "none-C100"
+      ],
+      "opening_index": 1,
+      "swap": 1,
+      "black": "none-C100",
+      "white": "full-C100",
+      "complete": true,
+      "result": {
+        "winner": -1,
+        "reason": "den"
+      },
+      "turns": 34,
+      "nodes": 4546,
+      "seconds": 0.4808385381475091,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 33,
+        "1": 1
+      },
+      "board_side_repeats": 0,
+      "sha256": "ae58994f73a783d782dfc5d6eabdb9667faa5cb6800febe70ea30708a282820d"
+    },
+    {
+      "id": "pair9-opening0-swap0",
+      "pair": [
+        "dedup-C100",
+        "none-C100"
+      ],
+      "opening_index": 0,
+      "swap": 0,
+      "black": "dedup-C100",
+      "white": "none-C100",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "max_plies"
+      },
+      "turns": 384,
+      "nodes": 60356,
+      "seconds": 6.674057630007155,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 384
+      },
+      "board_side_repeats": 296,
+      "sha256": "7d777fa8784a140b1af094c71369b260edffe3c4367fd1b3044cd84f8bfc1c9c"
+    },
+    {
+      "id": "pair9-opening0-swap1",
+      "pair": [
+        "dedup-C100",
+        "none-C100"
+      ],
+      "opening_index": 0,
+      "swap": 1,
+      "black": "none-C100",
+      "white": "dedup-C100",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "no_capture"
+      },
+      "turns": 184,
+      "nodes": 26435,
+      "seconds": 2.9714706662343815,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 184
+      },
+      "board_side_repeats": 150,
+      "sha256": "84944d9fe45b7e63c52d31afd6a893a6e64127bf9d0f3bd904d93ef74a402333"
+    },
+    {
+      "id": "pair9-opening1-swap0",
+      "pair": [
+        "dedup-C100",
+        "none-C100"
+      ],
+      "opening_index": 1,
+      "swap": 0,
+      "black": "dedup-C100",
+      "white": "none-C100",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "no_capture"
+      },
+      "turns": 328,
+      "nodes": 44171,
+      "seconds": 4.848704356467351,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 328
+      },
+      "board_side_repeats": 245,
+      "sha256": "40fde4b9a97e286f5aab168a6a18457294b8dad78ebacce0dbe45d84fc4486c3"
+    },
+    {
+      "id": "pair9-opening1-swap1",
+      "pair": [
+        "dedup-C100",
+        "none-C100"
+      ],
+      "opening_index": 1,
+      "swap": 1,
+      "black": "none-C100",
+      "white": "dedup-C100",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "no_capture"
+      },
+      "turns": 256,
+      "nodes": 37377,
+      "seconds": 3.677228587679565,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 256
+      },
+      "board_side_repeats": 193,
+      "sha256": "9a06c079bfddec52c61b0dd493d285129ec8bb01016c7cd64a8eefcfe651238a"
+    },
+    {
+      "id": "pair10-opening0-swap0",
+      "pair": [
+        "relative-C100",
+        "none-C100"
+      ],
+      "opening_index": 0,
+      "swap": 0,
+      "black": "relative-C100",
+      "white": "none-C100",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "no_capture"
+      },
+      "turns": 184,
+      "nodes": 25196,
+      "seconds": 2.6944371230201796,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 184
+      },
+      "board_side_repeats": 127,
+      "sha256": "e198931910b59da0cd948d37b6808b52c5b2ef4bda613b7061153bf3cf9a9474"
+    },
+    {
+      "id": "pair10-opening0-swap1",
+      "pair": [
+        "relative-C100",
+        "none-C100"
+      ],
+      "opening_index": 0,
+      "swap": 1,
+      "black": "none-C100",
+      "white": "relative-C100",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "no_capture"
+      },
+      "turns": 184,
+      "nodes": 23628,
+      "seconds": 2.754865999915637,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 184
+      },
+      "board_side_repeats": 135,
+      "sha256": "711e1577e3749f3c6680c688eb7e00df210f73cdc597e2525b1cf56f716d78b0"
+    },
+    {
+      "id": "pair10-opening1-swap0",
+      "pair": [
+        "relative-C100",
+        "none-C100"
+      ],
+      "opening_index": 1,
+      "swap": 0,
+      "black": "relative-C100",
+      "white": "none-C100",
+      "complete": true,
+      "result": {
+        "winner": 1,
+        "reason": "den"
+      },
+      "turns": 129,
+      "nodes": 20864,
+      "seconds": 2.2166903355391696,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 128,
+        "1": 1
+      },
+      "board_side_repeats": 60,
+      "sha256": "3dacf965939a06c9f8a4a5fc59ada5bdec16b78af81627785db5e41ad51c2582"
+    },
+    {
+      "id": "pair10-opening1-swap1",
+      "pair": [
+        "relative-C100",
+        "none-C100"
+      ],
+      "opening_index": 1,
+      "swap": 1,
+      "black": "none-C100",
+      "white": "relative-C100",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "no_capture"
+      },
+      "turns": 255,
+      "nodes": 31215,
+      "seconds": 2.9476825030287728,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 255
+      },
+      "board_side_repeats": 182,
+      "sha256": "999d9bf5c9bf9228e26f2664cbb2cb98477b3e00f8f765b196d74daceaf2bbc3"
+    },
+    {
+      "id": "pair11-opening0-swap0",
+      "pair": [
+        "terrain-C100",
+        "none-C100"
+      ],
+      "opening_index": 0,
+      "swap": 0,
+      "black": "terrain-C100",
+      "white": "none-C100",
+      "complete": true,
+      "result": {
+        "winner": 1,
+        "reason": "den"
+      },
+      "turns": 237,
+      "nodes": 31779,
+      "seconds": 3.467077125562355,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 236,
+        "1": 1
+      },
+      "board_side_repeats": 150,
+      "sha256": "41f34cd5a6e53546838568fec3e8606f3a88c1004440aedc562d6d9b40f1404b"
+    },
+    {
+      "id": "pair11-opening0-swap1",
+      "pair": [
+        "terrain-C100",
+        "none-C100"
+      ],
+      "opening_index": 0,
+      "swap": 1,
+      "black": "none-C100",
+      "white": "terrain-C100",
+      "complete": true,
+      "result": {
+        "winner": 0,
+        "reason": "max_plies"
+      },
+      "turns": 384,
+      "nodes": 53643,
+      "seconds": 5.389823078527115,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 384
+      },
+      "board_side_repeats": 263,
+      "sha256": "6f70e4b375d7380588bdd7320e5decf12f4654fe15cf26695750c825b0ee7600"
+    },
+    {
+      "id": "pair11-opening1-swap0",
+      "pair": [
+        "terrain-C100",
+        "none-C100"
+      ],
+      "opening_index": 1,
+      "swap": 0,
+      "black": "terrain-C100",
+      "white": "none-C100",
+      "complete": true,
+      "result": {
+        "winner": 1,
+        "reason": "den"
+      },
+      "turns": 51,
+      "nodes": 9277,
+      "seconds": 1.1433334579924121,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 50,
+        "1": 1
+      },
+      "board_side_repeats": 0,
+      "sha256": "d3ef1917f5713440827d8466fb35fff1afefb8d5d67ca81da950a65aca7fb76a"
+    },
+    {
+      "id": "pair11-opening1-swap1",
+      "pair": [
+        "terrain-C100",
+        "none-C100"
+      ],
+      "opening_index": 1,
+      "swap": 1,
+      "black": "none-C100",
+      "white": "terrain-C100",
+      "complete": true,
+      "result": {
+        "winner": -1,
+        "reason": "den"
+      },
+      "turns": 30,
+      "nodes": 5338,
+      "seconds": 0.6177294590743259,
+      "rejected_nodes": 0,
+      "completed_depth_counts": {
+        "2": 29,
+        "1": 1
+      },
+      "board_side_repeats": 0,
+      "sha256": "be495be0d982136fe56324aa1558f2a898ff8a7e91b6755383daf773b9f7ae13"
+    }
+  ],
+  "summary": {
+    "full-N / none-N": {
+      "games": 4,
+      "wins": 0,
+      "draws": 4,
+      "losses": 0,
+      "score_fraction": 0.5,
+      "mean_played_plies": 384.0,
+      "terminal_reasons": {
+        "max_plies": 4
+      }
+    },
+    "dedup-N / none-N": {
+      "games": 4,
+      "wins": 0,
+      "draws": 3,
+      "losses": 1,
+      "score_fraction": 0.375,
+      "mean_played_plies": 234.75,
+      "terminal_reasons": {
+        "no_capture": 3,
+        "den": 1
+      }
+    },
+    "relative-N / none-N": {
+      "games": 4,
+      "wins": 0,
+      "draws": 4,
+      "losses": 0,
+      "score_fraction": 0.5,
+      "mean_played_plies": 284.0,
+      "terminal_reasons": {
+        "max_plies": 2,
+        "no_capture": 2
+      }
+    },
+    "terrain-N / none-N": {
+      "games": 4,
+      "wins": 0,
+      "draws": 4,
+      "losses": 0,
+      "score_fraction": 0.5,
+      "mean_played_plies": 284.0,
+      "terminal_reasons": {
+        "no_capture": 2,
+        "max_plies": 2
+      }
+    },
+    "full-C10 / none-C10": {
+      "games": 4,
+      "wins": 0,
+      "draws": 3,
+      "losses": 1,
+      "score_fraction": 0.375,
+      "mean_played_plies": 308.0,
+      "terminal_reasons": {
+        "max_plies": 2,
+        "den": 1,
+        "no_capture": 1
+      }
+    },
+    "dedup-C10 / none-C10": {
+      "games": 4,
+      "wins": 1,
+      "draws": 2,
+      "losses": 1,
+      "score_fraction": 0.5,
+      "mean_played_plies": 178.5,
+      "terminal_reasons": {
+        "max_plies": 1,
+        "no_capture": 1,
+        "den": 2
+      }
+    },
+    "relative-C10 / none-C10": {
+      "games": 4,
+      "wins": 0,
+      "draws": 4,
+      "losses": 0,
+      "score_fraction": 0.5,
+      "mean_played_plies": 257.5,
+      "terminal_reasons": {
+        "no_capture": 4
+      }
+    },
+    "terrain-C10 / none-C10": {
+      "games": 4,
+      "wins": 1,
+      "draws": 2,
+      "losses": 1,
+      "score_fraction": 0.5,
+      "mean_played_plies": 247.0,
+      "terminal_reasons": {
+        "no_capture": 2,
+        "den": 2
+      }
+    },
+    "full-C100 / none-C100": {
+      "games": 4,
+      "wins": 3,
+      "draws": 0,
+      "losses": 1,
+      "score_fraction": 0.75,
+      "mean_played_plies": 191.75,
+      "terminal_reasons": {
+        "den": 4
+      }
+    },
+    "dedup-C100 / none-C100": {
+      "games": 4,
+      "wins": 0,
+      "draws": 4,
+      "losses": 0,
+      "score_fraction": 0.5,
+      "mean_played_plies": 288.0,
+      "terminal_reasons": {
+        "max_plies": 1,
+        "no_capture": 3
+      }
+    },
+    "relative-C100 / none-C100": {
+      "games": 4,
+      "wins": 1,
+      "draws": 3,
+      "losses": 0,
+      "score_fraction": 0.625,
+      "mean_played_plies": 188.0,
+      "terminal_reasons": {
+        "no_capture": 3,
+        "den": 1
+      }
+    },
+    "terrain-C100 / none-C100": {
+      "games": 4,
+      "wins": 3,
+      "draws": 1,
+      "losses": 0,
+      "score_fraction": 0.875,
+      "mean_played_plies": 175.5,
+      "terminal_reasons": {
+        "den": 3,
+        "max_plies": 1
+      }
+    }
+  },
+  "planned_games": 48,
+  "complete_games": 48,
+  "elapsed_seconds": 210.34708191698883,
+  "nodes": 1726978,
+  "training_result_sha256": "8542a35c87af2f743622b9670d3daf37e32c9914000789ef1261f63c87e67887",
+  "openings_sha256": "071c8fbbdb2108cc158e9d192852d5eb2adad9525b8dc72e0c46da6c89ddda39",
+  "audits": [
+    {
+      "checks": {
+        "turns": 384,
+        "pv_moves": 767,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 3.885780586188048e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 384,
+        "pv_moves": 767,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 3.3306690738754696e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 384,
+        "pv_moves": 767,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 3.3306690738754696e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 384,
+        "pv_moves": 767,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 2.7755575615628914e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 184,
+        "pv_moves": 367,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 2.220446049250313e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 227,
+        "pv_moves": 453,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 4.440892098500626e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 221,
+        "pv_moves": 441,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 3.3306690738754696e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 307,
+        "pv_moves": 613,
+        "terminal_proofs": 2
+      },
+      "maximum_score_error": 2.7755575615628914e-16,
+      "proof_states": 3
+    },
+    {
+      "checks": {
+        "turns": 384,
+        "pv_moves": 767,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 2.7755575615628914e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 184,
+        "pv_moves": 367,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 2.7755575615628914e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 384,
+        "pv_moves": 767,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 3.3306690738754696e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 184,
+        "pv_moves": 367,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 2.7755575615628914e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 184,
+        "pv_moves": 367,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 3.3306690738754696e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 384,
+        "pv_moves": 767,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 3.3306690738754696e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 384,
+        "pv_moves": 767,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 3.3306690738754696e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 184,
+        "pv_moves": 367,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 2.498001805406602e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 384,
+        "pv_moves": 767,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 4.440892098500626e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 384,
+        "pv_moves": 767,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 3.3306690738754696e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 242,
+        "pv_moves": 483,
+        "terminal_proofs": 2
+      },
+      "maximum_score_error": 2.220446049250313e-16,
+      "proof_states": 19
+    },
+    {
+      "checks": {
+        "turns": 222,
+        "pv_moves": 443,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 3.3306690738754696e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 384,
+        "pv_moves": 767,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 3.3306690738754696e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 184,
+        "pv_moves": 367,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 3.3306690738754696e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 113,
+        "pv_moves": 225,
+        "terminal_proofs": 2
+      },
+      "maximum_score_error": 3.3306690738754696e-16,
+      "proof_states": 3
+    },
+    {
+      "checks": {
+        "turns": 33,
+        "pv_moves": 65,
+        "terminal_proofs": 2
+      },
+      "maximum_score_error": 2.220446049250313e-16,
+      "proof_states": 2
+    },
+    {
+      "checks": {
+        "turns": 184,
+        "pv_moves": 367,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 4.996003610813204e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 287,
+        "pv_moves": 573,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 3.3306690738754696e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 345,
+        "pv_moves": 689,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 5.551115123125783e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 214,
+        "pv_moves": 427,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 1.1657341758564144e-15,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 184,
+        "pv_moves": 367,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 6.106226635438361e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 272,
+        "pv_moves": 543,
+        "terminal_proofs": 2
+      },
+      "maximum_score_error": 4.440892098500626e-16,
+      "proof_states": 17
+    },
+    {
+      "checks": {
+        "turns": 282,
+        "pv_moves": 563,
+        "terminal_proofs": 2
+      },
+      "maximum_score_error": 3.885780586188048e-16,
+      "proof_states": 17
+    },
+    {
+      "checks": {
+        "turns": 250,
+        "pv_moves": 499,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 2.220446049250313e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 298,
+        "pv_moves": 595,
+        "terminal_proofs": 2
+      },
+      "maximum_score_error": 4.440892098500626e-16,
+      "proof_states": 18
+    },
+    {
+      "checks": {
+        "turns": 182,
+        "pv_moves": 363,
+        "terminal_proofs": 2
+      },
+      "maximum_score_error": 2.7755575615628914e-16,
+      "proof_states": 17
+    },
+    {
+      "checks": {
+        "turns": 253,
+        "pv_moves": 505,
+        "terminal_proofs": 2
+      },
+      "maximum_score_error": 4.163336342344337e-16,
+      "proof_states": 3
+    },
+    {
+      "checks": {
+        "turns": 34,
+        "pv_moves": 67,
+        "terminal_proofs": 2
+      },
+      "maximum_score_error": 3.3306690738754696e-16,
+      "proof_states": 18
+    },
+    {
+      "checks": {
+        "turns": 384,
+        "pv_moves": 767,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 3.3306690738754696e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 184,
+        "pv_moves": 367,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 3.3306690738754696e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 328,
+        "pv_moves": 655,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 4.440892098500626e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 256,
+        "pv_moves": 511,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 3.3306690738754696e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 184,
+        "pv_moves": 367,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 3.3306690738754696e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 184,
+        "pv_moves": 367,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 3.3306690738754696e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 129,
+        "pv_moves": 257,
+        "terminal_proofs": 2
+      },
+      "maximum_score_error": 3.3306690738754696e-16,
+      "proof_states": 2
+    },
+    {
+      "checks": {
+        "turns": 255,
+        "pv_moves": 509,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 3.3306690738754696e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 237,
+        "pv_moves": 473,
+        "terminal_proofs": 2
+      },
+      "maximum_score_error": 4.440892098500626e-16,
+      "proof_states": 2
+    },
+    {
+      "checks": {
+        "turns": 384,
+        "pv_moves": 767,
+        "terminal_proofs": 0
+      },
+      "maximum_score_error": 3.3306690738754696e-16,
+      "proof_states": 0
+    },
+    {
+      "checks": {
+        "turns": 51,
+        "pv_moves": 101,
+        "terminal_proofs": 2
+      },
+      "maximum_score_error": 2.220446049250313e-16,
+      "proof_states": 2
+    },
+    {
+      "checks": {
+        "turns": 30,
+        "pv_moves": 59,
+        "terminal_proofs": 2
+      },
+      "maximum_score_error": 2.220446049250313e-16,
+      "proof_states": 17
+    }
+  ]
+}

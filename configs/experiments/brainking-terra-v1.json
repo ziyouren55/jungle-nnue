@@ -1,0 +1,157 @@
+{
+  "schema": "jungle-brainking-terra-study-v1",
+  "record_date": "2026-12-06",
+  "widths": [
+    128,
+    512
+  ],
+  "modes": [
+    "terrain"
+  ],
+  "conditions": [
+    "B50",
+    "B50C100"
+  ],
+  "seeds": [
+    1729,
+    1730,
+    1731
+  ],
+  "checkpoints": [
+    0,
+    96,
+    192,
+    384,
+    768,
+    1152,
+    1536,
+    2304,
+    3072,
+    4608,
+    6144,
+    9216,
+    12288,
+    18432,
+    24576
+  ],
+  "training": {
+    "steps": 24576,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "batch_size": 64,
+    "threads": 2,
+    "selection": "earliest strict minimum common dev component-equal KL",
+    "mixed_batches": {
+      "B50": {
+        "natural": 16,
+        "brainking": 48
+      },
+      "B50C100": {
+        "natural": 16,
+        "brainking": 32,
+        "restart": 16
+      }
+    }
+  },
+  "limits": {
+    "seconds": 7200,
+    "artifact_bytes": 2000000000
+  },
+  "verification_seconds": 900,
+  "output": "artifacts/runs/brainking-terra/v1",
+  "data_manifest": {
+    "path": "artifacts/data/brainking-labeled/v1/manifest.json",
+    "sha256": "cef76c031b44904331527b9b0903a0bad040efafbc6ac60c81aff208e31f987b"
+  },
+  "baselines": {
+    "128": {
+      "result": {
+        "path": "artifacts/runs/pt-relation-optimization/v1/training/result.json",
+        "sha256": "8542a35c87af2f743622b9670d3daf37e32c9914000789ef1261f63c87e67887"
+      },
+      "verification": {
+        "path": "artifacts/runs/pt-relation-optimization/v1/verification.json",
+        "sha256": "398d3825bab9931d0ecf446d1a97281d24259a404a4d8df9dd55b88b18d4ce86"
+      }
+    },
+    "512": {
+      "result": {
+        "path": "artifacts/runs/pt-relation-width/v1/training/result.json",
+        "sha256": "6b3f48f720ee41f6997711c3ff975c62d17416debe0e8d6486f6e33c5f2e1ba6"
+      },
+      "verification": {
+        "path": "artifacts/runs/pt-relation-width/v1/verification.json",
+        "sha256": "45d7dcd61ef2cf841b95444b7476bd685aef1531614a62094c31d4858edc7060"
+      }
+    }
+  },
+  "inputs": {
+    "natural": {
+      "path": "artifacts/runs/search-leaf-transfer/v1/dataset/labels/prepared/O.jsonl",
+      "sha256": "10ad7b6d34945f11b6c3147dfb7461f9b972fa45c5f04bcbd34f1044a6ae7e30",
+      "bytes": 9036059,
+      "rows": 6134
+    },
+    "dev": {
+      "path": "artifacts/runs/search-leaf-transfer/v1/dataset/labels/prepared/dev.jsonl",
+      "sha256": "d3d802a09f7f313a93be304b2c45cebf1d93c33ceea9a1328b1c4a98ff7b7301",
+      "bytes": 1086856,
+      "rows": 730
+    },
+    "decisions": {
+      "path": "artifacts/runs/search-leaf-transfer/v1/dataset/labels/prepared/decisions.json",
+      "sha256": "cf600a38ee795d819a958e90a1011b50b828f2068f530021cd67b4b918692867",
+      "bytes": 49999
+    },
+    "c10000": {
+      "path": "artifacts/data/labeled-transfer/v1/c10000.jsonl",
+      "sha256": "197f7a0df4bd6707f76dd0573e6627d84ab058bffda98e93cb608d4133bb2f21",
+      "bytes": 55197863,
+      "rows": 10000
+    },
+    "c100000": {
+      "path": "artifacts/data/labeled-transfer/v1/c100000.jsonl",
+      "sha256": "446e24556b05525f3996bef1d0bc5f3ebde2f880c48911f6c9838d604785a3bf",
+      "bytes": 551981591,
+      "rows": 100000
+    },
+    "audit": {
+      "path": "artifacts/data/labeled-transfer/v1/data-audit.json",
+      "sha256": "55d7ee3f0fce46fd0b88ce15caaa90810d78fc25869ce91439c44530a90d9e7c",
+      "bytes": 62658
+    },
+    "import_manifest": {
+      "path": "artifacts/data/labeled-transfer/v1/manifest.json",
+      "sha256": "5bebbe731fe0b1d3693cd9de9b84efdcdb10394abe019b9a6143b9aedb695fcd",
+      "bytes": 7439
+    },
+    "brainking": {
+      "path": "artifacts/data/brainking-labeled/v1/brainking.jsonl",
+      "sha256": "4ae4d17c97b33533adbeec11c8793c34b3d4bb89ecbfa235bb38f81ebff7e001",
+      "bytes": 202885474,
+      "rows": 49987
+    }
+  },
+  "matches": {
+    "opening_count": 2,
+    "opening_plies": 16,
+    "opening_seed": 73151280,
+    "model_seed": 1729,
+    "seconds": 1800,
+    "nodes": 30000000,
+    "artifact_bytes": 150000000,
+    "search": {
+      "max_depth": 2,
+      "max_nodes": 250000,
+      "time_limit": 10
+    }
+  },
+  "misty_settings": {
+    "seconds": 10800,
+    "nodes": 6000000000,
+    "artifact_bytes": 500000000,
+    "probe_seconds": 120,
+    "verification_seconds": 600
+  },
+  "scope": "12 fresh Terra trajectories; observed dev; source-mixture and width comparisons; reuse 6 C100 baselines; no teacher or independent confirmation"
+}

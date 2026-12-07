@@ -1,0 +1,432 @@
+{
+  "schema": "jungle-brainking-data-audit-v1",
+  "record_date": "2026-12-06",
+  "endpoint_audit": {
+    "schema": "jungle-brainking-independent-review-v1",
+    "archive_bytes": 13696657,
+    "archive_sha256": "28a63a9fb3c5235cfbc9838cf5e963e20c5a682ba348936317402f0d72bc7196",
+    "members": [
+      {
+        "name": "labeled-50000.jsonl",
+        "bytes": 156139206,
+        "compressed_bytes": 13696449
+      }
+    ],
+    "jsonl_sha256": "c4b0bf8782aa0cf3ea3d774bae5c7e4042d9b110529403f84224029af7e5a322",
+    "rows": 50000,
+    "fieldsets": {
+      "local_component|position|position_sha256|provenance|request|request_key|response_sha256|role|schema|teacher_spec|teacher_wld": 50000
+    },
+    "errors": {},
+    "error_examples": {},
+    "counts": {
+      "schema": {
+        "jungle-brainking-unassigned-label-v1": 50000
+      },
+      "role": {
+        "unassigned": 50000
+      },
+      "source": {
+        "brainking": 50000
+      },
+      "history_origin": {
+        "complete-natural-game": 50000
+      },
+      "selection": {
+        "base_10000": 10000,
+        "spread": 23896,
+        "full_game": 14998,
+        "small_material": 1106
+      },
+      "stratum": {
+        "quiet": 31064,
+        "capture": 14065,
+        "endgame": 1292,
+        "den": 3579
+      },
+      "sample_kind": {
+        "anchor": 50000
+      },
+      "termination": {
+        "finished_draw": 28,
+        "den_entry": 33294,
+        "agreed_draw": 3045,
+        "resignation": 9123,
+        "timeout": 4243,
+        "all_pieces_lost": 267
+      },
+      "winner_matches": {
+        "False": 16439,
+        "True": 33561
+      },
+      "teacher_spec": {
+        "93e32aefe83b07ff5ca77e68beca32e685aa6ae9388d0a3c33c8ae23f3b63236": 50000
+      },
+      "rules": {
+        "{\"max_no_capture\":200,\"max_plies\":400,\"schema\":\"jungle-scoring0-draw-none-v1\"}": 50000
+      },
+      "mode": {
+        "root": 50000
+      },
+      "visits": {
+        "64": 50000
+      },
+      "piece_count": {
+        "16": 19521,
+        "14": 7698,
+        "10": 1058,
+        "12": 3190,
+        "13": 5099,
+        "11": 1660,
+        "7": 453,
+        "6": 166,
+        "9": 464,
+        "5": 110,
+        "8": 928,
+        "15": 9637,
+        "4": 16
+      },
+      "side": {
+        "1": 23407,
+        "-1": 26593
+      },
+      "initial_sha256": {
+        "464abc4e803a75f3627fa45f9ba45c0b3c2d2102cb1e19ae52aadd2e20580441": 50000
+      },
+      "human_target": {
+        "[0,0,1]": 3073,
+        "[0,1,0]": 23607,
+        "[1,0,0]": 23320
+      }
+    },
+    "ranges": {
+      "ply": [
+        17,
+        368
+      ],
+      "no_capture": [
+        0,
+        190
+      ],
+      "move_length": [
+        17,
+        368
+      ]
+    },
+    "source_games": 3982,
+    "local_components": 3729,
+    "games_with_multiple_raw_sha256": 0,
+    "unique_request_keys": 50000,
+    "duplicate_request_rows": 0,
+    "duplicate_request_conflicting_targets": 0,
+    "unique_full_positions": 50000,
+    "duplicate_full_position_rows": 0,
+    "unique_families": 49709,
+    "multi_game_families": 3,
+    "rows_per_game_min_max": [
+      1,
+      319
+    ],
+    "independent_history_sample_rows": [
+      11,
+      31,
+      32,
+      33,
+      48,
+      245,
+      412,
+      587,
+      1371,
+      1715,
+      2084,
+      2856,
+      3499,
+      3881,
+      4017,
+      4838,
+      5395,
+      7608,
+      8196,
+      8219,
+      8942,
+      9150,
+      9252,
+      9311,
+      11441,
+      12193,
+      13083,
+      13146,
+      13949,
+      14865,
+      15085,
+      16318,
+      16657,
+      18634,
+      18646,
+      20507,
+      21556,
+      21663,
+      21733,
+      22530,
+      23384,
+      23423,
+      23596,
+      23886,
+      24306,
+      24422,
+      24474,
+      24537,
+      26407,
+      26639,
+      27005,
+      27105,
+      27204,
+      27219,
+      28014,
+      29446,
+      30056,
+      30529,
+      30736,
+      31220,
+      31399,
+      32103,
+      32117,
+      32156,
+      32339,
+      32687,
+      33098,
+      33834,
+      33835,
+      33836,
+      33837,
+      33934,
+      33942,
+      34273,
+      34916,
+      35432,
+      37350,
+      37969,
+      38847,
+      39059,
+      39429,
+      39774,
+      39994,
+      41861,
+      41907,
+      42158,
+      42742,
+      42880,
+      43168,
+      43566,
+      44949,
+      45578,
+      45683,
+      46044,
+      46194,
+      46238,
+      46273,
+      46999,
+      47259,
+      47383,
+      47397,
+      47611,
+      48499,
+      49678
+    ],
+    "independent_history_sample_games": 98,
+    "independent_history_moves_checked": 8400,
+    "old_overlap": {
+      "natural": {
+        "rows": 6134,
+        "families": 6059,
+        "family_intersection": 0,
+        "new_rows_overlapping_family": 0,
+        "new_games_overlapping_family": 0,
+        "full_position_intersection": 0,
+        "request_key_intersection": 0
+      },
+      "dev": {
+        "rows": 730,
+        "families": 725,
+        "family_intersection": 0,
+        "new_rows_overlapping_family": 0,
+        "new_games_overlapping_family": 0,
+        "full_position_intersection": 0,
+        "request_key_intersection": 0
+      },
+      "C100": {
+        "rows": 100000,
+        "families": 100000,
+        "family_intersection": 0,
+        "new_rows_overlapping_family": 0,
+        "new_games_overlapping_family": 0,
+        "full_position_intersection": 0,
+        "request_key_intersection": 0
+      },
+      "opening_exclusion": {
+        "families": 198363,
+        "family_intersection": 0,
+        "new_rows_overlapping_family": 0,
+        "new_games_overlapping_family": 0
+      }
+    },
+    "connected_new_game_components": 3979,
+    "largest_new_game_component": 2,
+    "direct_protected_games": 0,
+    "propagated_protected_games": 0,
+    "propagated_protected_rows": 0,
+    "remaining_games": 3982,
+    "remaining_rows": 50000,
+    "teacher_specs": {
+      "93e32aefe83b07ff5ca77e68beca32e685aa6ae9388d0a3c33c8ae23f3b63236": {
+        "backend": "cuda",
+        "binary_sha256": "1f8e7e4eee57a019c30dd20f9f94e1be0b6d7c56eaa36632a4516a4d3e3bb3d0",
+        "build_sha256": "c05f7909bcb91859b054ef4424f9233008fcf4689a9f940717a2f77a9dc12a74",
+        "cuda_architectures": "89",
+        "cudnn_library_sha256": "463fd6d5dd754a874d785b0cea3e06b7a9ddd7576b9c3d9df13aca0af18fb2f4",
+        "cudnn_version": "8.9.7",
+        "device_index": 0,
+        "model_sha256": "8cb07eff56893f1d93115cbbc7925a0f97c80343af5bd6022812f07eee6b2b20",
+        "nvcc_version": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Fri_Feb_21_20:23:50_PST_2025\nCuda compilation tools, release 12.8, V12.8.93\nBuild cuda_12.8.r12.8/compiler.35583870_0\n",
+        "order": [
+          "W",
+          "L",
+          "D"
+        ],
+        "precision": "fp32",
+        "protocol_path": "configs/experiments/teacher-cuda-production-v1.json",
+        "protocol_sha256": "317a0818d9cff9395127050e0a64d90c8315bfac5fd000d9129a5734da8b1147",
+        "pv_auditor_sha256": "3333985afbd25b048805de4d484bd5ed2b4f60d884a9cb8ee0d5c0904b927374",
+        "rules": "scoring0-DRAW-NONE-400-200",
+        "schema": "jungle-standard-teacher-spec-v1",
+        "source_revision": "f7743af9e29bdc27c1dcef17e42086edf07cb076",
+        "target": "source-root-search-wld-stm",
+        "tuner_sha256": null
+      }
+    },
+    "teacher_comparison": [
+      {
+        "new_spec": "93e32aefe83b07ff5ca77e68beca32e685aa6ae9388d0a3c33c8ae23f3b63236",
+        "old_domain": "C100",
+        "equal_all_fields": true,
+        "semantic_differences": {},
+        "other_different_fields": []
+      }
+    ],
+    "source_paths_read": {
+      "natural": "artifacts/runs/search-leaf-transfer/v1/dataset/labels/prepared/O.jsonl",
+      "dev": "artifacts/runs/search-leaf-transfer/v1/dataset/labels/prepared/dev.jsonl",
+      "C100": "artifacts/data/labeled-transfer/v1/c100000.jsonl"
+    },
+    "confirmation_labels_opened": false,
+    "new_teacher_calls": 0,
+    "elapsed_seconds": 12.906922332942486,
+    "local_component_differs_from_game_id_rows": 3209,
+    "probability_summary": {
+      "row_mean_wld": [
+        0.24413114977584147,
+        0.21360601958467426,
+        0.5422628306394839
+      ],
+      "modal_class_counts": {
+        "D": 28343,
+        "W": 11607,
+        "L": 10050
+      },
+      "maximum_simplex_sum_error": 1.1102230246251565e-16
+    },
+    "duplicate_json_fields": {},
+    "malformed_sha256_fields": [],
+    "remaining_after_registry_games": 3981,
+    "remaining_after_registry_rows": 49987,
+    "remaining_supplied_components": 3728
+  },
+  "source_prefix_audit": {
+    "public_prefix": 16,
+    "history_families": 174195,
+    "known_prefix_graph_components": 3729,
+    "known_prefix_graph_largest_component": 114,
+    "with_supplied_component_graph_components": 3729,
+    "with_supplied_component_graph_largest_component": 114,
+    "overlap": {
+      "natural": {
+        "direct_games": 0,
+        "matching_history_states": 0,
+        "propagated_games": 0,
+        "propagated_labeled_rows": 0,
+        "game_ids": []
+      },
+      "dev": {
+        "direct_games": 0,
+        "matching_history_states": 0,
+        "propagated_games": 0,
+        "propagated_labeled_rows": 0,
+        "game_ids": []
+      },
+      "C100": {
+        "direct_games": 0,
+        "matching_history_states": 0,
+        "propagated_games": 0,
+        "propagated_labeled_rows": 0,
+        "game_ids": []
+      },
+      "opening_exclusion": {
+        "direct_games": 0,
+        "matching_history_states": 0,
+        "propagated_games": 0,
+        "propagated_labeled_rows": 0,
+        "game_ids": []
+      }
+    },
+    "protect_dev_and_openings_games": 0,
+    "protect_dev_and_openings_rows": 0,
+    "protected_games": []
+  },
+  "sealed_registry_audit": {
+    "schema": "jungle-brainking-npz-registry-review-v1",
+    "registry_path": "artifacts/data/npz-recovery/v1/registry.sqlite3",
+    "registry_bytes": 15566385152,
+    "registry_hash_recomputed": false,
+    "registry_mode": "mode=ro&immutable=1",
+    "seal_sha256": "0c1987382c959034592d3cb40ba04b4a48444069ba8f83309c2e1542ab769253",
+    "seal_policy": "standard-board-restart-400-200-v1",
+    "public_prefix_plies": 16,
+    "labeled_families": 49709,
+    "known_nonpublic_history_families": 174195,
+    "known_nonpublic_history_states": 176973,
+    "registry_matched_label_families": 2,
+    "registry_protected_label_families": 2,
+    "registry_matched_label_rows": 2,
+    "registry_protected_label_rows": 2,
+    "registry_matched_history_families": 2,
+    "registry_protected_history_families": 2,
+    "registry_matched_history_games": 1,
+    "registry_direct_protected_history_games": 1,
+    "registry_canonical_components_touched": 1,
+    "joined_components": 3729,
+    "largest_joined_new_games_component": 114,
+    "propagated_protected_games": 1,
+    "propagated_protected_label_rows": 13,
+    "remaining_games": 3981,
+    "remaining_label_rows": 49987,
+    "protected_game_ids": [
+      "9163046"
+    ],
+    "direct_protected_game_ids": [
+      "9163046"
+    ],
+    "elapsed_seconds": 16.66385220794473,
+    "confirmation_labels_opened": false,
+    "teacher_calls": 0,
+    "protection_sha256": "f9859b0d0d0c815240905a9e4359c3f9273ae01ef2556ac09f4c7c4db05f069c",
+    "sealed_sha_matches_expected": true,
+    "protection_sha_matches_expected": true
+  },
+  "remaining_rows": 49987,
+  "remaining_source_games": 3981,
+  "remaining_components": 3728,
+  "required_excluded_games": [
+    "9163046"
+  ],
+  "scope": "Read-only source/request/probability/history/metadata/registry audit; no teacher, inference, training, confirmation label access or registry full hash."
+}

@@ -45,6 +45,7 @@ def compact_state(state):
     summary = None if last is None else {
         'algorithm': last['search_algorithm'],
         **{k: last[k] for k in ('completed_depth', 'nodes', 'seconds', 'value', 'stop_reason')},
+        **{k: last[k] for k in ('score_cp', 'score_perspective', 'resigned') if k in last},
         'pv': [move_text(m) for m in last['pv']]}
     return {'schema': AGENT_STATE_SCHEMA,
             **{k: state[k] for k in ('id', 'revision', 'model', 'human_side', 'search_mode',
@@ -68,7 +69,7 @@ class _NoRedirect(HTTPRedirectHandler):
 
 
 class Client:
-    def __init__(self, url='http://127.0.0.1:8765', timeout=10):
+    def __init__(self, url='http://127.0.0.1:8765', timeout=75):
         parts = urlsplit(url)
         if (parts.scheme != 'http' or parts.hostname not in ('localhost', '127.0.0.1')
                 or parts.username is not None or parts.password is not None
@@ -130,7 +131,7 @@ def main(argv=None):
     replay = sub.add_parser('replay')
     replay.add_argument('--id', required=True); replay.add_argument('--ply', type=int, default=16)
     new = sub.add_parser('new')
-    new.add_argument('--model', choices=('P-H128-R10-seed1729','F1-H512-R10-seed1729'), default='P-H128-R10-seed1729')
+    new.add_argument('--model', default='P-H128-R10-seed1729', help='对手ID；运行options查看本机列表')
     new.add_argument('--human-side', type=int, choices=(1,-1), default=1)
     budget = new.add_mutually_exclusive_group()
     budget.add_argument('--time-ms', type=int, choices=(100,500,1000,3000), default=1000)

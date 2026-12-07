@@ -1,0 +1,52 @@
+{
+  "schema": "jungle-brainking-label-import-v1",
+  "record_date": "2026-12-06",
+  "inputs": {
+    "natural": {
+      "path": "artifacts/runs/search-leaf-transfer/v1/dataset/labels/prepared/O.jsonl",
+      "sha256": "10ad7b6d34945f11b6c3147dfb7461f9b972fa45c5f04bcbd34f1044a6ae7e30",
+      "bytes": 9036059,
+      "rows": 6134
+    },
+    "dev": {
+      "path": "artifacts/runs/search-leaf-transfer/v1/dataset/labels/prepared/dev.jsonl",
+      "sha256": "d3d802a09f7f313a93be304b2c45cebf1d93c33ceea9a1328b1c4a98ff7b7301",
+      "bytes": 1086856,
+      "rows": 730
+    },
+    "c100000": {
+      "path": "artifacts/data/labeled-transfer/v1/c100000.jsonl",
+      "sha256": "446e24556b05525f3996bef1d0bc5f3ebde2f880c48911f6c9838d604785a3bf",
+      "bytes": 551981591,
+      "rows": 100000
+    },
+    "zip": {
+      "path": "artifacts/data/labeled-50000.zip",
+      "bytes": 13696657,
+      "sha256": "28a63a9fb3c5235cfbc9838cf5e963e20c5a682ba348936317402f0d72bc7196"
+    },
+    "teacher_manifest": {
+      "path": "artifacts/data/labeled-transfer/v1/manifest.json",
+      "bytes": 7439,
+      "sha256": "5bebbe731fe0b1d3693cd9de9b84efdcdb10394abe019b9a6143b9aedb695fcd"
+    },
+    "opening_exclusion": {
+      "path": "artifacts/runs/pt-relation-width/v1/preparation/opening-exclusion.json",
+      "bytes": 14299264,
+      "sha256": "5ac27747b63712dac561c23419b9ce767ed6dcc103df085d997945d5834c4e52"
+    }
+  },
+  "registry": {
+    "path": "artifacts/data/npz-recovery/v1/registry.sqlite3",
+    "seal_sha256": "0c1987382c959034592d3cb40ba04b4a48444069ba8f83309c2e1542ab769253",
+    "protection_sha256": "f9859b0d0d0c815240905a9e4359c3f9273ae01ef2556ac09f4c7c4db05f069c"
+  },
+  "expected_rows": 50000,
+  "expanded_bytes": 156139206,
+  "jsonl_sha256": "c4b0bf8782aa0cf3ea3d774bae5c7e4042d9b110529403f84224029af7e5a322",
+  "public_prefix_plies": 16,
+  "seconds": 900,
+  "artifact_bytes": 500000000,
+  "output": "artifacts/data/brainking-labeled/v1",
+  "scope": "Source-preserving complete-prefix import; joint protected components quarantined; no new teacher; whole-game/raw-response gaps retained."
+}

@@ -9,19 +9,17 @@ import threading
 from urllib.parse import parse_qs, urlsplit
 import uuid
 
-from .capacity_restart_matches import WideF1Evaluator
 from .engine.game import Game
 from .engine.depth_match import deep_accepted
 from .engine.rules import Move, Position, adjudicate, initial_position, legal_moves
 from .engine.search import search
 from .engine.optimized_search import ALGORITHM as OPTIMIZED_ALGORITHM, search as optimized_search
 from .engine.verification import replay, independent_play
-from .leaf_transfer_matches import FastEvaluator
+from .playground_opponents import CandidateModels, LABELS, NATIVE
 from .restart_matches import _binding, _write
+from .data.development import sha256_file
 from .playground_agent import ANIMALS, compact_position, compact_state, move_text
 
-LABELS = {'P-H128-R10-seed1729': 'P 模型 · H128',
-          'F1-H512-R10-seed1729': '宽 F1 · H512'}
 THINK_TIMES_MS = (100, 500, 1000, 3000)
 
 
@@ -29,34 +27,12 @@ class Conflict(ValueError):
     pass
 
 
-class CandidateModels:
-    def __init__(self, root):
-        self.root = root
-        self.cfg = json.loads((root / 'configs/experiments/dandelion-matches-v1.json').read_text())
-        self.cache = {}
-
-    def __call__(self, name):
-        if name not in LABELS:
-            raise ValueError('请选择列表中的模型')
-        if name not in self.cache:
-            item = self.cfg['players'][name]
-            source = json.loads(_binding(self.root, self.cfg['training_result']).read_text())
-            trials = [t for t in source['trials'] if t['condition'] == item['binding']['condition']
-                      and t['seed'] == item['binding']['seed']]
-            if len(trials) != 1 or any(trials[0][k] != item[k] for k in ('path', 'sha256', 'binding', 'spec')):
-                raise ValueError('模型与冻结训练记录不一致')
-            doc = json.loads(_binding(self.root, item).read_text())
-            cls = WideF1Evaluator if item['spec']['kind'] == 'f1' else FastEvaluator
-            self.cache[name] = cls(doc, item['spec'], item['binding'])
-        return self.cache[name]
-
-
 @dataclass
 class Session:
     id: str
     model: str
     human_side: int
-    depth: int
+    depth: int | None
     game: Game
     search_mode: str = 'depth'
     think_time_ms: int | None = None
@@ -65,6 +41,8 @@ class Session:
     last_search: dict | None = None
     decisions: list = field(default_factory=list)
     origin: dict | None = None
+    native_settings: dict | None = None
+    resignation: dict | None = None
 
 
 class Playground:
@@ -76,12 +54,18 @@ class Playground:
         self.lock = threading.RLock()
 
     def options(self):
-        return {'models': [{'id': k, 'label': v} for k, v in LABELS.items()],
+        return {'models': [{'id': k, 'label': v, 'kind': 'native' if k in NATIVE else 'student',
+                            'description': ('完整两阶段推荐，root64；每手最多等待60秒。' if k.startswith('Dandelion-')
+                                            else '原生手工引擎；档位由对手名称固定。' if k.startswith('Misty-')
+                                            else '冻结种子1729；数据量指补充重启局面，另含6134自然局面。')}
+                           for k, v in LABELS.items()],
                 'search_depths': [2, 4], 'think_times_ms': list(THINK_TIMES_MS),
                 'rules': {'max_plies': 400, 'max_no_capture': 200}}
 
     @staticmethod
     def search_settings(session):
+        if session.native_settings is not None:
+            return session.native_settings
         if session.search_mode == 'time':
             limits = {'max_depth': 64, 'max_nodes': 2000000,
                       'time_limit': session.think_time_ms / 1000}
@@ -130,18 +114,23 @@ class Playground:
         mode = payload.get('search_mode', 'depth'); think_time = payload.get('think_time_ms')
         if name not in LABELS or type(side) is not int or side not in (1, -1):
             raise ValueError('模型或执子方无效')
-        if mode not in ('depth', 'time'):
+        native = name in NATIVE
+        if native:
+            mode, depth, think_time = 'native', None, None
+        elif mode not in ('depth', 'time'):
             raise ValueError('请选择固定层数或按时思考')
         if mode == 'time':
             if type(think_time) is not int or think_time not in THINK_TIMES_MS:
                 raise ValueError('思考时间请选择100、500、1000或3000毫秒')
             depth = 64  # The time budget controls play; this is only the safety depth cap.
-        else:
+        elif not native:
             if type(depth) is not int or depth not in (2, 4):
                 raise ValueError('请选择两层或四层搜索')
             if think_time is not None:
                 raise ValueError('固定层数模式无需思考时间')
-        self.loader(name)  # Validate frozen assets before creating a session.
+        opponent = self.loader(name)  # Validate frozen assets before creating a session.
+        native_settings = ({'search_mode': 'native', 'think_time_ms': None,
+                            'search_algorithm': opponent.kind, 'limits': opponent.limits} if native else None)
         game = Game(initial_position()); origin = None
         if payload.get('replay_id') is not None:
             source = self.replay(payload['replay_id']); index = payload.get('replay_index')
@@ -155,7 +144,8 @@ class Playground:
             origin = {'replay': source['id'], 'index': index}
         identifier = uuid.uuid4().hex
         session = Session(identifier, name, side, depth, game, search_mode=mode,
-                          think_time_ms=think_time, base_plies=len(game.moves), origin=origin)
+                          think_time_ms=think_time, base_plies=len(game.moves), origin=origin,
+                          native_settings=native_settings)
         # Archive all games; retain only a bounded number of active browser sessions.
         if len(self.sessions) >= 32:
             self.sessions.pop(next(iter(self.sessions)))
@@ -192,7 +182,7 @@ class Playground:
 
     def move(self, payload):
         session = self.checked(payload); p = session.game.position
-        if p.side != session.human_side or adjudicate(p) is not None:
+        if p.side != session.human_side or adjudicate(p) is not None or session.resignation:
             raise ValueError('现在不是你的回合，或对局已经结束')
         pair = payload.get('move')
         if not isinstance(pair, list) or len(pair) != 2:
@@ -211,10 +201,12 @@ class Playground:
 
     def ai(self, payload):
         session = self.checked(payload); p = session.game.position
-        if p.side == session.human_side or adjudicate(p) is not None:
+        if p.side == session.human_side or adjudicate(p) is not None or session.resignation:
             raise ValueError('现在无需模型落子')
         # Preserve historical depth modes; optimized search has a separate identity.
         settings = self.search_settings(session)
+        if session.native_settings is not None:
+            return self.native_ai(session, settings)
         search_fn = optimized_search if session.search_mode == 'time' else search
         result = search_fn(p, self.loader(session.model), **settings['limits'])
         if result.completed_depth == 0 or result.move is None:
@@ -233,8 +225,40 @@ class Playground:
         self.save(session)
         return self.state(session)
 
+    def native_ai(self, session, settings):
+        p = session.game.position
+        folder = self.archive / 'native' / session.id / uuid.uuid4().hex
+        try:
+            result = self.loader(session.model).choose(session.game, folder)
+        except TimeoutError as exc:
+            raise ValueError('外部引擎响应超时，棋盘未落子；可以重试') from exc
+        if result['resigned']:
+            if result['move'] is not None:
+                raise ValueError('认输响应不应附带落子')
+            session.resignation = {'side': p.side, 'ply': p.ply}
+        else:
+            move = Move(*result['move'])
+            if move not in legal_moves(p):
+                raise ValueError('外部引擎返回非法着，棋盘未落子')
+            expected = independent_play(p.to_dict(), move.to_list())
+            session.game.push(move)
+            if session.game.position.to_dict() != expected:
+                raise RuntimeError('independent native transition differs')
+        evidence = {'path': (folder / 'response.json').relative_to(self.root).as_posix()}
+        evidence['sha256'] = sha256_file(folder / 'response.json')
+        session.revision += 1; session.last_search = {**result, **settings}
+        session.decisions.append({'actor': 'native', 'ply_before': p.ply, **settings,
+                                  'search': result, 'evidence': evidence})
+        self.save(session)
+        return self.state(session)
+
     def undo(self, payload):
         session = self.checked(payload)
+        if session.resignation:
+            session.resignation = None; session.decisions.pop()
+            session.revision += 1; session.last_search = None
+            self.save(session)
+            return self.state(session)
         floor = session.base_plies + (1 if session.human_side == -1 and not session.origin else 0)
         if len(session.game.moves) <= floor:
             raise ValueError('已经回到本次开局位置')
@@ -258,6 +282,7 @@ class Playground:
                 'frozen_player': source, 'human_side': session.human_side, 'depth': session.depth,
                 **self.search_settings(session),
                 'revision': session.revision, 'origin': session.origin,
+                'resignation': copy.deepcopy(session.resignation),
                 'log': session.game.to_dict(), 'decisions': copy.deepcopy(session.decisions),
                 'formal_experiment': False}
 
@@ -268,12 +293,16 @@ class Playground:
     def state(self, session):
         game = session.game; p = game.position; outcome = adjudicate(p)
         result = outcome.to_dict() if outcome else None
+        if session.resignation:
+            result = {'winner': -session.resignation['side'], 'reason': 'teacher_resignation'}
         if result:
             wld = ([0., 0., 1.] if result['winner'] == 0 else
                    [1., 0., 0.] if result['winner'] == session.human_side else [0., 1., 0.])
-        else:
+        elif session.native_settings is None:
             values = self.loader(session.model).probabilities(p)
             wld = list(values if p.side == session.human_side else (values[1], values[0], values[2]))
+        else:
+            wld = None
         history = [{'ply': before.ply + 1, 'move': move.to_list(), 'piece': before.board[move.source]}
                    for before, move in zip(game.positions, game.moves)]
         return {'id': session.id, 'revision': session.revision, 'model': session.model,
@@ -281,7 +310,7 @@ class Playground:
                 **self.search_settings(session),
                 'legal_moves': [m.to_list() for m in legal_moves(p)], 'result': result,
                 'needs_ai': result is None and p.side != session.human_side,
-                'can_undo': len(game.moves) > session.base_plies + (1 if session.human_side == -1 and not session.origin else 0),
+                'can_undo': bool(session.resignation) or len(game.moves) > session.base_plies + (1 if session.human_side == -1 and not session.origin else 0),
                 'last_move': game.moves[-1].to_list() if game.moves else None,
                 'last_search': session.last_search, 'history': history, 'human_wld': wld}
 

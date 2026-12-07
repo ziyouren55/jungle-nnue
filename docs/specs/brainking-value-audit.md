@@ -2,7 +2,7 @@
 
 规范日期：2026-12-06。
 
-更新日期：2026-12-06。
+更新日期：2026-12-07。
 
 本入口回答已有归档有哪些局面、哪些对局值得优先支付教师标注成本。优先级是覆盖与事件启发式，不证明人类落子正确或棋力较高。输入原文不修改，输出没有训练标签，也不分配 TRAIN/dev/confirmation。
 
@@ -129,8 +129,8 @@ git -C "$runtime" checkout --detach 20a59c909d306f3f208ddfa61a6e390a74e931fd
 ln -s ../../../data "$runtime/artifacts/data"
 ln -s ../../../runs "$runtime/artifacts/runs"
 cp scripts/run_brainking_labels.py "$runtime/scripts/"
-cp src/jungle_nnue/data/brainking_labels.py "$runtime/src/jungle_nnue/data/"
-git -C "$runtime" add scripts/run_brainking_labels.py src/jungle_nnue/data/brainking_labels.py
+cp src/jungle_nnue/data/brainking_label_production.py "$runtime/src/jungle_nnue/data/"
+git -C "$runtime" add scripts/run_brainking_labels.py src/jungle_nnue/data/brainking_label_production.py
 git -C "$runtime" commit -m 'feat(data): 固定 BrainKing GPU 标注入口'
 .venv/bin/python -B scripts/run_brainking_labels.py check
 ```

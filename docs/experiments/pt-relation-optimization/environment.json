@@ -1,0 +1,14 @@
+{
+  "record_date": "2026-12-05",
+  "run_git_head": "73c3dda",
+  "python": "3.12.10",
+  "torch": "2.15.0",
+  "numpy": "2.5.5",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "machine": "arm64",
+  "student_backend": "CPU",
+  "configured_threads": 2,
+  "training_dtype": "float32",
+  "independent_inference_dtype": "float64",
+  "teacher_labels": "existing source-preserving CUDA imports; no new scoring"
+}

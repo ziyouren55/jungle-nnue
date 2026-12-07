@@ -102,6 +102,8 @@ def frozen_models(root, cfg):
 
 class FastEvaluator:
     """Float64 sparse sums and nonthreaded contractions; no per-call weight copies."""
+    transfer_cpu = TransferCPU
+    transfer_extract = staticmethod(transfer_features)
 
     def __init__(self, document, expected_spec, expected_provenance):
         if document.get('provenance') != expected_provenance:
@@ -113,7 +115,7 @@ class FastEvaluator:
                 raise ValueError('match baseline must be F1-H64')
             self.weights = {k: np.asarray(v, dtype=np.float64) for k, v in document['weights'].items()}
         else:
-            checked = TransferCPU(document)
+            checked = self.transfer_cpu(document)
             if checked.spec != {k: v for k, v in self.spec.items() if k != 'kind'}:
                 raise ValueError('portable transfer specification differs')
             self.weights = {k: np.asarray(v, dtype=np.float64) for k, v in checked.weights.items()}
@@ -132,7 +134,7 @@ class FastEvaluator:
             logits = self._affine(w['output'], w['output_bias'], np.clip(a, 0., 1.))
         else:
             spec = {k: v for k, v in self.spec.items() if k != 'kind'}
-            item = transfer_features(record, spec); half = spec['hidden'] // 2
+            item = self.transfer_extract(record, spec); half = spec['hidden'] // 2
             product = []
             for ids in item.views:
                 a = w['hidden_bias'] + w['pieces.weight'][list(ids)].sum(axis=0)

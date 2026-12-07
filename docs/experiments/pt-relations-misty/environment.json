@@ -1,0 +1,17 @@
+{
+  "record_date": "2026-12-05",
+  "recorded_at": "2026-12-05T23:52:32.514653+08:00",
+  "run_git_head": "754e3c0",
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "torch_imported_version": "2.15.0",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "machine": "arm64",
+  "student_backend": "Python and NumPy CPU; no training",
+  "student_evaluation_dtype": "float64",
+  "independent_probability_oracle": "standard-library float64",
+  "student_time_limit_seconds": 0.1,
+  "native_binary": "fixed arm64 Misty snapshot; SHA bound in protocol",
+  "teacher_calls": 0,
+  "training_steps": 0
+}

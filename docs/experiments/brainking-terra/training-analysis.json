@@ -1,0 +1,425 @@
+{
+  "schema": "jungle-brainking-terra-analysis-v1",
+  "summary": {
+    "128": {
+      "B50": {
+        "parameters": 478819,
+        "seeds": [
+          1729,
+          1730,
+          1731
+        ],
+        "selected_steps": [
+          1536,
+          1152,
+          384
+        ],
+        "domains": {
+          "natural": {
+            "teacher_cross_entropy": 0.3243535729175568,
+            "teacher_entropy": 0.12210859120563507,
+            "teacher_kl": 0.2022449817119217,
+            "utility_mse": 0.12788799225926106
+          },
+          "dev": {
+            "teacher_cross_entropy": 0.6485167804690084,
+            "teacher_entropy": 0.15192746178823907,
+            "teacher_kl": 0.49658931868076933,
+            "utility_mse": 0.2581738899726868
+          },
+          "brainking": {
+            "teacher_cross_entropy": 0.4410024252453261,
+            "teacher_entropy": 0.2078866261099631,
+            "teacher_kl": 0.23311579913536298,
+            "utility_mse": 0.10886611569200781
+          }
+        },
+        "dev_ce_seed_sd": 0.013860864805422264,
+        "train_domain_mass": {
+          "natural": 0.25,
+          "brainking": 0.75
+        },
+        "train_objective_ce": 0.4118402121633838,
+        "dev_minus_training_ce": 0.2366765683056246,
+        "same_inventory_regret": 0.07955975221639362,
+        "reused": false
+      },
+      "B50C100": {
+        "parameters": 478819,
+        "seeds": [
+          1729,
+          1730,
+          1731
+        ],
+        "selected_steps": [
+          4608,
+          9216,
+          24576
+        ],
+        "domains": {
+          "natural": {
+            "teacher_cross_entropy": 0.1427417441124677,
+            "teacher_entropy": 0.12210859120563507,
+            "teacher_kl": 0.020633152906832628,
+            "utility_mse": 0.0072927021408276315
+          },
+          "dev": {
+            "teacher_cross_entropy": 0.561369839223289,
+            "teacher_entropy": 0.15192746178823907,
+            "teacher_kl": 0.4094423774350499,
+            "utility_mse": 0.18962398359834245
+          },
+          "brainking": {
+            "teacher_cross_entropy": 0.2714023940168187,
+            "teacher_entropy": 0.2078866261099631,
+            "teacher_kl": 0.06351576790685555,
+            "utility_mse": 0.023113427246728758
+          },
+          "restart": {
+            "teacher_cross_entropy": 0.5817320912030254,
+            "teacher_entropy": 0.4310041895084404,
+            "teacher_kl": 0.150727901694585,
+            "utility_mse": 0.06259830958566032
+          }
+        },
+        "dev_ce_seed_sd": 0.019254575270682073,
+        "train_domain_mass": {
+          "natural": 0.25,
+          "brainking": 0.5,
+          "restart": 0.25
+        },
+        "train_objective_ce": 0.3168196558372826,
+        "dev_minus_training_ce": 0.24455018338600637,
+        "same_inventory_regret": 0.054775926426111766,
+        "reused": false
+      },
+      "C100": {
+        "parameters": 478819,
+        "seeds": [
+          1729,
+          1730,
+          1731
+        ],
+        "selected_steps": [
+          18432,
+          24576,
+          24576
+        ],
+        "domains": {
+          "natural": {
+            "teacher_cross_entropy": 0.12456908575098974,
+            "teacher_entropy": 0.12210859120563507,
+            "teacher_kl": 0.002460494545354668,
+            "utility_mse": 0.0006114995239208341
+          },
+          "dev": {
+            "teacher_cross_entropy": 0.6166095688784008,
+            "teacher_entropy": 0.15192746178823907,
+            "teacher_kl": 0.4646821070901617,
+            "utility_mse": 0.2023222799992982
+          },
+          "restart": {
+            "teacher_cross_entropy": 0.5215400943884956,
+            "teacher_entropy": 0.4310041895084404,
+            "teacher_kl": 0.09053590488005513,
+            "utility_mse": 0.03446283619897936
+          }
+        },
+        "dev_ce_seed_sd": 0.020552576689830748,
+        "train_domain_mass": {
+          "natural": 0.75,
+          "restart": 0.25
+        },
+        "train_objective_ce": 0.22381183791036618,
+        "dev_minus_training_ce": 0.3927977309680346,
+        "same_inventory_regret": 0.03553717331567655,
+        "reused": true
+      }
+    },
+    "512": {
+      "B50": {
+        "parameters": 1906147,
+        "seeds": [
+          1729,
+          1730,
+          1731
+        ],
+        "selected_steps": [
+          768,
+          6144,
+          384
+        ],
+        "domains": {
+          "natural": {
+            "teacher_cross_entropy": 0.2745534879175539,
+            "teacher_entropy": 0.12210859120563507,
+            "teacher_kl": 0.15244489671191888,
+            "utility_mse": 0.09518295812715022
+          },
+          "dev": {
+            "teacher_cross_entropy": 0.6437754433972241,
+            "teacher_entropy": 0.15192746178823907,
+            "teacher_kl": 0.4918479816089851,
+            "utility_mse": 0.24626651372753605
+          },
+          "brainking": {
+            "teacher_cross_entropy": 0.38863803340103514,
+            "teacher_entropy": 0.2078866261099631,
+            "teacher_kl": 0.18075140729107209,
+            "utility_mse": 0.08358243408925985
+          }
+        },
+        "dev_ce_seed_sd": 0.024063243262166138,
+        "train_domain_mass": {
+          "natural": 0.25,
+          "brainking": 0.75
+        },
+        "train_objective_ce": 0.36011689703016486,
+        "dev_minus_training_ce": 0.2836585463670593,
+        "same_inventory_regret": 0.05852828715058633,
+        "reused": false
+      },
+      "B50C100": {
+        "parameters": 1906147,
+        "seeds": [
+          1729,
+          1730,
+          1731
+        ],
+        "selected_steps": [
+          6144,
+          9216,
+          12288
+        ],
+        "domains": {
+          "natural": {
+            "teacher_cross_entropy": 0.1345622942247872,
+            "teacher_entropy": 0.12210859120563507,
+            "teacher_kl": 0.01245370301915212,
+            "utility_mse": 0.003764238490551689
+          },
+          "dev": {
+            "teacher_cross_entropy": 0.5486106685495576,
+            "teacher_entropy": 0.15192746178823907,
+            "teacher_kl": 0.39668320676131846,
+            "utility_mse": 0.18746370394644618
+          },
+          "brainking": {
+            "teacher_cross_entropy": 0.24586387930283018,
+            "teacher_entropy": 0.2078866261099631,
+            "teacher_kl": 0.03797725319286711,
+            "utility_mse": 0.012197993996870155
+          },
+          "restart": {
+            "teacher_cross_entropy": 0.5592345341033274,
+            "teacher_entropy": 0.4310041895084404,
+            "teacher_kl": 0.12823034459488694,
+            "utility_mse": 0.05195673857413849
+          }
+        },
+        "dev_ce_seed_sd": 0.011789875186236375,
+        "train_domain_mass": {
+          "natural": 0.25,
+          "brainking": 0.5,
+          "restart": 0.25
+        },
+        "train_objective_ce": 0.29638114673344373,
+        "dev_minus_training_ce": 0.2522295218161139,
+        "same_inventory_regret": 0.04558851076465744,
+        "reused": false
+      },
+      "C100": {
+        "parameters": 1906147,
+        "seeds": [
+          1729,
+          1730,
+          1731
+        ],
+        "selected_steps": [
+          24576,
+          24576,
+          12288
+        ],
+        "domains": {
+          "natural": {
+            "teacher_cross_entropy": 0.12417190002747903,
+            "teacher_entropy": 0.12210859120563507,
+            "teacher_kl": 0.002063308821843973,
+            "utility_mse": 0.0006240843447074799
+          },
+          "dev": {
+            "teacher_cross_entropy": 0.6259301493835207,
+            "teacher_entropy": 0.15192746178823907,
+            "teacher_kl": 0.47400268759528164,
+            "utility_mse": 0.21478859750215773
+          },
+          "restart": {
+            "teacher_cross_entropy": 0.50385435859038,
+            "teacher_entropy": 0.4310041895084404,
+            "teacher_kl": 0.07285016908193966,
+            "utility_mse": 0.02716183699731987
+          }
+        },
+        "dev_ce_seed_sd": 0.018646839408545494,
+        "train_domain_mass": {
+          "natural": 0.75,
+          "restart": 0.25
+        },
+        "train_objective_ce": 0.21909251466820429,
+        "dev_minus_training_ce": 0.40683763471531637,
+        "same_inventory_regret": 0.06272718484343436,
+        "reused": true
+      }
+    }
+  },
+  "comparisons_dev_ce": {
+    "128": {
+      "B50-C100": 0.03190721159060761,
+      "B50C100-C100": -0.05523972965511181,
+      "B50C100-B50": -0.08714694124571942
+    },
+    "512": {
+      "B50-C100": 0.017845294013703494,
+      "B50C100-C100": -0.077319480833963,
+      "B50C100-B50": -0.0951647748476665
+    }
+  },
+  "width_512_minus_128_dev_ce": {
+    "B50": -0.004741337071784257,
+    "B50C100": -0.012759170673731335,
+    "C100": 0.009320580505119858
+  },
+  "paired_seed_comparisons": [
+    {
+      "contrast": "B50-C100",
+      "hidden": 128,
+      "seed": 1729,
+      "dev_ce_difference": 0.007274233968708299
+    },
+    {
+      "contrast": "B50-C100",
+      "hidden": 128,
+      "seed": 1730,
+      "dev_ce_difference": 0.02055717227736853
+    },
+    {
+      "contrast": "B50-C100",
+      "hidden": 128,
+      "seed": 1731,
+      "dev_ce_difference": 0.06789022852574611
+    },
+    {
+      "contrast": "B50C100-C100",
+      "hidden": 128,
+      "seed": 1729,
+      "dev_ce_difference": -0.05573094752813923
+    },
+    {
+      "contrast": "B50C100-C100",
+      "hidden": 128,
+      "seed": 1730,
+      "dev_ce_difference": -0.07353787882143237
+    },
+    {
+      "contrast": "B50C100-C100",
+      "hidden": 128,
+      "seed": 1731,
+      "dev_ce_difference": -0.03645036261576373
+    },
+    {
+      "contrast": "B50C100-B50",
+      "hidden": 128,
+      "seed": 1729,
+      "dev_ce_difference": -0.06300518149684753
+    },
+    {
+      "contrast": "B50C100-B50",
+      "hidden": 128,
+      "seed": 1730,
+      "dev_ce_difference": -0.0940950510988009
+    },
+    {
+      "contrast": "B50C100-B50",
+      "hidden": 128,
+      "seed": 1731,
+      "dev_ce_difference": -0.10434059114150984
+    },
+    {
+      "contrast": "B50-C100",
+      "hidden": 512,
+      "seed": 1729,
+      "dev_ce_difference": 0.023526833233317612
+    },
+    {
+      "contrast": "B50-C100",
+      "hidden": 512,
+      "seed": 1730,
+      "dev_ce_difference": 0.010831977366822065
+    },
+    {
+      "contrast": "B50-C100",
+      "hidden": 512,
+      "seed": 1731,
+      "dev_ce_difference": 0.019177071440970694
+    },
+    {
+      "contrast": "B50C100-C100",
+      "hidden": 512,
+      "seed": 1729,
+      "dev_ce_difference": -0.079202306773691
+    },
+    {
+      "contrast": "B50C100-C100",
+      "hidden": 512,
+      "seed": 1730,
+      "dev_ce_difference": -0.06971103053450611
+    },
+    {
+      "contrast": "B50C100-C100",
+      "hidden": 512,
+      "seed": 1731,
+      "dev_ce_difference": -0.08304510519369213
+    },
+    {
+      "contrast": "B50C100-B50",
+      "hidden": 512,
+      "seed": 1729,
+      "dev_ce_difference": -0.10272914000700861
+    },
+    {
+      "contrast": "B50C100-B50",
+      "hidden": 512,
+      "seed": 1730,
+      "dev_ce_difference": -0.08054300790132818
+    },
+    {
+      "contrast": "B50C100-B50",
+      "hidden": 512,
+      "seed": 1731,
+      "dev_ce_difference": -0.10222217663466282
+    }
+  ],
+  "verification": {
+    "schema": "jungle-brainking-terra-verification-v1",
+    "passed": true,
+    "trajectories": 12,
+    "training_result_sha256": "a1d88618828863663ce66b3197eed0f3d4218295a8824d3ab7fd823eaae5fdb9",
+    "curve_points_checked": 180,
+    "selected_prediction_rows_checked": 1282212,
+    "portable_forwards": 126,
+    "max_error": 3.6898657029826865e-07,
+    "selected_and_full_sampling_verified": true,
+    "historical_controls_verified": 6,
+    "confirmation_opened": false,
+    "new_teacher_calls": 0,
+    "elapsed_seconds": 16.351156124961562
+  },
+  "training_result_sha256": "a1d88618828863663ce66b3197eed0f3d4218295a8824d3ab7fd823eaae5fdb9",
+  "training_seconds": 1254.089440541924,
+  "artifact_bytes": 352983018,
+  "optimization_steps": 294912,
+  "scope": "observed old dev; source mixture and width comparison; no independent confirmation",
+  "match_seed": 1729,
+  "training_summary_seed_count": 3,
+  "old_control_mass_differs": true
+}

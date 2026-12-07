@@ -1,0 +1,701 @@
+{
+  "schema": "jungle-misty-relations-analysis-v1",
+  "record_date": "2026-12-05",
+  "complete": true,
+  "result_sha256": "80bb4a26423b2b2edf26f4c122546e9110cbc74ad1c1bdf965f7a54e674d4e72",
+  "verification_sha256": "d6da410b3e6677a0bc1ceac1b8988db98f67d11edf74820b7d38b3d3c9049618",
+  "run_git_head": "754e3c00ea9dcc445762d8e6a88d9b665f34e1ed",
+  "opening_seeds": [
+    73151260,
+    73151261
+  ],
+  "groups": {
+    "P-C100-seed1729": {
+      "overall": {
+        "games": 16,
+        "wins": 2,
+        "draws": 1,
+        "losses": 13,
+        "score_fraction": 0.15625
+      },
+      "tiers": {
+        "Misty-D1": {
+          "games": 4,
+          "wins": 2,
+          "draws": 0,
+          "losses": 2,
+          "score_fraction": 0.5
+        },
+        "Misty-D2": {
+          "games": 4,
+          "wins": 0,
+          "draws": 1,
+          "losses": 3,
+          "score_fraction": 0.125
+        },
+        "Misty-D4": {
+          "games": 4,
+          "wins": 0,
+          "draws": 0,
+          "losses": 4,
+          "score_fraction": 0.0
+        },
+        "Misty-T100": {
+          "games": 4,
+          "wins": 0,
+          "draws": 0,
+          "losses": 4,
+          "score_fraction": 0.0
+        }
+      }
+    },
+    "PT-full-C100-seed1729": {
+      "overall": {
+        "games": 16,
+        "wins": 2,
+        "draws": 0,
+        "losses": 14,
+        "score_fraction": 0.125
+      },
+      "tiers": {
+        "Misty-D1": {
+          "games": 4,
+          "wins": 0,
+          "draws": 0,
+          "losses": 4,
+          "score_fraction": 0.0
+        },
+        "Misty-D2": {
+          "games": 4,
+          "wins": 2,
+          "draws": 0,
+          "losses": 2,
+          "score_fraction": 0.5
+        },
+        "Misty-D4": {
+          "games": 4,
+          "wins": 0,
+          "draws": 0,
+          "losses": 4,
+          "score_fraction": 0.0
+        },
+        "Misty-T100": {
+          "games": 4,
+          "wins": 0,
+          "draws": 0,
+          "losses": 4,
+          "score_fraction": 0.0
+        }
+      }
+    },
+    "PT-terrain-C100-seed1729": {
+      "overall": {
+        "games": 16,
+        "wins": 4,
+        "draws": 0,
+        "losses": 12,
+        "score_fraction": 0.25
+      },
+      "tiers": {
+        "Misty-D1": {
+          "games": 4,
+          "wins": 2,
+          "draws": 0,
+          "losses": 2,
+          "score_fraction": 0.5
+        },
+        "Misty-D2": {
+          "games": 4,
+          "wins": 1,
+          "draws": 0,
+          "losses": 3,
+          "score_fraction": 0.25
+        },
+        "Misty-D4": {
+          "games": 4,
+          "wins": 1,
+          "draws": 0,
+          "losses": 3,
+          "score_fraction": 0.25
+        },
+        "Misty-T100": {
+          "games": 4,
+          "wins": 0,
+          "draws": 0,
+          "losses": 4,
+          "score_fraction": 0.0
+        }
+      }
+    }
+  },
+  "paired": {
+    "PT-full-C100-seed1729 minus P-C100-seed1729": {
+      "comparisons": 16,
+      "improved": 2,
+      "same": 11,
+      "worse": 3,
+      "mean_score_delta": -0.03125,
+      "rows": [
+        {
+          "tier": "Misty-D1",
+          "opening": 0,
+          "swap": 0,
+          "first_game": "o0-Misty-D1-PT-full-C100-seed1729-swap0",
+          "second_game": "o0-Misty-D1-P-C100-seed1729-swap0",
+          "score_delta": -1.0
+        },
+        {
+          "tier": "Misty-D1",
+          "opening": 0,
+          "swap": 1,
+          "first_game": "o0-Misty-D1-PT-full-C100-seed1729-swap1",
+          "second_game": "o0-Misty-D1-P-C100-seed1729-swap1",
+          "score_delta": -1.0
+        },
+        {
+          "tier": "Misty-D1",
+          "opening": 1,
+          "swap": 0,
+          "first_game": "o1-Misty-D1-PT-full-C100-seed1729-swap0",
+          "second_game": "o1-Misty-D1-P-C100-seed1729-swap0",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-D1",
+          "opening": 1,
+          "swap": 1,
+          "first_game": "o1-Misty-D1-PT-full-C100-seed1729-swap1",
+          "second_game": "o1-Misty-D1-P-C100-seed1729-swap1",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-D2",
+          "opening": 0,
+          "swap": 0,
+          "first_game": "o0-Misty-D2-PT-full-C100-seed1729-swap0",
+          "second_game": "o0-Misty-D2-P-C100-seed1729-swap0",
+          "score_delta": 1.0
+        },
+        {
+          "tier": "Misty-D2",
+          "opening": 0,
+          "swap": 1,
+          "first_game": "o0-Misty-D2-PT-full-C100-seed1729-swap1",
+          "second_game": "o0-Misty-D2-P-C100-seed1729-swap1",
+          "score_delta": -0.5
+        },
+        {
+          "tier": "Misty-D2",
+          "opening": 1,
+          "swap": 0,
+          "first_game": "o1-Misty-D2-PT-full-C100-seed1729-swap0",
+          "second_game": "o1-Misty-D2-P-C100-seed1729-swap0",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-D2",
+          "opening": 1,
+          "swap": 1,
+          "first_game": "o1-Misty-D2-PT-full-C100-seed1729-swap1",
+          "second_game": "o1-Misty-D2-P-C100-seed1729-swap1",
+          "score_delta": 1.0
+        },
+        {
+          "tier": "Misty-D4",
+          "opening": 0,
+          "swap": 0,
+          "first_game": "o0-Misty-D4-PT-full-C100-seed1729-swap0",
+          "second_game": "o0-Misty-D4-P-C100-seed1729-swap0",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-D4",
+          "opening": 0,
+          "swap": 1,
+          "first_game": "o0-Misty-D4-PT-full-C100-seed1729-swap1",
+          "second_game": "o0-Misty-D4-P-C100-seed1729-swap1",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-D4",
+          "opening": 1,
+          "swap": 0,
+          "first_game": "o1-Misty-D4-PT-full-C100-seed1729-swap0",
+          "second_game": "o1-Misty-D4-P-C100-seed1729-swap0",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-D4",
+          "opening": 1,
+          "swap": 1,
+          "first_game": "o1-Misty-D4-PT-full-C100-seed1729-swap1",
+          "second_game": "o1-Misty-D4-P-C100-seed1729-swap1",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-T100",
+          "opening": 0,
+          "swap": 0,
+          "first_game": "o0-Misty-T100-PT-full-C100-seed1729-swap0",
+          "second_game": "o0-Misty-T100-P-C100-seed1729-swap0",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-T100",
+          "opening": 0,
+          "swap": 1,
+          "first_game": "o0-Misty-T100-PT-full-C100-seed1729-swap1",
+          "second_game": "o0-Misty-T100-P-C100-seed1729-swap1",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-T100",
+          "opening": 1,
+          "swap": 0,
+          "first_game": "o1-Misty-T100-PT-full-C100-seed1729-swap0",
+          "second_game": "o1-Misty-T100-P-C100-seed1729-swap0",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-T100",
+          "opening": 1,
+          "swap": 1,
+          "first_game": "o1-Misty-T100-PT-full-C100-seed1729-swap1",
+          "second_game": "o1-Misty-T100-P-C100-seed1729-swap1",
+          "score_delta": 0.0
+        }
+      ]
+    },
+    "PT-terrain-C100-seed1729 minus P-C100-seed1729": {
+      "comparisons": 16,
+      "improved": 3,
+      "same": 11,
+      "worse": 2,
+      "mean_score_delta": 0.09375,
+      "rows": [
+        {
+          "tier": "Misty-D1",
+          "opening": 0,
+          "swap": 0,
+          "first_game": "o0-Misty-D1-PT-terrain-C100-seed1729-swap0",
+          "second_game": "o0-Misty-D1-P-C100-seed1729-swap0",
+          "score_delta": -1.0
+        },
+        {
+          "tier": "Misty-D1",
+          "opening": 0,
+          "swap": 1,
+          "first_game": "o0-Misty-D1-PT-terrain-C100-seed1729-swap1",
+          "second_game": "o0-Misty-D1-P-C100-seed1729-swap1",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-D1",
+          "opening": 1,
+          "swap": 0,
+          "first_game": "o1-Misty-D1-PT-terrain-C100-seed1729-swap0",
+          "second_game": "o1-Misty-D1-P-C100-seed1729-swap0",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-D1",
+          "opening": 1,
+          "swap": 1,
+          "first_game": "o1-Misty-D1-PT-terrain-C100-seed1729-swap1",
+          "second_game": "o1-Misty-D1-P-C100-seed1729-swap1",
+          "score_delta": 1.0
+        },
+        {
+          "tier": "Misty-D2",
+          "opening": 0,
+          "swap": 0,
+          "first_game": "o0-Misty-D2-PT-terrain-C100-seed1729-swap0",
+          "second_game": "o0-Misty-D2-P-C100-seed1729-swap0",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-D2",
+          "opening": 0,
+          "swap": 1,
+          "first_game": "o0-Misty-D2-PT-terrain-C100-seed1729-swap1",
+          "second_game": "o0-Misty-D2-P-C100-seed1729-swap1",
+          "score_delta": -0.5
+        },
+        {
+          "tier": "Misty-D2",
+          "opening": 1,
+          "swap": 0,
+          "first_game": "o1-Misty-D2-PT-terrain-C100-seed1729-swap0",
+          "second_game": "o1-Misty-D2-P-C100-seed1729-swap0",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-D2",
+          "opening": 1,
+          "swap": 1,
+          "first_game": "o1-Misty-D2-PT-terrain-C100-seed1729-swap1",
+          "second_game": "o1-Misty-D2-P-C100-seed1729-swap1",
+          "score_delta": 1.0
+        },
+        {
+          "tier": "Misty-D4",
+          "opening": 0,
+          "swap": 0,
+          "first_game": "o0-Misty-D4-PT-terrain-C100-seed1729-swap0",
+          "second_game": "o0-Misty-D4-P-C100-seed1729-swap0",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-D4",
+          "opening": 0,
+          "swap": 1,
+          "first_game": "o0-Misty-D4-PT-terrain-C100-seed1729-swap1",
+          "second_game": "o0-Misty-D4-P-C100-seed1729-swap1",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-D4",
+          "opening": 1,
+          "swap": 0,
+          "first_game": "o1-Misty-D4-PT-terrain-C100-seed1729-swap0",
+          "second_game": "o1-Misty-D4-P-C100-seed1729-swap0",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-D4",
+          "opening": 1,
+          "swap": 1,
+          "first_game": "o1-Misty-D4-PT-terrain-C100-seed1729-swap1",
+          "second_game": "o1-Misty-D4-P-C100-seed1729-swap1",
+          "score_delta": 1.0
+        },
+        {
+          "tier": "Misty-T100",
+          "opening": 0,
+          "swap": 0,
+          "first_game": "o0-Misty-T100-PT-terrain-C100-seed1729-swap0",
+          "second_game": "o0-Misty-T100-P-C100-seed1729-swap0",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-T100",
+          "opening": 0,
+          "swap": 1,
+          "first_game": "o0-Misty-T100-PT-terrain-C100-seed1729-swap1",
+          "second_game": "o0-Misty-T100-P-C100-seed1729-swap1",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-T100",
+          "opening": 1,
+          "swap": 0,
+          "first_game": "o1-Misty-T100-PT-terrain-C100-seed1729-swap0",
+          "second_game": "o1-Misty-T100-P-C100-seed1729-swap0",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-T100",
+          "opening": 1,
+          "swap": 1,
+          "first_game": "o1-Misty-T100-PT-terrain-C100-seed1729-swap1",
+          "second_game": "o1-Misty-T100-P-C100-seed1729-swap1",
+          "score_delta": 0.0
+        }
+      ]
+    },
+    "PT-terrain-C100-seed1729 minus PT-full-C100-seed1729": {
+      "comparisons": 16,
+      "improved": 3,
+      "same": 12,
+      "worse": 1,
+      "mean_score_delta": 0.125,
+      "rows": [
+        {
+          "tier": "Misty-D1",
+          "opening": 0,
+          "swap": 0,
+          "first_game": "o0-Misty-D1-PT-terrain-C100-seed1729-swap0",
+          "second_game": "o0-Misty-D1-PT-full-C100-seed1729-swap0",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-D1",
+          "opening": 0,
+          "swap": 1,
+          "first_game": "o0-Misty-D1-PT-terrain-C100-seed1729-swap1",
+          "second_game": "o0-Misty-D1-PT-full-C100-seed1729-swap1",
+          "score_delta": 1.0
+        },
+        {
+          "tier": "Misty-D1",
+          "opening": 1,
+          "swap": 0,
+          "first_game": "o1-Misty-D1-PT-terrain-C100-seed1729-swap0",
+          "second_game": "o1-Misty-D1-PT-full-C100-seed1729-swap0",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-D1",
+          "opening": 1,
+          "swap": 1,
+          "first_game": "o1-Misty-D1-PT-terrain-C100-seed1729-swap1",
+          "second_game": "o1-Misty-D1-PT-full-C100-seed1729-swap1",
+          "score_delta": 1.0
+        },
+        {
+          "tier": "Misty-D2",
+          "opening": 0,
+          "swap": 0,
+          "first_game": "o0-Misty-D2-PT-terrain-C100-seed1729-swap0",
+          "second_game": "o0-Misty-D2-PT-full-C100-seed1729-swap0",
+          "score_delta": -1.0
+        },
+        {
+          "tier": "Misty-D2",
+          "opening": 0,
+          "swap": 1,
+          "first_game": "o0-Misty-D2-PT-terrain-C100-seed1729-swap1",
+          "second_game": "o0-Misty-D2-PT-full-C100-seed1729-swap1",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-D2",
+          "opening": 1,
+          "swap": 0,
+          "first_game": "o1-Misty-D2-PT-terrain-C100-seed1729-swap0",
+          "second_game": "o1-Misty-D2-PT-full-C100-seed1729-swap0",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-D2",
+          "opening": 1,
+          "swap": 1,
+          "first_game": "o1-Misty-D2-PT-terrain-C100-seed1729-swap1",
+          "second_game": "o1-Misty-D2-PT-full-C100-seed1729-swap1",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-D4",
+          "opening": 0,
+          "swap": 0,
+          "first_game": "o0-Misty-D4-PT-terrain-C100-seed1729-swap0",
+          "second_game": "o0-Misty-D4-PT-full-C100-seed1729-swap0",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-D4",
+          "opening": 0,
+          "swap": 1,
+          "first_game": "o0-Misty-D4-PT-terrain-C100-seed1729-swap1",
+          "second_game": "o0-Misty-D4-PT-full-C100-seed1729-swap1",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-D4",
+          "opening": 1,
+          "swap": 0,
+          "first_game": "o1-Misty-D4-PT-terrain-C100-seed1729-swap0",
+          "second_game": "o1-Misty-D4-PT-full-C100-seed1729-swap0",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-D4",
+          "opening": 1,
+          "swap": 1,
+          "first_game": "o1-Misty-D4-PT-terrain-C100-seed1729-swap1",
+          "second_game": "o1-Misty-D4-PT-full-C100-seed1729-swap1",
+          "score_delta": 1.0
+        },
+        {
+          "tier": "Misty-T100",
+          "opening": 0,
+          "swap": 0,
+          "first_game": "o0-Misty-T100-PT-terrain-C100-seed1729-swap0",
+          "second_game": "o0-Misty-T100-PT-full-C100-seed1729-swap0",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-T100",
+          "opening": 0,
+          "swap": 1,
+          "first_game": "o0-Misty-T100-PT-terrain-C100-seed1729-swap1",
+          "second_game": "o0-Misty-T100-PT-full-C100-seed1729-swap1",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-T100",
+          "opening": 1,
+          "swap": 0,
+          "first_game": "o1-Misty-T100-PT-terrain-C100-seed1729-swap0",
+          "second_game": "o1-Misty-T100-PT-full-C100-seed1729-swap0",
+          "score_delta": 0.0
+        },
+        {
+          "tier": "Misty-T100",
+          "opening": 1,
+          "swap": 1,
+          "first_game": "o1-Misty-T100-PT-terrain-C100-seed1729-swap1",
+          "second_game": "o1-Misty-T100-PT-full-C100-seed1729-swap1",
+          "score_delta": 0.0
+        }
+      ]
+    }
+  },
+  "models": [
+    {
+      "model": "P-C100-seed1729",
+      "mode": "none",
+      "seed": 1729,
+      "parameters": 136291,
+      "selected_step": 768,
+      "selected_restart_rows_seen": 11535,
+      "dev_ce": 0.6608194359676871,
+      "model_sha256": "3e1f6b7cd52b8fc0e37e5ec2b3b1f27aaae307d9d6426905ce9b86cfd696030c",
+      "games": 16,
+      "wins": 2,
+      "draws": 1,
+      "losses": 13,
+      "score_fraction": 0.15625
+    },
+    {
+      "model": "PT-full-C100-seed1729",
+      "mode": "full",
+      "seed": 1729,
+      "parameters": 3742819,
+      "selected_step": 18432,
+      "selected_restart_rows_seen": 92928,
+      "dev_ce": 0.7664731222082597,
+      "model_sha256": "5cbab2dbfd8a76a5eb50203504c3496a458700aadab327edf82c773639d66ee3",
+      "games": 16,
+      "wins": 2,
+      "draws": 0,
+      "losses": 14,
+      "score_fraction": 0.125
+    },
+    {
+      "model": "PT-terrain-C100-seed1729",
+      "mode": "terrain",
+      "seed": 1729,
+      "parameters": 478819,
+      "selected_step": 18432,
+      "selected_restart_rows_seen": 92928,
+      "dev_ce": 0.6371720462608019,
+      "model_sha256": "f6e4166e16cef268f12a1d09f1a0acc883c82fbb7a958578b14907a72ffd6209",
+      "games": 16,
+      "wins": 4,
+      "draws": 0,
+      "losses": 12,
+      "score_fraction": 0.25
+    }
+  ],
+  "search_stats": {
+    "P-C100-seed1729": {
+      "moves": 760,
+      "nodes": 1166499,
+      "seconds": 74.39860970014706,
+      "depths": {
+        "3": 435,
+        "2": 76,
+        "4": 216,
+        "1": 2,
+        "5": 30,
+        "64": 1
+      },
+      "median_seconds": 0.10004735400434583,
+      "max_seconds": 0.13416975003201514,
+      "median_depth": 3.0
+    },
+    "Misty-D1": {
+      "moves": 500,
+      "nodes": 21675,
+      "seconds": 0.09576430718880147,
+      "depths": {
+        "1": 500
+      },
+      "median_seconds": 0.00017791701247915626,
+      "max_seconds": 0.0006295830244198442,
+      "median_depth": 1.0
+    },
+    "PT-full-C100-seed1729": {
+      "moves": 361,
+      "nodes": 287152,
+      "seconds": 34.4473387026228,
+      "depths": {
+        "2": 216,
+        "3": 141,
+        "5": 1,
+        "1": 2,
+        "4": 1
+      },
+      "median_seconds": 0.10007383301854134,
+      "max_seconds": 0.1405340830096975,
+      "median_depth": 2
+    },
+    "PT-terrain-C100-seed1729": {
+      "moves": 630,
+      "nodes": 454190,
+      "seconds": 61.36278276052326,
+      "depths": {
+        "2": 455,
+        "3": 170,
+        "1": 4,
+        "4": 1
+      },
+      "median_seconds": 0.10008108348120004,
+      "max_seconds": 0.13717591599561274,
+      "median_depth": 2.0
+    },
+    "Misty-D2": {
+      "moves": 593,
+      "nodes": 88612,
+      "seconds": 0.1350061596604064,
+      "depths": {
+        "2": 585,
+        "1": 8
+      },
+      "median_seconds": 0.00021858292166143656,
+      "max_seconds": 0.0006564169889315963,
+      "median_depth": 2
+    },
+    "Misty-D4": {
+      "moves": 365,
+      "nodes": 712593,
+      "seconds": 0.30624045920558274,
+      "depths": {
+        "4": 343,
+        "2": 11,
+        "1": 11
+      },
+      "median_seconds": 0.0007655419176444411,
+      "max_seconds": 0.002965083927847445,
+      "median_depth": 4
+    },
+    "Misty-T100": {
+      "moves": 309,
+      "nodes": 54583531,
+      "seconds": 20.525389125803486,
+      "depths": {
+        "8": 208,
+        "7": 32,
+        "9": 32,
+        "4": 9,
+        "2": 12,
+        "1": 12,
+        "10": 1,
+        "6": 3
+      },
+      "median_seconds": 0.0709297499852255,
+      "max_seconds": 0.10058362502604723,
+      "median_depth": 8
+    }
+  },
+  "played_moves": 3518,
+  "student_pv_plies": 4768,
+  "nodes": 57314252,
+  "match_seconds": 193.82861725008115,
+  "probe_seconds": 4.734409042051993,
+  "verification_seconds": 2.2659732500324026,
+  "teacher_calls": 0,
+  "training_steps": 0,
+  "scope": "Two new openings, one fixed model seed, descriptive only; no human/Elo certification."
+}

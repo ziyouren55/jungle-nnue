@@ -1,0 +1,148 @@
+{
+  "snapshot_commit": "3b2babb5439104ad991016abf12c1e6edb689dcb",
+  "native_binary": {
+    "path": "artifacts/runs/misty-snapshot-native/jungle-engine",
+    "sha256": "61e8b8201e5430c5ff1a1a7d6c2e7fe36ef3c7777214d7760ba1c39bc1461bcf"
+  },
+  "native_provenance": {
+    "path": "artifacts/runs/misty-snapshot-native/provenance.json",
+    "sha256": "8e7860412a1b143c7383a23759cd72c8f684ad3d2eeebc2c9e81616a5994cc63"
+  },
+  "referee": "jungle-scoring0-draw-none-v1:400/200/NONE",
+  "native_rule_assumptions": "unmodified snapshot path repetition and no total-ply limit; no reps supplied",
+  "noise": 0,
+  "seed": 1729,
+  "schema": "jungle-misty-terrain-one-second-v1",
+  "record_date": "2026-12-06",
+  "training_result": {
+    "path": "artifacts/runs/pt-relation-optimization/v1/training/result.json",
+    "sha256": "8542a35c87af2f743622b9670d3daf37e32c9914000789ef1261f63c87e67887"
+  },
+  "training_verification": {
+    "path": "artifacts/runs/pt-relation-optimization/v1/verification.json",
+    "sha256": "398d3825bab9931d0ecf446d1a97281d24259a404a4d8df9dd55b88b18d4ce86"
+  },
+  "players": {
+    "P-C100-seed1729": {
+      "path": "artifacts/runs/pt-relation-optimization/v1/training/none-C100-seed1729/model.json",
+      "sha256": "3e1f6b7cd52b8fc0e37e5ec2b3b1f27aaae307d9d6426905ce9b86cfd696030c",
+      "binding": {
+        "protocol_sha256": "330a3c608180d371d35aea72ee4119752cb87f8ac0900f5fc2b34dd5d22a5616",
+        "mode": "none",
+        "condition": "C100",
+        "seed": 1729,
+        "step": 768
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 128,
+        "mode": "none",
+        "mirror": true
+      },
+      "state_sha256": "42cded2a3aa7acf0dbde8ba64f60f2c37df5e4f7bb268e1ce946803e47e380b1"
+    },
+    "PT-full-C100-seed1729": {
+      "path": "artifacts/runs/pt-relation-optimization/v1/training/full-C100-seed1729/model.json",
+      "sha256": "5cbab2dbfd8a76a5eb50203504c3496a458700aadab327edf82c773639d66ee3",
+      "binding": {
+        "protocol_sha256": "330a3c608180d371d35aea72ee4119752cb87f8ac0900f5fc2b34dd5d22a5616",
+        "mode": "full",
+        "condition": "C100",
+        "seed": 1729,
+        "step": 18432
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 128,
+        "mode": "full",
+        "mirror": true
+      },
+      "state_sha256": "d2008faa26f9581ad42385a1e9b64c1ca9eac9577040626ca64b169100358feb"
+    },
+    "PT-terrain-C100-seed1729": {
+      "path": "artifacts/runs/pt-relation-optimization/v1/training/terrain-C100-seed1729/model.json",
+      "sha256": "f6e4166e16cef268f12a1d09f1a0acc883c82fbb7a958578b14907a72ffd6209",
+      "binding": {
+        "protocol_sha256": "330a3c608180d371d35aea72ee4119752cb87f8ac0900f5fc2b34dd5d22a5616",
+        "mode": "terrain",
+        "condition": "C100",
+        "seed": 1729,
+        "step": 18432
+      },
+      "spec": {
+        "kind": "relation-v3",
+        "hidden": 128,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "state_sha256": "9dfe0947449e8ae51b012f6e0eee521cd74cc8c78a5eb73bc39dd4cf82d84dcd"
+    }
+  },
+  "students": {
+    "PT-terrain-C100-seed1729": {
+      "model": "PT-terrain-C100-seed1729",
+      "search": "optimized",
+      "limits": {
+        "max_depth": 64,
+        "max_nodes": 2000000,
+        "time_limit": 1.0
+      }
+    }
+  },
+  "tiers": {
+    "Misty-D1": {
+      "depth": 1,
+      "movetime": 0,
+      "nodes": 200000
+    },
+    "Misty-D2": {
+      "depth": 2,
+      "movetime": 0,
+      "nodes": 200000
+    },
+    "Misty-D4": {
+      "depth": 4,
+      "movetime": 0,
+      "nodes": 200000
+    },
+    "Misty-T100": {
+      "depth": 24,
+      "movetime": 100,
+      "nodes": 200000
+    }
+  },
+  "forbidden": {
+    "path": "artifacts/runs/pt-relations-misty/v1/preparation/opening-exclusion.json",
+    "sha256": "89b94e2ef566e6a21ff40873ba4adf38a210170bfae79d5d737107e56154daea"
+  },
+  "opening_seed": 73151262,
+  "opening_count": 4,
+  "opening_plies": 16,
+  "probe_seconds": 90,
+  "match_seconds": 7200,
+  "verification_seconds": 300,
+  "max_nodes": 2000000000,
+  "artifact_bytes": 300000000,
+  "output": "artifacts/runs/pt-terrain-misty-1s/v1",
+  "den_extension": false,
+  "primary_comparison": "frozen terrain C100 seed1729 at 1s versus unchanged Misty tiers; 16 old paired conditions plus 16 fresh games",
+  "preparation_protocol": {
+    "path": "configs/experiments/relation-misty-exclusions-v1.json",
+    "sha256": "62fbe12971e40952a470bf48ac6283bf89acec93699612863a900b34cbada453"
+  },
+  "paired_opening_count": 2,
+  "timing_baseline": {
+    "result": {
+      "path": "docs/experiments/pt-relations-misty/matches.json",
+      "sha256": "80bb4a26423b2b2edf26f4c122546e9110cbc74ad1c1bdf965f7a54e674d4e72"
+    },
+    "verification": {
+      "path": "docs/experiments/pt-relations-misty/verification.json",
+      "sha256": "d6da410b3e6677a0bc1ceac1b8988db98f67d11edf74820b7d38b3d3c9049618"
+    },
+    "openings": {
+      "path": "docs/experiments/pt-relations-misty/openings.json",
+      "sha256": "8e44e567765703a1dded010767078826ab6019f27fc2340abd9cbe4125514ca4"
+    }
+  }
+}

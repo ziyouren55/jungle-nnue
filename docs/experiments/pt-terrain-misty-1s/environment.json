@@ -1,0 +1,16 @@
+{
+  "record_date": "2026-12-06",
+  "recorded_at": "2026-12-06T00:23:09.765858+08:00",
+  "run_git_head": "6072e64d965373b096b4055cdeccf1773c3e7513",
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "machine": "arm64",
+  "student_backend": "Python and NumPy CPU; no training",
+  "student_evaluation_dtype": "float64",
+  "independent_probability_oracle": "standard-library float64",
+  "student_time_limit_seconds": 1.0,
+  "native_tiers": "unchanged D1/D2/D4/T100, 200000 node insurance",
+  "teacher_calls": 0,
+  "training_steps": 0
+}

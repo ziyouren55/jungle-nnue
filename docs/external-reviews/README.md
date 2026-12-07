@@ -2,6 +2,8 @@
 
 更新日期：2026-12-05。
 
+新增[PT 关系特征去重与空间共享任务书](2026-12-05-ai-review-pt-relation-optimization.md)：用户提供的外部模型评价，32,600 字节原文保持不变。[本地审查](../experiments/2026-12-05-pt-relation-optimization-assessment.md)复算通过 T18,380／896／2,676 和10,180个互反／阻跳组合，另核对512合成棋盘与八份既有对局；补充最新十万训练／192盘结果、去重优化尺度和低／高数据对照要求。原文的实施、训练与预算安排属于候选建议，新编码及训练尚未执行。
+
 2026-12-04用户明确要求修改BrainKing采集器并实际下载；2026-12-05整合至 [包内1.4.1维护入口](../brainking-collector.md)，保留评级／覆盖调度和无需robots检查的直接下载。两次轻量证据和抽查结论见 [项目状态](../status.md)。原始附件保持初次归档字节，下方大小、哈希和未运行声明是收录时截点，不代表当前维护程序的执行状态。
 
 新增用户提供的[标准标签生产指南](2026-12-03-ai-review-standard-label-production.md)、[BrainKing 采集指南](2026-12-03-ai-review-brainking-data-collection.md)和[两份随附程序](attachments/2026-12-03-data-labeling/README.md)。四个原件共 89,363 字节，原文字节保持不变；两份中文文件改为英文日期名，脚本保留原英文名并移入带日期的附件目录。[本地审查](../experiments/2026-12-03-data-label-production-assessment.md)赞同持久化标注方向，补清已有常驻接口、来源／原文绑定、根标签阶段与候选适配；建议收窄首版并保留实战错选诊断。收录是外部建议归档，不代表已执行采集或已批准其中的扩量计划。
@@ -38,6 +40,13 @@
 - [棋类价值模型的公开效果与基准](2026-11-30-model-evaluation-search-brief.md)：本项目编写的检索委托，包含背景、问题、指标可比性、已知材料与证据要求；不是已收到的外部分析或新实验结果。
 
 ## 已收录材料
+
+### PT 关系特征去重与空间共享
+
+- [外部原文](2026-12-05-ai-review-pt-relation-optimization.md)：文内与收录日期 2026-12-05，具体 AI／作者未注明。原路径 `docs/experiments/斗兽棋NNUE_PT关系特征优化_本地施工任务书_2026-12-05.md`；移入本目录并改英文日期名，中文标题和正文逐字节保留。
+- 大小 32,600 字节，SHA-256：`37602da5d630f9ee3920ac324f3b2f6bd32b9994257873122e3e3c31f0e26dca`。Git 属性明确禁用文本换行转换，支持跨设备保留原件。
+- 提出 T28,176→18,380 的互反折叠，及 T896／2,676 的相对／地形共享。外部自述已枚举和测试的内容须与本地复核区分；没有附原始运行证据。本文归档不表示新编码、正式训练或棋力收益已经完成。
+- [本地审查与问题答复](../experiments/2026-12-05-pt-relation-optimization-assessment.md)、[可复算审计](../experiments/pt-relation-optimization-review/audit.py)与[轻量证据](../experiments/pt-relation-optimization-review/audit.json)分开保存；候选键哈希不是正式v3合同，原文自述8,000棋盘运行未作为本地结果。
 
 ### 局面采集与标准标签生产
 

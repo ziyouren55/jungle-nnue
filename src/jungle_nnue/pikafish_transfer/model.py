@@ -19,13 +19,12 @@ def parameter_count(spec):
     return (feature_dimensions(spec) + 33) * h + 3043
 
 
-def batch(rows, spec=None):
-    if not rows:
+def batch_features(items):
+    """Pack checked features; valid ID zero is controlled only by its mask."""
+    if not items:
         raise ValueError("nonempty transfer batch required")
-    spec = validate_spec(DEFAULT_SPEC if spec is None else spec)
-    items = [extract(r, spec) for r in rows]
     maximum = max(1, max(len(view) for f in items for view in f.views))
-    ids = torch.zeros((len(rows), 2, maximum), dtype=torch.long)
+    ids = torch.zeros((len(items), 2, maximum), dtype=torch.long)
     mask = torch.zeros_like(ids, dtype=torch.float32)
     for row, features in enumerate(items):
         for view, active in enumerate(features.views):
@@ -33,6 +32,11 @@ def batch(rows, spec=None):
             mask[row, view, :len(active)] = 1
     context = torch.tensor([f.context for f in items], dtype=torch.float32)
     return ids, mask, context
+
+
+def batch(rows, spec=None):
+    spec = validate_spec(DEFAULT_SPEC if spec is None else spec)
+    return batch_features([extract(r, spec) for r in rows])
 
 
 def tensors(rows, spec=None):
@@ -54,14 +58,17 @@ def paired_activation(value, scale):
 
 
 class TransferNetwork(nn.Module):
+    spec_validator = staticmethod(validate_spec)
+    dimensions = staticmethod(feature_dimensions)
+
     def __init__(self, spec=None, seed=None):
         super().__init__()
-        self.spec = validate_spec(DEFAULT_SPEC if spec is None else spec)
+        self.spec = self.spec_validator(DEFAULT_SPEC if spec is None else spec)
         self.initialization_seed = torch.initial_seed() if seed is None else seed
         if type(self.initialization_seed) is not int or not 0 <= self.initialization_seed < 2**64:
             raise ValueError("invalid initialization seed")
         h = self.spec["hidden"]
-        self.pieces = nn.Embedding(feature_dimensions(self.spec), h)
+        self.pieces = nn.Embedding(self.dimensions(self.spec), h)
         self.hidden_bias = nn.Parameter(torch.zeros(h))
         self.fc0 = nn.Linear(h + 17, 32)
         self.fc1 = nn.Linear(64, 32)
@@ -76,7 +83,7 @@ class TransferNetwork(nn.Module):
                 bound = 1 / math.sqrt(layer.in_features)
                 layer.weight.uniform_(-bound, bound, generator=generator)
                 layer.bias.uniform_(-bound, bound, generator=generator)
-        if sum(p.numel() for p in self.parameters()) != parameter_count(self.spec):
+        if sum(p.numel() for p in self.parameters()) != (self.dimensions(self.spec) + 33) * h + 3043:
             raise ValueError("declared transfer parameter count differs")
 
     def forward(self, ids, mask, context):

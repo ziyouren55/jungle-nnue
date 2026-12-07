@@ -1,0 +1,2 @@
+model,mode,seed,parameters,selected_step,selected_restart_rows_seen,dev_ce,model_sha256,games,wins,draws,losses,score_fraction
+PT-terrain-C100-seed1729,terrain,1729,478819,18432,92928,0.6371720462608019,f6e4166e16cef268f12a1d09f1a0acc883c82fbb7a958578b14907a72ffd6209,32,13,3,16,0.453125

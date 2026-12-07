@@ -1,0 +1,552 @@
+{
+  "games": [
+    {
+      "seed": 73151280,
+      "log": {
+        "schema": "jungle-game-v1",
+        "initial": {
+          "schema": "jungle-position-v1",
+          "board": [
+            -7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -6,
+            0,
+            -3,
+            0,
+            0,
+            0,
+            -2,
+            0,
+            -1,
+            0,
+            -5,
+            0,
+            -4,
+            0,
+            -8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            4,
+            0,
+            5,
+            0,
+            1,
+            0,
+            2,
+            0,
+            0,
+            0,
+            3,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "side": 1,
+          "ply": 0,
+          "no_capture": 0,
+          "rules": {
+            "schema": "jungle-scoring0-draw-none-v1",
+            "max_plies": 400,
+            "max_no_capture": 200
+          }
+        },
+        "moves": [
+          {
+            "move": [
+              44,
+              45
+            ],
+            "position_sha256": "323aa8d1199135a9cac6cd05d83160ad16e07387dfc65e569009a7b4407a2e47"
+          },
+          {
+            "move": [
+              16,
+              9
+            ],
+            "position_sha256": "4825bf7b11fd4f90393c34130f5fa78fd7756e35b1f737e38811ad19ad0d25aa"
+          },
+          {
+            "move": [
+              50,
+              57
+            ],
+            "position_sha256": "fab4d57e852ebd4f2996269e7c5bc836605adc510865a0f52b7145aabb8220dd"
+          },
+          {
+            "move": [
+              14,
+              15
+            ],
+            "position_sha256": "3d781b9cdb8993d606e1d372fbfacab08745d2c4b37341584a4da7b7992d0387"
+          },
+          {
+            "move": [
+              62,
+              61
+            ],
+            "position_sha256": "87e01ed69391ee4c05279ef4298c05fa1709a6c946c7a79c822af7c7fdd945fa"
+          },
+          {
+            "move": [
+              15,
+              14
+            ],
+            "position_sha256": "c6983e796b227dfff5e65af1935c005446b4601fe6f95bab65fca758096a814b"
+          },
+          {
+            "move": [
+              56,
+              49
+            ],
+            "position_sha256": "f942aa5aad175eba2b8f9363533ec3429f2c24281a235bad6e64c4a5f1a320d4"
+          },
+          {
+            "move": [
+              14,
+              7
+            ],
+            "position_sha256": "35958bf7dc84b88fd65c45e048068c549c3f2c3efbf686dd9c09be312a0aad57"
+          },
+          {
+            "move": [
+              48,
+              41
+            ],
+            "position_sha256": "0c376bdd426e216f0e0306f4d4e941b86a66b0cbce1d390083430697833f782c"
+          },
+          {
+            "move": [
+              18,
+              11
+            ],
+            "position_sha256": "228cb9c650aae73511bc2baa00f1070bc7621c22aac46b919f618fe5ef8862a9"
+          },
+          {
+            "move": [
+              57,
+              58
+            ],
+            "position_sha256": "0b5b3cc032d1b001c1c986984148704b0f15a2242c1a95029d8ee27d238702c0"
+          },
+          {
+            "move": [
+              12,
+              5
+            ],
+            "position_sha256": "146bea421764c8e3f526426e53a7044e60254c72bc5d2cf42dcc23938b47df16"
+          },
+          {
+            "move": [
+              49,
+              56
+            ],
+            "position_sha256": "3037706b2d5d2c3d1ac997e9d027c1e9afa2bb92928a8128023da4a3bb82a035"
+          },
+          {
+            "move": [
+              11,
+              18
+            ],
+            "position_sha256": "3e9014b17953afed139f1061ae98aaeb841dcd697c5a8ed11b8edaddb679e6b0"
+          },
+          {
+            "move": [
+              54,
+              55
+            ],
+            "position_sha256": "99035ac586df42d4d77b007f5308d8a96712a225c0ca8c201c46040a72a0b8d4"
+          },
+          {
+            "move": [
+              7,
+              14
+            ],
+            "position_sha256": "b2ca8767a375d526e11800591c54094ad7655a11414f57d3aeed0b26edb6da98"
+          }
+        ],
+        "final": {
+          "schema": "jungle-position-v1",
+          "board": [
+            -7,
+            0,
+            0,
+            0,
+            0,
+            -2,
+            -6,
+            0,
+            -3,
+            -5,
+            0,
+            0,
+            0,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            -4,
+            0,
+            -8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            8,
+            0,
+            0,
+            4,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            6,
+            0,
+            2,
+            0,
+            0,
+            7,
+            0
+          ],
+          "side": 1,
+          "ply": 16,
+          "no_capture": 16,
+          "rules": {
+            "schema": "jungle-scoring0-draw-none-v1",
+            "max_plies": 400,
+            "max_no_capture": 200
+          }
+        },
+        "result": null
+      }
+    },
+    {
+      "seed": 73151281,
+      "log": {
+        "schema": "jungle-game-v1",
+        "initial": {
+          "schema": "jungle-position-v1",
+          "board": [
+            -7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -6,
+            0,
+            -3,
+            0,
+            0,
+            0,
+            -2,
+            0,
+            -1,
+            0,
+            -5,
+            0,
+            -4,
+            0,
+            -8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            4,
+            0,
+            5,
+            0,
+            1,
+            0,
+            2,
+            0,
+            0,
+            0,
+            3,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "side": 1,
+          "ply": 0,
+          "no_capture": 0,
+          "rules": {
+            "schema": "jungle-scoring0-draw-none-v1",
+            "max_plies": 400,
+            "max_no_capture": 200
+          }
+        },
+        "moves": [
+          {
+            "move": [
+              46,
+              47
+            ],
+            "position_sha256": "3f4ca325bf3eadea9971cbaa70800be7c66d403cbfdc5ec0d75a221257d279c8"
+          },
+          {
+            "move": [
+              0,
+              7
+            ],
+            "position_sha256": "035a783f481ffa981746dc08c47c825d0057062cb67bc54f2634e8021f170f14"
+          },
+          {
+            "move": [
+              42,
+              35
+            ],
+            "position_sha256": "3d363f0dded5437b56bc9b1a5389c1896b6d7d5334bf70fc5122c6ded6cd9ead"
+          },
+          {
+            "move": [
+              8,
+              1
+            ],
+            "position_sha256": "64987287a5f23ae76a68e9746386c4a6d671d9c5c5464d379c1c736cb5f6d813"
+          },
+          {
+            "move": [
+              56,
+              49
+            ],
+            "position_sha256": "553588c4c30c36684b6740b4b393c4d554b46a0bacbb0ee7d09c93e0310ceb6e"
+          },
+          {
+            "move": [
+              20,
+              13
+            ],
+            "position_sha256": "50791f8c32f7d9d82cb334b212a8eaf4fb6a7fb69275714eb4834a18f7e5b0be"
+          },
+          {
+            "move": [
+              47,
+              46
+            ],
+            "position_sha256": "3f9bd4705920a18309cb39794c9f13b5b3a8e3a546910a1ae9305827ccbb3f85"
+          },
+          {
+            "move": [
+              13,
+              20
+            ],
+            "position_sha256": "5a30ae360e3669a5ac6e8b165d49aed3263650d0c56ec166733ba37750ddc51b"
+          },
+          {
+            "move": [
+              50,
+              43
+            ],
+            "position_sha256": "f32309ce9e6c65c7cba25244e42cbb07353b347708b6fb46add1eec90e5afd03"
+          },
+          {
+            "move": [
+              12,
+              11
+            ],
+            "position_sha256": "a89b87f8d5bb16cdbec9e5fe539f07962367eff88b32c4e52f3f895fb6e48901"
+          },
+          {
+            "move": [
+              54,
+              61
+            ],
+            "position_sha256": "cc30e266ab2ea1316abc36f8f8f65364ce005aa855f68a663f597410cbc49584"
+          },
+          {
+            "move": [
+              1,
+              0
+            ],
+            "position_sha256": "16869a6c93fd4c39d08c7fd8413c2f3ee953001b4d1b496dadb7797f473cd7da"
+          },
+          {
+            "move": [
+              61,
+              60
+            ],
+            "position_sha256": "1a14e62d8557f7c3d01949d201da3e1b502e3d9dbf253dd52f9448cedda80182"
+          },
+          {
+            "move": [
+              16,
+              17
+            ],
+            "position_sha256": "559e7ef1a1092f6c61e2b4c5063d7cf354b814ef25d09b8815d7164642f3a698"
+          },
+          {
+            "move": [
+              44,
+              51
+            ],
+            "position_sha256": "4baccfbd8e4b5f4411080e3bdcabd52b6741e54d8ff627d7eae8bd42779f24f2"
+          },
+          {
+            "move": [
+              18,
+              19
+            ],
+            "position_sha256": "6f01481c0119822375f7acd6840e383ff868d1c1e635f6e4b0ab14223495e165"
+          }
+        ],
+        "final": {
+          "schema": "jungle-position-v1",
+          "board": [
+            -3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -6,
+            -7,
+            0,
+            0,
+            0,
+            -2,
+            0,
+            0,
+            -1,
+            0,
+            0,
+            -5,
+            0,
+            -4,
+            -8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            5,
+            0,
+            1,
+            6,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            7
+          ],
+          "side": 1,
+          "ply": 16,
+          "no_capture": 16,
+          "rules": {
+            "schema": "jungle-scoring0-draw-none-v1",
+            "max_plies": 400,
+            "max_no_capture": 200
+          }
+        },
+        "result": null
+      }
+    }
+  ],
+  "rejected_seeds": [],
+  "public_prefix_plies": 8
+}

@@ -1,0 +1,14 @@
+{
+  "record_date": "2026-12-06",
+  "baseline_git_head": "754e3c00ea9dcc445762d8e6a88d9b665f34e1ed",
+  "current_git_head": "6072e64d965373b096b4055cdeccf1773c3e7513",
+  "baseline_result_sha256": "80bb4a26423b2b2edf26f4c122546e9110cbc74ad1c1bdf965f7a54e674d4e72",
+  "current_probe_sha256": "47ff6f485436efa42e713be239f4ea64e4863b723b19cf3fc2e16f9278892e08",
+  "same_source_file_count": 149,
+  "changed_paths": [
+    "src/jungle_nnue/engine/misty_match_experiment.py",
+    "src/jungle_nnue/engine/relation_misty.py"
+  ],
+  "model_and_search_sources_unchanged": true,
+  "scope": "Only protocol loading, paired opening selection and descriptive analysis adapters changed; selected model SHA and search limits bound by protocol."
+}

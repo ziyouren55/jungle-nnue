@@ -10,6 +10,7 @@ from jungle_nnue.engine.game import Game
 from jungle_nnue.engine.rules import initial_position, legal_moves
 from jungle_nnue.engine.search import SearchResult
 from jungle_nnue.playground import Conflict, Playground
+from jungle_nnue.playground_agent import compact_state
 
 MODEL = 'P-H128-R10-seed1729'
 
@@ -22,6 +23,24 @@ class Dummy:
         return .6, .1, .3
 
 
+class NativeDummy:
+    kind = 'native_misty'
+    limits = {'depth': 2, 'movetime': 0, 'nodes': 200000}
+
+    def __init__(self, fail=False, resign=False):
+        self.calls = []; self.fail = fail; self.resign = resign
+
+    def choose(self, game, folder):
+        self.calls.append(game.to_dict())
+        if self.fail: return {'resigned': False, 'move': [0, 62]}
+        folder.mkdir(parents=True)
+        (folder / 'response.json').write_text('{}')
+        move = None if self.resign else legal_moves(game.position)[0].to_list()
+        return {'move': move, 'completed_depth': None, 'nodes': None, 'value': None,
+                'seconds': .01, 'pv': [] if move is None else [move],
+                'resigned': self.resign, 'stop_reason': 'native_reply'}
+
+
 class PlaygroundTests(unittest.TestCase):
     def setUp(self):
         self.folder = tempfile.TemporaryDirectory(); self.addCleanup(self.folder.cleanup)
@@ -30,6 +49,46 @@ class PlaygroundTests(unittest.TestCase):
 
     def new(self, **kwargs):
         return self.service.new({'model': MODEL, 'human_side': 1, 'depth': 2, **kwargs})
+
+    def test_native_read_is_idle_and_history_undo_revision_are_preserved(self):
+        opponent = NativeDummy(); self.service.loader = lambda name: opponent
+        initial = self.new(model='Misty-D2')
+        self.assertIsNone(initial['human_wld'])
+        self.assertEqual(initial['search_mode'], 'native')
+        self.service.state_by_id(initial['id']); self.assertEqual(opponent.calls, [])
+        moved = self.service.move({'id': initial['id'], 'revision': 0, 'move': initial['legal_moves'][0]})
+        reply = self.service.ai({'id': initial['id'], 'revision': moved['revision']})
+        self.assertEqual(len(opponent.calls[0]['moves']), 1)
+        self.assertEqual(reply['position']['ply'], 2)
+        self.assertIsNone(compact_state(reply)['search']['value'])
+        export = self.service.export(initial['id'])
+        self.assertEqual(export['decisions'][-1]['actor'], 'native')
+        self.assertTrue((self.root / export['decisions'][-1]['evidence']['path']).is_file())
+        with self.assertRaises(Conflict): self.service.ai({'id': initial['id'], 'revision': 1})
+        undo = self.service.undo({'id': initial['id'], 'revision': 2})
+        self.assertEqual(undo['position'], initial['position'])
+
+    def test_native_illegal_move_cannot_change_game_or_revision(self):
+        self.service.loader = lambda name: NativeDummy(fail=True)
+        state = self.new(model='Misty-D2', human_side=-1)
+        with self.assertRaisesRegex(ValueError, '非法着'):
+            self.service.ai({'id': state['id'], 'revision': 0})
+        self.assertEqual(self.service.state_by_id(state['id']), state)
+
+    def test_native_surrender_is_separate_from_board_result_and_can_be_undone(self):
+        self.service.loader = lambda name: NativeDummy(resign=True)
+        initial = self.new(model='Dandelion-V201-root64', human_side=-1)
+        state = self.service.ai({'id': initial['id'], 'revision': 0})
+        self.assertEqual(state['position'], initial['position'])
+        self.assertEqual(state['result'], {'winner': -1, 'reason': 'teacher_resignation'})
+        self.assertFalse(state['needs_ai'])
+        self.assertTrue(state['can_undo'])
+        export = self.service.export(initial['id'])
+        self.assertIsNone(Game.replay(export['log']).to_dict()['result'])
+        self.assertEqual(export['resignation']['side'], 1)
+        with self.assertRaises(ValueError): self.service.ai({'id': state['id'], 'revision': 1})
+        undo = self.service.undo({'id': state['id'], 'revision': 1})
+        self.assertIsNone(undo['result']); self.assertTrue(undo['needs_ai'])
 
     def test_illegal_and_duplicate_moves_cannot_advance_the_game(self):
         state = self.new(); payload = {'id': state['id'], 'revision': 0}
