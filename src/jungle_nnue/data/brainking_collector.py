@@ -11,6 +11,7 @@ import errno
 import hashlib
 import http.client
 from html.parser import HTMLParser
+from itertools import count
 import json
 import math
 import os
@@ -25,7 +26,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urlencode, urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-VERSION = '1.4.1'
+VERSION = '1.5.1'
 BASE = 'https://brainking.com'
 UA = 'JungleChessAcademicCollector/1.0'
 SEED = BASE + '/en/Tournaments?tri=22041'
@@ -526,7 +527,9 @@ def ratings(a,s,c):
             raise StopRun('Unexpected rating response; review saved logs before retrying') from e
 
 
-def discover(a,s,c):
+def discover(a,s,c, *, download_queued=False):
+    if download_queued:
+        print('[collect] Checking saved indexes and the download queue', flush=True)
     seeds=list(a.index_url or [])
     if a.index_file:seeds+= [x.strip() for x in Path(a.index_file).read_text(encoding='utf-8-sig').splitlines() if x.strip() and not x.lstrip().startswith('#')]
     for url in seeds or [SEED]:s.seed(index_url(url))
@@ -545,8 +548,13 @@ def discover(a,s,c):
         with s.db:s.db.execute("UPDATE indexes SET status='pending' WHERE status='failed'")
     if getattr(a,'resume_coverage_deferred',False):
         with s.db:s.db.execute("UPDATE indexes SET status='pending',error=NULL WHERE status='coverage_deferred'")
+    if download_queued:
+        download_pending(s, c, c.budget - c.count, stop_at_budget=True)
     deferred_this_run=0
-    for _ in range(a.limit):
+    for index_number in (count(1) if download_queued else range(1, a.limit + 1)):
+        if download_queued and c.count >= c.budget:
+            print(f'[collect] Request budget reached ({c.count}/{c.budget}); rerun to resume', flush=True)
+            break
         url=s.next_index(getattr(a,'schedule','player-first'),getattr(a,'coverage_first',False))
         if not url:break
         rel='raw/indexes/'+sha(url.encode())[:20]+'.html'
@@ -568,7 +576,7 @@ def discover(a,s,c):
             print(f'[deferred] {url}: {e}; no automatic retry of this page in the current run',file=sys.stderr,flush=True)
             if deferred_this_run>=2:
                 raise StopRun('Two distinct index pages exhausted network retries; stop to avoid stressing the server') from e
-            if c.count>=c.budget or _+1>=a.limit or not s.db.execute("SELECT 1 FROM indexes WHERE status='pending' LIMIT 1").fetchone():
+            if c.count>=c.budget or index_number>=a.limit or not s.db.execute("SELECT 1 FROM indexes WHERE status='pending' LIMIT 1").fetchone():
                 raise StopRun('Deferred index saved; no remaining budget or pending indexes') from e
             # Give the server a substantial rest before the next allowed index.
             # No host/user-agent/IP changes, no retry of deferred URLs.
@@ -578,19 +586,27 @@ def discover(a,s,c):
             time.sleep(wait)
         except StopRun:raise
         except Exception as e:s.fail('indexes',url,e);print(f'[failed] {url}: {e}',file=sys.stderr)
+        else:
+            if download_queued:
+                download_pending(s, c, c.budget - c.count, stop_at_budget=True)
 
 
 def download(a,s,c):
     if a.retry_failed:
         with s.db:s.db.execute("UPDATE games SET status='pending' WHERE status='failed'")
+    download_pending(s, c, a.limit, dry_run=a.dry_run)
+
+
+def download_pending(s, c, limit, *, dry_run=False, stop_at_budget=False):
     rows=s.db.execute("SELECT id FROM games WHERE status='pending' ORDER BY CAST(id AS INTEGER)").fetchall()
     if c.grant and 'allowed_game_ids' in c.grant:
         permitted=set(c.grant['allowed_game_ids']);rows=[r for r in rows if r[0] in permitted]
-    rows=rows[:a.limit]
-    if a.dry_run:
+    rows=rows[:limit]
+    if dry_run:
         print('Pending IDs (no network):',*[r[0] for r in rows]);return
-    if not rows:return
     for (gid,) in rows:
+        if stop_at_budget and c.count >= c.budget:
+            break
         try:
             b=c.fetch(ARCHIVE+gid,archive=True);r=parse_game(b,gid);s.save_game(r,b)
             print(f'[game] {gid}: {r["plies"]} plies',flush=True)
@@ -613,7 +629,8 @@ def import_local(a,s):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',default='brainking-data');p.add_argument('--delay',type=float,default=10);p.add_argument('--timeout',type=float,default=30);p.add_argument('--max-requests',type=int,default=20);p.add_argument('--version',action='version',version=VERSION)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',default='brainking-data');p.add_argument('--delay',type=float,default=10);p.add_argument('--timeout',type=float,default=30);p.add_argument('--version',action='version',version=VERSION)
+    p.add_argument('--max-requests', type=int, default=20, help='Total request budget (up to 3000 for collect, 1000 otherwise)')
     p.add_argument('--network-retries',type=int,default=2,help='Retries per URL for selected transient network failures only (0..3; default 2)')
     p.add_argument('--retry-backoff',type=float,default=60,help='Initial retry wait in seconds, doubled after each retry (>=60; default 60)')
     sub=p.add_subparsers(dest='cmd',required=True)
@@ -627,9 +644,18 @@ def main():
     d=sub.add_parser('defer-index',help='Offline: defer one existing index without requesting it');d.add_argument('--index-url',required=True);d.add_argument('--reason',default='Manual deferral after repeated connection failures')
     d=sub.add_parser('requeue-index',help='Offline: return one deferred index to pending after manual review');d.add_argument('--index-url',required=True)
     d=sub.add_parser('download');d.add_argument('--authorization-file');d.add_argument('--limit',type=int,default=10);d.add_argument('--dry-run',action='store_true');d.add_argument('--retry-failed',action='store_true')
+    d=sub.add_parser('collect', help='Download pending games, then discover and download games page by page')
+    d.add_argument('--index-url', action='append')
+    d.add_argument('--index-file')
+    d.add_argument('--authorization-file')
+    d.add_argument('--resume-coverage-deferred', action='store_true', help='Also scan previously coverage-deferred indexes')
+    d.set_defaults(follow_pagination=True, retry_failed=False)
     d=sub.add_parser('import-local');d.add_argument('directory');sub.add_parser('status')
     a=p.parse_args()
-    if not math.isfinite(a.delay) or not math.isfinite(a.timeout) or not math.isfinite(a.retry_backoff) or not 10<=a.delay or not 1<=a.max_requests<=1000 or a.timeout<=0 or getattr(a,'limit',1)<1 or not 0<=a.network_retries<=3 or a.retry_backoff<60 or not math.isfinite(getattr(a,'index_cooldown',300)) or getattr(a,'index_cooldown',300)<300:p.error('Require delay >=10s, request budget 1..1000, positive timeout/limit, retries 0..3, retry-backoff >=60s, index-cooldown >=300s')
+    request_cap = 3000 if a.cmd == 'collect' else 1000
+    if not 1 <= a.max_requests <= request_cap:
+        p.error(f'{a.cmd} requires --max-requests between 1 and {request_cap}')
+    if not math.isfinite(a.delay) or not math.isfinite(a.timeout) or not math.isfinite(a.retry_backoff) or not 10<=a.delay or a.timeout<=0 or getattr(a,'limit',1)<1 or not 0<=a.network_retries<=3 or a.retry_backoff<60 or not math.isfinite(getattr(a,'index_cooldown',300)) or getattr(a,'index_cooldown',300)<300:p.error('Require delay >=10s, positive timeout/limit, retries 0..3, retry-backoff >=60s, index-cooldown >=300s')
     root=Path(a.output).expanduser().resolve();root.mkdir(parents=True,exist_ok=True)
     # One process per output directory. Never use concurrent collectors to evade pacing.
     lock=root/'.collector.lock'
@@ -644,6 +670,9 @@ def main():
             if a.cmd=='ratings':ratings(a,s,Client(a,root))
             elif a.cmd=='discover':discover(a,s,Client(a,root))
             elif a.cmd=='download':download(a,s,Client(a,root,grant_file(a.authorization_file)))
+            elif a.cmd=='collect':
+                client = Client(a, root, grant_file(a.authorization_file))
+                discover(a, s, client, download_queued=True)
             elif a.cmd=='import-local':import_local(a,s)
             elif a.cmd=='defer-index':
                 url=index_url(a.index_url);s.defer_index(url,a.reason);print(f'[deferred offline] {url}',flush=True)

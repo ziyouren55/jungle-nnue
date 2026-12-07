@@ -1,10 +1,10 @@
 # BrainKing 候选采集器
 
-更新日期：2026-12-05。
+更新日期：2026-12-07。
 
-项目维护入口为 [collect_brainking.py](../scripts/collect_brainking.py)，逻辑位于 [data/brainking_collector.py](../src/jungle_nnue/data/brainking_collector.py)。首次迁入保存另一终端的1.2.0版本；2026-12-05整合Windows已有玩家索引与直接下载改动，当前版本1.4.1，保留主分支的包导入和薄脚本结构，不重新下载数据。
+项目维护入口为 [collect_brainking.py](../scripts/collect_brainking.py)，逻辑位于 [data/brainking_collector.py](../src/jungle_nnue/data/brainking_collector.py)。首次迁入保存另一终端的1.2.0版本，2026-12-05整合Windows的玩家索引与直接下载改动为1.4.1。1.5.0新增 `collect`，在同一次运行内逐页发现并下载棋谱。当前版本1.5.1将 `collect` 的单次请求上限提高到3,000。
 
-按用户2026-12-04的明确要求，现行1.4.1移除robots请求、解析和下载前检查，直接请求已发现的棋谱URL。请求间隔下限10秒、预算上限1000、HTTPS验证、HTTP错误停止和SQLite续跑保留。授权文件仍可选，提供时约束其请求预算和ID范围；普通下载无需该文件。新在线候选acquisition为online_download。现行包内文件按项目LF换行保存，旧运行证据中的附件哈希表示当时实际源码，不随迁移改写。
+按用户2026-12-04的明确要求，1.4.1移除robots请求、解析和下载前检查，直接请求已发现的棋谱URL。请求间隔下限10秒、预算上限1000、HTTPS验证、HTTP错误停止和SQLite续跑保留。授权文件仍可选，提供时约束其请求预算和ID范围；普通下载无需该文件。新在线候选acquisition为online_download。现行包内文件按项目LF换行保存，旧运行证据中的附件哈希表示当时实际源码，不随迁移改写。
 
 1.4.0新增公开Jungle评级分页、玩家ID及个人页种子导出、玩家／年份／对局参与证据、优先高产玩家的索引调度，以及计数匹配后的coverage_deferred与显式恢复。计数匹配只是覆盖启发，不是穷尽证明。原SQLite表和完成记录保留；新表按需创建，使用同一输出目录续跑。
 
@@ -25,6 +25,24 @@ python3 -B scripts/collect_brainking.py --output artifacts/data/brainking status
 已有采集任务须将示例输出路径替换成原先的输出目录；SQLite、raw、candidates、events 等都沿用该目录。跨设备续跑时，先结束原采集进程，再复制整个输出目录。不要同时运行多个进程写同一目录，也不要仅复制候选 JSONL 后当作采集数据库续跑。程序默认输出为 `brainking-data`，日常命令应显式指定 Git 忽略的 `artifacts/` 路径。
 
 原命令的全局参数仍放在子命令之前，子命令参数保持原样，只替换脚本入口。状态和本地导入／索引延后命令不联网；discover与非dry-run的download保留HTTPS、HTTP错误处理及请求预算，现行版本不检查robots。
+
+## 一条命令逐页发现和下载
+
+```sh
+python3 -B scripts/collect_brainking.py \
+  --output artifacts/data/brainking-win --delay 10 --max-requests 2000 \
+  collect
+```
+
+`collect` 先处理上次留下的待下载 ID，再逐页扫索引。每页新发现的 ID 写入 SQLite 后立即尝试下载，然后继续下一页。索引页、棋谱页和网络重试共用请求预算及间隔。终端中的 `[index]` 显示索引进度，`[game]` 显示已保存的棋谱。这批用完 2,000 次请求或无待处理任务时结束。用同一输出目录再次运行即可续跑。需要把暂缓的索引页也加入时，在 `collect` 后加 `--resume-coverage-deferred`。
+
+在 Linux／WSL 可加 `timeout` 限制总耗时。按 10 秒间隔，2,000 次请求用满约 5 小时 33 分钟，外层计时覆盖重试等待。约 8 小时可把 `6h` 改为 `8h`、把 `2000` 改为 `2600`，用满约 7 小时 13 分钟。单独的 `discover`、`download` 等子命令仍最多接收 1,000 次请求的预算。提供授权文件时，还受其中的请求上限约束。
+
+```sh
+timeout --signal=INT 6h python3 -B scripts/collect_brainking.py \
+  --output artifacts/data/brainking-win --delay 10 --max-requests 2000 \
+  collect
+```
 
 ## 已保存的改进与边界
 
