@@ -89,6 +89,24 @@ def bounded_rows(rows, limit, seed):
     return selected
 
 
+def training_domains(rows, weights, quotas):
+    row_indices = {name: [] for name in quotas}
+    group_domains = {}
+    for index, row in enumerate(rows):
+        name, group = row.get('training_domain'), row['group_id']
+        if name not in quotas or group_domains.setdefault(group, name) != name:
+            raise ValueError('Training domains must be declared and have disjoint components.')
+        row_indices[name].append(index)
+    pools = []
+    for name, indices in row_indices.items():
+        if not indices:
+            raise ValueError(f'Training domain is empty: {name}')
+        ids = torch.tensor(indices, dtype=torch.long)
+        weights[ids] = equal_group_weights(weights[ids], [rows[i]['group_id'] for i in indices])
+        pools.append((ids, quotas[name]))
+    return pools, {name: len(indices) for name, indices in row_indices.items()}
+
+
 def weight_hash(model):
     digest = hashlib.sha256()
     for key, tensor in sorted(model.state_dict().items()):
@@ -150,6 +168,8 @@ def read_config(path):
         fields.add('mode')
         if 'evaluation_steps' in cfg:
             fields.add('evaluation_steps')
+        if 'domain_batch' in cfg:
+            fields.add('domain_batch')
     if (cfg.get('schema') not in (CONFIG, RELATION_CONFIG) or set(cfg) != fields or
             any(type(cfg[k]) is not int or not low <= cfg[k] <= high for k, (low, high) in ranges.items()) or
             type(cfg['learning_rate']) not in (int, float) or not 0 < cfg['learning_rate'] < 1):
@@ -159,6 +179,12 @@ def read_config(path):
         if (not isinstance(points, list) or not points or any(type(step) is not int for step in points)
                 or points[0] != 0 or points != sorted(set(points))):
             raise ValueError('Development evaluation steps must increase strictly from step 0.')
+    if 'domain_batch' in fields:
+        quotas = cfg['domain_batch']
+        if (not isinstance(quotas, dict) or len(quotas) < 2
+                or any(not key or type(count) is not int or count < 1 for key, count in quotas.items())
+                or sum(quotas.values()) != cfg['batch_size']):
+            raise ValueError('Domain quotas must be positive and add up to the batch size.')
     return cfg
 
 
@@ -199,7 +225,11 @@ def train(root, config_path, manifest_path, output, *, name, steps, resume=None,
     for split in ('train', 'dev'):
         rows[split] = bounded_rows(rows[split], cfg[split + '_limit'], cfg['seed'])
     train_inputs, targets, weights = encode_rows(rows['train'])
-    weights = equal_group_weights(weights, [row['group_id'] for row in rows['train']])
+    domain_counts = None
+    if 'domain_batch' in cfg:
+        pools, domain_counts = training_domains(rows['train'], weights, cfg['domain_batch'])
+    else:
+        weights = equal_group_weights(weights, [row['group_id'] for row in rows['train']])
     dev_inputs, dev_targets, dev_weights = encode_rows(rows['dev'])
 
     if warm_start:
@@ -251,7 +281,10 @@ def train(root, config_path, manifest_path, output, *, name, steps, resume=None,
     if start_step == steps:
         save_checkpoint(checkpoint_path, learner, binding, steps, shuffle, selection)
     for step in range(start_step + 1, steps + 1):
-        indices = torch.randint(len(targets), (cfg['batch_size'],), generator=shuffle)
+        if domain_counts is None:
+            indices = torch.randint(len(targets), (cfg['batch_size'],), generator=shuffle)
+        else:
+            indices = torch.cat([ids[torch.randint(len(ids), (count,), generator=shuffle)] for ids, count in pools])
         last_loss = learner.train_batch(tuple(value[indices] for value in train_inputs), targets[indices], weights[indices])
         if first_loss is None:
             first_loss = last_loss
@@ -312,6 +345,9 @@ def train(root, config_path, manifest_path, output, *, name, steps, resume=None,
                               'development': best_scores, 'model': selected_path.name,
                               'model_sha256': sha256_file(selected_path), 'portable_probability_max_delta': delta}
         result['elapsed_seconds'] = time.perf_counter() - started
+    if domain_counts is not None:
+        result['training_domains'] = {name: {'rows': count, 'each_batch': cfg['domain_batch'][name]}
+                                      for name, count in domain_counts.items()}
     write_json(output / 'result.json', result)
     return result
 
