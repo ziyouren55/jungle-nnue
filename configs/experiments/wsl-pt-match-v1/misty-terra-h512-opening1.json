@@ -1,0 +1,136 @@
+{
+  "schema": "jungle-wsl-pt-misty-v1",
+  "record_date": "2026-12-07",
+  "architecture": "terra-h512",
+  "openings": {
+    "path": "artifacts/runs/wsl-pt-value-mixed/20261207-mixed-v1/openings.json",
+    "sha256": "8bf65285ae4a3d98488ca4e36370abfd8d1ec1bf726e2e620009cc2a336fb03b"
+  },
+  "opening_indices": [
+    1
+  ],
+  "opening_count": 1,
+  "players": {
+    "brainking-terra-h512": {
+      "path": "artifacts/runs/wsl-pt-value-full/20261207-133318.0f270k3w/terra-h512/selected-model.json",
+      "sha256": "b2752189a734c9d730ec68fa84f5f8025b1788ff1c6a9f51145a507e218a8b6a",
+      "spec": {
+        "hidden": 512,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "binding": {
+        "revision": "b74a4562b645d5cb9ab740dca157bf5d37d89b4f",
+        "config_sha256": "672c12bdd446b7e811dfa1772e5a5466104e9fee4a0842331684c145c54fcc51",
+        "dataset_sha256": "57de8d0a72f4b0916ace9b3cc362251e302852755f17b98566cb3c80dbe7595f",
+        "feature_schema": "jungle-pikafish-relation-granularity-context-v3",
+        "target_source": "teacher_wld",
+        "runtime": {
+          "device": "cuda:0",
+          "torch": "2.11.0+cu128",
+          "cuda": "12.8",
+          "python": "3.12.3",
+          "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+          "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+        },
+        "relation_spec": {
+          "hidden": 512,
+          "mode": "terrain",
+          "mirror": true
+        },
+        "steps": 6144,
+        "weights_sha256": "e02a67550b7611d96be936dbe0c14d70b455bbf0d10ba064a4aab3e39776396b"
+      }
+    },
+    "mixed-terra-h512": {
+      "path": "artifacts/runs/wsl-pt-value-mixed/20261207-mixed-v1/terra-h512/selected-model.json",
+      "sha256": "aa351f251150557940430b02985008196c25fb3817772a05a779dd813ff4ea4d",
+      "spec": {
+        "hidden": 512,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "binding": {
+        "revision": "d3e44bca88fba66075a9d085768f7a728ff04347",
+        "config_sha256": "7a9f17d2a06d9975661edb0891bb77f6a5d7bc0b7dadead485dec3cdc2e34415",
+        "dataset_sha256": "f96898c9e9fe3adafea1f0f4f474b52bc24fbc235f3d7197a2447103766531a9",
+        "feature_schema": "jungle-pikafish-relation-granularity-context-v3",
+        "target_source": "teacher_wld",
+        "runtime": {
+          "device": "cuda:0",
+          "torch": "2.11.0+cu128",
+          "cuda": "12.8",
+          "python": "3.12.3",
+          "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+          "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+        },
+        "relation_spec": {
+          "hidden": 512,
+          "mode": "terrain",
+          "mirror": true
+        },
+        "steps": 18432,
+        "weights_sha256": "89265f86e857a9dc62ce141b6d5752bc45e677b0124f5a14a3f04c5cda77e47d"
+      }
+    }
+  },
+  "students": {
+    "brainking-terra-h512": {
+      "model": "brainking-terra-h512",
+      "search": "optimized",
+      "limits": {
+        "max_depth": 64,
+        "max_nodes": 2000000,
+        "time_limit": 1.0
+      }
+    },
+    "mixed-terra-h512": {
+      "model": "mixed-terra-h512",
+      "search": "optimized",
+      "limits": {
+        "max_depth": 64,
+        "max_nodes": 2000000,
+        "time_limit": 1.0
+      }
+    }
+  },
+  "tiers": {
+    "Misty-D1": {
+      "depth": 1,
+      "movetime": 0,
+      "nodes": 200000
+    },
+    "Misty-D2": {
+      "depth": 2,
+      "movetime": 0,
+      "nodes": 200000
+    },
+    "Misty-D4": {
+      "depth": 4,
+      "movetime": 0,
+      "nodes": 200000
+    },
+    "Misty-T100": {
+      "depth": 24,
+      "movetime": 100,
+      "nodes": 200000
+    }
+  },
+  "native_binary": {
+    "path": "artifacts/runs/misty-linux-v0.0.7/jungle-engine",
+    "sha256": "4493c1749286e96d1b9b0dc852509b89d1b6e84bafd7e66932ee610de14de376"
+  },
+  "native_provenance": {
+    "path": "artifacts/runs/wsl-pt-match/20261207-v1/native-provenance.json",
+    "sha256": "4454df8aa6225f931dc7c15a4e22b05b91f431df5425b7d414b47198c11b5d74"
+  },
+  "snapshot_commit": "3b2babb5439104ad991016abf12c1e6edb689dcb",
+  "seed": 1729,
+  "noise": 0,
+  "match_seconds": 3600,
+  "max_nodes": 1000000000,
+  "artifact_bytes": 100000000,
+  "probe_seconds": 120,
+  "verification_seconds": 600,
+  "output": "artifacts/runs/wsl-pt-match/20261207-v1/misty/terra-h512-opening1"
+}

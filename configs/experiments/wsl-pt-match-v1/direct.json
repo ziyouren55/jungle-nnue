@@ -1,0 +1,223 @@
+{
+  "schema": "jungle-wsl-pt-direct-v1",
+  "record_date": "2026-12-07",
+  "openings": {
+    "path": "artifacts/runs/wsl-pt-value-mixed/20261207-mixed-v1/openings.json",
+    "sha256": "8bf65285ae4a3d98488ca4e36370abfd8d1ec1bf726e2e620009cc2a336fb03b"
+  },
+  "opening_indices": [
+    0,
+    1
+  ],
+  "opening_count": 2,
+  "players": {
+    "brainking-terra-h128": {
+      "path": "artifacts/runs/wsl-pt-value-full/20261207-133318.0f270k3w/terra-h128/selected-model.json",
+      "sha256": "166d8aeba456a06a39cd4194c1a20901a8613842019b0e02e79c0a5fa5c6b79e",
+      "spec": {
+        "hidden": 128,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "binding": {
+        "revision": "b74a4562b645d5cb9ab740dca157bf5d37d89b4f",
+        "config_sha256": "ab933484e635edab2fbce75b8ad3967c18c8935874b5fe80688c751f2553fe2c",
+        "dataset_sha256": "57de8d0a72f4b0916ace9b3cc362251e302852755f17b98566cb3c80dbe7595f",
+        "feature_schema": "jungle-pikafish-relation-granularity-context-v3",
+        "target_source": "teacher_wld",
+        "runtime": {
+          "device": "cuda:0",
+          "torch": "2.11.0+cu128",
+          "cuda": "12.8",
+          "python": "3.12.3",
+          "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+          "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+        },
+        "relation_spec": {
+          "hidden": 128,
+          "mode": "terrain",
+          "mirror": true
+        },
+        "steps": 6144,
+        "weights_sha256": "62a5483c3aa2b1370298ecc6bd7f545b5334012c13597cbb651917571424bd87"
+      }
+    },
+    "brainking-terra-h512": {
+      "path": "artifacts/runs/wsl-pt-value-full/20261207-133318.0f270k3w/terra-h512/selected-model.json",
+      "sha256": "b2752189a734c9d730ec68fa84f5f8025b1788ff1c6a9f51145a507e218a8b6a",
+      "spec": {
+        "hidden": 512,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "binding": {
+        "revision": "b74a4562b645d5cb9ab740dca157bf5d37d89b4f",
+        "config_sha256": "672c12bdd446b7e811dfa1772e5a5466104e9fee4a0842331684c145c54fcc51",
+        "dataset_sha256": "57de8d0a72f4b0916ace9b3cc362251e302852755f17b98566cb3c80dbe7595f",
+        "feature_schema": "jungle-pikafish-relation-granularity-context-v3",
+        "target_source": "teacher_wld",
+        "runtime": {
+          "device": "cuda:0",
+          "torch": "2.11.0+cu128",
+          "cuda": "12.8",
+          "python": "3.12.3",
+          "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+          "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+        },
+        "relation_spec": {
+          "hidden": 512,
+          "mode": "terrain",
+          "mirror": true
+        },
+        "steps": 6144,
+        "weights_sha256": "e02a67550b7611d96be936dbe0c14d70b455bbf0d10ba064a4aab3e39776396b"
+      }
+    },
+    "brainking-dedup-h512": {
+      "path": "artifacts/runs/wsl-pt-value-full/20261207-133318.0f270k3w/dedup-h512/selected-model.json",
+      "sha256": "f83e78923cb9405ad476856e3c5e65b249d1688916e36a9799e2c87c71e81a53",
+      "spec": {
+        "hidden": 512,
+        "mode": "dedup",
+        "mirror": true
+      },
+      "binding": {
+        "revision": "b74a4562b645d5cb9ab740dca157bf5d37d89b4f",
+        "config_sha256": "de848af1ae52821219b09aa72ce8ae08c528ecfa6a8900f4a5b26e77d976fa8a",
+        "dataset_sha256": "57de8d0a72f4b0916ace9b3cc362251e302852755f17b98566cb3c80dbe7595f",
+        "feature_schema": "jungle-pikafish-relation-granularity-context-v3",
+        "target_source": "teacher_wld",
+        "runtime": {
+          "device": "cuda:0",
+          "torch": "2.11.0+cu128",
+          "cuda": "12.8",
+          "python": "3.12.3",
+          "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+          "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+        },
+        "relation_spec": {
+          "hidden": 512,
+          "mode": "dedup",
+          "mirror": true
+        },
+        "steps": 6144,
+        "weights_sha256": "868e5aa967090043cf855ab2765bb36b37408b340951d97e3a735675886ab6cc"
+      }
+    },
+    "mixed-terra-h128": {
+      "path": "artifacts/runs/wsl-pt-value-mixed/20261207-mixed-v1/terra-h128/selected-model.json",
+      "sha256": "aa23464b94ae2951c01a3b1569186642972d9583f0e4ac2d935d5f95e76963d8",
+      "spec": {
+        "hidden": 128,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "binding": {
+        "revision": "d3e44bca88fba66075a9d085768f7a728ff04347",
+        "config_sha256": "1d295dcb4979c449a2efc0519fc88b7c306d58eebef3458ea6e9fcd2f5e11d48",
+        "dataset_sha256": "f96898c9e9fe3adafea1f0f4f474b52bc24fbc235f3d7197a2447103766531a9",
+        "feature_schema": "jungle-pikafish-relation-granularity-context-v3",
+        "target_source": "teacher_wld",
+        "runtime": {
+          "device": "cuda:0",
+          "torch": "2.11.0+cu128",
+          "cuda": "12.8",
+          "python": "3.12.3",
+          "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+          "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+        },
+        "relation_spec": {
+          "hidden": 128,
+          "mode": "terrain",
+          "mirror": true
+        },
+        "steps": 18432,
+        "weights_sha256": "b3e143c96d69913eafa213d3483c65bcef6847a369a01da6f0db6802ba0a4aaf"
+      }
+    },
+    "mixed-terra-h512": {
+      "path": "artifacts/runs/wsl-pt-value-mixed/20261207-mixed-v1/terra-h512/selected-model.json",
+      "sha256": "aa351f251150557940430b02985008196c25fb3817772a05a779dd813ff4ea4d",
+      "spec": {
+        "hidden": 512,
+        "mode": "terrain",
+        "mirror": true
+      },
+      "binding": {
+        "revision": "d3e44bca88fba66075a9d085768f7a728ff04347",
+        "config_sha256": "7a9f17d2a06d9975661edb0891bb77f6a5d7bc0b7dadead485dec3cdc2e34415",
+        "dataset_sha256": "f96898c9e9fe3adafea1f0f4f474b52bc24fbc235f3d7197a2447103766531a9",
+        "feature_schema": "jungle-pikafish-relation-granularity-context-v3",
+        "target_source": "teacher_wld",
+        "runtime": {
+          "device": "cuda:0",
+          "torch": "2.11.0+cu128",
+          "cuda": "12.8",
+          "python": "3.12.3",
+          "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+          "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+        },
+        "relation_spec": {
+          "hidden": 512,
+          "mode": "terrain",
+          "mirror": true
+        },
+        "steps": 18432,
+        "weights_sha256": "89265f86e857a9dc62ce141b6d5752bc45e677b0124f5a14a3f04c5cda77e47d"
+      }
+    },
+    "mixed-dedup-h512": {
+      "path": "artifacts/runs/wsl-pt-value-mixed/20261207-mixed-v1/dedup-h512/selected-model.json",
+      "sha256": "6abb0f13292ef84bec5743ecee1615af377c34b374561e59103890873ba99307",
+      "spec": {
+        "hidden": 512,
+        "mode": "dedup",
+        "mirror": true
+      },
+      "binding": {
+        "revision": "d3e44bca88fba66075a9d085768f7a728ff04347",
+        "config_sha256": "a76ebb03ae3c23156381b0ccd034bd50d2984005a5f737d8fe47401bd024a9c9",
+        "dataset_sha256": "f96898c9e9fe3adafea1f0f4f474b52bc24fbc235f3d7197a2447103766531a9",
+        "feature_schema": "jungle-pikafish-relation-granularity-context-v3",
+        "target_source": "teacher_wld",
+        "runtime": {
+          "device": "cuda:0",
+          "torch": "2.11.0+cu128",
+          "cuda": "12.8",
+          "python": "3.12.3",
+          "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+          "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+        },
+        "relation_spec": {
+          "hidden": 512,
+          "mode": "dedup",
+          "mirror": true
+        },
+        "steps": 12288,
+        "weights_sha256": "77f603312cc349ecc40d408dfbc58f76bbd6f3071755646830b523525dc15873"
+      }
+    }
+  },
+  "pairs": [
+    [
+      "mixed-terra-h128",
+      "brainking-terra-h128"
+    ],
+    [
+      "mixed-terra-h512",
+      "brainking-terra-h512"
+    ],
+    [
+      "mixed-dedup-h512",
+      "brainking-dedup-h512"
+    ]
+  ],
+  "search": {
+    "max_depth": 2,
+    "max_nodes": 250000,
+    "time_limit": 5.0
+  },
+  "match_seconds": 1800,
+  "max_nodes": 30000000,
+  "output": "artifacts/runs/wsl-pt-match/20261207-v1/direct"
+}
