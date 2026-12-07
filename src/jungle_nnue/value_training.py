@@ -101,11 +101,14 @@ def checkpoint_schema(binding):
     return RELATION_CHECKPOINT if 'relation_spec' in binding else CHECKPOINT
 
 
-def save_checkpoint(path, learner, binding, steps, shuffle):
+def save_checkpoint(path, learner, binding, steps, shuffle, selection=None):
     temporary = path.with_suffix('.tmp')
-    torch.save({'schema': checkpoint_schema(binding), 'binding': binding, 'steps': steps,
-                'model': learner.model.state_dict(), 'optimizer': learner.optimizer.state_dict(),
-                'shuffle_state': shuffle.get_state()}, temporary)
+    checkpoint = {'schema': checkpoint_schema(binding), 'binding': binding, 'steps': steps,
+                  'model': learner.model.state_dict(), 'optimizer': learner.optimizer.state_dict(),
+                  'shuffle_state': shuffle.get_state()}
+    if selection is not None:
+        checkpoint['development_selection'] = selection
+    torch.save(checkpoint, temporary)
     temporary.replace(path)
 
 
@@ -116,7 +119,7 @@ def restore(path, learner, binding, shuffle):
     learner.model.load_state_dict(checkpoint['model'], strict=True)
     learner.optimizer.load_state_dict(checkpoint['optimizer'])
     shuffle.set_state(checkpoint['shuffle_state'])
-    return checkpoint['steps']
+    return checkpoint['steps'], checkpoint.get('development_selection')
 
 
 def import_weights(path, model, binding):
@@ -145,10 +148,17 @@ def read_config(path):
     fields = set(ranges) | {'schema', 'learning_rate'}
     if cfg.get('schema') == RELATION_CONFIG:
         fields.add('mode')
+        if 'evaluation_steps' in cfg:
+            fields.add('evaluation_steps')
     if (cfg.get('schema') not in (CONFIG, RELATION_CONFIG) or set(cfg) != fields or
             any(type(cfg[k]) is not int or not low <= cfg[k] <= high for k, (low, high) in ranges.items()) or
             type(cfg['learning_rate']) not in (int, float) or not 0 < cfg['learning_rate'] < 1):
         raise ValueError('Invalid value training configuration.')
+    if 'evaluation_steps' in fields:
+        points = cfg['evaluation_steps']
+        if (not isinstance(points, list) or not points or any(type(step) is not int for step in points)
+                or points[0] != 0 or points != sorted(set(points))):
+            raise ValueError('Development evaluation steps must increase strictly from step 0.')
     return cfg
 
 
@@ -196,8 +206,13 @@ def train(root, config_path, manifest_path, output, *, name, steps, resume=None,
         import_weights(warm_start, model, binding)
     learner = ValueLearner(model, device, cfg['learning_rate'])
     shuffle = torch.Generator(device='cpu').manual_seed(cfg['seed'])
-    start_step = restore(resume, learner, binding, shuffle) if resume else 0
-    if start_step >= steps:
+    evaluation_steps = set(cfg.get('evaluation_steps', []))
+    start_step, selection = restore(resume, learner, binding, shuffle) if resume else (0, None)
+    if evaluation_steps and not resume:
+        selection = {'curve': [], 'best': None}
+    if evaluation_steps and selection is None:
+        raise ValueError('Checkpoint lacks the development history for this configuration.')
+    if start_step > steps or (start_step == steps and not evaluation_steps):
         raise ValueError('Step target has already been reached by the input checkpoint.')
     output.mkdir(parents=True, exist_ok=False)
     checkpoint_path = output / 'checkpoint.pt'
@@ -208,40 +223,69 @@ def train(root, config_path, manifest_path, output, *, name, steps, resume=None,
         torch.cuda.reset_peak_memory_stats(device)
 
     prepare_seconds = time.perf_counter() - started
-    first_loss = None
+    first_loss = last_loss = None
     checkpoint_seconds = 0.0
+    group_ids = [row['group_id'] for row in rows['dev']]
+
+    def score_development():
+        probabilities = learner.probabilities(dev_inputs, batch_size=cfg['batch_size'])
+        return probabilities, metrics(probabilities, dev_targets, dev_weights, group_ids)
+
+    def observe(step):
+        _, scores = score_development()
+        score = scores['equal_group_cross_entropy']
+        if not math.isfinite(score):
+            raise ValueError('Nonfinite development cross-entropy.')
+        selection['curve'].append({'step': step, 'development': scores})
+        if selection['best'] is None or score < selection['best']['score']:
+            selection['best'] = {'step': step, 'score': score,
+                                 'model': {key: value.detach().to('cpu', copy=True)
+                                           for key, value in model.state_dict().items()}}
+        print(f'[development] step {step}, component-equal CE {score:.8f}', flush=True)
+
     if device.type == 'cuda':
         torch.cuda.synchronize(device)
     training_start = time.perf_counter()
+    if evaluation_steps and not resume:
+        observe(0)
+    if start_step == steps:
+        save_checkpoint(checkpoint_path, learner, binding, steps, shuffle, selection)
     for step in range(start_step + 1, steps + 1):
         indices = torch.randint(len(targets), (cfg['batch_size'],), generator=shuffle)
         last_loss = learner.train_batch(tuple(value[indices] for value in train_inputs), targets[indices], weights[indices])
         if first_loss is None:
             first_loss = last_loss
-        if step % cfg['checkpoint_every'] == 0 or step == steps:
+        if step in evaluation_steps:
+            observe(step)
+        if step % cfg['checkpoint_every'] == 0 or step in evaluation_steps or step == steps:
             tick = time.perf_counter()
-            save_checkpoint(checkpoint_path, learner, binding, step, shuffle)
+            save_checkpoint(checkpoint_path, learner, binding, step, shuffle, selection)
             checkpoint_seconds += time.perf_counter() - tick
     if device.type == 'cuda':
         torch.cuda.synchronize(device)
     train_seconds = time.perf_counter() - training_start
 
-    probabilities = learner.probabilities(dev_inputs, batch_size=cfg['batch_size'])
-    validation = metrics(probabilities, dev_targets, dev_weights, [row['group_id'] for row in rows['dev']])
+    probabilities, validation = score_development()
+    terminal_weights = weight_hash(model)
     portable_path = output / 'model.json'
-    export_portable(portable_path, model, {**binding, 'steps': steps, 'weights_sha256': weight_hash(model)})
-    portable = portable_type.load(portable_path)
-    portable_delta = max(abs(a - b) for row, values in zip(rows['dev'][:32], probabilities[:32].tolist())
-                         for a, b in zip(portable.predict(row), values))
-    if portable_delta > PORTABLE_TOLERANCE:
-        raise ValueError('CPU export differs from PyTorch predictions.')
+
+    def export_checked(path, model_step, digest, expected):
+        export_portable(path, model, {**binding, 'steps': model_step, 'weights_sha256': digest})
+        portable = portable_type.load(path)
+        delta = max(abs(a - b) for row, values in zip(rows['dev'][:32], expected[:32].tolist())
+                    for a, b in zip(portable.predict(row), values))
+        if not math.isfinite(delta) or delta > PORTABLE_TOLERANCE:
+            raise ValueError('CPU export differs from PyTorch predictions.')
+        return delta
+
+    portable_delta = export_checked(portable_path, steps, terminal_weights, probabilities)
     updated_steps = steps - start_step
     result = {
         'schema': result_schema, 'binding': binding,
         'start_step': start_step, 'completed_steps': steps,
         'subset_rows': {split: len(rows[split]) for split in ('train', 'dev')},
         'subset_components': {split: len({r['group_id'] for r in rows[split]}) for split in ('train', 'dev')},
-        'start_weights_sha256': start_weights, 'final_weights_sha256': weight_hash(model),
+        'start_weights_sha256': start_weights, 'final_weights_sha256': terminal_weights,
         'initial_probe_wld': initial_probabilities, 'final_probe_wld': probabilities[:32].tolist(),
         'first_loss': first_loss, 'last_loss': last_loss, 'development': validation,
         'prepare_seconds': prepare_seconds, 'training_seconds': train_seconds,
@@ -254,6 +298,20 @@ def train(root, config_path, manifest_path, output, *, name, steps, resume=None,
         'checkpoint_sha256': sha256_file(checkpoint_path), 'portable_model_sha256': sha256_file(portable_path),
         'elapsed_seconds': time.perf_counter() - started,
     }
+    if selection is not None:
+        best = selection['best']
+        model.load_state_dict(best['model'], strict=True)
+        best_probabilities, best_scores = score_development()
+        if best_scores['equal_group_cross_entropy'] != best['score']:
+            raise ValueError('Selected development score differs when replayed.')
+        selected_path = output / 'selected-model.json'
+        selected_weights = weight_hash(model)
+        delta = export_checked(selected_path, best['step'], selected_weights, best_probabilities)
+        result['development_curve'] = selection['curve']
+        result['selected'] = {'step': best['step'], 'weights_sha256': selected_weights,
+                              'development': best_scores, 'model': selected_path.name,
+                              'model_sha256': sha256_file(selected_path), 'portable_probability_max_delta': delta}
+        result['elapsed_seconds'] = time.perf_counter() - started
     write_json(output / 'result.json', result)
     return result
 

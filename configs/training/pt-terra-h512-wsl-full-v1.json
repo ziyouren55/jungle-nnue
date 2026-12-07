@@ -1,0 +1,29 @@
+{
+  "schema": "jungle-relation-value-training-v1",
+  "mode": "terrain",
+  "hidden": 512,
+  "seed": 1729,
+  "threads": 2,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "train_limit": 0,
+  "dev_limit": 0,
+  "checkpoint_every": 512,
+  "evaluation_steps": [
+    0,
+    96,
+    192,
+    384,
+    768,
+    1152,
+    1536,
+    2304,
+    3072,
+    4608,
+    6144,
+    9216,
+    12288,
+    18432,
+    24576
+  ]
+}
