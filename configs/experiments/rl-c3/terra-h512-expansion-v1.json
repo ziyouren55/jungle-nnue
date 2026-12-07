@@ -1,0 +1,188 @@
+{
+  "schema": "jungle-c3-width-expansion-v1",
+  "record_date": "2026-12-08",
+  "output": "artifacts/runs/rl-c3-h512-expansion/20261208-v1",
+  "model": {
+    "path": "artifacts/runs/wsl-pt-value-mixed/20261207-mixed-v1/terra-h512/selected-model.json",
+    "sha256": "aa351f251150557940430b02985008196c25fb3817772a05a779dd813ff4ea4d"
+  },
+  "checkpoint": {
+    "path": "artifacts/runs/wsl-pt-value-mixed/20261207-mixed-v1/terra-h512/checkpoint.pt",
+    "sha256": "8589dfb03b4eb1883c01b7590b65cba98470b218b04b60a946e5ab7b3eb310f1"
+  },
+  "training_verification": {
+    "path": "artifacts/runs/wsl-pt-value-mixed/20261207-mixed-v1/verification.json",
+    "sha256": "2e2d9c1a8fdf17bf91347a50d74202ec2c1bf1d3689a18f173546d6e05622d22"
+  },
+  "selected_steps": 18432,
+  "terminal_steps": 24576,
+  "supervised_manifest": {
+    "path": "artifacts/data/brainking-npz-mixed/2026-12-07-v1/manifest.json",
+    "sha256": "f96898c9e9fe3adafea1f0f4f474b52bc24fbc235f3d7197a2447103766531a9"
+  },
+  "previous_matches": [
+    {
+      "path": "artifacts/runs/wsl-pt-match/20261207-v1/direct/result.json",
+      "sha256": "9e9aa2f8d2a714ac4c3a97dd3ee5a953cd4771626f34142a4b07adddd94ab4a8"
+    },
+    {
+      "path": "artifacts/runs/wsl-terra-h512-followup/20261207-v1/direct/result.json",
+      "sha256": "a6c89c56dfe2b6b302a43ed698301acfa1f0956fa0cfe7fb3285fe6404a0b465"
+    },
+    {
+      "path": "artifacts/runs/wsl-pt-match/20261207-v1/misty/terra-h128-opening0/matches.json",
+      "sha256": "280054339f0960ac98a148b90e9fc44ddc69d4eb24472e8fae42da5218c6b945"
+    },
+    {
+      "path": "artifacts/runs/wsl-pt-match/20261207-v1/misty/terra-h128-opening1/matches.json",
+      "sha256": "70149dbab7a0f05bede7d8ae16858314b44d06e303ca1757f7c6e8710a920d7f"
+    },
+    {
+      "path": "artifacts/runs/wsl-pt-match/20261207-v1/misty/terra-h512-opening0/matches.json",
+      "sha256": "93f87752af2c18157dd3fd4fae318f9db3c67223847274910729818e963e1337"
+    },
+    {
+      "path": "artifacts/runs/wsl-pt-match/20261207-v1/misty/terra-h512-opening1/matches.json",
+      "sha256": "b00bdd07dd50296c2327b4ede5c16ab861695650085c231c0aaa04068790245c"
+    },
+    {
+      "path": "artifacts/runs/wsl-pt-match/20261207-v1/misty-recovery/dedup-h512-opening0/matches.json",
+      "sha256": "275cccb3729095c130cc0fca1af593bbb7ae1ae774612987788e54aca2678961"
+    },
+    {
+      "path": "artifacts/runs/wsl-pt-match/20261207-v1/misty-recovery/dedup-h512-opening1/matches.json",
+      "sha256": "490a9754093f513866c9bd1f7ed38bc5b032abd37e04bcf8bdfda1ab71ec15aa"
+    },
+    {
+      "path": "artifacts/runs/wsl-terra-h512-followup/20261207-v1/misty/terra-h512-opening0/matches.json",
+      "sha256": "b275d6b198fed1b8160e9589b99c0b3cbf15fe337566d8f8c5bfc555d3ad2167"
+    },
+    {
+      "path": "artifacts/runs/wsl-terra-h512-followup/20261207-v1/misty/terra-h512-opening1/matches.json",
+      "sha256": "53d3db64b9639c03a58469f0dd8c1b116531e65caa58197d24d0feb944f5818d"
+    },
+    {
+      "path": "artifacts/runs/wsl-terra-h512-followup/20261207-v1/misty/terra-h512-opening2/matches.json",
+      "sha256": "a0e02290bd689daf37f408f757784362d5fc8a14a5553707bd6b0a10a5335f67"
+    },
+    {
+      "path": "artifacts/runs/wsl-terra-h512-followup/20261207-v1/misty/terra-h512-opening3/matches.json",
+      "sha256": "c286970506a6130bdcfd83160c8203cabf902505bff2648b77d308bc5f9c5ccc"
+    }
+  ],
+  "native_binary": {
+    "path": "artifacts/runs/misty-linux-v0.0.7/jungle-engine",
+    "sha256": "4493c1749286e96d1b9b0dc852509b89d1b6e84bafd7e66932ee610de14de376"
+  },
+  "native_provenance": {
+    "path": "artifacts/runs/wsl-pt-match/20261207-v1/native-provenance.json",
+    "sha256": "4454df8aa6225f931dc7c15a4e22b05b91f431df5425b7d414b47198c11b5d74"
+  },
+  "rules": {
+    "schema": "jungle-scoring0-draw-none-v1",
+    "max_plies": 400,
+    "max_no_capture": 200
+  },
+  "seed": 1729,
+  "cpus": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+  ],
+  "search_seconds_guard": 4.0,
+  "production": {
+    "opening_seed": 73154000,
+    "opening_count": 160,
+    "opening_plies": 16,
+    "opponent_games": {
+      "H0": 80,
+      "H128": 40,
+      "Pure512": 40
+    },
+    "nodes": 768,
+    "seconds": 2100,
+    "minimum_train_rows": 8000,
+    "minimum_dev_rows": 800,
+    "minimum_decisive_fraction": 0.15,
+    "train_fraction": 0.85,
+    "max_artifact_bytes": 1000000000
+  },
+  "training": {
+    "steps": 512,
+    "batch_size": 64,
+    "learning_rate": 0.0002,
+    "lambda": 0.5,
+    "checkpoint_every": 256,
+    "control_rows_per_domain": 4096,
+    "domain_batch": {
+      "brainking": 48,
+      "npz_restart": 16
+    },
+    "seconds": 900,
+    "torch_threads": 2,
+    "late_steps": 2048,
+    "anchor_fraction": 0.15,
+    "anchor_batch": {
+      "brainking": 12,
+      "npz_restart": 4
+    }
+  },
+  "evaluation": {
+    "opening_seed": 73155000,
+    "opening_count": 8,
+    "opening_plies": 16,
+    "native_opening_count": 4,
+    "nodes": 960,
+    "seconds": 2400,
+    "recovery_seconds": 900,
+    "bootstrap_samples": 10000
+  },
+  "default_model_width": 512,
+  "protected_rl_results": [
+    {
+      "path": "artifacts/runs/rl-c3-h128/20261207-v1/smoke/result.json",
+      "sha256": "5a53a400b39c82d13cdbe41b8a786eb5217b7abad1b063ac9e5d0bab65af4d2a"
+    },
+    {
+      "path": "artifacts/runs/rl-c3-h128/20261207-v1/production/result.json",
+      "sha256": "c74c29ac1f8878883cf14d69f5c7a417667be095162d32e0c2a722a72f517094"
+    },
+    {
+      "path": "artifacts/runs/rl-c3-h128/20261207-v1/evaluation/result.json",
+      "sha256": "145af0bfa789889789e23f700961abd930b363541cad04f2cb8f63217c6fb2fa"
+    }
+  ],
+  "opponents": {
+    "H128": {
+      "path": "artifacts/runs/wsl-pt-value-mixed/20261207-mixed-v1/terra-h128/selected-model.json",
+      "sha256": "aa23464b94ae2951c01a3b1569186642972d9583f0e4ac2d935d5f95e76963d8"
+    },
+    "Pure512": {
+      "path": "artifacts/runs/wsl-pt-value-full/20261207-133318.0f270k3w/terra-h512/selected-model.json",
+      "sha256": "b2752189a734c9d730ec68fa84f5f8025b1788ff1c6a9f51145a507e218a8b6a"
+    }
+  },
+  "historical_h128": {
+    "baseline": {
+      "path": "artifacts/runs/wsl-pt-value-mixed/20261207-mixed-v1/terra-h128/selected-model.json",
+      "sha256": "aa23464b94ae2951c01a3b1569186642972d9583f0e4ac2d935d5f95e76963d8"
+    },
+    "late": {
+      "path": "artifacts/runs/rl-c3-h128/20261207-v1/training/C3/model.json",
+      "sha256": "53d42b5ffe9c5bd1ce32ae9239baaf881667a631aff1c417d0a179780152bed7"
+    },
+    "early_checkpoint": {
+      "path": "artifacts/runs/rl-c3-h128/20261207-v1/training/C3/step-000512.pt",
+      "sha256": "e9738f7caa6a461a5212b206cc5dcb27b6bde19a4af412ba38a95f701295f7a6"
+    },
+    "run": {
+      "path": "artifacts/runs/rl-c3-h128/20261207-v1/training/C3/result.json",
+      "sha256": "869fbd76cb0e0a60a73b03292e3695a8f8abad04feb3159ffc0fc0cf75c2cc7c"
+    }
+  }
+}

@@ -47,7 +47,7 @@ def protocol(root, path):
 def model_identity(root, cfg):
     path = _binding(root, cfg['training_verification'])
     document = read(path)
-    selected = document['models']['terra-h128']
+    selected = document['models'][cfg.get('model_key', 'terra-h128')]
     if (document['passed'] is not True or selected['selected_step'] != cfg['selected_steps']
             or selected['selected_model_sha256'] != cfg['model']['sha256']
             or path.parent / selected['selected_model'] != _binding(root, cfg['model'])):
@@ -58,7 +58,10 @@ def evaluators(root, players):
     fast, portable = {}, {}
     for name, ref in players.items():
         document = read(_binding(root, ref))
-        model = RelationFastEvaluator(document, {'kind': 'relation-v3', **MODEL_SPEC}, document['provenance'])
+        spec = document['spec']
+        if spec.get('hidden') not in (128, 512) or spec != {**MODEL_SPEC, 'hidden': spec.get('hidden')}:
+            raise ValueError('rollout requires a frozen PT-Terra-H128 or H512 model')
+        model = RelationFastEvaluator(document, {'kind': 'relation-v3', **spec}, document['provenance'])
         fast[name] = model
         portable[name] = model.transfer_cpu(document)
     return fast, portable
@@ -323,7 +326,7 @@ def write_rows(path, rows):
     path.with_suffix('.part').replace(path)
 
 
-def derive(root, base, records, openings, portable, protected, settings, seed):
+def derive(root, base, records, openings, portable, protected, settings, seed, learner='R0'):
     groups = GameGroups()
     eligible, excluded = [], []
     for item in records:
@@ -347,6 +350,8 @@ def derive(root, base, records, openings, portable, protected, settings, seed):
             component, split = assignments[game]
             winner = record['log']['result']['winner']
             for state, turn in zip(states[offset:-1], record['turns']):
+                if turn['player'] != learner:
+                    continue
                 position = Position.from_dict(state)
                 q, kind, _ = search_target(state, turn['search'], portable)
                 rows[split].append({**observation(position, check_terminal=False), 'position': state,
