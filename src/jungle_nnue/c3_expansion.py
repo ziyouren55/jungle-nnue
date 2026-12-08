@@ -68,8 +68,14 @@ def collect(root, cfg):
         counts = Counter()
         for item in group:
             task, winner = item['assignment'], item['result']['winner']
-            label = 'draw' if winner == 0 else ('win' if task['players'][0 if winner == 1 else 1] == 'H0' else 'loss')
+            if winner == 0:
+                label = 'draw'
+            elif name == 'H0':
+                label = 'self_decisive'
+            else:
+                label = 'win' if task['players'][0 if winner == 1 else 1] == 'H0' else 'loss'
             counts[label] += 1
+            counts['decisive'] += winner != 0
             counts['kept_games'] += task['id'] not in colliding
             counts['all_played_plies'] += item['audit']['moves']
         by_opponent[name] = {'planned': settings['opponent_games'][name], 'complete': len(group), **counts}
@@ -81,9 +87,9 @@ def collect(root, cfg):
     return report
 
 
-def evaluation_inventory(settings, seed):
+def evaluation_inventory(settings, seed, pairs=PAIRS):
     tasks = []
-    for first, second in PAIRS:
+    for first, second in pairs:
         native = second == 'Misty-D4'
         prefix = 'misty' if native else 'direct'
         count = settings['native_opening_count'] if native else settings['opening_count']
@@ -97,7 +103,7 @@ def evaluation_inventory(settings, seed):
     return tasks
 
 
-def summarize_games(items, settings, seed, expected):
+def summarize_games(items, settings, seed, expected, pairs=PAIRS):
     games = defaultdict(lambda: defaultdict(list))
     endings = defaultdict(Counter)
     for item in items:
@@ -109,7 +115,7 @@ def summarize_games(items, settings, seed, expected):
         games[pair][task['opening']].append(point)
         endings[pair][outcome['reason']] += 1
     summary = {}
-    for first, second in PAIRS:
+    for first, second in pairs:
         name = f'{first}/{second}'
         grouped = games[name]
         points = [score for group in grouped.values() for score in group]
@@ -120,7 +126,7 @@ def summarize_games(items, settings, seed, expected):
                          'score_fraction': sum(points) / len(points) if points else None,
                          'opening_bootstrap_95': (opening_interval(grouped, seed, settings['bootstrap_samples'])
                                                   if complete else None),
-                         'opening_scores': {index: sorted(scores) for index, scores in sorted(grouped.items())},
+                         'opening_scores': {str(index): sorted(scores) for index, scores in sorted(grouped.items())},
                          'terminal_reasons': dict(endings[name])}
     complete = len(items) == expected and all(row['complete'] for row in summary.values())
     return complete, summary

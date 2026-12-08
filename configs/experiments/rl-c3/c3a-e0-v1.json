@@ -1,0 +1,88 @@
+{
+  "schema": "jungle-c3a-e0-v1",
+  "record_date": "2026-12-08",
+  "output": "artifacts/runs/rl-c3a-e0/20261208-v1",
+  "parent_protocol": {
+    "path": "configs/experiments/rl-c3/terra-h512-expansion-v1.json",
+    "sha256": "b2b0f0663ca797ba5ffd0d625a31573f5556aeeb37f1d6e7a8224bf9249ae518"
+  },
+  "training": {
+    "path": "artifacts/runs/rl-c3-h512-expansion/20261208-v1/training/result.json",
+    "sha256": "62d2991c03c8ac3039c834ab020f937bfae85b9a28111d819b43e7a8f6428b01"
+  },
+  "protected_expansion_results": [
+    {
+      "path": "artifacts/runs/rl-c3-h512-expansion/20261208-v1/production/result.json",
+      "sha256": "43aab9d4f695b0eec776e39b35a601a86d994c8253e0b9b2e109f37d8fe24e29"
+    },
+    {
+      "path": "artifacts/runs/rl-c3-h512-expansion/20261208-v1/evaluation/result.json",
+      "sha256": "4f80e0526f768cbb03355d48c1ee9d5328b27dee938d43989593d8ef3004ed93"
+    }
+  ],
+  "protected_rollouts": [
+    {
+      "path": "artifacts/runs/rl-c3-h128/20261207-v1/production/result.json",
+      "sha256": "c74c29ac1f8878883cf14d69f5c7a417667be095162d32e0c2a722a72f517094"
+    },
+    {
+      "path": "artifacts/runs/rl-c3-h512-expansion/20261208-v1/production/result.json",
+      "sha256": "43aab9d4f695b0eec776e39b35a601a86d994c8253e0b9b2e109f37d8fe24e29"
+    }
+  ],
+  "players": {
+    "H0": {
+      "path": "artifacts/runs/wsl-pt-value-mixed/20261207-mixed-v1/terra-h512/selected-model.json",
+      "sha256": "aa351f251150557940430b02985008196c25fb3817772a05a779dd813ff4ea4d"
+    },
+    "S": {
+      "path": "artifacts/runs/rl-c3-h512-expansion/20261208-v1/training/S/model.json",
+      "sha256": "47694f1cd43f8669ac099b04089e93b378d4eb50f3f5f854669dad6bf2714c1f"
+    },
+    "C3": {
+      "path": "artifacts/runs/rl-c3-h512-expansion/20261208-v1/training/C3/model.json",
+      "sha256": "31f8595afb31f5da459ffc9e452cc5e0ce307f2e1956074b2b3267d159623a47"
+    },
+    "C3A": {
+      "path": "artifacts/runs/rl-c3-h512-expansion/20261208-v1/training/C3A/model.json",
+      "sha256": "db2651e5609d5e99982284de149fb329496c7f47160fd7829b1c100dc9c68b39"
+    }
+  },
+  "native_binary": {
+    "path": "artifacts/runs/misty-linux-v0.0.7/jungle-engine",
+    "sha256": "4493c1749286e96d1b9b0dc852509b89d1b6e84bafd7e66932ee610de14de376"
+  },
+  "native_provenance": {
+    "path": "artifacts/runs/wsl-pt-match/20261207-v1/native-provenance.json",
+    "sha256": "4454df8aa6225f931dc7c15a4e22b05b91f431df5425b7d414b47198c11b5d74"
+  },
+  "rules": {
+    "schema": "jungle-scoring0-draw-none-v1",
+    "max_plies": 400,
+    "max_no_capture": 200
+  },
+  "cpus": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+  ],
+  "seed": 1729,
+  "search_seconds_guard": 4.0,
+  "evaluation": {
+    "opening_seed": 73156000,
+    "opening_count": 24,
+    "opening_plies": 16,
+    "native_opening_count": 24,
+    "nodes": 960,
+    "seconds": 2700,
+    "recovery_seconds": 900,
+    "bootstrap_samples": 10000,
+    "min_direct": 0.55,
+    "min_external_difference": 0.05
+  }
+}
