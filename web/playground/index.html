@@ -266,8 +266,12 @@
         else{populateSelect($('replay-select'),[],'棋谱读取失败');app.error+=(app.error?'\n':'')+'棋谱列表：'+results[1].reason.message;}
       });
       if(app.options?.models.length && !app.error){
-        const identifier=new URLSearchParams(location.search).get('session');
-        if(!identifier)await newGame();
+        const params=new URLSearchParams(location.search),identifier=params.get('session');
+        if(!identifier){
+          const model=params.get('model');
+          if(app.options.models.some(option=>option.id===model))$('model').value=model;
+          await newGame();
+        }
         else await exclusive('正在载入棋局',async serial=>{
           const state=await api('/api/state?id='+encodeURIComponent(identifier));
           if(!acceptState(state,serial))return;

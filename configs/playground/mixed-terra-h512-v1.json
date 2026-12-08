@@ -1,0 +1,36 @@
+{
+  "path": "artifacts/runs/wsl-pt-value-mixed/20261207-mixed-v1/terra-h512/selected-model.json",
+  "sha256": "aa351f251150557940430b02985008196c25fb3817772a05a779dd813ff4ea4d",
+  "spec": {
+    "kind": "relation-v3",
+    "hidden": 512,
+    "mode": "terrain",
+    "mirror": true
+  },
+  "binding": {
+    "revision": "d3e44bca88fba66075a9d085768f7a728ff04347",
+    "config_sha256": "7a9f17d2a06d9975661edb0891bb77f6a5d7bc0b7dadead485dec3cdc2e34415",
+    "dataset_sha256": "f96898c9e9fe3adafea1f0f4f474b52bc24fbc235f3d7197a2447103766531a9",
+    "feature_schema": "jungle-pikafish-relation-granularity-context-v3",
+    "target_source": "teacher_wld",
+    "runtime": {
+      "device": "cuda:0",
+      "torch": "2.11.0+cu128",
+      "cuda": "12.8",
+      "python": "3.12.3",
+      "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+    },
+    "relation_spec": {
+      "hidden": 512,
+      "mode": "terrain",
+      "mirror": true
+    },
+    "steps": 18432,
+    "weights_sha256": "89265f86e857a9dc62ce141b6d5752bc45e677b0124f5a14a3f04c5cda77e47d"
+  },
+  "training_verification": {
+    "path": "artifacts/runs/wsl-pt-value-mixed/20261207-mixed-v1/verification.json",
+    "sha256": "2e2d9c1a8fdf17bf91347a50d74202ec2c1bf1d3689a18f173546d6e05622d22"
+  }
+}

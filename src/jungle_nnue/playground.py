@@ -15,7 +15,7 @@ from .engine.rules import Move, Position, adjudicate, initial_position, legal_mo
 from .engine.search import search
 from .engine.optimized_search import ALGORITHM as OPTIMIZED_ALGORITHM, search as optimized_search
 from .engine.verification import replay, independent_play
-from .playground_opponents import CandidateModels, LABELS, NATIVE
+from .playground_opponents import CandidateModels, LABELS, MIXED_TERRA_H512, NATIVE
 from .restart_matches import _binding, _write
 from .data.development import sha256_file
 from .playground_agent import ANIMALS, compact_position, compact_state, move_text
@@ -57,6 +57,7 @@ class Playground:
         return {'models': [{'id': k, 'label': v, 'kind': 'native' if k in NATIVE else 'student',
                             'description': ('完整两阶段推荐，root64；每手最多等待60秒。' if k.startswith('Dandelion-')
                                             else '原生手工引擎；档位由对手名称固定。' if k.startswith('Misty-')
+                                            else '混合训练选点 18,432 步；94,970 条 BrainKing＋100,000 条 NPZ。' if k == MIXED_TERRA_H512
                                             else '冻结种子1729；数据量指补充重启局面，另含6134自然局面。')}
                            for k, v in LABELS.items()],
                 'search_depths': [2, 4], 'think_times_ms': list(THINK_TIMES_MS),

@@ -13,18 +13,34 @@ from .dandelion_matches import request_for
 from .engine.misty_match_experiment import long_players
 from .engine.native_misty import Misty
 from .leaf_transfer_matches import FastEvaluator
+from .pikafish_transfer.relation_evaluator import RelationFastEvaluator
 from .restart_matches import _binding, _write
 
+MIXED_TERRA_H512 = 'mixed-terra-h512'
 LABELS = {'P-H128-R10-seed1729': 'P · H128 · 旧一万',
           'F1-H512-R10-seed1729': '宽 F1 · H512 · 旧一万'}
 for architecture, label in (('P-H128', 'P · H128'), ('PT-H128', 'PT · H128'),
                             ('F1-H64', '小 F1 · H64'), ('F1-H512', '宽 F1 · H512')):
     for pool, size in (('C10', '一万'), ('C100', '十万')):
         LABELS[f'{architecture}-{pool}-L-seed1729'] = f'{label} · CUDA{size}'
+LABELS[MIXED_TERRA_H512] = 'PT-Terra-H512 · BrainKing＋NPZ 混合版'
 LABELS.update({'Dandelion-V201-root64': 'Dandelion · V201 · root64',
                'Misty-D1': 'Misty · 1 层', 'Misty-D2': 'Misty · 2 层',
                'Misty-D4': 'Misty · 4 层', 'Misty-T100': 'Misty · 100 毫秒'})
 NATIVE = {name for name in LABELS if name.startswith(('Dandelion-', 'Misty-'))}
+
+
+def mixed_terra_h512_player(root):
+    item = json.loads((root / 'configs/playground/mixed-terra-h512-v1.json').read_text())
+    path = _binding(root, item['training_verification'])
+    receipt = json.loads(path.read_text())
+    selected = receipt['models']['terra-h512']
+    if (receipt['passed'] is not True or receipt['revision'] != item['binding']['revision']
+            or selected['selected_step'] != item['binding']['steps']
+            or selected['selected_model_sha256'] != item['sha256']
+            or (path.parent / selected['selected_model']).relative_to(root).as_posix() != item['path']):
+        raise ValueError('PT-Terra-H512 混合版与训练核验记录不一致')
+    return item
 
 
 def frozen_teacher_root(root, built):
@@ -121,7 +137,9 @@ class CandidateModels:
             self.cfg['players'][name] = opponent.source
             self.cache[name] = opponent
             return opponent
-        if name in self.old['players']:
+        if name == MIXED_TERRA_H512:
+            item = mixed_terra_h512_player(self.root)
+        elif name in self.old['players']:
             item = self.old['players'][name]
             result = json.loads(_binding(self.root, self.old['training_result']).read_text())
             trials = [t for t in result['trials'] if t['condition'] == item['binding']['condition']
@@ -141,6 +159,8 @@ class CandidateModels:
             self.cfg['players'][name] = {**item, 'training_result': self.large['training_result'],
                                        'training_verification': self.large['training_verification']}
         document = json.loads(_binding(self.root, item).read_text())
-        cls = WideF1Evaluator if item['spec']['kind'] == 'f1' else FastEvaluator
+        cls = {'f1': WideF1Evaluator, 'relation-v3': RelationFastEvaluator}.get(item['spec']['kind'], FastEvaluator)
         self.cache[name] = cls(document, item['spec'], item['binding'])
+        if name == MIXED_TERRA_H512:
+            self.cfg['players'][name] = item
         return self.cache[name]
