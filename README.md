@@ -44,6 +44,7 @@ WSL 的 `train_value.py` 支持 F1 与 PT 关系 v3。BrainKing 三模型的配�
 ## 从这里开始
 
 - [本地棋盘：人机对弈、教师棋谱回放与接手试下](docs/playground.md)
+- [C3 自对弈价值学习首轮](docs/experiments/rl-c3/plan.md)
 - [模型名称与对应关系：PT-Terra、完整PT、宽度及具体权重](docs/model-names.md)
 - [从最小基线到皮卡鱼：已训练模型、逐层参数与特征详解](docs/2026-12-04-model-architecture-guide.md)
 - [0028本轮验收：完整特征、采样、确认、128盘与下一步](docs/experiments/search-leaf-transfer/results.md)

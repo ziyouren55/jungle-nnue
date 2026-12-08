@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自弈实验棋谱对照</title>
+<style>
+  :root{color-scheme:light;font-family:system-ui,"Microsoft YaHei",sans-serif;color:#192d27;background:#f1f4ef}
+  body{max-width:1120px;margin:0 auto;padding:22px}
+  h1{font-size:22px;margin:0 0 16px} canvas{width:100%;height:auto;display:block;border-radius:10px}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+  select,button,input{font:inherit;color:inherit} select,button{border:1px solid #a2b3a9;border-radius:7px;background:#fff;padding:7px 10px}
+  button:disabled{opacity:.55} input[type="range"]{flex:1;min-width:100px} output{font-variant-numeric:tabular-nums}
+  #status{font-size:14px;color:#4c6257;margin:12px 0}
+</style>
+<main>
+  <h1>自弈实验棋谱对照</h1>
+  <div class="controls">
+    <select id="case" aria-label="选择配对样本"></select>
+    <button id="play" type="button">播放</button>
+    <input id="step" type="range" min="0" value="0" aria-label="对弈半步">
+    <output id="stepText" for="step"></output>
+    <button id="save" type="button">导出短片</button>
+  </div>
+  <canvas id="board" width="1060" height="580" aria-label="同一开局的两盘棋并排展示"></canvas>
+  <p id="status" role="status">两盘棋从相同开局与执子方开始，滑动可逐半步查看。</p>
+</main>
+<script>
+const data = /* PLAYBACK_DATA */ {};
+const $ = id => document.getElementById(id);
+const canvas = $('board'), ctx = canvas.getContext('2d');
+const pieces = ['', '鼠', '猫', '狗', '狼', '豹', '虎', '狮', '象'];
+const names = {H0:'H512 原版', C1:'H512 C1', C3:'H512 C3 早点', C3A:'H512 C3＋监督锚',
+  C3Late:'H512 C3 晚点', S:'H512 继续监督', R128:'H128 原版',
+  R128Early:'H128 C3 早点', R128Late:'H128 C3 晚点', 'Misty-D4':'Misty-D4'};
+const traps = new Set([2, 4, 10, 52, 58, 60]);
+const dens = new Set([3, 59]);
+let timer = null;
+
+function title(game) {
+  return game.pair.split('/').map(name => names[name] || name).join(' 对 ');
+}
+function shortName(name) {
+  return (names[name] || name).replace(/^H(?:128|512) /, '');
+}
+function text(value, x, y, size = 20, color = '#192d27', align = 'left') {
+  ctx.font = size + 'px Microsoft YaHei, sans-serif';
+  ctx.fillStyle = color;
+  ctx.textAlign = align;
+  ctx.fillText(value, x, y);
+}
+function resultText(game) {
+  const who = ['负', '和', '胜'][game.point * 2];
+  return '出赛模型 ' + who + (game.result.reason === 'den' ? ' · 入穴' : ' · 规则终局');
+}
+function drawGame(game, x, index) {
+  const i = Math.min(index, game.frames.length - 1);
+  const frame = game.frames[i];
+  const boardX = x + 58, boardY = 100, cell = 44;
+  ctx.fillStyle = '#fbfcf8';
+  ctx.fillRect(x, 51, 500, 501);
+  text(title(game), x + 20, 82, 22);
+  for (let square = 0; square < 63; square++) {
+    const col = square % 7, row = Math.floor(square / 7);
+    const left = boardX + col * cell, top = boardY + row * cell;
+    const water = row >= 3 && row <= 5 && [1, 2, 4, 5].includes(col);
+    ctx.fillStyle = water ? '#add4da' : dens.has(square) ? '#dbc3a1' : traps.has(square) ? '#ebdebd' : '#e2ebd7';
+    ctx.fillRect(left, top, cell, cell);
+    ctx.strokeStyle = '#91a893';
+    ctx.strokeRect(left, top, cell, cell);
+    if (frame.last?.includes(square)) {
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#b57622';
+      ctx.strokeRect(left + 2, top + 2, cell - 4, cell - 4);
+      ctx.lineWidth = 1;
+    }
+    const piece = frame.board[square];
+    if (piece) {
+      const cx = left + cell / 2, cy = top + cell / 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 16, 0, Math.PI * 2);
+      ctx.fillStyle = piece > 0 ? '#1e4035' : '#fcf7ee';
+      ctx.fill();
+      ctx.strokeStyle = '#54786a';
+      ctx.stroke();
+      text(pieces[Math.abs(piece)], cx, cy + 6, 17, piece > 0 ? '#fff' : '#824425', 'center');
+    }
+  }
+  text('黑方', x + 388, 131, 16, '#3b594c');
+  text(shortName(game.players[0]), x + 388, 157, 16);
+  text('白方', x + 388, 204, 16, '#3b594c');
+  text(shortName(game.players[1]), x + 388, 230, 16);
+  text('第 ' + frame.ply + ' 半步', x + 20, 528, 17);
+  text(i === game.frames.length - 1 ? resultText(game) : frame.side === 1 ? '黑方走' : '白方走',
+       x + 198, 528, 17);
+}
+function draw(caseIndex, step) {
+  const sample = data.cases[caseIndex];
+  ctx.fillStyle = '#edf2e9';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  text('开局 ' + sample.opening + ' · 种子 ' + sample.seed + ' · 出赛模型执' +
+       (sample.first_player_black ? '黑' : '白'), 18, 32, 20);
+  drawGame(sample.games[0], 18, step);
+  drawGame(sample.games[1], 542, step);
+}
+function maxStep(i) {
+  return Math.max(...data.cases[i].games.map(game => game.frames.length - 1));
+}
+function render() {
+  const i = Number($('case').value), step = Number($('step').value);
+  $('stepText').textContent = step + ' / ' + maxStep(i);
+  draw(i, step);
+}
+function halt() {
+  clearInterval(timer);
+  timer = null;
+  $('play').textContent = '播放';
+}
+function changeCase() {
+  halt();
+  $('step').max = maxStep(Number($('case').value));
+  $('step').value = 0;
+  render();
+}
+function togglePlay() {
+  if (timer) { halt(); return; }
+  if (+$('step').value >= +$('step').max) $('step').value = 0;
+  $('play').textContent = '暂停';
+  timer = setInterval(() => {
+    if (+$('step').value >= +$('step').max) { halt(); return; }
+    $('step').value = +$('step').value + 1;
+    render();
+  }, 235);
+}
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function makeClip() {
+  halt();
+  const stream = canvas.captureStream(20);
+  const mimeType = 'video/webm;codecs=vp8';
+  const recorder = new MediaRecorder(stream, {mimeType});
+  const chunks = [];
+  const completion = new Promise((resolve, reject) => {
+    recorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
+    recorder.onstop = () => resolve(new Blob(chunks, {type:mimeType}));
+    recorder.onerror = reject;
+  });
+  recorder.start();
+  for (let i = 0; i < data.cases.length; i++) {
+    const end = maxStep(i);
+    for (let frame = 0; frame <= 24; frame++) {
+      draw(i, Math.round(end * frame / 24));
+      await delay(frame === 0 || frame === 24 ? 900 : 330);
+    }
+  }
+  recorder.stop();
+  const clip = await completion;
+  for (const track of stream.getTracks()) track.stop();
+  render();
+  return clip;
+}
+window.makeClip = makeClip;
+if (data.cases?.length) {
+  for (const [index, sample] of data.cases.entries()) {
+    $('case').add(new Option(sample.games.map(title).join(' ＋ '), index));
+  }
+  $('case').addEventListener('change', changeCase);
+  $('step').addEventListener('input', render);
+  $('play').addEventListener('click', togglePlay);
+  $('save').addEventListener('click', async () => {
+    const controls = [$('case'), $('step'), $('play'), $('save')];
+    for (const element of controls) element.disabled = true;
+    $('status').textContent = '正在导出短片…';
+    try {
+      const url = URL.createObjectURL(await makeClip());
+      const download = document.createElement('a');
+      download.download = 'c3-expansion-replays.webm';
+      download.href = url;
+      download.click();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      $('status').textContent = '短片已生成。每组抽取 25 个时间点，完整棋谱可用滑块查看。';
+    } catch (error) {
+      $('status').textContent = error.message;
+    } finally {
+      for (const element of controls) element.disabled = false;
+    }
+  });
+  changeCase();
+}
+</script>
+</html>
