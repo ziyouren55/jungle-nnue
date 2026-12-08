@@ -2,9 +2,11 @@
 
 更新日期：2026-12-07。
 
+WSL 的 `train_value.py` 支持 F1 与 PT 关系 v3。BrainKing 三模型的配置、训练恢复和对弈准备见 [WSL 价值训练说明](docs/specs/wsl-cuda-value-training.md)。
+
 已完成 [BrainKing 分布与价值筛选审查](docs/experiments/2026-12-06-brainking-value-audit.md)：4,946 盘中优先候选 3,286、一般补充 339、安静储备 359；166 盘冲突隔离，另 253 盘重复短谱和 543 盘无前缀后候选暂不取样。实际导出 3,471 盘／10,000 条保留完整历史与真实计步的待标注状态；逐盘 CSV 和筛选口径可查，该次审查结束时尚未联合 Mac 历史隔离、标注或训练。复现入口与边界见 [审查规范](docs/specs/brainking-value-audit.md)。
 
-[PT低／高数据外部对弈](docs/experiments/misty-pt-scale/results.md)已完成192盘及独立核验，三种子同100毫秒搜索得分10.42%→18.23%，主要在Misty D2改善，高档仍弱；没有新训练。[棋牌室](docs/playground.md)已支持Dandelion、Misty四档和四种主要结构的一万／十万模型，15个选项均通过本机真实落子验收。
+[PT低／高数据外部对弈](docs/experiments/misty-pt-scale/results.md)已完成192盘及独立核验，三种子同100毫秒搜索得分10.42%→18.23%，主要在Misty D2改善，高档仍弱；没有新训练。[棋牌室](docs/playground.md)已支持Dandelion、Misty四档和四种主要结构的一万／十万模型。WSL 新增 PT-Terra-H512 BrainKing＋NPZ 混合版。
 
 [10万条CUDA正式标注](docs/experiments/2026-12-04-cuda-label-transfer-100k.md)已全部完成、独立核验并导出，failed=0；累计标注工作约11.52小时，约2.411条/秒。逐条持久化、分批导出和中断续跑已验收，[完成证据](docs/experiments/2026-12-05-cuda-label-transfer-100k-complete.json)保留实际结果。
 

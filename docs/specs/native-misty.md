@@ -2,7 +2,7 @@
 
 规范日期：2026-12-05。
 
-更新日期：2026-12-06。[四档96局验收](../experiments/misty-ladder/results.md)已完成，77合法着集合／32真实探针与全部保存记录通过；Mac本机运行已验证，Linux／WSL接口实机仍待验证。
+更新日期：2026-12-07。[Mac 四档96局验收](../experiments/misty-ladder/results.md)已完成，77合法着集合／32真实探针与全部保存记录通过。Linux／WSL 的官方发布二进制已通过四档接口和独立合法着集合核对。
 
 接入固定3b2babb源码快照的纯手工CLI，复用MIT来源，原快照与Linux发行资产保持不变。本机二进制来源与版本见[运行审查](../references/2026-12-05-misty-native-review.md)。此接口当前适用于Mac／Linux／WSL的标准库子进程管道。
 
@@ -17,3 +17,11 @@
 本项目400／200／NONE裁判决定真实落子和终局，完整历史保存；每手先裁判再调用引擎。原生内部没有400总步限制、有路径重复判断及临界时钟优先级差异，因此这是“原生Misty＋项目外部裁判”，不是内部规则完全一致的适配版。
 
 运行前用只读Rust入口调用原生FEN与完整合法着集合，对照四开局全轨迹及水陆鼠、象鼠例外、己鼠／敌鼠阻跳和陷阱用例。正式落子用独立Python规则重放核验；学生完整PV使用便携模型前向核对。原生分数没有完整PV或独立终局证明，不据cp值宣称每次必胜判断已认证。
+
+## Linux/WSL 验收
+
+2026-12-07 从 [Misty v0.0.7 官方发布](https://github.com/brianhliou/misty-jungle/releases/tag/v0.0.7)取得 Linux x86-64 `jungle-engine`。该发布指向本项目固定的 `3b2babb5439104ad991016abf12c1e6edb689dcb`，二进制 SHA-256 与[官方资产列表](https://github.com/brianhliou/misty-jungle/releases/expanded_assets/v0.0.7)一致，为 `4493c1749286e96d1b9b0dc852509b89d1b6e84bafd7e66932ee610de14de376`。
+
+保存目录为 `artifacts/runs/misty-linux-v0.0.7/`。`uci-probe.json` 记录启动握手及 D1／D2／D4／T100 在两个局面的八次合法应手。`cuda-models-search-smoke.json` 记录 PT-Terra-H128、PT-Terra-H512 和 PT-Dedup-H512 的 CUDA 导出与 Misty-D2 两边换色，每段四半步，共 24 个实际半步，独立核验学生搜索主变并重放了六个片段。
+
+同目录的 `movegen-probe` 从仓库 `engine/misty/probe.rs` 和固定源码快照编译。本机使用仅解包到 `artifacts/envs/misty-rust-1.85/` 的 Ubuntu Rust 1.85.1，可将 `artifacts/envs/misty-rust-1.85/rustc` 传给正式预检的 `--rustc`。`movegen-check.json` 记录四份旧开局的完整走法前缀和九个规则用例，77 个局面的 FEN、计步、棋盘和全部合法着均与独立 Python 实现一致。
