@@ -1,7 +1,7 @@
 """Float64 search evaluator, independently checked by the standard-library loader."""
 
 from ..leaf_transfer_matches import FastEvaluator
-from .relation_model import RelationCPU
+from .relation_inference import RelationCPU
 from .relations_v3 import extract
 
 

@@ -11,7 +11,7 @@ from .engine.relation_misty import TIERS
 from .engine.search_experiment import identity
 from .leaf_transfer_matches import audit_game, game_metrics, play_game
 from .pikafish_transfer.relation_evaluator import RelationFastEvaluator
-from .pikafish_transfer.relation_model import RelationCPU
+from .pikafish_transfer.relation_inference import RelationCPU
 from .restart_matches import _binding, _write, inventory, summarize
 
 DIRECT_SCHEMA = 'jungle-wsl-pt-direct-v1'
