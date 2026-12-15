@@ -1,0 +1,831 @@
+{
+  "date": "2026-12-15",
+  "revision": "77e21ec5af314a6445e2e874aaafebcb4832fc8c",
+  "cpu": 22,
+  "omp_num_threads": 1,
+  "concurrent": "C13 C",
+  "test_count": 40,
+  "model": {
+    "path": "artifacts/runs/rl-c11/20261214-v1/training/fit-1730/G8-L/model-512.json",
+    "sha256": "2a3c2e6e6387824ce39a36e45327384cd6edd74b8ec234a5c87194d9917209ec"
+  },
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "rows": [
+    {
+      "game": "misty-M1-Misty-T100-o00-s0.json",
+      "ply": 16,
+      "variants": {
+        "hint0_tt0": {
+          "nodes": 1480,
+          "evaluations": 1334,
+          "value": 0.2227680657998759,
+          "move": [
+            62,
+            55
+          ],
+          "tt_hits": 0,
+          "beta_cutoffs": 86,
+          "seconds": 0.5771424830018077
+        },
+        "hint1_tt0": {
+          "nodes": 944,
+          "evaluations": 830,
+          "value": 0.2227680657998759,
+          "move": [
+            62,
+            55
+          ],
+          "tt_hits": 0,
+          "beta_cutoffs": 79,
+          "seconds": 0.38032846400165
+        },
+        "hint0_tt1": {
+          "nodes": 1480,
+          "evaluations": 1007,
+          "value": 0.2227680657998759,
+          "move": [
+            62,
+            55
+          ],
+          "tt_hits": 327,
+          "beta_cutoffs": 86,
+          "seconds": 0.4540228279947769
+        },
+        "hint1_tt1": {
+          "nodes": 944,
+          "evaluations": 684,
+          "value": 0.2227680657998759,
+          "move": [
+            62,
+            55
+          ],
+          "tt_hits": 146,
+          "beta_cutoffs": 79,
+          "seconds": 0.31779637798899785
+        }
+      },
+      "timed960": {
+        "legal_moves": 0.027366389229428023,
+        "adjudicate": 0.0006952916737645864,
+        "_play_legal": 0.010136281896848232,
+        "observation": 0.009534534940030426,
+        "extract_features": 0.009355081478133798,
+        "relationship_edges": 0.07533109010546468,
+        "board_indices": 0.1615129768033512,
+        "transfer_extract": 0.1787868777755648,
+        "predict": 0.25761369202518836,
+        "total": 0.31927346799056977,
+        "nodes": 960,
+        "depth": 3
+      }
+    },
+    {
+      "game": "misty-M1-Misty-T100-o01-s1.json",
+      "ply": 47,
+      "variants": {
+        "hint1_tt0": {
+          "nodes": 757,
+          "evaluations": 619,
+          "value": 0.42555023391551244,
+          "move": [
+            15,
+            14
+          ],
+          "tt_hits": 0,
+          "beta_cutoffs": 103,
+          "seconds": 0.2179472339921631
+        },
+        "hint0_tt1": {
+          "nodes": 759,
+          "evaluations": 498,
+          "value": 0.42555023391551244,
+          "move": [
+            15,
+            14
+          ],
+          "tt_hits": 123,
+          "beta_cutoffs": 103,
+          "seconds": 0.1876981119858101
+        },
+        "hint1_tt1": {
+          "nodes": 757,
+          "evaluations": 496,
+          "value": 0.42555023391551244,
+          "move": [
+            15,
+            14
+          ],
+          "tt_hits": 123,
+          "beta_cutoffs": 103,
+          "seconds": 0.17845111599308439
+        },
+        "hint0_tt0": {
+          "nodes": 759,
+          "evaluations": 621,
+          "value": 0.42555023391551244,
+          "move": [
+            15,
+            14
+          ],
+          "tt_hits": 0,
+          "beta_cutoffs": 103,
+          "seconds": 0.2244244829926174
+        }
+      },
+      "timed960": {
+        "legal_moves": 0.03103216615272686,
+        "adjudicate": 0.0011044837883673608,
+        "_play_legal": 0.010512845357879996,
+        "observation": 0.007467089890269563,
+        "extract_features": 0.008817374764475971,
+        "relationship_edges": 0.061238242604304105,
+        "board_indices": 0.13227578709484078,
+        "transfer_extract": 0.14841823242022656,
+        "predict": 0.22213353015831672,
+        "total": 0.2878396190062631,
+        "nodes": 960,
+        "depth": 3
+      }
+    },
+    {
+      "game": "misty-M1-Misty-T100-o02-s0.json",
+      "ply": 40,
+      "variants": {
+        "hint0_tt1": {
+          "nodes": 1117,
+          "evaluations": 785,
+          "value": 0.2602768399093124,
+          "move": [
+            45,
+            44
+          ],
+          "tt_hits": 179,
+          "beta_cutoffs": 101,
+          "seconds": 0.35769019898725674
+        },
+        "hint1_tt1": {
+          "nodes": 783,
+          "evaluations": 536,
+          "value": 0.2602768399093124,
+          "move": [
+            45,
+            44
+          ],
+          "tt_hits": 133,
+          "beta_cutoffs": 80,
+          "seconds": 0.25413176498841494
+        },
+        "hint0_tt0": {
+          "nodes": 1117,
+          "evaluations": 964,
+          "value": 0.2602768399093124,
+          "move": [
+            45,
+            44
+          ],
+          "tt_hits": 0,
+          "beta_cutoffs": 101,
+          "seconds": 0.4474040870263707
+        },
+        "hint1_tt0": {
+          "nodes": 783,
+          "evaluations": 669,
+          "value": 0.2602768399093124,
+          "move": [
+            45,
+            44
+          ],
+          "tt_hits": 0,
+          "beta_cutoffs": 80,
+          "seconds": 0.27461453300202265
+        }
+      },
+      "timed960": {
+        "legal_moves": 0.030304708750918508,
+        "adjudicate": 0.0007401185866910964,
+        "_play_legal": 0.010437800141517073,
+        "observation": 0.008789979736320674,
+        "extract_features": 0.009615049668354914,
+        "relationship_edges": 0.07775022037094459,
+        "board_indices": 0.16589917207602412,
+        "transfer_extract": 0.18339885654859245,
+        "predict": 0.2628321570227854,
+        "total": 0.3278469599899836,
+        "nodes": 960,
+        "depth": 3
+      }
+    },
+    {
+      "game": "misty-M1-Misty-T100-o03-s1.json",
+      "ply": 17,
+      "variants": {
+        "hint1_tt1": {
+          "nodes": 767,
+          "evaluations": 524,
+          "value": -0.44283557574227106,
+          "move": [
+            6,
+            5
+          ],
+          "tt_hits": 149,
+          "beta_cutoffs": 56,
+          "seconds": 0.19367077900096774
+        },
+        "hint0_tt0": {
+          "nodes": 1109,
+          "evaluations": 988,
+          "value": -0.44283557574227106,
+          "move": [
+            0,
+            7
+          ],
+          "tt_hits": 0,
+          "beta_cutoffs": 74,
+          "seconds": 0.3503230070054997
+        },
+        "hint1_tt0": {
+          "nodes": 767,
+          "evaluations": 673,
+          "value": -0.44283557574227106,
+          "move": [
+            6,
+            5
+          ],
+          "tt_hits": 0,
+          "beta_cutoffs": 56,
+          "seconds": 0.24550144499517046
+        },
+        "hint0_tt1": {
+          "nodes": 1109,
+          "evaluations": 641,
+          "value": -0.44283557574227106,
+          "move": [
+            0,
+            7
+          ],
+          "tt_hits": 347,
+          "beta_cutoffs": 74,
+          "seconds": 0.24952595701324753
+        }
+      },
+      "timed960": {
+        "legal_moves": 0.027381409308873117,
+        "adjudicate": 0.0006748461455572397,
+        "_play_legal": 0.009752660029334947,
+        "observation": 0.007349583029281348,
+        "extract_features": 0.008917944767745212,
+        "relationship_edges": 0.0581599353463389,
+        "board_indices": 0.12850543620879762,
+        "transfer_extract": 0.14518491920898668,
+        "predict": 0.21940192091278732,
+        "total": 0.27842364998650737,
+        "nodes": 960,
+        "depth": 3
+      }
+    },
+    {
+      "game": "misty-M1-Misty-T100-o04-s0.json",
+      "ply": 56,
+      "variants": {
+        "hint0_tt0": {
+          "nodes": 1078,
+          "evaluations": 929,
+          "value": -0.004210697935467661,
+          "move": [
+            61,
+            60
+          ],
+          "tt_hits": 0,
+          "beta_cutoffs": 106,
+          "seconds": 0.3674366810009815
+        },
+        "hint1_tt0": {
+          "nodes": 936,
+          "evaluations": 806,
+          "value": -0.004210697935467661,
+          "move": [
+            61,
+            60
+          ],
+          "tt_hits": 0,
+          "beta_cutoffs": 94,
+          "seconds": 0.3518122940149624
+        },
+        "hint0_tt1": {
+          "nodes": 1078,
+          "evaluations": 780,
+          "value": -0.004210697935467661,
+          "move": [
+            61,
+            60
+          ],
+          "tt_hits": 149,
+          "beta_cutoffs": 106,
+          "seconds": 0.31636219497886486
+        },
+        "hint1_tt1": {
+          "nodes": 936,
+          "evaluations": 718,
+          "value": -0.004210697935467661,
+          "move": [
+            61,
+            60
+          ],
+          "tt_hits": 88,
+          "beta_cutoffs": 94,
+          "seconds": 0.3096702169859782
+        }
+      },
+      "timed960": {
+        "legal_moves": 0.031218998308759183,
+        "adjudicate": 0.0007589956221636385,
+        "_play_legal": 0.009970092854928225,
+        "observation": 0.010039691347628832,
+        "extract_features": 0.009670148661825806,
+        "relationship_edges": 0.0768553214147687,
+        "board_indices": 0.16214995135669596,
+        "transfer_extract": 0.17997238703537732,
+        "predict": 0.26057789532933384,
+        "total": 0.32703894400037825,
+        "nodes": 960,
+        "depth": 3
+      }
+    },
+    {
+      "game": "misty-M1-Misty-T100-o05-s1.json",
+      "ply": 183,
+      "variants": {
+        "hint1_tt0": {
+          "nodes": 538,
+          "evaluations": 453,
+          "value": 0.9322738121635339,
+          "move": [
+            19,
+            12
+          ],
+          "tt_hits": 0,
+          "beta_cutoffs": 55,
+          "seconds": 0.12562397299916483
+        },
+        "hint0_tt1": {
+          "nodes": 726,
+          "evaluations": 480,
+          "value": 0.9322738121635339,
+          "move": [
+            19,
+            12
+          ],
+          "tt_hits": 100,
+          "beta_cutoffs": 95,
+          "seconds": 0.14943284500623122
+        },
+        "hint1_tt1": {
+          "nodes": 538,
+          "evaluations": 397,
+          "value": 0.9322738121635339,
+          "move": [
+            19,
+            12
+          ],
+          "tt_hits": 56,
+          "beta_cutoffs": 55,
+          "seconds": 0.11947135499212891
+        },
+        "hint0_tt0": {
+          "nodes": 726,
+          "evaluations": 580,
+          "value": 0.9322738121635339,
+          "move": [
+            19,
+            12
+          ],
+          "tt_hits": 0,
+          "beta_cutoffs": 95,
+          "seconds": 0.1660088789940346
+        }
+      },
+      "timed960": {
+        "legal_moves": 0.02534491688129492,
+        "adjudicate": 0.0006958370795473456,
+        "_play_legal": 0.009282727813115343,
+        "observation": 0.007764182781102136,
+        "extract_features": 0.008600067492807284,
+        "relationship_edges": 0.046432688570348546,
+        "board_indices": 0.10567741168779321,
+        "transfer_extract": 0.12142202924587764,
+        "predict": 0.19092990949866362,
+        "total": 0.24729974401998334,
+        "nodes": 960,
+        "depth": 3
+      }
+    },
+    {
+      "game": "misty-M1-Misty-T100-o06-s0.json",
+      "ply": 16,
+      "variants": {
+        "hint0_tt1": {
+          "nodes": 1912,
+          "evaluations": 1156,
+          "value": -0.06685724258585085,
+          "move": [
+            42,
+            43
+          ],
+          "tt_hits": 549,
+          "beta_cutoffs": 128,
+          "seconds": 0.48438829998485744
+        },
+        "hint1_tt1": {
+          "nodes": 1736,
+          "evaluations": 1146,
+          "value": -0.06685724258585085,
+          "move": [
+            42,
+            43
+          ],
+          "tt_hits": 386,
+          "beta_cutoffs": 134,
+          "seconds": 0.45919601098285057
+        },
+        "hint0_tt0": {
+          "nodes": 1912,
+          "evaluations": 1705,
+          "value": -0.06685724258585085,
+          "move": [
+            42,
+            43
+          ],
+          "tt_hits": 0,
+          "beta_cutoffs": 128,
+          "seconds": 0.7324435759801418
+        },
+        "hint1_tt0": {
+          "nodes": 1736,
+          "evaluations": 1532,
+          "value": -0.06685724258585085,
+          "move": [
+            42,
+            43
+          ],
+          "tt_hits": 0,
+          "beta_cutoffs": 134,
+          "seconds": 0.6444727210036945
+        }
+      },
+      "timed960": {
+        "legal_moves": 0.02876330169965513,
+        "adjudicate": 0.0006608728144783527,
+        "_play_legal": 0.009044910955708474,
+        "observation": 0.009168116055661812,
+        "extract_features": 0.00912155446712859,
+        "relationship_edges": 0.06763813240104355,
+        "board_indices": 0.14412005071062595,
+        "transfer_extract": 0.16052828304236755,
+        "predict": 0.2336945181596093,
+        "total": 0.29490152501966804,
+        "nodes": 960,
+        "depth": 2
+      }
+    },
+    {
+      "game": "misty-M1-Misty-T100-o07-s1.json",
+      "ply": 45,
+      "variants": {
+        "hint1_tt1": {
+          "nodes": 638,
+          "evaluations": 395,
+          "value": -0.024857561122356764,
+          "move": [
+            10,
+            9
+          ],
+          "tt_hits": 159,
+          "beta_cutoffs": 57,
+          "seconds": 0.1692399900057353
+        },
+        "hint0_tt0": {
+          "nodes": 651,
+          "evaluations": 548,
+          "value": -0.024857561122356764,
+          "move": [
+            1,
+            2
+          ],
+          "tt_hits": 0,
+          "beta_cutoffs": 74,
+          "seconds": 0.22412409199750982
+        },
+        "hint1_tt0": {
+          "nodes": 638,
+          "evaluations": 554,
+          "value": -0.024857561122356764,
+          "move": [
+            10,
+            9
+          ],
+          "tt_hits": 0,
+          "beta_cutoffs": 57,
+          "seconds": 0.2116135919932276
+        },
+        "hint0_tt1": {
+          "nodes": 651,
+          "evaluations": 369,
+          "value": -0.024857561122356764,
+          "move": [
+            1,
+            2
+          ],
+          "tt_hits": 179,
+          "beta_cutoffs": 74,
+          "seconds": 0.1516054510138929
+        }
+      },
+      "timed960": {
+        "legal_moves": 0.031266610079910606,
+        "adjudicate": 0.0006806101009715348,
+        "_play_legal": 0.009829777613049373,
+        "observation": 0.008052749908529222,
+        "extract_features": 0.008804398908978328,
+        "relationship_edges": 0.06531577423447743,
+        "board_indices": 0.1378792900359258,
+        "transfer_extract": 0.1539098746725358,
+        "predict": 0.22631842995178886,
+        "total": 0.29018061800161377,
+        "nodes": 960,
+        "depth": 3
+      }
+    },
+    {
+      "game": "misty-M1-Misty-T100-o08-s0.json",
+      "ply": 154,
+      "variants": {
+        "hint0_tt0": {
+          "nodes": 1028,
+          "evaluations": 873,
+          "value": 0.28605493639032575,
+          "move": [
+            21,
+            28
+          ],
+          "tt_hits": 0,
+          "beta_cutoffs": 98,
+          "seconds": 0.4073618840193376
+        },
+        "hint1_tt0": {
+          "nodes": 849,
+          "evaluations": 712,
+          "value": 0.28605493639032575,
+          "move": [
+            21,
+            28
+          ],
+          "tt_hits": 0,
+          "beta_cutoffs": 94,
+          "seconds": 0.3823927870253101
+        },
+        "hint0_tt1": {
+          "nodes": 1028,
+          "evaluations": 676,
+          "value": 0.28605493639032575,
+          "move": [
+            21,
+            28
+          ],
+          "tt_hits": 197,
+          "beta_cutoffs": 98,
+          "seconds": 0.3739637009857688
+        },
+        "hint1_tt1": {
+          "nodes": 849,
+          "evaluations": 598,
+          "value": 0.28605493639032575,
+          "move": [
+            21,
+            28
+          ],
+          "tt_hits": 114,
+          "beta_cutoffs": 94,
+          "seconds": 0.2827227870002389
+        }
+      },
+      "timed960": {
+        "legal_moves": 0.033497799711767584,
+        "adjudicate": 0.0007867442909628153,
+        "_play_legal": 0.010781780234538019,
+        "observation": 0.009576246840879321,
+        "extract_features": 0.009795088204555213,
+        "relationship_edges": 0.10368406100315042,
+        "board_indices": 0.20982289369567297,
+        "transfer_extract": 0.22775857438682579,
+        "predict": 0.3146600617619697,
+        "total": 0.3850986179895699,
+        "nodes": 960,
+        "depth": 3
+      }
+    },
+    {
+      "game": "misty-M1-Misty-T100-o09-s1.json",
+      "ply": 17,
+      "variants": {
+        "hint1_tt0": {
+          "nodes": 1447,
+          "evaluations": 1300,
+          "value": 0.1446697126260674,
+          "move": [
+            11,
+            18
+          ],
+          "tt_hits": 0,
+          "beta_cutoffs": 104,
+          "seconds": 0.4906214960210491
+        },
+        "hint0_tt1": {
+          "nodes": 4111,
+          "evaluations": 2471,
+          "value": 0.1446697126260674,
+          "move": [
+            11,
+            18
+          ],
+          "tt_hits": 1256,
+          "beta_cutoffs": 251,
+          "seconds": 1.0242102949996479
+        },
+        "hint1_tt1": {
+          "nodes": 1447,
+          "evaluations": 1151,
+          "value": 0.1446697126260674,
+          "move": [
+            11,
+            18
+          ],
+          "tt_hits": 149,
+          "beta_cutoffs": 104,
+          "seconds": 0.48629742200137116
+        },
+        "hint0_tt0": {
+          "nodes": 4111,
+          "evaluations": 3727,
+          "value": 0.1446697126260674,
+          "move": [
+            11,
+            18
+          ],
+          "tt_hits": 0,
+          "beta_cutoffs": 251,
+          "seconds": 1.4161758609989192
+        }
+      },
+      "timed960": {
+        "legal_moves": 0.03298447871929966,
+        "adjudicate": 0.0007883507933001965,
+        "_play_legal": 0.010163451923290268,
+        "observation": 0.008789411833276972,
+        "extract_features": 0.01076731807552278,
+        "relationship_edges": 0.07605801097815856,
+        "board_indices": 0.1653398784401361,
+        "transfer_extract": 0.18467130023054779,
+        "predict": 0.2706045894883573,
+        "total": 0.33824588599964045,
+        "nodes": 960,
+        "depth": 2
+      }
+    },
+    {
+      "game": "misty-M1-Misty-T100-o10-s0.json",
+      "ply": 186,
+      "variants": {
+        "hint0_tt1": {
+          "nodes": 1200,
+          "evaluations": 782,
+          "value": -0.34370990523146505,
+          "move": [
+            53,
+            52
+          ],
+          "tt_hits": 272,
+          "beta_cutoffs": 90,
+          "seconds": 0.31226945799426176
+        },
+        "hint1_tt1": {
+          "nodes": 408,
+          "evaluations": 283,
+          "value": -0.34370990523146505,
+          "move": [
+            53,
+            52
+          ],
+          "tt_hits": 63,
+          "beta_cutoffs": 39,
+          "seconds": 0.10581820301013067
+        },
+        "hint0_tt0": {
+          "nodes": 1200,
+          "evaluations": 1054,
+          "value": -0.34370990523146505,
+          "move": [
+            53,
+            52
+          ],
+          "tt_hits": 0,
+          "beta_cutoffs": 90,
+          "seconds": 0.45472172598238103
+        },
+        "hint1_tt0": {
+          "nodes": 408,
+          "evaluations": 346,
+          "value": -0.34370990523146505,
+          "move": [
+            53,
+            52
+          ],
+          "tt_hits": 0,
+          "beta_cutoffs": 39,
+          "seconds": 0.15201131100184284
+        }
+      },
+      "timed960": {
+        "legal_moves": 0.02510947920382023,
+        "adjudicate": 0.0008197055722121149,
+        "_play_legal": 0.010314082290278748,
+        "observation": 0.007936322217574343,
+        "extract_features": 0.009978486370528117,
+        "relationship_edges": 0.0699507066165097,
+        "board_indices": 0.1515800728520844,
+        "transfer_extract": 0.16930665788822807,
+        "predict": 0.24957512124092318,
+        "total": 0.3094223859952763,
+        "nodes": 960,
+        "depth": 3
+      }
+    },
+    {
+      "game": "misty-M1-Misty-T100-o11-s1.json",
+      "ply": 65,
+      "variants": {
+        "hint1_tt1": {
+          "nodes": 677,
+          "evaluations": 481,
+          "value": 0.09336104477603788,
+          "move": [
+            24,
+            31
+          ],
+          "tt_hits": 106,
+          "beta_cutoffs": 64,
+          "seconds": 0.19850953898276202
+        },
+        "hint0_tt0": {
+          "nodes": 1524,
+          "evaluations": 1317,
+          "value": 0.09336104477603788,
+          "move": [
+            24,
+            31
+          ],
+          "tt_hits": 0,
+          "beta_cutoffs": 144,
+          "seconds": 0.5387059019994922
+        },
+        "hint1_tt0": {
+          "nodes": 677,
+          "evaluations": 587,
+          "value": 0.09336104477603788,
+          "move": [
+            24,
+            31
+          ],
+          "tt_hits": 0,
+          "beta_cutoffs": 64,
+          "seconds": 0.24156835899339058
+        },
+        "hint0_tt1": {
+          "nodes": 1524,
+          "evaluations": 997,
+          "value": 0.09336104477603788,
+          "move": [
+            24,
+            31
+          ],
+          "tt_hits": 320,
+          "beta_cutoffs": 144,
+          "seconds": 0.4298563650227152
+        }
+      },
+      "timed960": {
+        "legal_moves": 0.02988909586565569,
+        "adjudicate": 0.0007699769048485905,
+        "_play_legal": 0.010181686986470595,
+        "observation": 0.00805477169342339,
+        "extract_features": 0.008998252684250474,
+        "relationship_edges": 0.06526697077788413,
+        "board_indices": 0.1370454374118708,
+        "transfer_extract": 0.1536211634229403,
+        "predict": 0.2279814081848599,
+        "total": 0.29115260898834094,
+        "nodes": 960,
+        "depth": 3
+      }
+    }
+  ]
+}
