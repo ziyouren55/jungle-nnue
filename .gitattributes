@@ -10,6 +10,13 @@ reference-sources/** -text
 docs/external-reviews/2026-12-05-ai-review-pt-relation-optimization.md -text
 docs/external-reviews/2026-12-03-ai-review-brainking-data-collection.md -text
 docs/external-reviews/2026-12-03-ai-review-standard-label-production.md -text
+docs/external-reviews/2026-12-07-ai-review-c3-self-play-value-learning.md -text
+docs/external-reviews/2026-12-08-ai-review-c3a-stage-evaluation.md -text
+docs/external-reviews/2026-12-08-ai-review-c4-data-quality-and-sampling.md -text
+docs/external-reviews/2026-12-09-ai-review-c5-independent-experience.md -text whitespace=cr-at-eol,-blank-at-eol
+docs/external-reviews/2026-12-09-ai-review-c6-search-distillation.md -text whitespace=cr-at-eol,-blank-at-eol
+docs/external-reviews/2026-12-09-ai-review-c7-candidate-move-distillation.md -text
+docs/external-reviews/2026-12-12-ai-review-c8-monte-carlo-soft-value-learning.md -text
 docs/external-reviews/attachments/2026-12-03-data-labeling/*.py -text
 # Frozen machine evidence retains the CSV writer's original CRLF and hashes.
 docs/experiments/f1-data-scale/learning-curves.csv -text whitespace=cr-at-eol
