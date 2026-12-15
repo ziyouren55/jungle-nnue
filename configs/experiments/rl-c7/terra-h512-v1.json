@@ -1,0 +1,89 @@
+{
+  "schema": "jungle-c7-candidate-v1",
+  "output": "artifacts/runs/rl-c7/20261209-v1",
+  "wall_seconds": 21600,
+  "seed": 1729,
+  "second_seed": 1730,
+  "workers": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+  ],
+  "label_slice_seconds": 5400,
+  "root_batch": 16,
+  "steps": 256,
+  "exposure_cap": 16,
+  "delta": 0.03,
+  "tau": 0.1,
+  "confirmation_reserve_seconds": 5400,
+  "c6_config": {
+    "path": "configs/experiments/rl-c6/terra-h512-v1.json",
+    "sha256": "58eecafe6c8784bc62dfca7ea806666e2f73c45be539b474d2d1db9ba95c63be"
+  },
+  "c6_labels": {
+    "path": "artifacts/runs/rl-c6/20261209-v1/labels/full/result.json",
+    "sha256": "0df30be5e9f6fc3a4cbff6585e57ddcced1bbdb08ad82a96896380671165b179"
+  },
+  "c6_training": {
+    "path": "artifacts/runs/rl-c6/20261209-v1/training/result.json",
+    "sha256": "de679bf5995e866a89913e3657fb8ca7a5401fdfa6b698a0994d2d66e3c53b33"
+  },
+  "c6_early": {
+    "path": "artifacts/runs/rl-c6/20261209-v1/evaluation/early/result.json",
+    "sha256": "258c061ad8c702f93fe8ff404cc19399da44ee28615b3a365aa9f94ea8a791ff"
+  },
+  "c6_r5k": {
+    "path": "artifacts/runs/rl-c6/20261209-v1/expansion/training/result.json",
+    "sha256": "346f5019cb193116c034b44156bdf06349dfba61832bbfefee16e9859d18decd"
+  },
+  "tactics": {
+    "path": "artifacts/runs/rl-c6/20261209-v1/tactics/supplement/result.json",
+    "sha256": "12ba67a83ad747a52ace942961fe3a2ee416d306a91bffdc23cc500255e20256"
+  },
+  "history": [
+    {
+      "path": "artifacts/runs/rl-c6/20261209-v1/evaluation/early/result.json",
+      "sha256": "258c061ad8c702f93fe8ff404cc19399da44ee28615b3a365aa9f94ea8a791ff"
+    },
+    {
+      "path": "artifacts/runs/rl-c6/20261209-v1/evaluation/screen/result.json",
+      "sha256": "94191ccb4482627d9d3b7481e1477ea33c1875d827ecf0de673d57f3fc07c597"
+    },
+    {
+      "path": "artifacts/runs/rl-c6/20261209-v1/evaluation/confirm/result.json",
+      "sha256": "245c567de5ea56df5525013b40632b4f0516238034a98d64fbc7d05aef42516a"
+    },
+    {
+      "path": "artifacts/runs/rl-c6/20261209-v1/expansion/evaluation/screen/result.json",
+      "sha256": "b9123bb402bba68551a9576b18a49de1cb3ad34225b95fc27be1f4f938983a84"
+    }
+  ],
+  "openings": {
+    "history": {
+      "seed": 73201000,
+      "count": 24
+    },
+    "replication": {
+      "seed": 73203000,
+      "count": 24
+    },
+    "development": {
+      "seed": 73205000,
+      "count": 24
+    },
+    "confirmation": {
+      "seed": 73207000,
+      "count": 48
+    },
+    "second_confirmation": {
+      "seed": 73209000,
+      "count": 48
+    }
+  },
+  "budget_recovery_seconds": 600
+}
