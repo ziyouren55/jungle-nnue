@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <chrono>
 #include <cstdint>
 #include <cstdio>
 #include <memory>
@@ -155,6 +156,17 @@ int jungle_terra_evaluate(void* model,const int* board,int n,int side,int64_t pl
     try {
         if(!model || !out) throw std::runtime_error("null evaluator");
         validate(board,n,side,ply,nc,mp,mn); evaluate(*static_cast<Model*>(model),board,side,ply,nc,mp,mn,out,trace); return 0;
+    } catch(const std::exception& e) { error(err,ne,e.what()); return 1; }
+}
+int jungle_terra_benchmark(void* model,const int* board,int n,int side,int64_t ply,int64_t nc,int64_t mp,int64_t mn,
+                          int repeats,double* seconds,double* out,char* err,size_t ne) {
+    try {
+        if(!model || !out || !seconds || repeats<1 || repeats>100000) throw std::runtime_error("invalid benchmark request");
+        validate(board,n,side,ply,nc,mp,mn);
+        auto start=std::chrono::steady_clock::now();
+        for(int i=0;i<repeats;++i) evaluate(*static_cast<Model*>(model),board,side,ply,nc,mp,mn,out,nullptr);
+        *seconds=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();
+        return 0;
     } catch(const std::exception& e) { error(err,ne,e.what()); return 1; }
 }
 }

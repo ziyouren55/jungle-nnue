@@ -74,6 +74,8 @@ class NativeTerraTests(unittest.TestCase):
         for key in ('move','pv','completed_depth','nodes','evaluations','stop_reason'):
             self.assertEqual(a[key],b[key])
         self.assertAlmostEqual(a['value'],b['value'],places=12)
+        self.assertGreater(self.native.core_seconds(p,10),0)
+        with self.assertRaises(ValueError):self.native.core_seconds(p,0)
 
     def test_bad_identity_truncated_weights_and_manifest_are_rejected(self):
         with tempfile.TemporaryDirectory() as folder:

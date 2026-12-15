@@ -132,6 +132,11 @@ class NativeEvaluator:
                                                 ct.c_int64, ct.c_int64, ct.c_int64, ct.c_int64,
                                                 ct.POINTER(ct.c_double), ct.POINTER(Trace), ct.c_char_p, ct.c_size_t]
         self.lib.jungle_terra_evaluate.restype = ct.c_int
+        self.lib.jungle_terra_benchmark.argtypes = [ct.c_void_p, ct.POINTER(ct.c_int), ct.c_int, ct.c_int,
+                                                  ct.c_int64, ct.c_int64, ct.c_int64, ct.c_int64,
+                                                  ct.c_int, ct.POINTER(ct.c_double), ct.POINTER(ct.c_double),
+                                                  ct.c_char_p, ct.c_size_t]
+        self.lib.jungle_terra_benchmark.restype = ct.c_int
         error = ct.create_string_buffer(256)
         weights, relations = values['weights.f64'], values['relations.u32']
         self.handle = self.lib.jungle_terra_create((ct.c_double * len(weights)).from_buffer(weights), len(weights),
@@ -171,6 +176,18 @@ class NativeEvaluator:
                 'mirrored': list(item.mirrored), 'context': list(item.context),
                 'front': [list(x) for x in item.front],
                 **{name: list(getattr(item, name)) for name in ('product', 'first', 'h0', 'h1', 'logits', 'probabilities')}}
+
+    def core_seconds(self, position, repeats=1000):
+        if not self.handle or type(repeats) is not int or not 1 <= repeats <= 100000:
+            raise ValueError('invalid native benchmark')
+        board = (ct.c_int * 63)(*position.board)
+        seconds, out, error = ct.c_double(), (ct.c_double * 3)(), ct.create_string_buffer(256)
+        status = self.lib.jungle_terra_benchmark(self.handle,board,63,position.side,position.ply,
+            position.no_capture,position.rules.max_plies,position.rules.max_no_capture,
+            repeats,ct.byref(seconds),out,error,len(error))
+        if status:
+            raise ValueError(error.value.decode())
+        return seconds.value / repeats
 
     def __call__(self, position):
         win, loss, _ = self.probabilities(position)
