@@ -505,7 +505,7 @@ class TrialRunner:
             with (self.BASE / 'games.csv').open() as stream:
                 csv_rows = list(csv.DictReader(stream))
             require(len(csv_rows) == 32 and sum(float(r['score_native']) for r in csv_rows) / 32 == s['score'], 'CSV score differs')
-        print('verified E2a rules, 100 tactical pairs, 3072 searches and development games', flush=True)
+        print('verified', self.CFG['version'], 'rules, model comparisons, saved searches and CPU records', flush=True)
 
 
 DEFAULT = TrialRunner()

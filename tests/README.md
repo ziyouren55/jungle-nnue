@@ -6,7 +6,7 @@
 
 `PYTHONPATH=src:tests artifacts/envs/wsl-cuda-train/bin/python -B -m unittest test_native_accumulator -v` 的四项检查覆盖精确与全量列、80步长序列／分支回退、未移动狮子的阻跳关系、镜像切换、上下文、FIFO与全部搜索计数、零层／取消／时间、容量和坏回合。使用小型确定性模型，原全量前向与Python搜索作独立参照；四项另通过未定义行为检测。
 
-原生／规则／搜索／CPU队列／验证编排及新增缓存的50项快速回归与 `test_engine_acc_trial` 两项边界检查通过，共52个不同用例。后两项确认剖析预算扣除、原E2a与候选二进制的身份／工作进程绑定，以及拒绝仅在旧容差内的非零分差。真实模型、性能及新开局32盘使用 `bash scripts/engine_e2b.sh verify` 从冻结工作树复核，不重复计时或对弈；结果待完成后归档。
+原生／规则／搜索／CPU队列／验证编排及新增缓存的50项快速回归与 `test_engine_acc_trial` 两项边界检查通过，共52个不同用例。后两项确认剖析预算扣除、原E2a与候选二进制的身份／工作进程绑定，以及拒绝仅在旧容差内的非零分差。真实模型、性能及新开局32有效盘使用 `bash scripts/engine_e2b.sh verify` 从冻结工作树复核，不重复计时或对弈；保留34盘原记录与一族碰撞的预定替换，结果见[E2b验收报告](../docs/experiments/engine-search-v1/e2b-results.md)。
 
 ## E2a 原生搜索检查
 
