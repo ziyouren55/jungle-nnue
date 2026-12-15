@@ -1,7 +1,5 @@
 """E2a risks: independent rules, rollback, FIFO tables and interrupted iterations."""
-from array import array
 import ctypes as ct
-import json
 from pathlib import Path
 import random
 import tempfile
@@ -11,13 +9,13 @@ import unittest
 from jungle_nnue.engine.benchmark import paths, audit
 from jungle_nnue.engine.game import Game
 from jungle_nnue.engine.native_search import NativeRules, NativeSearcher, CPosition, Result, build, ALGORITHM, audit_native, timed
-from jungle_nnue.engine.native_terra import NativeEvaluator, ABI, SCHEMA, SPEC, ORDER, digest, shapes
+from jungle_nnue.engine.native_terra import NativeEvaluator
 from jungle_nnue.engine.optimized_search import search
 from jungle_nnue.engine.rules import Move, Position, Rules, initial_position, legal_moves, play
 from jungle_nnue.engine.verification import independent_moves, independent_outcome, independent_play
-from jungle_nnue.pikafish_transfer.inference import NUMERICS
-from jungle_nnue.pikafish_transfer.relations_v3 import table
-from jungle_nnue.pikafish_transfer.terrain_lookup import terrain_lookup
+
+
+from native_fixture import write_artifact
 
 
 class NativeSearchTests(unittest.TestCase):
@@ -27,40 +25,8 @@ class NativeSearchTests(unittest.TestCase):
         cls.root = Path(cls.temporary.name)
         cls.library, _ = build(Path(__file__).resolve().parents[1], cls.root / 'build')
         cls.rules = NativeRules(cls.library)
-        # Small deterministic network encoded directly; export/layout is covered by E1b.
-        weights = array('d')
-        for name in ORDER:
-            shape = shapes()[name]
-            count = shape[0] * shape[1] if len(shape) == 2 else shape[0]
-            block = array('d', [0.]) * count
-            if name == 'fc2.bias':
-                block[0], block[1] = .2, -.1
-            if name == 'pieces.weight':
-                for i in range(3684):
-                    block[i * 512] = (i % 7) * .01
-                    block[i * 512 + 256] = .02
-            if name == 'fc0.weight':
-                block[0] = .1
-            if name == 'fc2.weight':
-                block[0] = .3
-            weights.extend(block)
-        relations = array('I', [0]) * (17 * 63 * 63 * 17)
-        for piece, sources in enumerate(terrain_lookup()):
-            for square, entries in enumerate(sources):
-                for target, ids, _ in entries:
-                    start = ((piece * 63 + square) * 63 + target) * 17
-                    relations[start:start+17] = array('I', ids)
-        source_sha = 'a' * 64
-        meta = dict(schema=SCHEMA, abi=ABI, endian='little', dtype='float64', spec=SPEC, dimensions=3684,
-                    numerics=NUMERICS, classes=['win', 'loss', 'draw'], source_sha256=source_sha,
-                    vocabulary_sha256=table('terrain').sha256, encoding=dict(table('terrain').contract),
-                    weight_order=list(ORDER), weight_shapes=shapes())
-        for name, data in (('weights.f64', weights.tobytes()), ('relations.u32', relations.tobytes())):
-            (cls.root / name).write_bytes(data)
-            meta[name] = dict(sha256=digest(data), size=len(data))
-        artifact = cls.root / 'model.json'
-        artifact.write_text(json.dumps(meta))
-        cls.evaluator = NativeEvaluator(artifact, cls.library, source_sha)
+        cls.artifact, source_sha = write_artifact(cls.root)
+        cls.evaluator = NativeEvaluator(cls.artifact, cls.library, source_sha)
         cls.native = NativeSearcher(cls.evaluator)
 
     @classmethod

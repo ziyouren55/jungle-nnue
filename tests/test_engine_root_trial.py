@@ -7,10 +7,22 @@ import unittest
 from unittest.mock import patch
 
 from jungle_nnue.engine_root_trial import (ARMS, compare_fixed, expected_identity, invoke,
-                                           load_record, save_record, summarize_games)
+                                           load_record, save_record, summarize_games, TrialRunner, DEFAULT)
 
 
 class RootTrialTests(unittest.TestCase):
+    def test_backend_configuration_does_not_modify_legacy_runner(self):
+        with tempfile.TemporaryDirectory() as folder:
+            config = Path(folder) / 'config.json'
+            config.write_text(json.dumps({**DEFAULT.CFG, 'out': 'artifacts/runs/engine-search/test-isolated'}))
+            runner = TrialRunner(config)
+            runner.ARMS = ('parent', 'candidate')
+            runner.worker_module = 'independent_worker'
+            self.assertEqual(runner.BASE.name, 'test-isolated')
+            self.assertEqual(DEFAULT.BASE.name, 'e2a-v1')
+            self.assertEqual(DEFAULT.ARMS, ARMS)
+            self.assertEqual(DEFAULT.worker_module, 'jungle_nnue.engine_root_trial')
+
     def test_fixed_checks_include_table_counters_and_iteration_pv(self):
         a = dict(completed_depth=1, value=.25, move=[1, 2], pv=[[1, 2]], nodes=3,
                  evaluations=2, stop_reason='node_budget', tt_entries=2,

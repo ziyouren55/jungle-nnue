@@ -69,10 +69,10 @@ def build(root, output, compiler='c++'):
 
 
 class NativeRules:
-    def __init__(self, library):
+    def __init__(self, library, expected_abi=ABI):
         self.lib = ct.CDLL(str(Path(library).resolve()))
         self.lib.jungle_search_abi.restype = ct.c_char_p
-        if self.lib.jungle_search_abi().decode() != ABI:
+        if self.lib.jungle_search_abi().decode() != expected_abi:
             raise ValueError('native search ABI differs')
         for name, structure in (('position', CPosition), ('state', StateResult), ('result', Result)):
             function = getattr(self.lib, f'jungle_search_{name}_size')
@@ -116,12 +116,14 @@ class NativeResult(OptimizedResult):
 
 class NativeSearcher:
     """One model, one C ABI call per root, no Python callbacks inside the tree."""
+    abi = ABI
+    result_class = NativeResult
     def __init__(self, evaluator):
         self.evaluator = evaluator
         self.lib = evaluator.lib
         self.lib.jungle_search_abi.restype = ct.c_char_p
         self.lib.jungle_search_result_size.restype = ct.c_size_t
-        if self.lib.jungle_search_abi().decode() != ABI or self.lib.jungle_search_result_size() != ct.sizeof(Result):
+        if self.lib.jungle_search_abi().decode() != self.abi or self.lib.jungle_search_result_size() != ct.sizeof(Result):
             raise ValueError('native search ABI or result layout differs')
         self.lib.jungle_search_run.argtypes = [ct.c_void_p, ct.POINTER(CPosition), ct.c_int, ct.c_int64, ct.c_double,
                                               ct.c_int, ct.c_int, ct.c_int, ct.c_void_p, ct.POINTER(Result), ct.c_char_p, ct.c_size_t]
@@ -129,7 +131,7 @@ class NativeSearcher:
         self.lib.jungle_search_cancel_create.restype = ct.c_void_p
         self.lib.jungle_search_cancel_set.argtypes = [ct.c_void_p]
         self.lib.jungle_search_cancel_destroy.argtypes = [ct.c_void_p]
-        self.identity = {**evaluator.identity, 'search_abi': ABI}
+        self.identity = {**evaluator.identity, 'search_abi': self.abi}
 
     def search(self, position, *, max_depth=64, max_nodes=2_000_000, time_limit=None, tt_capacity=50_000,
                use_ordering=True, stop_on_forced_loss=True, den_extension_plies=0, cancel=None):
@@ -203,7 +205,7 @@ class NativeSearcher:
         value = out.value if out.depth or out.reason == 4 else None
         if value is not None and not math.isfinite(value):
             raise ValueError('nonfinite native result')
-        return NativeResult(pv[0] if pv else None, value, out.depth, out.nodes, out.evaluations, out.seconds,
+        return self.result_class(pv[0] if pv else None, value, out.depth, out.nodes, out.evaluations, out.seconds,
                             REASONS[out.reason], pv, tuple(iterations), out.beta_cutoffs, out.probes, out.hits, out.cutoffs,
                             out.entries, out.hints, out.reached, use_ordering, tt_capacity, 0, 0, 0, 0)
 
