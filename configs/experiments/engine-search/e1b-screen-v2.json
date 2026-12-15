@@ -1,0 +1,15 @@
+{
+  "version": "engine-e1b-screen-v2",
+  "out": "artifacts/runs/engine-search/e1b-screen-v2",
+  "source": "artifacts/runs/engine-search/e1b-v1",
+  "seconds_total": 1800,
+  "reserve": 120,
+  "cores": [0, 2, 4, 6, 8, 10, 12, 14],
+  "host_cpu": 22,
+  "opening_seed": 73720000,
+  "families": 16,
+  "reserve_families": 8,
+  "time_limit": 0.35,
+  "worker_timeout": 180,
+  "statistics_seed": 73702
+}
