@@ -1,0 +1,17 @@
+{
+  "output": "artifacts/runs/rl-c12-smoke/20261214-v1",
+  "opening_seed": 73512000,
+  "opening_count": 2,
+  "opening_plies": 16,
+  "nodes": 768,
+  "workers": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "seconds": 900,
+  "training_seed": 1732,
+  "model": "2a3c2e6e6387824ce39a36e45327384cd6edd74b8ec234a5c87194d9917209ec",
+  "checkpoint": "936fa6419fb6f75a96719da81ec0e5d10bdf0d64f7abd0813dd12da91e148123"
+}

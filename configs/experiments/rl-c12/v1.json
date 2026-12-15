@@ -1,0 +1,28 @@
+{
+  "output": "artifacts/runs/rl-c12/20261214-v1",
+  "seconds": 43200,
+  "reserve": 1800,
+  "workers": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18
+  ],
+  "openingSeeds": {
+    "P0": 73520000,
+    "P3": 73530000,
+    "P5": 73540000,
+    "P1": 73550000
+  },
+  "statistics": 73412,
+  "training": 1732,
+  "roster": "9490b5419b707fff0547df2b670f94e618d027ba9d1194937e2290de12e389c9",
+  "checkpoint": "936fa6419fb6f75a96719da81ec0e5d10bdf0d64f7abd0813dd12da91e148123",
+  "model": "2a3c2e6e6387824ce39a36e45327384cd6edd74b8ec234a5c87194d9917209ec"
+}
