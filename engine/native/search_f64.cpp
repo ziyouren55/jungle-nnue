@@ -12,6 +12,10 @@
 #include <tuple>
 #include <unordered_map>
 #include <vector>
+#ifdef JUNGLE_ACCUMULATOR
+#include "terra_acc_f64.h"
+#include <memory>
+#endif
 
 extern "C" int jungle_terra_evaluate(void*, const int*, int, int, int64_t, int64_t,
                                       int64_t, int64_t, double*, void*, char*, size_t);
@@ -139,12 +143,29 @@ struct Line { double value; std::vector<Move> pv; };
 enum Bound { EXACT, LOWER, UPPER };
 struct Entry { Line line; Bound bound; };
 struct Stop {};
+#ifdef JUNGLE_ACCUMULATOR
+thread_local JungleAccStats last_acc_stats{};
+struct AccStep {
+    void* context;
+    AccStep(void* c,const Position& p) : context(c) {
+        char err[256]{};
+        if(jungle_terra_acc_push(c,p.board.data(),S,p.side,p.ply,p.nc,p.mp,p.mn,err,sizeof(err))) throw std::runtime_error(err);
+    }
+    ~AccStep() {
+        char err[256]{};
+        if(jungle_terra_acc_pop(context,err,sizeof(err))) std::terminate();
+    }
+};
+#endif
 class Search {
     void* model; Position p, original; int max_depth, capacity; int64_t max_nodes;
     double limit; bool ordering, forced_loss; Cancel* cancel; Clock::time_point start;
     std::unordered_map<Key, Entry, Hash> table; std::list<Key> fifo;
     std::unordered_map<Key, Move, Hash> hints; std::list<Key> hint_fifo;
     Result& r;
+#ifdef JUNGLE_ACCUMULATOR
+    std::unique_ptr<void,void(*)(void*)> accumulator{nullptr,jungle_terra_acc_destroy};
+#endif
     double seconds() const { return std::chrono::duration<double>(Clock::now() - start).count(); }
     void save(int depth, const Line& line, Bound bound) {
         if (ordering && !line.pv.empty()) {
@@ -193,7 +214,11 @@ class Search {
         }
         if (!depth) {
             ++r.evaluations; double out[3]; char err[256]{};
+#ifdef JUNGLE_ACCUMULATOR
+            if(jungle_terra_acc_evaluate(accumulator.get(),out,nullptr,err,sizeof(err)))
+#else
             if (jungle_terra_evaluate(model, p.board.data(), S, p.side, p.ply, p.nc, p.mp, p.mn, out, nullptr, err, sizeof(err)))
+#endif
                 throw std::runtime_error(err);
             double value = out[0] - out[1];
             if (!std::isfinite(value) || value < -1. || value > 1.) throw std::runtime_error("invalid native utility");
@@ -202,7 +227,12 @@ class Search {
         double alpha_in = alpha; Line best{-std::numeric_limits<double>::infinity(), {}}; order(ms, ordering);
         for (Move m : ms) {
             Undo u = push(p, m); Line child;
-            try { child = visit(depth - 1, -beta, -alpha, distance + 1); }
+            try {
+#ifdef JUNGLE_ACCUMULATOR
+                AccStep step(accumulator.get(),p);
+#endif
+                child = visit(depth - 1, -beta, -alpha, distance + 1);
+            }
             catch (...) { pop(p, m, u); throw; }
             pop(p, m, u); double value = -child.value;
             if (value > best.value) { best = {value, {m}}; best.pv.insert(best.pv.end(), child.pv.begin(), child.pv.end()); }
@@ -215,7 +245,13 @@ class Search {
 public:
     Search(void* m, const Position& position, int md, int64_t mnodes, double tl, int cap, bool ord, bool loss, Cancel* token, Result& out)
         : model(m), p(position), original(position), max_depth(md), capacity(cap), max_nodes(mnodes), limit(tl),
-          ordering(ord), forced_loss(loss), cancel(token), start(Clock::now()), r(out) {}
+          ordering(ord), forced_loss(loss), cancel(token), start(Clock::now()), r(out) {
+#ifdef JUNGLE_ACCUMULATOR
+        last_acc_stats={}; char err[256]{};
+        accumulator.reset(jungle_terra_acc_create(m,p.board.data(),S,p.side,p.ply,p.nc,p.mp,p.mn,65,err,sizeof(err)));
+        if(!accumulator) throw std::runtime_error(err);
+#endif
+    }
     void run() {
         r = {}; auto ms = moves(p); int winner;
         if (adjudicate(p, ms, winner)) {
@@ -237,6 +273,11 @@ public:
             }
         }
         r.restored = p == original; if (!r.restored) throw std::runtime_error("native root not restored");
+#ifdef JUNGLE_ACCUMULATOR
+        char err[256]{};
+        if(jungle_terra_acc_stats(accumulator.get(),&last_acc_stats,err,sizeof(err))) throw std::runtime_error(err);
+        if(!last_acc_stats.restored || last_acc_stats.pushes!=last_acc_stats.pops) throw std::runtime_error("accumulator root not restored");
+#endif
         r.entries = int64_t(table.size()); r.hints = int64_t(hints.size()); r.seconds = seconds();
     }
 };
@@ -260,7 +301,16 @@ uint64_t paths(Position& p, int depth) {
 }
 } // namespace
 extern "C" {
-const char* jungle_search_abi() { return "jungle-search-native-f64-v1"; }
+const char* jungle_search_abi() {
+#ifdef JUNGLE_ACCUMULATOR
+    return "jungle-search-native-acc-exact-f64-v1";
+#else
+    return "jungle-search-native-f64-v1";
+#endif
+}
+#ifdef JUNGLE_ACCUMULATOR
+int jungle_search_acc_last_stats(JungleAccStats* out) { if(!out) return 1; *out=last_acc_stats; return 0; }
+#endif
 size_t jungle_search_position_size() { return sizeof(Position); }
 size_t jungle_search_state_size() { return sizeof(StateResult); }
 size_t jungle_search_result_size() { return sizeof(Result); }
