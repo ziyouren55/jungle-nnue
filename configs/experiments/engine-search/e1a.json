@@ -1,0 +1,15 @@
+{
+  "version": "engine-e1a-v1",
+  "out": "artifacts/runs/engine-search/e1a-v1",
+  "seconds": 1800,
+  "base_cases_sha256": "2e3b856e0a938bdfa6b0aadb2334f374506f3204bbddbd5259db5b1b61a0d30e",
+  "baseline_summary_sha256": "37e8d2538750f61bccd18120c5bdf5fd1b2daa456c8636b2c419c9c2429f7a36",
+  "profiles": [
+    "nodes960",
+    "ms100",
+    "ms350"
+  ],
+  "repeats": 3,
+  "max_median_ratio": 0.9,
+  "max_p95_ratio": 1.05
+}
