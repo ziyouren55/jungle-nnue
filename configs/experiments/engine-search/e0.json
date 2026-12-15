@@ -1,0 +1,49 @@
+{
+  "version": "engine-e0-v1",
+  "out": "artifacts/runs/engine-search/e0-v1",
+  "seconds": 3600,
+  "cores": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+  ],
+  "samples": 32,
+  "repeats": 3,
+  "game_nodes": 192,
+  "profiles": {
+    "depth3": {
+      "max_depth": 3
+    },
+    "nodes960": {
+      "max_nodes": 960
+    },
+    "ms100": {
+      "time_limit": 0.1
+    },
+    "ms350": {
+      "time_limit": 0.35
+    }
+  },
+  "source": "artifacts/runs/rl-c13/20261215-c",
+  "hashes": {
+    "protocol/roster.json": "816cac1b5641d1c498d43950706e4761a4421e800f5b8edfbd5669c4bef32af0",
+    "protocol/C.json": "eefa19f3b0385de21fd05e98065c53f2bbc94a7d1518c5584fd033844be67611",
+    "training/fitC/tactics/complex.jsonl": "ff43f640477b1d21a6da4bf1b9ea4a884f3993ce710c9476ecf0f0a2e139d997",
+    "evaluation/C/round-00-part-0/receipt.json": "7e7023eef8bb7a0c3aebd0b569c3a6b48a820e742b04fc6afb44aab7c453f9fd",
+    "evaluation/C/round-00-part-1/receipt.json": "85f0c84b5dd72a51418ad31bd080091890938ed78dd9a9125066aa95d74e2bb2",
+    "evaluation/C/round-00-part-2/receipt.json": "12c7c976520f982b7195a44f3bf84bfdb98bc32a4cfa02a14d93d05b6f135736"
+  },
+  "simple": {
+    "path": "artifacts/runs/rl-c4/20261209-v1/tactics/result.json",
+    "sha256": "e0da9a904297da27ff65926bdc7c2e3c08a37afc025b534ac21f29a51564b58e"
+  },
+  "misty": {
+    "path": "artifacts/runs/misty-linux-v0.0.7/jungle-engine",
+    "sha256": "4493c1749286e96d1b9b0dc852509b89d1b6e84bafd7e66932ee610de14de376"
+  }
+}
