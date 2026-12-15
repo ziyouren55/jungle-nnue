@@ -1,0 +1,102 @@
+{
+  "output": "artifacts/runs/rl-c13/20261215-c",
+  "seconds": 28800,
+  "reserve": 300,
+  "workers": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18
+  ],
+  "openingSeeds": {
+    "C": 73630000
+  },
+  "statistics": 73414,
+  "roster": "d63d1c73cfae48076f34bd4db3b4d2b87cdba9b9242de2347c46ed1e066093af",
+  "prepare": "f1d7734a9accc6643e45cdcc91f7757948bec55f9c8eefe754cf0a789ae13b29",
+  "teacher": "1af62ba69002362dfd6b5ee647ea7bd68e661e59bd9e0926993ffada076ba886",
+  "training": {
+    "C": 1735
+  },
+  "lr": 2.5e-05,
+  "batch": 64,
+  "source": "artifacts/runs/rl-c13/20261215-v1",
+  "mix": {
+    "W100": 1.0,
+    "W75": 0.75,
+    "W50": 0.5
+  },
+  "inputs": {
+    "split": "43ce3b9d5da0165badeabf4cc5edd8e027cdab6cceb69751f80257df672d9187",
+    "fitB": "b40527283c4b6e9f79cad508d1f67e049b52d1493d16ec5ee574b4785076ecea",
+    "openings": "85957dcf00dafbff44960bfc3863009bc3a5426567ca650e2cbab13e00aa9d74"
+  },
+  "pairs": [
+    [
+      "M1",
+      "Misty-T100"
+    ],
+    [
+      "H0",
+      "Misty-T100"
+    ],
+    [
+      "M1-N",
+      "Misty-T100"
+    ],
+    [
+      "W100",
+      "Misty-T100"
+    ],
+    [
+      "W75",
+      "Misty-T100"
+    ],
+    [
+      "W50",
+      "Misty-T100"
+    ],
+    [
+      "W100",
+      "M1"
+    ],
+    [
+      "W100",
+      "H0"
+    ],
+    [
+      "W75",
+      "M1"
+    ],
+    [
+      "W75",
+      "H0"
+    ],
+    [
+      "W50",
+      "M1"
+    ],
+    [
+      "W50",
+      "H0"
+    ],
+    [
+      "W75",
+      "W100"
+    ],
+    [
+      "W50",
+      "W100"
+    ],
+    [
+      "W50",
+      "W75"
+    ]
+  ]
+}

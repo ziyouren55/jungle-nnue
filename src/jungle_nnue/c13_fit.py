@@ -4,7 +4,7 @@ os.environ['CUBLAS_WORKSPACE_CONFIG']=':4096:8'
 import math
 import signal
 import torch
-from .c13_pipeline import (ROOT,BASE,D,T,TEST,CFG,STOP,NAMES,read,read_jsonl,guard,progress,
+from .c13_pipeline import (ROOT,BASE,SOURCE,D,T,TEST,CFG,STOP,NAMES,read,read_jsonl,guard,progress,
                            immutable,_binding,_write,bound,rows,random)
 from .c11_prepare import RelationNetwork,weight_hash,record,tensors,MODEL_SPEC
 from .c3_training import losses,verified_export
@@ -78,7 +78,13 @@ def fit(stage,name,ref,training,order,dev,identity,fault=False):
     for i in range(first,steps):
         opt.zero_grad(set_to_none=True)
         sel=idx[i]
-        loss=losses(model(*(v[sel] for v in x)),y[sel])[0]
+        logits=model(*(v[sel] for v in x))
+        labels=y[sel]
+        if stage=='fitC':
+            a=identity['teacher_weight']
+            loss=a*losses(logits[:48],labels[:48])[0]+(1-a)*losses(logits[48:],labels[48:])[0]
+        else:
+            loss=losses(logits,labels)[0]
         value=loss.item()
         assert math.isfinite(value)
         loss.backward()
@@ -138,7 +144,7 @@ def execute(stage,players):
         raise RuntimeError('CUDA unavailable')
     if TEST:
         return exercise(stage,players)
-    split=read(BASE/'split.done.json')
+    split=read(SOURCE/'split.done.json')
     trial=stage=='trial'
     tag='A' if trial else stage[-1]
     seed=CFG['training'][tag]
@@ -155,6 +161,28 @@ def execute(stage,players):
                 dev[key+('_quiet' if quiet else '_tactical')]=cuda(sub)
     dev['autonomous']=cuda([record(r,r['z']) for r in rows('dev')])
     result={name:players[name] for name in names}
+    if stage=='fitC':
+        result['M1-N']=read(SOURCE/'fitB.done.json')['roster']['M1-N']
+        ref=split['files']['N']
+        teacher=list(read_jsonl(_binding(ROOT,ref)))
+        roots=rows('G8192')
+        assert len(teacher)==65536 and len(roots)==8192
+        rng=random.Random(seed)
+        rng.shuffle(teacher)
+        rng.shuffle(roots)
+        teacher=teacher[:512*48]
+        ds=[]
+        for i in range(512):
+            ds.extend(teacher[i*48:i*48+48])
+            ds.extend(record(r,r['mc']) for r in roots[i*16:i*16+16])
+        schedule=T/'fitC-order.json'
+        immutable(schedule,dict(teacher=[r['id'] for r in teacher],mc=[r['id'] for r in roots]))
+        training=cuda(ds)
+        for name,a in CFG['mix'].items():
+            guard()
+            identity=dict(seed=seed,lr=CFG['lr'],sampler=bound(ROOT,schedule),pool=ref,teacher_weight=a)
+            result[name]=fit(stage,name,players['M1'],training,list(range(len(ds))),dev,identity)['portable']
+        return dict(roster=result)
     for pool in ('O','N'):
         guard()
         progress(pool=pool,action='prepare tensors')

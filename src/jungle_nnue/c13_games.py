@@ -8,7 +8,7 @@ import zipfile
 import numpy as np
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor,wait
-from .c13_pipeline import (ROOT,BASE,CFG,CONFIG,C12,PARENT,C6,PREV,NAMES,P,D,T,EV,STOP,M,SEED,
+from .c13_pipeline import (ROOT,BASE,SOURCE,CFG,CONFIG,C12,PARENT,C6,PREV,NAMES,P,D,T,EV,STOP,M,SEED,
                            DEADLINE,guard,progress,read,bound,_binding,_write,immutable,phase_schedule)
 from .c3_rollouts import (make_openings,evaluators,audit_record,play_record,rules_families,replay)
 from .c3_expansion import evaluation_inventory
@@ -19,7 +19,7 @@ from .c12_pipeline import families
 
 
 def protection():
-    protected=set(read(_binding(ROOT,read(BASE/'split.done.json')['families'])))
+    protected=set(read(_binding(ROOT,read(SOURCE/'split.done.json')['families'])))
     protected.update(read(C12/'protocol/training-families.json'))
     for ref in read(C12/'P3.done.json')['pools'].values():
         from .c3_training import read_jsonl
@@ -59,15 +59,15 @@ def openings(stage):
     seal=path.with_suffix('.sha.json')
     if seal.exists():
         return read(_binding(ROOT,read(seal)))['games']
-    blocked=set(read(_binding(ROOT,read(BASE/'openings.done.json')['blocked'])))
+    blocked=set(read(_binding(ROOT,read(SOURCE/'openings.done.json')['blocked'])))
     for prior in ('probe','A','B'):
         if prior==stage:
             break
-        for x in read(_binding(ROOT,read(P/(prior+'.sha.json'))))['games']:
+        for x in read(_binding(ROOT,read(SOURCE/'protocol'/(prior+'.sha.json'))))['games']:
             blocked.update(rules_families(replay(x['log'])))
-        refs=[r for p in sorted((EV/prior).glob('*/receipt.json')) for r in read(p)['games']]
+        refs=[r for p in sorted((SOURCE/'evaluation'/prior).glob('*/receipt.json')) for r in read(p)['games']]
         add_games(blocked,refs)
-    n={'probe':4,'A':56,'B':120}[stage]
+    n={'probe':4,'A':56,'B':120,'C':64}[stage]
     guard()
     obj=make_openings(dict(opening_seed=CFG['openingSeeds'][stage],opening_count=n,opening_plies=16),blocked)
     assert len(obj['games'])==n
@@ -138,7 +138,7 @@ def batch(group,name,tasks,opens,players):
             saved=sum(1 for f in folder.glob('*.json') if f.name!='schedule.json')
             progress(batch=name,saved=saved,expected=len(tasks),lanes=len(jobs),
                      stage_saved=sum(len(read(p)['games']) for p in folder.parent.glob('*/receipt.json'))+saved,
-                     stage_target={'probe':32,'A':1600,'B':2880}[group])
+                     stage_target={'probe':32,'A':1600,'B':2880,'C':1920}[group])
     guard()
     games=[found[t['id']] for t in tasks]
     _write(rec,dict(games=games,seconds_this_attempt=time.time()-started))
@@ -149,17 +149,17 @@ def batch(group,name,tasks,opens,players):
 
 def evaluation(stage,players):
     native_binding(ROOT,PARENT)
-    n={'probe':4,'A':32,'B':96}[stage]
+    n={'probe':4,'A':32,'B':96,'C':64}[stage]
     opens=openings(stage)
     trained=protection()
     if stage=='probe':
         groups=[[('H0','M1'),('M2-RL','M2-Control'),('H0',M),('M1',M)]]
     else:
-        pairs=phase_schedule(stage)
+        pairs=CFG['pairs'] if stage=='C' else phase_schedule(stage)
         groups=[pairs[i:i+6] for i in range(0,len(pairs),6)]
     out=[]
     rejected=set()
-    for i in range(1 if stage=='probe' else 25):
+    for i in range(1 if stage in ('probe','C') else 25):
         subset=opens[:n] if not i else [opens[n+i-1]]
         for j,group in enumerate(groups):
             tasks=evaluation_inventory(dict(nodes=960,opening_count=len(subset),
@@ -172,6 +172,9 @@ def evaluation(stage,players):
                     actor=r[key]
                     r['seed_'+key]=CFG['training'].get(stage) if actor.endswith(('-N','-O')) else {
                         'M1':1730,'M2-RL':1732,'M2-Control':1732}.get(actor,'')
+                if stage=='C':
+                    for key in ('left','right'):
+                        r['seed_'+key]={'M1':1730,'M1-N':1734}.get(r[key],1735 if r[key] in CFG['mix'] else '')
                 out.append(r)
                 if r['overlap'] and stage!='probe':
                     rejected.add(r['opening_seed'])
@@ -182,8 +185,12 @@ def evaluation(stage,players):
     folder=EV/stage
     table(folder/'games.csv',out)
     count=sum(r['included'] for r in out)
-    assert count=={'probe':32,'A':1600,'B':2880}[stage]
-    report=analyze(folder/'games.csv',SEED)
+    if stage=='C':
+        n-=len(rejected)
+        assert n>0 and count==30*n
+    else:
+        assert count=={'probe':32,'A':1600,'B':2880,'C':1920}[stage]
+    report=analyze(folder/'games.csv',SEED,opponent=M)
     report.update(valid=count,rejected=sorted(rejected))
     _write(folder/'summary.json',report)
     splits=[]
@@ -229,7 +236,7 @@ def archive():
         result[stage]=read(BASE/(stage+'.done.json'))
         d=EV/stage
         saved=read(d/'summary.json')
-        assert all(saved[k]==v for k,v in analyze(d/'games.csv',SEED).items())
+        assert all(saved[k]==v for k,v in analyze(d/'games.csv',SEED,opponent=M).items())
         lines.extend(['','## '+stage,'','|配对|胜和负|得分|95% 区间|','|---|---|---|---|'])
         for k,x in saved['pairs'].items():
             lines.append(f"|{k}|{x['wins']}/{x['draws']}/{x['losses']}|{x['mean']:.2%}|{x['ci95'][0]:.2%} 至 {x['ci95'][1]:.2%}|")
@@ -288,4 +295,19 @@ def execute(stage,players):
         import torch
         torch.set_num_threads(1)
         return tactics(ROOT,T/('fit'+tag),PREV,C6,roster)
+    if stage=='C':
+        immutable(P/'config.json',CFG)
+        immutable(P/'roster.json',roster)
+        r=evaluation(stage,roster)
+        lines=['# C13 C 知识保持与 Misty-T100','实验日期 2026-12-15','',
+               f"有效对局 {r['valid']}，剔除开局族 {r['rejected']}。探索性结果，保留 H0。",'']
+        for k,v in r['pairs'].items():
+            lo,hi=v['ci95']
+            lines.append(f"- {k} {v['wins']}胜 {v['draws']}和 {v['losses']}负，得分 {v['mean']:.2%}，95% 区间 {lo:.2%} 至 {hi:.2%}")
+        for name in CFG['mix']:
+            curve=read(T/'fitC'/name/'result.json')['curve']
+            scores=curve[-1]['scores']
+            lines.append(f"- {name} 教师 CE {scores['fresh']['ce']:.4f}，自主 CE {scores['autonomous']['ce']:.4f}")
+        (BASE/'brief.md').write_text('\n'.join(lines)+'\n')
+        return dict(valid=r['valid'],rejected=r['rejected'])
     return conditions(stage,evaluation(stage,roster))

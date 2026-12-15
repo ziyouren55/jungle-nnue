@@ -20,7 +20,8 @@ from .c3_expansion import evaluation_inventory
 from .c3_training import read_jsonl
 
 STOP=BASE/'STOP'
-M='Misty-D4'
+SOURCE=ROOT/CFG.get('source',CFG['output'])
+M='Misty-T100' if 'mix' in CFG else 'Misty-D4'
 NAMES=('H0','M1','M2-RL','M2-Control')
 SEED=CFG['statistics']
 DEADLINE=float(os.environ.get('C13_DEADLINE','inf'))
@@ -77,8 +78,11 @@ def run(stage):
         raise RuntimeError('assertions required')
     for folder in (P,D,EV,T):
         folder.mkdir(parents=True,exist_ok=True)
+    if 'mix' in CFG:
+        for key,sha in CFG['inputs'].items():
+            assert bound(ROOT,SOURCE/(key+'.done.json'))['sha256']==sha
     players=roster()
-    if TEST or stage in ('fitA','fitB','trial'):
+    if TEST or stage in ('fitA','fitB','fitC','trial'):
         from .c13_fit import execute
     elif stage in ('sources','split'):
         from .c13_data import execute

@@ -10,7 +10,7 @@ def estimate(values,indices):
     return dict(mean=float(values.mean()),ci95=[float(q[1]),float(q[2])],
                 ci975=[float(q[0]),float(q[3])],by_family=values.tolist())
 
-def analyze(path,seed=73411,draws=20000):
+def analyze(path,seed=73411,draws=20000,opponent='Misty-D4'):
     results=defaultdict(dict)
     with path.open() as f:
         for r in csv.DictReader(f):
@@ -32,7 +32,7 @@ def analyze(path,seed=73411,draws=20000):
         groups[pair]=x
         scores[pair]=dict(**estimate(x,ids),wins=list(v.values()).count(1),draws=list(v.values()).count(.5),
                           losses=list(v.values()).count(0))
-    misty={k.split('/')[0]:v for k,v in groups.items() if k.endswith('/Misty-D4')}
+    misty={k.split('/')[0]:v for k,v in groups.items() if k.endswith('/'+opponent)}
     paired={a+'/'+b:estimate(x-y,ids) for a,x in misty.items() for b,y in misty.items() if a!=b}
     return dict(families=families,repetitions=draws,stats_seed=seed,pairs=scores,paired=paired)
 

@@ -11,6 +11,9 @@ from .restart_matches import _write
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT/'configs/experiments/rl-c13/v1.json'
+FOLLOW = os.environ.get('C13_RETENTION')=='1'
+if FOLLOW:
+    CONFIG=CONFIG.with_name('retention.json')
 CFG = json.loads(CONFIG.read_text())
 BASE = ROOT/CFG['output']
 TEST = os.environ.get('C13_REHEARSE') == '1'
@@ -51,6 +54,9 @@ def run():
     committed_config(ROOT,CONFIG)
     git=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     phases=['testA','testB'] if TEST else ['sources','split','openings','trial','probe','fitA','tacticsA','A','fitB','tacticsB','B','archive']
+    if FOLLOW:
+        assert not TEST
+        phases=['fitC','tacticsC','C']
     with Session(BASE,dict(git=git,cfg=CFG,test=TEST),600 if TEST else CFG['seconds']) as lease:
         progress=BASE/'progress.json'
         for stage in phases:

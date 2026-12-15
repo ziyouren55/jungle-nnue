@@ -3,6 +3,20 @@ from pathlib import Path
 from jungle_nnue.c11_stats import analyze,primary
 
 class TestC11(unittest.TestCase):
+    def test_external_pairing_uses_explicit_opponent(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'scores.csv'
+            lines = ['included,opening_seed,color_left,pairing,score_left,wdl']
+            for family in (1, 2):
+                for colour in ('black', 'white'):
+                    lines.append(f'1,{family},{colour},M1/Misty-T100,1,W')
+                    lines.append(f'1,{family},{colour},W75/Misty-T100,0.5,D')
+            path.write_text(chr(10).join(lines))
+            self.assertEqual(analyze(path, draws=100)['paired'], {})
+            result = analyze(path, draws=100, opponent='Misty-T100')
+            self.assertEqual(result['paired']['W75/M1']['mean'], -.5)
+            self.assertEqual(result['paired']['W75/M1']['ci95'], [-.5, -.5])
+
     def test_pairs(self):
         from jungle_nnue.c11_prepare import schedule
         jobs=schedule()
