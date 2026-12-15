@@ -1,11 +1,48 @@
 """Fixed samples, reserve order, request limits and confidence boundaries."""
 from copy import deepcopy
+from contextlib import redirect_stdout
+import io
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import Mock
 
-from jungle_nnue.engine_acc_confirm import classify_ci, include_pairs, parse_message
+from jungle_nnue.engine_acc_confirm import Confirmation, classify_ci, include_pairs, parse_message
+from jungle_nnue.engine.native_terra import digest
 
 
 class ConfirmationTests(unittest.TestCase):
+    def test_verify_validates_envelope_then_compares_payload(self):
+        with TemporaryDirectory() as folder:
+            runner = object.__new__(Confirmation)
+            runner.BASE = Path(folder)
+            runner.CFG = dict(cores=[0])
+            protocol = runner.BASE/'protocol.json'
+            protocol.write_text('{}')
+            identity = digest(protocol.read_bytes())
+            expected = dict(accepted=[0],rejected=[],valid_games=2,score=.75)
+            runner.save_record(runner.BASE/'summary.json',expected,identity)
+            for index,score in enumerate((1.,.5)):
+                item = dict(id=index,score_native=score,overlap=False,affinity=[0],
+                            lane=dict(cpu=0,started=2*index+1,finished=2*index+2))
+                runner.save_record(runner.BASE/f'game-{index:03}.json',item,identity)
+            (runner.BASE/'games.csv').write_text('id,score_native\n0,1.0\n1,0.5\n')
+            runner.check_protocol = Mock(return_value={})
+            runner.load = Mock(return_value=({}, {}, {'M1':object()}, 0))
+            runner.validate_game = Mock(return_value=False)
+            runner.summarize_confirmation = Mock(return_value=expected)
+            with redirect_stdout(io.StringIO()):
+                runner.verify()
+            runner.summarize_confirmation.return_value = {**expected,'score':.5}
+            with self.assertRaisesRegex(ValueError,'confirmation statistics differ'):
+                runner.verify()
+            item = json.loads((runner.BASE/'summary.json').read_text())
+            item['score'] = .5
+            (runner.BASE/'summary.json').write_text(json.dumps(item))
+            with self.assertRaisesRegex(ValueError,'checksum or identity'):
+                runner.verify()
+
     def test_paired_collision_replacement_does_not_depend_on_outcome(self):
         records={i:dict(id=i,overlap=(i==3),score_native=1.) for i in range(8)}
         accepted,rejected=include_pairs(records,range(3),[],[],3)

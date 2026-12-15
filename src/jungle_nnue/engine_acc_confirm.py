@@ -173,7 +173,9 @@ class Confirmation(AccTrial):
 
     def verify(self):
         protocol=self.check_protocol(); identity=digest((self.BASE/'protocol.json').read_bytes())
-        summary=self.load_record(self.BASE/'summary.json',identity); _,_,portable,_=self.load(protocol)
+        saved=self.load_record(self.BASE/'summary.json',identity)
+        summary={k:v for k,v in saved.items() if k not in ('identity','check')}
+        _,_,portable,_=self.load(protocol)
         accepted,rejected=summary['accepted'],summary['rejected']
         require(len(set(accepted))==len(accepted) and len(set(rejected))==len(rejected) and not set(accepted)&set(rejected),
                 'duplicate or conflicting confirmation families')

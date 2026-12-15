@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -eu
 cd "$(dirname "$0")/.."
+if [ "${1:-status}" = verify ] && [ -d artifacts/worktrees/wsl-engine-e2b-confirm ]; then
+  export PYTHONPATH=src OMP_NUM_THREADS=1
+  exec artifacts/envs/wsl-cuda-train/bin/python -B scripts/verify_engine_e2b_confirm.py
+fi
 if [ -d artifacts/worktrees/wsl-engine-e2b-confirm ]; then cd artifacts/worktrees/wsl-engine-e2b-confirm; fi
 export PYTHONPATH=src OMP_NUM_THREADS=1
 if [ -x ../../envs/wsl-cuda-train/bin/python ]; then py=../../envs/wsl-cuda-train/bin/python; else py=artifacts/envs/wsl-cuda-train/bin/python; fi
