@@ -1,0 +1,68 @@
+{
+  "schema": "jungle-c5-independent-experience-v1",
+  "date": "2026-12-09",
+  "output": "artifacts/runs/rl-c5/20261209-v1",
+  "parent": {
+    "path": "configs/experiments/rl-c3/terra-h512-expansion-v1.json",
+    "sha256": "b2b0f0663ca797ba5ffd0d625a31573f5556aeeb37f1d6e7a8224bf9249ae518"
+  },
+  "c4_config": {
+    "path": "configs/experiments/rl-c4/terra-h512-v1.json",
+    "sha256": "4c2219b769ba34a95006ef9fa73d8b5d3e8b6098c6d5ed2711dcc11511bbad9e"
+  },
+  "c4_evaluation": {
+    "path": "artifacts/runs/rl-c4/20261209-v1/evaluation/result.json",
+    "sha256": "5c5410904c72277238621c318e754e630e22f79b8b39ed30abfdb2a812902d81"
+  },
+  "c4_training": {
+    "path": "artifacts/runs/rl-c4/20261209-v1/training/result.json",
+    "sha256": "782cd325828ec71669e7c20535d23fbc6ceeaad2a37a9398a0b2b5fe67bd8456"
+  },
+  "cpus": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+  ],
+  "seed": 1729,
+  "wall_seconds": 21600,
+  "production": {
+    "opening_seed": 73158000,
+    "opening_count": 1280,
+    "opening_plies": 16,
+    "shard_games": 128,
+    "minimum_count": 640,
+    "nodes": 768,
+    "train_fraction": 0.85,
+    "seconds": 1200,
+    "recovery_seconds": 240,
+    "maximum_collection_seconds": 9000,
+    "projection_factor": 1.2
+  },
+  "evaluation": {
+    "opening_seed": 73162000,
+    "opening_count": 24,
+    "native_opening_count": 24,
+    "opening_plies": 16,
+    "nodes": 960,
+    "seconds": 2700,
+    "recovery_seconds": 600,
+    "bootstrap_samples": 10000
+  },
+  "search_validation": {
+    "opening_seed": 73164000,
+    "opening_count": 24,
+    "native_opening_count": 24,
+    "opening_plies": 16,
+    "budgets": [
+      768,
+      3072,
+      6144
+    ],
+    "seconds": 2700
+  }
+}

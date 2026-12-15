@@ -164,8 +164,8 @@ def play_record(root, folder, task, log, models, cfg, deadline):
             if player == 'Misty-D4':
                 decision = engine.choose(position, MISTY_LIMITS)
             else:
-                decision = search_turn(position, models[player], task['nodes'],
-                                       cfg['search_seconds_guard'], stop)
+                nodes = task.get('player_nodes', {}).get(player, task['nodes'])
+                decision = search_turn(position, models[player], nodes, cfg['search_seconds_guard'], stop)
                 if decision['stop_reason'] in ('cancelled', 'time_budget'):
                     status = 'batch_stop' if decision['stop_reason'] == 'cancelled' else 'search_time_guard'
                     break
@@ -217,7 +217,8 @@ def audit_record(record, task, opening, portable):
                 raise ValueError('native reply differs')
             audit['native_responses'] += 1
         else:
-            if not 0 < result['nodes'] <= task['nodes']:
+            nodes = task.get('player_nodes', {}).get(player, task['nodes'])
+            if not 0 < result['nodes'] <= nodes:
                 raise ValueError('student node limit differs')
             _, kind, error = search_target(state, result, portable[player])
             audit['max_error'] = max(audit['max_error'], error)
