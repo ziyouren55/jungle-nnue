@@ -1,0 +1,130 @@
+{
+  "schema": "c10-coverage-v1",
+  "output": "artifacts/runs/rl-c10/20261213-v1",
+  "wall_seconds": 21600,
+  "seed": 1729,
+  "second_seed": 1730,
+  "workers": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18
+  ],
+  "c6_config": {
+    "path": "configs/experiments/rl-c6/terra-h512-v1.json",
+    "sha256": "58eecafe6c8784bc62dfca7ea806666e2f73c45be539b474d2d1db9ba95c63be"
+  },
+  "c6_labels": {
+    "path": "artifacts/runs/rl-c6/20261209-v1/labels/full/result.json",
+    "sha256": "0df30be5e9f6fc3a4cbff6585e57ddcced1bbdb08ad82a96896380671165b179"
+  },
+  "tactics": {
+    "path": "artifacts/runs/rl-c6/20261209-v1/tactics/supplement/result.json",
+    "sha256": "12ba67a83ad747a52ace942961fe3a2ee416d306a91bffdc23cc500255e20256"
+  },
+  "c7_frozen": {
+    "path": "artifacts/runs/rl-c7/20261209-v1/protocol/inputs.json",
+    "sha256": "5774126dc503a84957d5b974b84f013c4cf11d5101b7bea4b115812522e662a0"
+  },
+  "c7_soft_roots": {
+    "path": "artifacts/runs/rl-c7/20261209-v1/rollouts/roots.jsonl",
+    "sha256": "a6b90aee2c154d120a7ffbb41c75e021806db06cb8d9e646e62edf37a7004f10"
+  },
+  "c7_soft_index": {
+    "path": "artifacts/runs/rl-c7/20261209-v1/rollouts/index.jsonl",
+    "sha256": "f2fa1668804f826774a2f098df9c851b11e922ca0fc2c28a57856cfa57013c0e"
+  },
+  "history": [
+    {
+      "path": "artifacts/runs/rl-c6/20261209-v1/evaluation/early/result.json",
+      "sha256": "258c061ad8c702f93fe8ff404cc19399da44ee28615b3a365aa9f94ea8a791ff"
+    },
+    {
+      "path": "artifacts/runs/rl-c6/20261209-v1/evaluation/screen/result.json",
+      "sha256": "94191ccb4482627d9d3b7481e1477ea33c1875d827ecf0de673d57f3fc07c597"
+    },
+    {
+      "path": "artifacts/runs/rl-c6/20261209-v1/evaluation/confirm/result.json",
+      "sha256": "245c567de5ea56df5525013b40632b4f0516238034a98d64fbc7d05aef42516a"
+    },
+    {
+      "path": "artifacts/runs/rl-c6/20261209-v1/expansion/evaluation/screen/result.json",
+      "sha256": "b9123bb402bba68551a9576b18a49de1cb3ad34225b95fc27be1f4f938983a84"
+    },
+    {
+      "path": "artifacts/runs/rl-c7/20261209-v1/evaluation/history/result.json",
+      "sha256": "4e5d10919aa800c6d705fa4e96b31807fffff0287766abfa16fd0d607f0f3480"
+    },
+    {
+      "path": "artifacts/runs/rl-c7/20261209-v1/evaluation/replication/result.json",
+      "sha256": "890f0d9fe64c1ffaba531df550e7b53a3174c4beb87c2e92cfb8e65d0214b386"
+    },
+    {
+      "path": "artifacts/runs/rl-c7/20261209-v1/evaluation/development/result.json",
+      "sha256": "f3e3c9fc16acfc08d99b8d88c4eb843a2a1834c4d254b02cabc038dd5f078e30"
+    }
+  ],
+  "policies": {
+    "low": {
+      "nodes": 768,
+      "gap": 0.03,
+      "exploration": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "guard": 45
+    },
+    "high": {
+      "nodes": 3072,
+      "gap": 0.03,
+      "exploration": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "guard": 45
+    }
+  },
+  "openings": {
+    "probe": [
+      73300000,
+      4
+    ],
+    "history": [
+      73302000,
+      48
+    ],
+    "development": [
+      73304000,
+      12
+    ],
+    "confirmation": [
+      73306000,
+      48
+    ],
+    "second_confirmation": [
+      73308000,
+      48
+    ]
+  },
+  "reserve_seconds": 7200,
+  "budget_recovery_seconds": 180,
+  "minimum_completed_fraction": 0.95,
+  "old": "artifacts/runs/rl-c8/20261212-v1",
+  "c9": "artifacts/runs/rl-c9/20261213-v1",
+  "learning_rates": {
+    "N": 0.0002,
+    "L": 0.00005,
+    "M": 0.0001
+  },
+  "steps": 512
+}
