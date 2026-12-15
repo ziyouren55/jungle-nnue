@@ -4,7 +4,9 @@
 
 ## E2b独立扩样复验
 
-test_engine_acc_confirm.py的三项检查覆盖双颜色碰撞整族替换和固定备用顺序／不依得分选择、扩样ID上限与CPU／协议身份、改善／退化和5个百分点非劣边界的区分。标准unittest使用本地夹具，不读真实模型、不打对局。真实192盘按[固定协议](../docs/experiments/engine-search-v1/e2b-confirm.md)从干净冻结工作树运行，独立verify复核已有棋谱／PV／CPU／统计，不重打比赛。
+test_engine_acc_confirm.py的四项检查覆盖双颜色碰撞整族替换和固定备用顺序／不依得分选择、扩样ID上限与CPU／协议身份、改善／退化和5个百分点非劣边界的区分，以及封存摘要先校验checksum再比较统计正文。最后一项确认正常校验字段不导致失败，但真实统计差异和checksum篡改仍被拒绝。标准unittest使用本地夹具，不读真实模型、不打对局。真实192盘按[固定协议](../docs/experiments/engine-search-v1/e2b-confirm.md)从干净冻结工作树运行，独立verify复核已有棋谱／PV／CPU／统计，不重打比赛。
+
+本次192有效／194原始盘的成绩与边界见[复验报告](../docs/experiments/engine-search-v1/e2b-confirm-results.md)。入口bash scripts/engine_e2b_confirm.sh verify使用主目录的修正适配器，只在原checksum校验后剥离摘要包字段，原冻结工作树、棋谱和检查保持不变。python3 -B scripts/export_engine_e2b_confirm.py在完整verify之后导出轻量证据，校验记录身份／checksum、逐行CSV、每族双颜色覆盖和分色／总计分，并保留2剔除盘、两次复核日志及适配器／入口／修复提交的哈希。
 
 ## E2b 原生首层缓存
 
