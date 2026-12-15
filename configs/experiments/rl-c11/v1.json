@@ -1,0 +1,70 @@
+{
+  "output": "artifacts/runs/rl-c11/20261214-v1",
+  "wall_seconds": 21600,
+  "bindings": [
+    {
+      "path": "artifacts/runs/rl-c10/20261213-v1/protocol/selection.json",
+      "sha256": "9f3329219f1d999f61fc121cc27c944c7fbd304cc845843a8ddfb9847b8ca223"
+    },
+    {
+      "path": "artifacts/runs/rl-c10/20261213-v1/protocol/inputs.json",
+      "sha256": "5b23722227aafee244fcfc989aa4c69dab9cc6a38169f59bea2f2dfed0866d26"
+    },
+    {
+      "path": "artifacts/runs/rl-c10/20261213-v1/protocol/excluded.json",
+      "sha256": "812b3e12458bfd5e50ad882045b56f502533b6aed64ce905c856a3487d12780a"
+    },
+    {
+      "path": "artifacts/runs/rl-c10/20261213-v1/data/datasets.json",
+      "sha256": "87dc28bc9b7cd54350f4a0b76f4f4f1486292645605ce3a13274aa3242d9cac6"
+    },
+    {
+      "path": "artifacts/runs/rl-c10/20261213-v1/training/L-1729/sampler.json",
+      "sha256": "8d590ea79157c91d88ea636190214cc83535e0f3b9263891bd3e02c960c0952a"
+    },
+    {
+      "path": "artifacts/runs/rl-c10/20261213-v1/training/L-1729/labels.jsonl",
+      "sha256": "156133b3b1716e7333c46d3a31152219003f455a1bd08327c241bd4eec8e8749"
+    },
+    {
+      "path": "artifacts/runs/rl-c10/20261213-v1/data/bootstrap.json",
+      "sha256": "8b095cc116347a4f120f112f57b701ea453f9b25cf356b91e2007fbcc82005b9"
+    },
+    {
+      "path": "artifacts/runs/rl-c10/20261213-v1/result.json",
+      "sha256": "6f6c478905e9025a0214f537c28db313a850861cf9f5e411c919d776bd5462b2"
+    },
+    {
+      "path": "configs/experiments/rl-c10/v1.json",
+      "sha256": "17b17cdf2f575c57c587a7ef0547a8b1ccc9dc362cdec6d9759781e6e15c7966"
+    }
+  ],
+  "workers": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18
+  ],
+  "stats_seed": 73411,
+  "draws": 20000,
+  "openings": {
+    "probe": [
+      73400000,
+      4
+    ],
+    "E": [
+      73410000,
+      56
+    ],
+    "F": [
+      73420000,
+      56
+    ]
+  }
+}
