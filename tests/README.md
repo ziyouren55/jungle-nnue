@@ -2,6 +2,9 @@
 
 更新日期：2026-12-16。
 
+## E2a 原生搜索检查
+更新日期：2026-12-16。`PYTHONPATH=src artifacts/envs/wsl-cuda-train/bin/python -B -m unittest discover -s tests -p test_native_search.py -v` 的五项检查覆盖独立规则分支、随机序列回退／小树路径、FIFO 淘汰及完整迭代计数、预算／取消／零层／终局恢复、坏请求和整数溢出。测试编译 C++17 并使用确定性模型夹具，不读取真实权重或运行对局。正式性能与对局另按 [E2a 协议](../docs/experiments/engine-search-v1/e2a.md)执行。
+
 ## E1b 原生评价与 CPU 队列
 
 原生后端、工作进程、固定 CPU 队列及其规则／搜索接口的快速回归：

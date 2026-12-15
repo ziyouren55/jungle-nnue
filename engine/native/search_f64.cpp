@@ -1,0 +1,302 @@
+// E2a: reversible scoring0/DRAW/NONE state and the unchanged full-width search.
+#include <algorithm>
+#include <array>
+#include <atomic>
+#include <chrono>
+#include <cmath>
+#include <cstdint>
+#include <cstdio>
+#include <limits>
+#include <list>
+#include <stdexcept>
+#include <tuple>
+#include <unordered_map>
+#include <vector>
+
+extern "C" int jungle_terra_evaluate(void*, const int*, int, int, int64_t, int64_t,
+                                      int64_t, int64_t, double*, void*, char*, size_t);
+namespace {
+constexpr double MATE = 10000.;
+constexpr int S = 63, MAX_MOVES = 64, MAX_DEPTH = 64;
+using Clock = std::chrono::steady_clock;
+struct Move {
+    int source, target;
+    bool operator==(const Move& b) const { return source == b.source && target == b.target; }
+};
+struct Position {
+    std::array<int, S> board;
+    int side;
+    int64_t ply, nc, mp, mn;
+    bool operator==(const Position& b) const {
+        return board == b.board && side == b.side && ply == b.ply && nc == b.nc && mp == b.mp && mn == b.mn;
+    }
+};
+enum Reason { MAXIMUM, NODE_BUDGET, TIME_BUDGET, CANCELLED, TERMINAL, PROVEN_WIN, PROVEN_LOSS };
+enum Verdict { NONE, DEN, MAX_PLIES, NO_CAPTURE, NO_MOVES };
+struct StateResult { Position position; int count; Move moves[MAX_MOVES]; int winner, verdict; };
+struct Iteration {
+    int depth, length; Move pv[MAX_DEPTH]; double value, seconds, cumulative_seconds;
+    int64_t nodes, evaluations, cumulative_nodes;
+};
+struct Result {
+    int depth, length, reason, reached, iterations, restored; Move pv[MAX_DEPTH];
+    double value, seconds; int64_t nodes, evaluations, beta_cutoffs, probes, hits, cutoffs, entries, hints;
+    Iteration iteration[MAX_DEPTH];
+};
+struct Cancel { std::atomic<bool> requested{false}; };
+void fail(char* out, size_t size, const char* message) { if (out && size) std::snprintf(out, size, "%s", message); }
+bool water(int sq) { int x = sq % 7, y = sq / 7; return y >= 3 && y <= 5 && (x == 1 || x == 2 || x == 4 || x == 5); }
+int den(int side) { return side > 0 ? 59 : 3; }
+bool trap(int sq, int side) { return side > 0 ? (sq == 52 || sq == 58 || sq == 60) : (sq == 10 || sq == 2 || sq == 4); }
+void validate(const Position& p) {
+    if ((p.side != 1 && p.side != -1) || p.ply < 0 || p.nc < 0 || p.nc > p.ply || p.mp < 0 || p.mn < 0)
+        throw std::runtime_error("invalid native position header");
+    std::array<bool, 17> seen{};
+    for (int sq = 0; sq < S; ++sq) {
+        int pc = p.board[sq];
+        if (pc < -8 || pc > 8) throw std::runtime_error("invalid native piece");
+        if (!pc) continue;
+        if (seen[pc + 8] || (water(sq) && std::abs(pc) != 1) || sq == den(pc))
+            throw std::runtime_error("invalid native inventory or terrain");
+        seen[pc + 8] = true;
+    }
+    if (p.board[3] > 0 && p.board[59] < 0) throw std::runtime_error("both dens invaded");
+}
+int fixed(const Position& p, int& winner) {
+    if (p.board[3] > 0) { winner = 1; return DEN; }
+    if (p.board[59] < 0) { winner = -1; return DEN; }
+    winner = 0;
+    if (p.mp && p.ply >= p.mp) return MAX_PLIES;
+    if (p.mn && p.nc >= p.mn) return NO_CAPTURE;
+    return NONE;
+}
+bool capture(const Position& p, int src, int dst) {
+    int a = std::abs(p.board[src]), b = std::abs(p.board[dst]);
+    if (water(dst) && (a != 1 || !water(src))) return false;
+    if (a == 1 && water(src) && !water(dst)) return false;
+    if (trap(dst, p.side)) return true;
+    if (a == 1 && b == 8) return true;
+    return a >= b && !(a == 8 && b == 1);
+}
+std::vector<Move> moves(const Position& p) {
+    int winner;
+    if (fixed(p, winner)) return {};
+    std::vector<Move> out; out.reserve(32);
+    for (int src = 0; src < S; ++src) {
+        int pc = p.board[src];
+        if (pc * p.side <= 0) continue;
+        for (auto direction : {std::pair<int,int>{-1,0}, {1,0}, {0,-1}, {0,1}}) {
+            int dx = direction.first, dy = direction.second, x = src % 7 + dx, y = src / 7 + dy;
+            if (x < 0 || x >= 7 || y < 0 || y >= 9) continue;
+            int dst = y * 7 + x; bool blocked = false;
+            if ((std::abs(pc) == 6 || std::abs(pc) == 7) && water(dst)) {
+                while (water(dst)) {
+                    if (p.board[dst]) { blocked = true; break; }
+                    x += dx; y += dy; dst = y * 7 + x;
+                }
+            }
+            if (blocked || dst == den(p.side) || p.board[dst] * p.side > 0) continue;
+            if (water(dst) && std::abs(pc) != 1) continue;
+            if (p.board[dst] && !capture(p, src, dst)) continue;
+            out.push_back({src, dst});
+        }
+    }
+    std::sort(out.begin(), out.end(), [](Move a, Move b) { return std::tie(a.source,a.target) < std::tie(b.source,b.target); });
+    return out;
+}
+int adjudicate(const Position& p, const std::vector<Move>& ms, int& winner) {
+    int verdict = fixed(p, winner);
+    if (verdict) return verdict;
+    if (ms.empty()) { winner = -p.side; return NO_MOVES; }
+    return NONE;
+}
+struct Undo { int captured; int64_t nc; };
+Undo push(Position& p, Move m) {
+    if (p.ply == std::numeric_limits<int64_t>::max() || (!p.board[m.target] && p.nc == std::numeric_limits<int64_t>::max()))
+        throw std::runtime_error("native counter overflow");
+    Undo u{p.board[m.target], p.nc};
+    p.board[m.target] = p.board[m.source]; p.board[m.source] = 0;
+    p.side = -p.side; ++p.ply; p.nc = u.captured ? 0 : p.nc + 1; return u;
+}
+void pop(Position& p, Move m, Undo u) {
+    p.board[m.source] = p.board[m.target]; p.board[m.target] = u.captured;
+    p.side = -p.side; --p.ply; p.nc = u.nc;
+}
+struct Key {
+    std::array<int,S> board; int side, depth; int64_t ply, nc;
+    bool operator==(const Key& b) const { return board == b.board && side == b.side && depth == b.depth && ply == b.ply && nc == b.nc; }
+};
+struct Hash {
+    size_t operator()(const Key& k) const {
+        size_t h = 0;
+        auto add = [&h](uint64_t v) { h ^= std::hash<uint64_t>{}(v) + 0x9e3779b97f4a7c15ULL + (h << 6) + (h >> 2); };
+        for (int pc : k.board) add(uint64_t(pc + 8));
+        add(uint64_t(k.side + 1)); add(uint64_t(k.depth)); add(uint64_t(k.ply)); add(uint64_t(k.nc)); return h;
+    }
+};
+Key key(const Position& p, int depth) { return {p.board, p.side, depth, p.ply, p.nc}; }
+struct Line { double value; std::vector<Move> pv; };
+enum Bound { EXACT, LOWER, UPPER };
+struct Entry { Line line; Bound bound; };
+struct Stop {};
+class Search {
+    void* model; Position p, original; int max_depth, capacity; int64_t max_nodes;
+    double limit; bool ordering, forced_loss; Cancel* cancel; Clock::time_point start;
+    std::unordered_map<Key, Entry, Hash> table; std::list<Key> fifo;
+    std::unordered_map<Key, Move, Hash> hints; std::list<Key> hint_fifo;
+    Result& r;
+    double seconds() const { return std::chrono::duration<double>(Clock::now() - start).count(); }
+    void save(int depth, const Line& line, Bound bound) {
+        if (ordering && !line.pv.empty()) {
+            Key k = key(p, 0); auto it = hints.find(k);
+            if (it != hints.end()) it->second = line.pv.front();
+            else {
+                size_t cap = capacity ? size_t(capacity) : 50000;
+                if (hints.size() >= cap) { hints.erase(hint_fifo.front()); hint_fifo.pop_front(); }
+                hints.emplace(k, line.pv.front()); hint_fifo.push_back(k);
+            }
+        }
+        if (!capacity) return;
+        Key k = key(p, depth); auto it = table.find(k);
+        if (it != table.end()) {
+            if (it->second.bound != EXACT || bound == EXACT) it->second = {line, bound};
+        } else {
+            if (table.size() >= size_t(capacity)) { table.erase(fifo.front()); fifo.pop_front(); }
+            table.emplace(k, Entry{line, bound}); fifo.push_back(k);
+        }
+    }
+    void order(std::vector<Move>& ms, bool use_hint) {
+        Move hint{-1,-1};
+        if (use_hint) { auto it = hints.find(key(p, 0)); if (it != hints.end()) hint = it->second; }
+        std::sort(ms.begin(), ms.end(), [&](Move a, Move b) {
+            auto score = [&](Move m) { return std::make_tuple(m.target != den(-p.side), !(m == hint), -std::abs(p.board[m.target]), m.source, m.target); };
+            return score(a) < score(b);
+        });
+    }
+    Line visit(int depth, double alpha, double beta, int distance) {
+        if (r.nodes >= max_nodes) { r.reason = NODE_BUDGET; throw Stop{}; }
+        if (limit > 0 && seconds() >= limit) { r.reason = TIME_BUDGET; throw Stop{}; }
+        if (cancel && cancel->requested.load(std::memory_order_relaxed)) { r.reason = CANCELLED; throw Stop{}; }
+        ++r.nodes; r.reached = std::max(r.reached, distance);
+        if (capacity) {
+            ++r.probes; auto it = table.find(key(p, depth));
+            if (it != table.end()) {
+                ++r.hits; const Entry& e = it->second;
+                if (e.bound == EXACT || (e.bound == LOWER && e.line.value >= beta) || (e.bound == UPPER && e.line.value <= alpha)) {
+                    ++r.cutoffs; return e.line;
+                }
+            }
+        }
+        auto ms = moves(p); int winner;
+        if (adjudicate(p, ms, winner)) {
+            Line line{winner ? (MATE - distance) * winner * p.side : 0., {}}; save(depth, line, EXACT); return line;
+        }
+        if (!depth) {
+            ++r.evaluations; double out[3]; char err[256]{};
+            if (jungle_terra_evaluate(model, p.board.data(), S, p.side, p.ply, p.nc, p.mp, p.mn, out, nullptr, err, sizeof(err)))
+                throw std::runtime_error(err);
+            double value = out[0] - out[1];
+            if (!std::isfinite(value) || value < -1. || value > 1.) throw std::runtime_error("invalid native utility");
+            Line line{value, {}}; save(depth, line, EXACT); return line;
+        }
+        double alpha_in = alpha; Line best{-std::numeric_limits<double>::infinity(), {}}; order(ms, ordering);
+        for (Move m : ms) {
+            Undo u = push(p, m); Line child;
+            try { child = visit(depth - 1, -beta, -alpha, distance + 1); }
+            catch (...) { pop(p, m, u); throw; }
+            pop(p, m, u); double value = -child.value;
+            if (value > best.value) { best = {value, {m}}; best.pv.insert(best.pv.end(), child.pv.begin(), child.pv.end()); }
+            alpha = std::max(alpha, value);
+            if (alpha >= beta) { ++r.beta_cutoffs; break; }
+        }
+        Bound bound = best.value <= alpha_in ? UPPER : best.value >= beta ? LOWER : EXACT;
+        save(depth, best, bound); return best;
+    }
+public:
+    Search(void* m, const Position& position, int md, int64_t mnodes, double tl, int cap, bool ord, bool loss, Cancel* token, Result& out)
+        : model(m), p(position), original(position), max_depth(md), capacity(cap), max_nodes(mnodes), limit(tl),
+          ordering(ord), forced_loss(loss), cancel(token), start(Clock::now()), r(out) {}
+    void run() {
+        r = {}; auto ms = moves(p); int winner;
+        if (adjudicate(p, ms, winner)) {
+            r.reason = TERMINAL; r.nodes = 1; r.value = MATE * winner * p.side;
+        } else {
+            order(ms, false); r.length = 1; r.pv[0] = ms[0]; r.value = std::numeric_limits<double>::quiet_NaN();
+            for (int depth = 1; depth <= max_depth; ++depth) {
+                int64_t before_nodes = r.nodes, before_evaluations = r.evaluations; double before_time = seconds(); Line line;
+                try { line = visit(depth, -std::numeric_limits<double>::infinity(), std::numeric_limits<double>::infinity(), 0); }
+                catch (const Stop&) { break; }
+                r.depth = depth; r.value = line.value; r.length = int(line.pv.size());
+                std::copy(line.pv.begin(), line.pv.end(), r.pv);
+                auto& it = r.iteration[r.iterations++]; it.depth = depth; it.value = line.value; it.length = r.length;
+                std::copy(line.pv.begin(), line.pv.end(), it.pv); it.nodes = r.nodes - before_nodes;
+                it.evaluations = r.evaluations - before_evaluations; it.cumulative_nodes = r.nodes;
+                it.seconds = seconds() - before_time; it.cumulative_seconds = seconds();
+                if (line.value >= MATE - depth) { r.reason = PROVEN_WIN; break; }
+                if (forced_loss && line.value <= -MATE + depth) { r.reason = PROVEN_LOSS; break; }
+            }
+        }
+        r.restored = p == original; if (!r.restored) throw std::runtime_error("native root not restored");
+        r.entries = int64_t(table.size()); r.hints = int64_t(hints.size()); r.seconds = seconds();
+    }
+};
+void inspect(const Position& p, StateResult& out) {
+    out = {}; out.position = p; auto ms = moves(p); out.count = int(ms.size());
+    if (out.count > MAX_MOVES) throw std::runtime_error("native move buffer overflow");
+    std::copy(ms.begin(), ms.end(), out.moves); out.verdict = adjudicate(p, ms, out.winner);
+}
+uint64_t paths(Position& p, int depth) {
+    auto ms = moves(p); int winner;
+    if (!depth || adjudicate(p, ms, winner)) return 1;
+    uint64_t total = 0;
+    for (Move m : ms) {
+        Undo u = push(p, m); uint64_t n;
+        try { n = paths(p, depth - 1); } catch (...) { pop(p, m, u); throw; }
+        pop(p, m, u);
+        if (std::numeric_limits<uint64_t>::max() - total < n) throw std::runtime_error("native path count overflow");
+        total += n;
+    }
+    return total;
+}
+} // namespace
+extern "C" {
+const char* jungle_search_abi() { return "jungle-search-native-f64-v1"; }
+size_t jungle_search_position_size() { return sizeof(Position); }
+size_t jungle_search_state_size() { return sizeof(StateResult); }
+size_t jungle_search_result_size() { return sizeof(Result); }
+void* jungle_search_cancel_create() { try { return new Cancel; } catch (...) { return nullptr; } }
+void jungle_search_cancel_set(void* token) { if (token) static_cast<Cancel*>(token)->requested.store(true, std::memory_order_relaxed); }
+void jungle_search_cancel_destroy(void* token) { delete static_cast<Cancel*>(token); }
+int jungle_search_state(const Position* p, const Move* sequence, int count, StateResult* out, int* restored, char* err, size_t size) {
+    try {
+        if (!p || !out || !restored || count < 0 || count > 400 || (count && !sequence)) throw std::runtime_error("invalid state request");
+        validate(*p); Position work = *p; std::vector<Undo> undo; undo.reserve(size_t(count));
+        for (int i = 0; i < count; ++i) {
+            auto ms = moves(work);
+            if (std::find(ms.begin(), ms.end(), sequence[i]) == ms.end()) throw std::runtime_error("illegal native move");
+            undo.push_back(push(work, sequence[i]));
+        }
+        inspect(work, *out);
+        for (int i = count - 1; i >= 0; --i) pop(work, sequence[i], undo[size_t(i)]);
+        *restored = work == *p; if (!*restored) throw std::runtime_error("native state not restored"); return 0;
+    } catch (const std::exception& e) { fail(err, size, e.what()); return 1; }
+}
+int jungle_search_paths(const Position* p, int depth, uint64_t* out, char* err, size_t size) {
+    try {
+        if (!p || !out || depth < 0 || depth > 4) throw std::runtime_error("invalid path request");
+        validate(*p); Position work = *p; *out = paths(work, depth);
+        if (!(work == *p)) throw std::runtime_error("native paths not restored");
+        return 0;
+    } catch (const std::exception& e) { fail(err, size, e.what()); return 1; }
+}
+int jungle_search_run(void* model, const Position* p, int depth, int64_t nodes, double limit, int capacity,
+                      int ordering, int forced_loss, void* token, Result* out, char* err, size_t size) {
+    try {
+        if (!model || !p || !out || depth < 1 || depth > MAX_DEPTH || nodes < 1 || !std::isfinite(limit) || limit < 0
+            || capacity < 0 || capacity > 500000 || (ordering != 0 && ordering != 1) || (forced_loss != 0 && forced_loss != 1))
+            throw std::runtime_error("invalid native search request");
+        validate(*p); Search search(model, *p, depth, nodes, limit, capacity, bool(ordering), bool(forced_loss), static_cast<Cancel*>(token), *out);
+        search.run(); return 0;
+    } catch (const std::exception& e) { fail(err, size, e.what()); return 1; }
+}
+}
