@@ -2,7 +2,7 @@
 
 更新日期：2026-12-16。
 
-新增[E2a 原生整根搜索](native-search.md)：完整规则状态、可逆落子、根内 FIFO TT、普通 Alpha-Beta、原子取消与独立身份审核。小型差分已通过，完整基准和开发赛待本轮冻结验收。
+新增[E2a 原生整根搜索](native-search.md)：完整规则状态、可逆落子、根内 FIFO TT、普通 Alpha-Beta、原子取消与独立身份审核。[规则／固定预算、128 根性能和新开局开发赛](../experiments/engine-search-v1/e2a-results.md)已验收，保留实验后端，默认入口不切换。
 
 新增[PT-Terra-H512 原生全量评价器](native-terra.md)：E1b 的 Float64 标量 C ABI、二进制模型与地形映射身份、双视角和上下文、逐层差分及工作进程异常边界。默认搜索和评价器不切换，性能与棋力另按冻结协议验收。
 

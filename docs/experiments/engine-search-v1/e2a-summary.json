@@ -1,0 +1,475 @@
+{
+  "experiment_date": "2026-12-16",
+  "revision": "0b126c26c693fc374b35e1e0721b99f5190dc193",
+  "build": {
+    "sources": {
+      "engine/native/terra_f64.cpp": "713d7575b5c6ffcc561b3a8d505661416b9e934f58fb5a73a12b44290f0e3888",
+      "engine/native/search_f64.cpp": "b88fcb9b8018dca8560ee3444745f067f617ef2439fa560524987a234ec42491"
+    },
+    "library_sha256": "fb2b2046306591e8b8ad4485be7c9bcf6ed6382c79af7cb108aee089bfc4599e",
+    "flags": [
+      "-std=c++17",
+      "-O3",
+      "-shared",
+      "-fPIC",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fno-tree-vectorize",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"
+  },
+  "models": {
+    "M1": {
+      "source": {
+        "path": "artifacts/runs/rl-c11/20261214-v1/training/fit-1730/G8-L/model-512.json",
+        "sha256": "2a3c2e6e6387824ce39a36e45327384cd6edd74b8ec234a5c87194d9917209ec"
+      },
+      "artifact": {
+        "path": "artifacts/runs/engine-search/e2a-v1/models/M1/model.json",
+        "sha256": "d05ba24f1d4eaffe461812467c37c0fccc96e080dfe7b2bfac17c64309491957"
+      }
+    },
+    "H0": {
+      "source": {
+        "path": "artifacts/runs/wsl-pt-value-mixed/20261207-mixed-v1/terra-h512/selected-model.json",
+        "sha256": "aa351f251150557940430b02985008196c25fb3817772a05a779dd813ff4ea4d"
+      },
+      "artifact": {
+        "path": "artifacts/runs/engine-search/e2a-v1/models/H0/model.json",
+        "sha256": "74f89082ceea7cf958a50638e3161c9e3e4944114490836f077d13f848d3a1e8"
+      }
+    }
+  },
+  "roots": 128,
+  "rules": {
+    "states": 1954,
+    "transitions": 33141,
+    "trajectories": 8,
+    "path_counts": [
+      {
+        "depth": 1,
+        "count": 20
+      },
+      {
+        "depth": 2,
+        "count": 266
+      },
+      {
+        "depth": 1,
+        "count": 10
+      },
+      {
+        "depth": 2,
+        "count": 91
+      },
+      {
+        "depth": 1,
+        "count": 15
+      },
+      {
+        "depth": 2,
+        "count": 193
+      },
+      {
+        "depth": 1,
+        "count": 14
+      },
+      {
+        "depth": 2,
+        "count": 150
+      }
+    ],
+    "digest": "aab07f43f13fbb4da536a097b0f2b6c7649b6876ffaa804943313e5b4f684650"
+  },
+  "tactics": {
+    "H0": [
+      18,
+      31
+    ],
+    "M1": [
+      18,
+      31
+    ]
+  },
+  "max_score_error": 0.0,
+  "stats": {
+    "nodes960": {
+      "python-native": {
+        "count": 384,
+        "median_ms": 67.73374250042252,
+        "p95_ms": 88.17573199939943,
+        "nps": 13282.00166885685,
+        "mean_nodes": 709.359375,
+        "depth_rates": {
+          "3": 0.4921875,
+          "4": 0.03125,
+          "5": 0.03125
+        },
+        "depth64_count": 6,
+        "unfinished_node_fraction": 0.4670257054120135
+      },
+      "root-native": {
+        "count": 384,
+        "median_ms": 23.31631700053549,
+        "p95_ms": 31.15080899988243,
+        "nps": 38882.03824648932,
+        "mean_nodes": 709.359375,
+        "depth_rates": {
+          "3": 0.4921875,
+          "4": 0.03125,
+          "5": 0.03125
+        },
+        "depth64_count": 6,
+        "unfinished_node_fraction": 0.4670257054120135
+      },
+      "paired_median_ratio": 0.3347268944639352,
+      "faster_roots": 128,
+      "p95_ratio": 0.35328097985162854
+    },
+    "depth3": {
+      "python-native": {
+        "count": 384,
+        "median_ms": 51.03517000043212,
+        "p95_ms": 119.57264800003031,
+        "nps": 13365.960699964271,
+        "mean_nodes": 681.1875,
+        "depth_rates": {
+          "3": 0.78125,
+          "4": 0,
+          "5": 0
+        },
+        "depth64_count": 0,
+        "unfinished_node_fraction": 0.0
+      },
+      "root-native": {
+        "count": 384,
+        "median_ms": 17.185276999953203,
+        "p95_ms": 41.489143000035256,
+        "nps": 38846.91684159727,
+        "mean_nodes": 681.1875,
+        "depth_rates": {
+          "3": 0.78125,
+          "4": 0,
+          "5": 0
+        },
+        "depth64_count": 0,
+        "unfinished_node_fraction": 0.0
+      },
+      "paired_median_ratio": 0.33801447010296337,
+      "faster_roots": 128,
+      "p95_ratio": 0.34697854144724416
+    },
+    "ms100": {
+      "python-native": {
+        "count": 384,
+        "median_ms": 100.06516999965243,
+        "p95_ms": 100.16743800042605,
+        "nps": 13749.898501619875,
+        "mean_nodes": 957.7760416666666,
+        "depth_rates": {
+          "3": 0.6875,
+          "4": 0.059895833333333336,
+          "5": 0.03125
+        },
+        "depth64_count": 12,
+        "unfinished_node_fraction": 0.3580506055151637
+      },
+      "root-native": {
+        "count": 384,
+        "median_ms": 100.8450445001472,
+        "p95_ms": 101.39274599987402,
+        "nps": 43357.045477371736,
+        "mean_nodes": 2830.4817708333335,
+        "depth_rates": {
+          "3": 0.78125,
+          "4": 0.4322916666666667,
+          "5": 0.0703125
+        },
+        "depth64_count": 12,
+        "unfinished_node_fraction": 0.41349979989051483
+      },
+      "paired_median_ratio": 1.0074218805006736,
+      "faster_roots": 48,
+      "p95_ratio": 1.0122325979770268
+    },
+    "ms350": {
+      "python-native": {
+        "count": 384,
+        "median_ms": 350.07323050058403,
+        "p95_ms": 350.1874389994555,
+        "nps": 14185.210837214689,
+        "mean_nodes": 3204.9036458333335,
+        "depth_rates": {
+          "3": 0.78125,
+          "4": 0.4661458333333333,
+          "5": 0.08072916666666667
+        },
+        "depth64_count": 12,
+        "unfinished_node_fraction": 0.4347122695283838
+      },
+      "root-native": {
+        "count": 384,
+        "median_ms": 352.80744650026463,
+        "p95_ms": 354.45886900015466,
+        "nps": 46332.61882196634,
+        "mean_nodes": 10333.8671875,
+        "depth_rates": {
+          "3": 0.78125,
+          "4": 0.6484375,
+          "5": 0.3098958333333333
+        },
+        "depth64_count": 12,
+        "unfinished_node_fraction": 0.4942032984687031
+      },
+      "paired_median_ratio": 1.0079186830545859,
+      "faster_roots": 48,
+      "p95_ratio": 1.012197553438534
+    },
+    "speed_screen": true
+  },
+  "screen": {
+    "valid_games": 32,
+    "accepted": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "rejected": [],
+    "score": 0.609375,
+    "ci95": [
+      0.5,
+      0.703125
+    ],
+    "wins": 14,
+    "draws": 11,
+    "losses": 7,
+    "by_colour": {
+      "black": 0.5625,
+      "white": 0.65625
+    },
+    "mean_depth": {
+      "python-native": 3.7049748110831233,
+      "root-native": 4.5866079849104056
+    },
+    "mean_seconds": {
+      "python-native": 0.3448088306731699,
+      "root-native": 0.3459955536111296
+    },
+    "terminal_reasons": {
+      "den": 21,
+      "max_plies": 3,
+      "no_capture": 8
+    }
+  },
+  "used_seconds": 537.2131904440002,
+  "protocol_sha256": "0018d80a09ca014bc07561e539001e392489c05868abd14a7116959b73141f95",
+  "result_sha256": "e0a73af1d18493a122b281266b1a1af5d7330c7fad5a8de0718b0dc42357793b",
+  "csv_sha256": "c23ab9502ade15ee75ed19784af6bdaff502a95909a78b592e53902adf9b585c",
+  "game_evidence": [
+    {
+      "id": 0,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-000.json",
+      "sha256": "fd420c46b7654e2b2f7b3cfec27e9913a61ab9da224d0e62cc845028b880abce"
+    },
+    {
+      "id": 1,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-001.json",
+      "sha256": "f415f5c394d7fa58623fa247d6eb131e84c6c11e8b4f09cc8759a197be3a0ded"
+    },
+    {
+      "id": 2,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-002.json",
+      "sha256": "64bf0ebb903cb1a394028d5dd536d627d8ec24b62fd44b97abaa94f14025a58f"
+    },
+    {
+      "id": 3,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-003.json",
+      "sha256": "56988a7844bba0ffff7e3b7ae309b083cd3095a6b4ec61f19ee8de6c9922ddd2"
+    },
+    {
+      "id": 4,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-004.json",
+      "sha256": "c2fff3de19d177a1ce70c740316bfdc617241199c070c654cca2081e61c6b726"
+    },
+    {
+      "id": 5,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-005.json",
+      "sha256": "abb944736a6d7a0713d847a5894fc39a60985bbd9b91186bcd6b76ea580acd60"
+    },
+    {
+      "id": 6,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-006.json",
+      "sha256": "acdeb8a552a152660d413297ee44105b2da2aa41a2c6ec73563b06f8843b455e"
+    },
+    {
+      "id": 7,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-007.json",
+      "sha256": "a4be2e49861ab7dea475f8ffe7f8da29d731377247a54b72f3213c213c7b3f52"
+    },
+    {
+      "id": 8,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-008.json",
+      "sha256": "7ccf5353de327541043b64d781b6ff5483e29c0070b3c00a45747c10ef98a90d"
+    },
+    {
+      "id": 9,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-009.json",
+      "sha256": "7f4f1738ca7ecf7dc3ff2b65ef4d048e12dfb94137914274a690c1497cf199c6"
+    },
+    {
+      "id": 10,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-010.json",
+      "sha256": "34f44101fa2bb6f521c5c08cb478f569a3cf85ed4d1020e62e181fbc56d2d430"
+    },
+    {
+      "id": 11,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-011.json",
+      "sha256": "743f0ff7339ef83208d909d18def171b1bec74ca65096194cf9122bedfda7ec1"
+    },
+    {
+      "id": 12,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-012.json",
+      "sha256": "e901d360e5c78fff8002631f8e17abcaf30e2c28009818bc3da80ade39d91193"
+    },
+    {
+      "id": 13,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-013.json",
+      "sha256": "5fa4ddf78950568781bc4da67eb0edd08a36abb652fb9d21eeefe2ccf32db2b5"
+    },
+    {
+      "id": 14,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-014.json",
+      "sha256": "2c061ad97d73b1970eb2510851d660e4214679b854dce6f015cfbd7e7d91615b"
+    },
+    {
+      "id": 15,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-015.json",
+      "sha256": "a48ad62085553022d888351137775dbcc59202e7d59bd6d2f54139cf2d5ae158"
+    },
+    {
+      "id": 16,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-016.json",
+      "sha256": "23a5a528038d4d77d30c5ea080bc9432482d7750ecd9157dd78b2f49e2b396f9"
+    },
+    {
+      "id": 17,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-017.json",
+      "sha256": "5890e12749100222ec15661e5c4a601bd1903868d6e02b4cd9b39c96dd0597a0"
+    },
+    {
+      "id": 18,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-018.json",
+      "sha256": "5cfd29cfbdff0f6b33451fe6d32f2790c16be700d058a7ab300d15ee84d57b17"
+    },
+    {
+      "id": 19,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-019.json",
+      "sha256": "cac9bb71acd51eb1e895ac77ece38c424ae29669509aeaf61af38c1ead0a7ef9"
+    },
+    {
+      "id": 20,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-020.json",
+      "sha256": "499fe705b5927f3d2de782f3817fca002432b6a667aaa3fcc5cfee4f6f36c944"
+    },
+    {
+      "id": 21,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-021.json",
+      "sha256": "81294e8aa288c4d58201636e3a4f3fb4b2f642e113594f7232bb41b02d9bbebd"
+    },
+    {
+      "id": 22,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-022.json",
+      "sha256": "d34ed42d915f472b6d7b0a213264c67d4d1b945259eb235f8565f2f345333b14"
+    },
+    {
+      "id": 23,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-023.json",
+      "sha256": "ab54d203dcb1066ddf2fd63b4372ace8c07623b93a4997411f72b962718e36ea"
+    },
+    {
+      "id": 24,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-024.json",
+      "sha256": "dd51fbd7b2710b0f283f47157914c05b8c316b59f8b5f72b51198cd803bf518d"
+    },
+    {
+      "id": 25,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-025.json",
+      "sha256": "6e91438f0edb485ec66f2bee22778e058a7ec1d36f02b06b0b3c72d00b48413c"
+    },
+    {
+      "id": 26,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-026.json",
+      "sha256": "ad05d64b8f6517e30fc728622915af1cee5a38b172f81d664fd5abea4fb32fb2"
+    },
+    {
+      "id": 27,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-027.json",
+      "sha256": "fe9839de7e24263c436f58becf8e4831eccbfcc7d96419715ff9caf2b35c4b30"
+    },
+    {
+      "id": 28,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-028.json",
+      "sha256": "9ab8dffeb0f1e4f378612d1e3dcc6e86bd3235464361ab41b567f1aec4bc10ce"
+    },
+    {
+      "id": 29,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-029.json",
+      "sha256": "83955eaeac6be35819ae3736a56ce5fa0a5984b2566703632679a17ce4edd221"
+    },
+    {
+      "id": 30,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-030.json",
+      "sha256": "6248441850adfa85dc24eed64d9338580de09fc955acb404997a4f7169d03658"
+    },
+    {
+      "id": 31,
+      "path": "artifacts/runs/engine-search/e2a-v1/game-031.json",
+      "sha256": "b3727f67ab15b15b3a75c5377cd88b7fe28435ea6be6d9479847a3249cc150fa"
+    }
+  ],
+  "cpu_games": {
+    "0": 4,
+    "2": 4,
+    "4": 4,
+    "6": 4,
+    "8": 4,
+    "10": 4,
+    "12": 4,
+    "14": 4
+  },
+  "worker_peak_mib": 738.5546875,
+  "worker_load_seconds": [
+    2.368388924000101,
+    2.39093662400046,
+    2.3957201020002685,
+    2.379602939000506,
+    2.471685935000096,
+    2.458291982999981,
+    2.4120415269999285,
+    2.43127560099947,
+    2.214874776000215,
+    2.2809599169995636,
+    2.2890093489995706,
+    2.3392194690004544,
+    2.3080243349995726,
+    2.378718853000464,
+    2.3283986850001384,
+    2.3414233100002093
+  ]
+}

@@ -4,7 +4,7 @@
 
 ## 当前工作安排
 
-当前优先执行[对弈与棋力检验引擎升级指南](experiments/engine-search-v1/guide.md)，见[决策 0030](decisions/0030-engine-first.md)。冻结 H0 与 M1，[C13 三阶段已收束](experiments/rl-c13/results.md)。E0/E1a 和[E1b 原生全量评价](experiments/engine-search-v1/e1b-results.md)已完成工程验收及同权重开发筛查，下一轮为 E2a 整根原生搜索；新训练待引擎定版与基线复核后另行安排。以下两条模型研究线保留独立归档。
+当前优先执行[对弈与棋力检验引擎升级指南](experiments/engine-search-v1/guide.md)，见[决策 0030](decisions/0030-engine-first.md)。冻结 H0 与 M1，[C13 三阶段已收束](experiments/rl-c13/results.md)。E0/E1a、[E1b 原生全量评价](experiments/engine-search-v1/e1b-results.md)和[E2a 整根原生搜索](experiments/engine-search-v1/e2a-results.md)已完成工程验收及相应开发筛查；E2a 相对 E1b 配对耗时降低 66.5%，32 盘开发赛得分 60.94%。下一轮先剖析原生全量评价，再决定 E2b 首层增量；正式默认保持原版，晋级待 E6，新训练待引擎定版与基线复核后另行安排。以下两条模型研究线保留独立归档。
 
 - **监督学习主线**继续研究特征表示、容量、标签来源和样本效率，以固定教师 W/L/D 为训练目标。BrainKing 扩量、混合数据、监督选点和相应棋力评价沿用现有入口与归档。
 - **自对弈价值学习**使用独立的 [C3 实验计划](experiments/rl-c3/plan.md)。首轮冻结 WSL 混合 H128 作为共同起点，在同一份新自弈轨迹上比较 C1 与 C3，在旧教师数据上运行继续监督对照。规则、搜索与推理共享。两条工作线独立管理训练数据、协议、模型版本和晋级证据。

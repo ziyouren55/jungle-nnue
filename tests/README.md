@@ -8,6 +8,8 @@
 
 `PYTHONPATH=src:tests artifacts/envs/wsl-cuda-train/bin/python -B -m unittest test_engine_root_trial -v` 的三项检查覆盖整轮计数／PV 拒绝、CPU／模型身份与精确根覆盖、保存记录篡改与按族换色计分；使用本地夹具和模拟工作进程。核心五项还通过 `-fsanitize=undefined -fno-sanitize-recover=all` 编译检查。E2a 核心及原生／规则／搜索相关 42 项快速回归、编排新增三项均通过，共 45 个不同用例。
 
+真实 E2a 使用 `bash scripts/engine_e2a.sh verify` 从原冻结工作树检查 1,954 状态、33,141 转移、100 组战术对照、3,072 次搜索及 32 盘开发赛；已另起进程通过，不重打性能或对局。结果与边界见[E2a 验收报告](../docs/experiments/engine-search-v1/e2a-results.md)。
+
 ## E1b 原生评价与 CPU 队列
 
 原生后端、工作进程、固定 CPU 队列及其规则／搜索接口的快速回归：
