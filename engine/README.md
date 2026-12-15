@@ -1,8 +1,8 @@
 # 引擎目录
 
-更新日期：2026-12-15。
+更新日期：2026-12-16。
 
-目前[引擎 E0/E1a](../docs/experiments/engine-search-v1/results.md)已完成并归档主目录：Python 检验基线、关系查表及独立差分测试可用，正式默认评价路径保持原版。[下一轮 E1b](../docs/experiments/engine-search-v1/tasks.md)建设 C++ 全量评价器；原生搜索、增量和量化仍待分轮实施。下方桥接与规则入口说明保留历史截点。
+目前[引擎 E0/E1a](../docs/experiments/engine-search-v1/results.md)与[E1b 原生全量评价](../docs/experiments/engine-search-v1/e1b-results.md)已完成并归档主目录。`native/terra_f64.cpp` 提供常驻 Float64 评价，现有 Python 搜索和正式默认路径保持原版。[下一轮 E2a](../docs/experiments/engine-search-v1/tasks.md)建设整根原生搜索；增量和量化继续分轮验收。下方桥接与规则入口说明保留历史截点。
 
 Python规则基准已建立于 [src/jungle_nnue/engine](../src/jungle_nnue/engine/)，完整状态、走子/撤销、日志与来源上下文见 [0015](../docs/decisions/0015-rules-search-baseline.md)。共同搜索与冻结模型接入已建立，24局预定诊断与独立复核已完成，实际状态见 [项目状态](../docs/status.md)。
 

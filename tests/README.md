@@ -1,6 +1,18 @@
 # 测试约定与入口
 
-更新日期：2026-12-15。
+更新日期：2026-12-16。
+
+## E1b 原生评价与 CPU 队列
+
+原生后端、工作进程、固定 CPU 队列及其规则／搜索接口的快速回归：
+
+```bash
+PYTHONPATH=src:tests OMP_NUM_THREADS=1 artifacts/envs/wsl-cuda-train/bin/python -B -m unittest test_native_terra test_native_transport test_engine_native_trial test_cpu_lanes test_engine_rules test_engine_search test_optimized_search test_engine_benchmark test_terrain_lookup test_c12_session -v
+```
+
+本机 37 个用例通过。原生后端测试使用小型合成权重和临时编译目录，需要 NumPy 与 C++17 编译器；不读取实际训练数据或启动正式训练。CPU 队列测试用不等长任务确认每 CPU 仅一个在途任务，检查故障传播及区间重叠拒绝。原生模块自身不依赖训练框架。
+
+真实数据的逐层、固定预算与性能结果保留在原 E1b 工作树，主目录 `bash scripts/engine_e1b.sh verify` 先核对原性能，再核对修正调度后的新开局 32 盘；不重复打性能或对局。首批开发赛只作诊断，相关边界见[验收报告](../docs/experiments/engine-search-v1/e1b-results.md)与[固定队列协议](../docs/experiments/engine-search-v1/e1b-screen-v2.md)。
 
 ## C4 至 C13 与引擎工程归档
 

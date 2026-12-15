@@ -1,8 +1,8 @@
 # 基于 NNUE 的斗兽棋局面评估方法研究与实现
 
-更新日期：2026-12-15。
+更新日期：2026-12-16。
 
-当前按[引擎升级任务清单](docs/experiments/engine-search-v1/tasks.md)推进：E0/E1a 已完成工程复核，E1b 原生全量评价器待实施。固定 H0/M1，新训练待引擎冻结与基线复核。[C13 最终报告](docs/experiments/rl-c13/results.md)汇总三阶段 6,400 盘有效对局与统一精简包；新教师池和知识保持方案尚未形成新的正式晋级模型。下方分轮记录保留历史截点。
+当前按[引擎升级任务清单](docs/experiments/engine-search-v1/tasks.md)推进：[E1b 原生全量评价](docs/experiments/engine-search-v1/e1b-results.md)通过等价与速度验收，新开局同权重 350ms 开发赛得分 68.75%。下一轮为 E2a 整根原生搜索。固定 H0/M1，默认评价器保持原版，新训练待引擎冻结与基线复核。[C13 最终报告](docs/experiments/rl-c13/results.md)汇总三阶段 6,400 盘有效对局与统一精简包。下方分轮记录保留历史截点。
 
 WSL 的 `train_value.py` 支持 F1 与 PT 关系 v3。BrainKing 三模型的配置、训练恢复和对弈准备见 [WSL 价值训练说明](docs/specs/wsl-cuda-value-training.md)。
 

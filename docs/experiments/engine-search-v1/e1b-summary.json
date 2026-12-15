@@ -1,0 +1,272 @@
+{
+  "experiment_date": "2026-12-15",
+  "replication_date": "2026-12-16",
+  "revision": "2ac3337cd6e02f99bb3e020fc063809702ad60bb",
+  "build": {
+    "source_sha256": "713d7575b5c6ffcc561b3a8d505661416b9e934f58fb5a73a12b44290f0e3888",
+    "library_sha256": "ed59f4761b36311631713aad173e1e037a4150ee544dc2d6aa303bc54f6f6b3e",
+    "flags": [
+      "-std=c++17",
+      "-O3",
+      "-shared",
+      "-fPIC",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fno-tree-vectorize",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"
+  },
+  "models": {
+    "M1": {
+      "source": {
+        "path": "artifacts/runs/rl-c11/20261214-v1/training/fit-1730/G8-L/model-512.json",
+        "sha256": "2a3c2e6e6387824ce39a36e45327384cd6edd74b8ec234a5c87194d9917209ec"
+      },
+      "artifact": "artifacts/runs/engine-search/e1b-v1/models/M1/model.json",
+      "sha256": "d05ba24f1d4eaffe461812467c37c0fccc96e080dfe7b2bfac17c64309491957"
+    },
+    "H0": {
+      "source": {
+        "path": "artifacts/runs/wsl-pt-value-mixed/20261207-mixed-v1/terra-h512/selected-model.json",
+        "sha256": "aa351f251150557940430b02985008196c25fb3817772a05a779dd813ff4ea4d"
+      },
+      "artifact": "artifacts/runs/engine-search/e1b-v1/models/H0/model.json",
+      "sha256": "74f89082ceea7cf958a50638e3161c9e3e4944114490836f077d13f848d3a1e8"
+    }
+  },
+  "roots": 128,
+  "stats": {
+    "nodes960": {
+      "reference": {
+        "count": 384,
+        "median_ms": 263.1561099999544,
+        "p95_ms": 358.5054830000445,
+        "mean_nodes": 709.359375,
+        "depth3_rate": 0.4921875,
+        "nps": 3422.3547792305317
+      },
+      "lookup": {
+        "count": 384,
+        "median_ms": 164.74498849993324,
+        "p95_ms": 215.67864600001485,
+        "mean_nodes": 709.359375,
+        "depth3_rate": 0.4921875,
+        "nps": 5500.822223645933
+      },
+      "native": {
+        "count": 384,
+        "median_ms": 63.34285349998936,
+        "p95_ms": 85.6337979998898,
+        "mean_nodes": 709.359375,
+        "depth3_rate": 0.4921875,
+        "nps": 14045.782267372115
+      },
+      "native_lookup_median_ratio": 0.39418399987158315,
+      "faster_roots": 128,
+      "p95_ratio": 0.3970434699403848
+    },
+    "depth3": {
+      "reference": {
+        "count": 384,
+        "median_ms": 185.51944249998087,
+        "p95_ms": 479.39603600025293,
+        "mean_nodes": 681.1875,
+        "depth3_rate": 0.78125,
+        "nps": 3435.624912826367
+      },
+      "lookup": {
+        "count": 384,
+        "median_ms": 118.06061199990836,
+        "p95_ms": 285.1887500000885,
+        "mean_nodes": 681.1875,
+        "depth3_rate": 0.78125,
+        "nps": 5535.90352109363
+      },
+      "native": {
+        "count": 384,
+        "median_ms": 46.3167710001926,
+        "p95_ms": 114.8017410000648,
+        "mean_nodes": 681.1875,
+        "depth3_rate": 0.78125,
+        "nps": 14073.413140123901
+      },
+      "native_lookup_median_ratio": 0.3935134992502791,
+      "faster_roots": 127,
+      "p95_ratio": 0.40254652751915765
+    },
+    "ms100": {
+      "reference": {
+        "count": 384,
+        "median_ms": 100.15473299995392,
+        "p95_ms": 100.4987749997781,
+        "mean_nodes": 283.0703125,
+        "depth3_rate": 0.0859375,
+        "nps": 3683.8167401456317
+      },
+      "lookup": {
+        "count": 384,
+        "median_ms": 100.0926989997879,
+        "p95_ms": 100.31499300021096,
+        "mean_nodes": 428.1848958333333,
+        "depth3_rate": 0.1875,
+        "nps": 5688.137562359461
+      },
+      "native": {
+        "count": 384,
+        "median_ms": 100.06063199989512,
+        "p95_ms": 100.15182300003289,
+        "mean_nodes": 1012.8411458333334,
+        "depth3_rate": 0.6848958333333334,
+        "nps": 14607.56046363101
+      },
+      "native_lookup_median_ratio": 0.9989072414471539,
+      "faster_roots": 113,
+      "p95_ratio": 0.9983734236000223
+    },
+    "ms350": {
+      "reference": {
+        "count": 384,
+        "median_ms": 350.1240345001406,
+        "p95_ms": 350.49142100024255,
+        "mean_nodes": 872.6067708333334,
+        "depth3_rate": 0.6276041666666666,
+        "nps": 3603.459330257192
+      },
+      "lookup": {
+        "count": 384,
+        "median_ms": 350.0797545000296,
+        "p95_ms": 350.3284690000328,
+        "mean_nodes": 1376.1848958333333,
+        "depth3_rate": 0.7682291666666666,
+        "nps": 5865.2992415303615
+      },
+      "native": {
+        "count": 384,
+        "median_ms": 350.06717399983245,
+        "p95_ms": 350.1565599999594,
+        "mean_nodes": 3372.2734375,
+        "depth3_rate": 0.78125,
+        "nps": 14946.646863133219
+      },
+      "native_lookup_median_ratio": 0.9996544607857771,
+      "faster_roots": 112,
+      "p95_ratio": 0.9995092919494551
+    },
+    "leaf_us": {
+      "reference": 316.522520001854,
+      "lookup": 179.51426000081483,
+      "native": 34.69076499868606,
+      "native_core": 21.590340500000003
+    },
+    "speed_screen": true
+  },
+  "features": {
+    "states": 1954,
+    "errors": {
+      "H0": {
+        "front": 0.0,
+        "product": 0.0,
+        "first": 4.884981308350689e-15,
+        "h0": 3.774758283725532e-15,
+        "h1": 3.9968028886505635e-15,
+        "logits": 4.440892098500626e-15,
+        "probabilities": 1.0547118733938987e-15
+      },
+      "M1": {
+        "front": 0.0,
+        "product": 0.0,
+        "first": 3.9968028886505635e-15,
+        "h0": 3.3306690738754696e-15,
+        "h1": 3.6637359812630166e-15,
+        "logits": 3.552713678800501e-15,
+        "probabilities": 7.771561172376096e-16
+      }
+    },
+    "portable_max_error": 3.3306690738754696e-16,
+    "tactics": {
+      "H0": [
+        18,
+        31
+      ],
+      "M1": [
+        18,
+        31
+      ]
+    }
+  },
+  "performance_sha256": "5e1de35dfa753d9d6e30e9fd9b122318b62b5c5fdd2ffc2b3ba1ec5d83fe01bf",
+  "screen_v2": {
+    "identity": "5ff75aedc9c8ea8cc2eb657ae75e000bb2bce266aa983979079328caf8fe68d7",
+    "valid_games": 32,
+    "accepted": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "rejected": [],
+    "score": 0.6875,
+    "ci95": [
+      0.546875,
+      0.828125
+    ],
+    "wins": 18,
+    "draws": 8,
+    "losses": 6,
+    "by_colour": {
+      "black": 0.65625,
+      "white": 0.71875
+    },
+    "mean_depth": {
+      "native": 3.6266666666666665,
+      "lookup": 3.01301442138586
+    },
+    "mean_seconds": {
+      "native": 0.3437310365698179,
+      "lookup": 0.3453144681860667
+    },
+    "terminal_reasons": {
+      "den": 24,
+      "max_plies": 1,
+      "no_capture": 7
+    }
+  },
+  "screen_v2_sha256": "a7b49c9067ea6581b5f2d29574c4630a9b0f38b0d644155e61775e23102032f6",
+  "diagnostic_screen_v1": {
+    "valid_games": 32,
+    "score": 0.796875,
+    "ci95": [
+      0.671875,
+      0.90625
+    ],
+    "wins": 22,
+    "draws": 7,
+    "losses": 3,
+    "limitation": "Queued jobs could share a CPU; diagnosis only."
+  },
+  "cpu_games": {
+    "0": 4,
+    "2": 4,
+    "4": 4,
+    "6": 4,
+    "8": 4,
+    "10": 4,
+    "12": 4,
+    "14": 4
+  }
+}
