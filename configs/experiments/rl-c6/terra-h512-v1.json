@@ -1,0 +1,116 @@
+{
+  "schema": "jungle-c6-search-distillation-v1",
+  "output": "artifacts/runs/rl-c6/20261209-v1",
+  "wall_seconds": 21600,
+  "seed": 1729,
+  "parent": {
+    "path": "configs/experiments/rl-c3/terra-h512-expansion-v1.json",
+    "sha256": "b2b0f0663ca797ba5ffd0d625a31573f5556aeeb37f1d6e7a8224bf9249ae518"
+  },
+  "c5_config": {
+    "path": "configs/experiments/rl-c5/terra-h512-v1.json",
+    "sha256": "fb4c80619d0365015b081018c8e5434258e30901878a7875be61607b8b2b83bd"
+  },
+  "c5_final": {
+    "path": "artifacts/runs/rl-c5/20261209-v1/result.json",
+    "sha256": "7cc5f139101f35417aae35dde0df7fe09b58036c5c45f29c6e602e31fac8499e"
+  },
+  "c5_production": {
+    "path": "artifacts/runs/rl-c5/20261209-v1/production/result.json",
+    "sha256": "0fb93e6832871fb80e9df24ed1425eb685d1007e269418115bcc984f305c12f7"
+  },
+  "c5_dataset": {
+    "path": "artifacts/runs/rl-c5/20261209-v1/data/dataset.json",
+    "sha256": "4103cbf4f4a758794b7a6867da27258d7f95166cad6e3d23c304ccc19e92eabf"
+  },
+  "c5_training": {
+    "path": "artifacts/runs/rl-c5/20261209-v1/training/result.json",
+    "sha256": "f892d62a2b68769daf5aad551ceafa92832dd02e5543a7336d4c0d2c577565cd"
+  },
+  "c5_evaluation": {
+    "path": "artifacts/runs/rl-c5/20261209-v1/evaluation/result.json",
+    "sha256": "e8e08b5b48e58e9facaa921d94659622b6c0646700471468b63b0646535d71e5"
+  },
+  "c5_search": {
+    "path": "artifacts/runs/rl-c5/20261209-v1/search/result.json",
+    "sha256": "8c9ad7a8870781ac50ab3594ba76de6f77c0af2108ae0d90ae2f96da8ffa842f"
+  },
+  "c5_tactics": {
+    "path": "artifacts/runs/rl-c5/20261209-v1/tactics/result.json",
+    "sha256": "b43439c155e37ed93c407ad919cafb7443494c299fa734a81b5736bd38bbbc6e"
+  },
+  "cpus": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+  ],
+  "early_cpus": [
+    16,
+    18,
+    20,
+    22
+  ],
+  "labels": {
+    "steps": 256,
+    "train_roots_per_game": 4,
+    "dev_roots": 256,
+    "probe_roots": 128,
+    "budgets": [
+      768,
+      6144
+    ],
+    "probe_budgets": [
+      768,
+      3072,
+      6144
+    ],
+    "guard_seconds": 20,
+    "seconds": 5400,
+    "max_exposure": 12
+  },
+  "early": {
+    "opening_seed": 73166000,
+    "opening_count": 12,
+    "native_opening_count": 12,
+    "opening_plies": 16,
+    "nodes": 960,
+    "seconds": 2700,
+    "recovery_seconds": 600,
+    "bootstrap_samples": 10000
+  },
+  "screen": {
+    "opening_seed": 73167500,
+    "opening_count": 12,
+    "native_opening_count": 12,
+    "opening_plies": 16,
+    "nodes": 960,
+    "seconds": 2700,
+    "recovery_seconds": 600,
+    "bootstrap_samples": 10000
+  },
+  "selection": {
+    "opening_seed": 73169000,
+    "opening_count": 12,
+    "native_opening_count": 12,
+    "opening_plies": 16,
+    "nodes": 960,
+    "seconds": 2700,
+    "recovery_seconds": 600,
+    "bootstrap_samples": 10000
+  },
+  "confirm": {
+    "opening_seed": 73171000,
+    "opening_count": 48,
+    "native_opening_count": 48,
+    "opening_plies": 16,
+    "nodes": 960,
+    "seconds": 5400,
+    "recovery_seconds": 600,
+    "bootstrap_samples": 10000
+  }
+}
