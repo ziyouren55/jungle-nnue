@@ -1,6 +1,24 @@
 # 外部分析与评审
 
-更新日期：2026-12-05。
+更新日期：2026-12-15。
+
+C13 三阶段已收束，最终结论与统一精简包见[结果报告](../experiments/rl-c13/results.md)。C12 已完成 4,768 盘，未证实自主经验来源优势。下方“启动”“尚未启动”等描述是各次收件与审查时的历史截点，当前事实以[项目状态](../status.md)和各轮最终结果为准。
+
+C10 已完成 2,488 盘，TD8 对 S 得分 63.02%，对 MC 得分 46.88%，保留 H0。C11 [外部方案](2026-12-14-ai-review-c11-cross-seed-replication.md)及[本地审查](../experiments/2026-12-14-c11-assessment.md)已归档。C11 已按[执行计划](../experiments/rl-c11/plan.md)及[统计协议](../experiments/rl-c11/statistics.md)完成 2,704 盘，含探针 16 盘、E 组 1,824 盘和 F 组 864 盘。两项主要检验均未达到预设标准，正式模型保留 H0。结果见 `artifacts/runs/rl-c11/20261214-v1/results.md`。
+
+C12 [外部建议节选](2026-12-14-ai-review-c12-new-experience.md)已归档。[执行协议](../experiments/rl-c12/plan.md)从同一 M1 分别学习 H0 与 M1 产生的新经验，另设旧经验和继续监督对照。 北京时间 21:43:44 正式启动，独立工作树冻结版本 `e127796`。跨阶段暂停与续跑演练通过，主线计划 4,576 盘，另有条件消融 192 盘。用 `bash scripts/c12.sh status` 查看，`pause` 暂停，`resume` 恢复。输出在 `artifacts/runs/rl-c12/20261214-v1/`。
+
+C10 [外部方案](2026-12-13-ai-review-c10-coverage-and-learning-rate.md)与[本地审查](../experiments/2026-12-13-c10-assessment.md)已归档。已核验 C9 旧候选权重、C5 棋谱和 C8 主续局。已于 23:22 启动[冻结协议](../experiments/rl-c10/plan.md)，通过 16 盘探针后进入 1,152 盘历史复验。G2048 与 G8192 同为 480 个来源组，另有 239 组对照。新训练需等历史复验通过。独立工作树后续调度版本 e915f20，运行目录 `artifacts/runs/rl-c10/20261213-v1/`。
+
+C9 [外部方案](2026-12-13-ai-review-c9-diagnosis-and-td.md)与[本地审查](../experiments/2026-12-13-c9-assessment.md)已归档。已复核 C8 配对结果及续局重复情况，建议先诊断，再用同一批轨迹比较终局标签与短程 TD。尚未启动。
+
+新增 [C8 高质量行为策略与蒙特卡洛软价值学习](2026-12-12-ai-review-c8-monte-carlo-soft-value-learning.md)。[本地审查](../experiments/2026-12-12-c8-assessment.md)核对了 C7 续局证据、H0、C5 根供给与行为探索口径，建议用同一批根比较 1／4／8 次终局标签，再做同根浅深行为对照。
+
+新增 [C7 候选走法蒸馏与高质量自主经验方案](2026-12-09-ai-review-c7-candidate-move-distillation.md)。[本地审查](../experiments/2026-12-09-c7-assessment.md)核对了模型、搜索和晋级条件，建议以 64 根探针为起点，保留候选后继价值及排序消融。
+
+新增 [C6 深搜自蒸馏方案](2026-12-09-ai-review-c6-search-distillation.md)。[本地审查](../experiments/2026-12-09-c6-assessment.md)已核对 C5 检查点、主训练根供给和搜索分语义，建议先做 128 根重标探针，再冻结同根浅深对照。
+
+2026-12-09 归档 C3、C3A、C4 和 C5 的四份外部原稿，已更新实验协议中的引用。C5 本地审查核对了历史证据、每盘根供给、监督锚和预算，用户同意按供给探针起步。[C5 外部原稿](2026-12-09-ai-review-c5-independent-experience.md) · [本地审查](../experiments/2026-12-09-c5-assessment.md) · [执行协议](../experiments/rl-c5/plan.md)
 
 新增[PT 关系特征去重与空间共享任务书](2026-12-05-ai-review-pt-relation-optimization.md)：用户提供的外部模型评价，32,600 字节原文保持不变。[本地审查](../experiments/2026-12-05-pt-relation-optimization-assessment.md)复算通过 T18,380／896／2,676 和10,180个互反／阻跳组合，另核对512合成棋盘与八份既有对局；补充最新十万训练／192盘结果、去重优化尺度和低／高数据对照要求。原文的实施、训练与预算安排属于候选建议，新编码及训练尚未执行。
 
@@ -20,7 +38,7 @@
 
 [最近一次复审之后的实际成果](../experiments/2026-12-01-post-review-retrospective.md)汇总0014～0021，逐项对应监督审查、交叉训练、CNN和搜索建议；其后的12次训练／确认／32盘对局见[本轮验收](../experiments/standard-training/round-summary.md)。下文收录说明保留评审当时的状态，当前以[项目状态](../status.md)为准。
 
-保存其他 AI 或外部人员对本项目的分析、质疑与建议，供后续核对和实验参考。文件直接放在本目录，优先使用 Markdown 或纯文本；已有 PDF 等材料也可保留原格式。
+保存其他 AI 或外部人员对本项目的分析、质疑与建议，供后续核对和实验参考。从 `docs/experiments/` 临时收件时，在审查同轮改名移入本目录、核对原文字节并更新项目引用。优先使用 Markdown 或纯文本，已有 PDF 等材料保留原格式。
 
 建议命名为 `YYYY-MM-DD-来源-主题.md`，例如 `2026-11-30-ai-review-training-data.md`。来源不明确时可用 `review-01`，无需为命名补齐未知信息。
 
@@ -40,6 +58,20 @@
 - [棋类价值模型的公开效果与基准](2026-11-30-model-evaluation-search-brief.md)：本项目编写的检索委托，包含背景、问题、指标可比性、已知材料与证据要求；不是已收到的外部分析或新实验结果。
 
 ## 已收录材料
+
+### C3 到 C8 价值型自对弈
+
+下列原件由用户放入 `docs/experiments/`。C3 至 C7 于 2026-12-09 归档，C8 于 2026-12-12 归档。文件名日期取自各原件，具体模型或作者未注明。
+
+| 原件 | 收件文件名 | 字节数 | SHA-256 | 本地记录 |
+| --- | --- | ---: | --- | --- |
+| [C8 蒙特卡洛软价值学习](2026-12-12-ai-review-c8-monte-carlo-soft-value-learning.md) | `Jungle-NNUE-C8-implementation-2026-12-12.md` | 29,554 | `0326a26d859489c812a3fe898a27c9244b0a331ff365dff35da7293f197d458f` | [本地审查](../experiments/2026-12-12-c8-assessment.md) |
+| [C7 候选走法蒸馏](2026-12-09-ai-review-c7-candidate-move-distillation.md) | `Jungle-NNUE-C7-implementation-2026-12-09.md` | 16,747 | `03c4e79eaaf3c461e012be5e215d115577be8b432590a1d39fa3bce6a989b8c7` | [本地审查](../experiments/2026-12-09-c7-assessment.md) |
+| [C6 深搜自蒸馏](2026-12-09-ai-review-c6-search-distillation.md) | `Jungle-NNUE-C6-implementation-2026-12-09.md` | 35,695 | `467999da0bd4bb88fda188f8b60cfc1646999bc3e041f917bda8b5426348879e` | [本地审查](../experiments/2026-12-09-c6-assessment.md) |
+| [C5 独立经验扩量](2026-12-09-ai-review-c5-independent-experience.md) | `Jungle-NNUE-C5-implementation-2026-12-09.md` | 31,746 | `203e1827f4595380cb85b834dd503759d15187f3764141f7fa5b778cc967b9cd` | [本地审查](../experiments/2026-12-09-c5-assessment.md) |
+| [C4 数据质量与采样](2026-12-08-ai-review-c4-data-quality-and-sampling.md) | `斗兽棋NNUE_RL数据质量与采样改进_后续施工方案_2026-12-08.md` | 28,666 | `5a8137aa30d7612d5d07d2e69f7dfb5bb9ef62be65661369926f0189facbed7d` | [修订协议](../experiments/rl-c4/plan.md) · [执行结果](../experiments/rl-c4/results.md) |
+| [C3A 阶段复审](2026-12-08-ai-review-c3a-stage-evaluation.md) | `斗兽棋NNUE_C3A阶段评审与下一轮验证方案_2026-12-08.md` | 22,003 | `f9f8a9c9c1d68c532c0cb84cd9d77d8a4175b21df1b6121185b9cf3b4a91b5c7` | [E0 协议](../experiments/rl-c3a-e0/plan.md) · [复验结果](../experiments/rl-c3a-e0/results.md) |
+| [C3 自对弈价值学习](2026-12-07-ai-review-c3-self-play-value-learning.md) | `斗兽棋NNUE_C3自对弈价值强化学习方案_本地Agent审阅稿_2026-12-07.md` | 29,903 | `b9f567e1763c6b99e9e967fc9499af20c239538cdcfcf389d1e066dd608855da` | [首轮协议](../experiments/rl-c3/plan.md) · [首轮结果](../experiments/rl-c3/results.md) |
 
 ### PT 关系特征去重与空间共享
 

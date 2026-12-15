@@ -1,6 +1,28 @@
 # 测试约定与入口
 
-更新日期：2026-12-07。
+更新日期：2026-12-15。
+
+## C4 至 C13 与引擎工程归档
+
+C4 至 C12 的受控采样、经验分组、目标、选点和暂停恢复检查：
+
+```bash
+PYTHONPATH=src:tests artifacts/envs/wsl-cuda-train/bin/python -B -m unittest test_c4_sampling test_c5_experience test_c6_targets test_c7_candidates test_c8_monte_carlo test_c9_td test_c10_coverage test_c10_selection test_c11_statistics test_c12_session -v
+```
+
+上述本机解释器已有训练依赖。其他环境安装项目的 `training` 可选依赖后替换解释器路径；仅有 NumPy 的 `.venv` 不能运行导入 PyTorch 的这些模块。用例使用小夹具，不启动正式训练或完整对弈。
+
+E0/E1a、规则与共同搜索接口检查：
+
+```bash
+PYTHONPATH=src:tests artifacts/envs/wsl-cuda-train/bin/python -B -m unittest test_engine_rules test_engine_search test_optimized_search test_den_extension test_den_extension_records test_misty_interface test_relation_v3 test_engine_benchmark test_terrain_lookup test_c11_statistics test_c13_review -v
+```
+
+覆盖独立 minimax、完整迭代、终局优先级、预算和坏响应、回退、关系查表的水陆／陷阱差分，以及显式 Misty-T100 统计。`test_c13_review.py` 另验证剔除记录保留、重复颜色和错误计分拒绝、评审包必须包含 C 阶段、封存局面排除及篡改报告检测，可用标准库 Python 单独运行。
+
+真实 C13 收尾使用 `python3 -B scripts/export_c13_review.py --verify`，读取旧 CSV 与新包，不重跑原实验；结果见[C13 最终报告](../docs/experiments/rl-c13/results.md)。E0/E1a 的历史性能与对局证据见[验收记录](../docs/experiments/engine-search-v1/results.md)，不因文档归档重复长赛或计时基准。
+
+## 既有入口
 
 BrainKing 训练转换使用 `PYTHONPATH=src:tests artifacts/envs/wsl-cuda-train/bin/python -B -m unittest test_brainking_training test_standard_training_inputs test_features test_f1_training -v`。覆盖整分量划分、镜像泄漏拒绝、教师和真人结果分别存放、现有 F1 特征、短训练和 CPU 导出。实际 GPU 验收见 [WSL 训练说明](../docs/specs/wsl-cuda-value-training.md#本机验收)。
 

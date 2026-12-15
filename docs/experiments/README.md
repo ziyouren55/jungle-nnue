@@ -1,8 +1,36 @@
 # 实验组织
 
-更新日期：2026-12-08。
+更新日期：2026-12-15。
 
-C4 外部方案提出先审计已有轨迹，再比较采样与旧监督锚的影响。已按原训练回执重建 H512 的 512 步采样，和棋根实际曝光为 29.99%，136 盘均有曝光。拟议的 20% 和棋目标应以这个实测值为参照。方案处于评审阶段。[外部方案](斗兽棋NNUE_RL数据质量与采样改进_后续施工方案_2026-12-08.md) · [历史采样核对](rl-c3-expansion/results.md#历史采样核对)
+[累计工作区归档](2026-12-15-workspace-closeout.md)记录实验与引擎代码的提交边界和验证。下方启动、预算与中间进度描述保留分轮历史截点，最新事实以各轮最终报告和项目状态为准。
+
+[引擎 E0、E1a 实测](engine-search-v1/results.md) 已通过复核。下一轮按[任务清单](engine-search-v1/tasks.md)推进 E1b。
+
+**当前工程主线**：[对弈与棋力检验引擎升级指南](engine-search-v1/guide.md)。先做 E0 判定与性能基准，固定 H0/M1，独立于监督与自弈训练。
+
+[Dandelion 与 PT-Terra-H512 搜索对照](dandelion-matches/2026-12-15-search-comparison.md) 比较战术、耗时和换色外测。
+
+C13 A、B、C 已完成 6,400 盘有效对局，保留 H0。[最终报告与统一评审包](rl-c13/results.md)已补齐。B 中新教师池对旧池的主要检验通过，未证实超过原 M1；C 的知识保持改善未形成明确棋力收益。
+
+C12 已于 05:11 完成 4,768 盘。M2-RL 对 M2-Control 得分 45.83%（95% 区间 40.10%～51.82%），未证实自主经验来源优势，保留 H0。结果在 `artifacts/runs/rl-c12/20261214-v1/`。BrainKing 新批 115,977 条教师标签已全部导出，与上次扩充合计 165,510 条 H0 未用标签，尚未扣除新留出集。[C13 方案与排期](rl-c13/plan.md)已于 08:30:02 启动，独立检出 `cef653e`。GPU 演练在第 37 步异常退出后从第 32 步续跑，64 步权重、损失和指标与连续训练一致。准备、A 与 B 共享 16 小时累计额度，C 另议。运行目录 `artifacts/runs/rl-c13/20261215-v1/`。在仓库根目录用 `bash scripts/c13.sh watch` 查看，`bash scripts/c13.sh pause` 请求暂停，确认 paused 和 active False 后可关机。重启后用 `bash scripts/c13.sh resume`。
+
+C10 已完成 2,488 盘，TD8 对 S 得分 63.02%，对 MC 得分 46.88%，保留 H0。C11 [外部方案](../external-reviews/2026-12-14-ai-review-c11-cross-seed-replication.md)及[本地审查](2026-12-14-c11-assessment.md)已归档。C11 已按[执行计划](rl-c11/plan.md)及[统计协议](rl-c11/statistics.md)完成 2,704 盘，含探针 16 盘、E 组 1,824 盘和 F 组 864 盘。两项主要检验均未达到预设标准，正式模型保留 H0。结果见 `artifacts/runs/rl-c11/20261214-v1/results.md`。
+
+C12 [外部建议节选](../external-reviews/2026-12-14-ai-review-c12-new-experience.md)已归档。[执行协议](rl-c12/plan.md)从同一 M1 分别学习 H0 与 M1 产生的新经验，另设旧经验和继续监督对照。[小规模试跑](rl-c12/smoke.md)已完成，8 盘采集主动暂停续跑、训练进程强制退出后恢复、四组短训及 2 盘换色检查通过。 北京时间 21:43:44 正式启动，独立工作树冻结版本 `e127796`。跨阶段暂停与续跑演练通过，主线计划 4,576 盘，另有条件消融 192 盘。用 `bash scripts/c12.sh status` 查看，`pause` 暂停，`resume` 恢复。输出在 `artifacts/runs/rl-c12/20261214-v1/`。
+
+C10 [外部方案](../external-reviews/2026-12-13-ai-review-c10-coverage-and-learning-rate.md)与[本地审查](2026-12-13-c10-assessment.md)已归档。已核验 C9 旧候选权重、C5 棋谱和 C8 主续局。已于 23:22 启动[冻结协议](rl-c10/plan.md)，通过 16 盘探针后进入 1,152 盘历史复验。G2048 与 G8192 同为 480 个来源组，另有 239 组对照。新训练需等历史复验通过。独立工作树后续调度版本 e915f20，运行目录 `artifacts/runs/rl-c10/20261213-v1/`。
+
+C9 [外部方案](../external-reviews/2026-12-13-ai-review-c9-diagnosis-and-td.md)与[本地审查](2026-12-13-c9-assessment.md)已归档。已按[执行协议](rl-c9/plan.md)于 16:15 启动。独立工作树冻结提交为 32bd8eb、487d183 和 111023d。已复盘 160 个状态，96 个追加深搜。已恢复 2,048 个广覆盖训练局面、278 个开发局面和 66 个保留局面。17:32 完成 1,016 盘。TD 对同数据 MC4 得分 48.96%，未确认增益，未触发第二种子。[核验结果](rl-c9/results.md)。保留 H0。
+
+C8 完成 1,540 次续局、MC1／MC4／MC8 主比较和 1,128 盘开发及确认。MC4-64 对 H0 互战 57.81%，对同期监督 48.96%，保留 H0。3072 节点行为及广覆盖对照均已完成，未观察到稳定棋力收益。[结果](rl-c8/results.md) · [冻结协议](rl-c8/plan.md) · [本地审查](2026-12-12-c8-assessment.md) · [外部原件](../external-reviews/2026-12-12-ai-review-c8-monte-carlo-soft-value-learning.md)
+
+C7 候选走法蒸馏已完成 5,120 个候选着标签、五组续训和 960 盘比赛。A2 相比 A1 的开发差 +5.21 个百分点，A3 相比 A2 的差 −7.29 个百分点，两项区间均跨零。保留 H0。另完成 64 根、512 次的软 WLD 标签试采。[结果](rl-c7/results.md) · [冻结协议](rl-c7/plan.md) · [本地审查](2026-12-09-c7-assessment.md) · [外部原稿](../external-reviews/2026-12-09-ai-review-c7-candidate-move-distillation.md)
+
+C6 完成同根浅深重标、目标消融及 984 盘开发与确认。T2 对 H0 直接确认得分 60.94%，同期监督和 Misty 门槛未全过。R5K 中纯深搜相对纯浅搜的开发差为 −14.58 个百分点，保留 H0。[完整结果](rl-c6/results.md) · [执行协议](rl-c6/plan.md) · [本地审查](2026-12-09-c6-assessment.md)
+
+C5 完成 640 盘采集、三组各 512 步续训、288 盘 Misty-D4 初筛和 96 盘同权重搜索互战。D10 的 Misty 得分为 44.79%，H0 为 43.75%，新组均未过筛。3072／6144 节点分别对 768 节点得分 70.83%／85.42%。[冻结协议](rl-c5/plan.md) · [结果与逐盘明细](rl-c5/results.md) · [本地审查](2026-12-09-c5-assessment.md)
+
+C4 完成 160 盘历史审计、128 根三档搜索、六组续训和 168 盘独立开局外测。匹配曝光与低和棋组分别达到 29.99% 与 20.00%。历史 C3A 在本批最高，后续候选未过初筛，保留 H0。[施工安排](rl-c4/plan.md) · [历史与采样审计](rl-c4/audit.md) · [结果与逐盘明细](rl-c4/results.md) · [外部方案](../external-reviews/2026-12-08-ai-review-c4-data-quality-and-sampling.md)
 
 H512 加锚组完成 24 份新开局、336 盘换色复验，全部核验。C3A 对原版互战得分 52.08%，对 Misty-D4 的外测配对差为 −2.08 个百分点。E0 筛查保留 H0 为基线。[E0 协议](rl-c3a-e0/plan.md) · [结果与逐盘明细](rl-c3a-e0/results.md)
 
