@@ -1,0 +1,80 @@
+{
+  "schema": "jungle-c4-sampling-v1",
+  "record_date": "2026-12-09",
+  "output": "artifacts/runs/rl-c4/20261209-v1",
+  "parent": {
+    "path": "configs/experiments/rl-c3/terra-h512-expansion-v1.json",
+    "sha256": "b2b0f0663ca797ba5ffd0d625a31573f5556aeeb37f1d6e7a8224bf9249ae518"
+  },
+  "e0_config": {
+    "path": "configs/experiments/rl-c3/c3a-e0-v1.json",
+    "sha256": "f1fb299bddeb7a5267cc136b30878b01cd41a7241a99cd2bbd00e5c36afdc8e1"
+  },
+  "e0_result": {
+    "path": "artifacts/runs/rl-c3a-e0/20261208-v1/evaluation/result.json",
+    "sha256": "1abe3af11076f33043af92a0e691c2c9fd8b6e1c85008c07082f06b8cc77d154"
+  },
+  "dataset": {
+    "path": "artifacts/runs/rl-c3-h512-expansion/20261208-v1/production/dataset.json",
+    "sha256": "627bcab7f39e2b7fbc8565b55d9e6877680f4cdb993739c8707293ab474d1080"
+  },
+  "legacy_arm": {
+    "path": "artifacts/runs/rl-c3-h512-expansion/20261208-v1/training/C3A/result.json",
+    "sha256": "94fc831b14c397fdd874130349b5159f1c950def93c8e1fbb041c4986a4462cb"
+  },
+  "legacy_run": {
+    "path": "artifacts/runs/rl-c3-h512-expansion/20261208-v1/training/run.json",
+    "sha256": "e34a8e0cf272defa2d0465a2a8ca6b3a3bccf6258d5e2d7fb630b1675c18f38e"
+  },
+  "cpus": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+  ],
+  "audit_seconds": 900,
+  "training_seconds": 1200,
+  "search": {
+    "roots": 128,
+    "max_per_game": 4,
+    "budgets": [
+      768,
+      3072,
+      6144
+    ],
+    "seconds": 1200,
+    "guard": 15
+  },
+  "sampler": {
+    "window_steps": 128,
+    "min_gap_plies": 4,
+    "low_draw": 0.2
+  },
+  "eval": {
+    "opening_seed": 73157000,
+    "opening_count": 12,
+    "native_opening_count": 12,
+    "opening_plies": 16,
+    "nodes": 960,
+    "seconds": 2100,
+    "recovery_seconds": 600,
+    "bootstrap_samples": 10000
+  },
+  "direct": {
+    "opening_seed": 73157100,
+    "opening_count": 24,
+    "native_opening_count": 24,
+    "opening_plies": 16,
+    "nodes": 960,
+    "seconds": 1800,
+    "recovery_seconds": 600,
+    "bootstrap_samples": 10000,
+    "max_candidates": 2,
+    "external_min_h0": 0.05,
+    "direct_min_h0": 0.55
+  }
+}
