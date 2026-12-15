@@ -4,7 +4,7 @@
 
 ## 当前工作安排
 
-当前优先执行[对弈与棋力检验引擎升级指南](experiments/engine-search-v1/guide.md)，见[决策 0030](decisions/0030-engine-first.md)。冻结H0与M1，[C13三阶段已收束](experiments/rl-c13/results.md)。E0/E1a、[E1b原生全量评价](experiments/engine-search-v1/e1b-results.md)、[E2a整根原生搜索](experiments/engine-search-v1/e2a-results.md)及[E2b首层精确缓存](experiments/engine-search-v1/e2b-results.md)已完成工程验收与相应开发筛查。E2b相对E2a配对耗时降低27.7%，32盘得分46.88%，棋力未确认；原生特征微基准约0.48μs，E2c局部脏边暂缓，下一轮优先E3排序／PVS并保留E2a参照。正式默认保持原版，晋级待E6，新训练待引擎定版与基线复核后另行安排。以下两条模型研究线保留独立归档。
+当前优先执行[对弈与棋力检验引擎升级指南](experiments/engine-search-v1/guide.md)，见[决策0030](decisions/0030-engine-first.md)。冻结H0与M1，[C13三阶段已收束](experiments/rl-c13/results.md)。E0/E1a、[E1b原生全量评价](experiments/engine-search-v1/e1b-results.md)、[E2a整根原生搜索](experiments/engine-search-v1/e2a-results.md)及[E2b首层精确缓存](experiments/engine-search-v1/e2b-results.md)已完成工程验收与相应开发筛查。E2b相对E2a配对耗时降低27.7%，原32盘得分46.88%，棋力未确认。当前按用户要求执行[独立192盘扩样复验](experiments/engine-search-v1/e2b-confirm.md)，同M1与原冻结库，旧32盘独立保留；E3等待复验收束，E2c继续暂缓。正式默认保持原版，晋级待E6，新训练待引擎定版与基线复核后另行安排。以下两条模型研究线保留独立归档。
 
 - **监督学习主线**继续研究特征表示、容量、标签来源和样本效率，以固定教师 W/L/D 为训练目标。BrainKing 扩量、混合数据、监督选点和相应棋力评价沿用现有入口与归档。
 - **自对弈价值学习**使用独立的 [C3 实验计划](experiments/rl-c3/plan.md)。首轮冻结 WSL 混合 H128 作为共同起点，在同一份新自弈轨迹上比较 C1 与 C3，在旧教师数据上运行继续监督对照。规则、搜索与推理共享。两条工作线独立管理训练数据、协议、模型版本和晋级证据。

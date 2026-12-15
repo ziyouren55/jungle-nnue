@@ -2,6 +2,10 @@
 
 更新日期：2026-12-16。
 
+## E2b独立扩样复验
+
+test_engine_acc_confirm.py的三项检查覆盖双颜色碰撞整族替换和固定备用顺序／不依得分选择、扩样ID上限与CPU／协议身份、改善／退化和5个百分点非劣边界的区分。标准unittest使用本地夹具，不读真实模型、不打对局。真实192盘按[固定协议](../docs/experiments/engine-search-v1/e2b-confirm.md)从干净冻结工作树运行，独立verify复核已有棋谱／PV／CPU／统计，不重打比赛。
+
 ## E2b 原生首层缓存
 
 `PYTHONPATH=src:tests artifacts/envs/wsl-cuda-train/bin/python -B -m unittest test_native_accumulator -v` 的四项检查覆盖精确与全量列、80步长序列／分支回退、未移动狮子的阻跳关系、镜像切换、上下文、FIFO与全部搜索计数、零层／取消／时间、容量和坏回合。使用小型确定性模型，原全量前向与Python搜索作独立参照；四项另通过未定义行为检测。

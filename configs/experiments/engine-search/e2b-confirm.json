@@ -1,0 +1,17 @@
+{
+  "version": "engine-e2b-confirm-v1",
+  "out": "artifacts/runs/engine-search/e2b-confirm-v1",
+  "source": "artifacts/runs/engine-search/e2b-v1",
+  "seconds": 5400,
+  "reserve": 60,
+  "worker_timeout": 180,
+  "cores": [0, 2, 4, 6, 8, 10, 12, 14],
+  "host_cpu": 22,
+  "screen_time_limit": 0.35,
+  "opening_seed": 73750000,
+  "families": 96,
+  "reserve_families": 32,
+  "reserve_batch": 4,
+  "statistics_seed": 73705,
+  "noninferiority_margin": 0.05
+}
