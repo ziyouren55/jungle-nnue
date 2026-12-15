@@ -1,0 +1,32 @@
+{
+  "output": "artifacts/runs/rl-c13/20261215-v1",
+  "seconds": 57600,
+  "reserve": 1800,
+  "workers": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18
+  ],
+  "openingSeeds": {
+    "probe": 73600000,
+    "A": 73610000,
+    "B": 73620000
+  },
+  "statistics": 73413,
+  "roster": "d63d1c73cfae48076f34bd4db3b4d2b87cdba9b9242de2347c46ed1e066093af",
+  "prepare": "f1d7734a9accc6643e45cdcc91f7757948bec55f9c8eefe754cf0a789ae13b29",
+  "teacher": "1af62ba69002362dfd6b5ee647ea7bd68e661e59bd9e0926993ffada076ba886",
+  "training": {
+    "A": 1733,
+    "B": 1734
+  },
+  "lr": 0.000025,
+  "batch": 64
+}
