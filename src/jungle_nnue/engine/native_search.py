@@ -118,6 +118,7 @@ class NativeSearcher:
     """One model, one C ABI call per root, no Python callbacks inside the tree."""
     abi = ABI
     result_class = NativeResult
+    run_symbol = 'jungle_search_run'
     def __init__(self, evaluator):
         self.evaluator = evaluator
         self.lib = evaluator.lib
@@ -125,9 +126,10 @@ class NativeSearcher:
         self.lib.jungle_search_result_size.restype = ct.c_size_t
         if self.lib.jungle_search_abi().decode() != self.abi or self.lib.jungle_search_result_size() != ct.sizeof(Result):
             raise ValueError('native search ABI or result layout differs')
-        self.lib.jungle_search_run.argtypes = [ct.c_void_p, ct.POINTER(CPosition), ct.c_int, ct.c_int64, ct.c_double,
+        self._run = getattr(self.lib, self.run_symbol)
+        self._run.argtypes = [ct.c_void_p, ct.POINTER(CPosition), ct.c_int, ct.c_int64, ct.c_double,
                                               ct.c_int, ct.c_int, ct.c_int, ct.c_void_p, ct.POINTER(Result), ct.c_char_p, ct.c_size_t]
-        self.lib.jungle_search_run.restype = ct.c_int
+        self._run.restype = ct.c_int
         self.lib.jungle_search_cancel_create.restype = ct.c_void_p
         self.lib.jungle_search_cancel_set.argtypes = [ct.c_void_p]
         self.lib.jungle_search_cancel_destroy.argtypes = [ct.c_void_p]
@@ -176,7 +178,7 @@ class NativeSearcher:
                 self.lib.jungle_search_cancel_destroy(token)
                 raise
         try:
-            status = self.lib.jungle_search_run(self.evaluator.handle, ct.byref(p), max_depth, max_nodes, time_limit or 0.,
+            status = self._run(self.evaluator.handle, ct.byref(p), max_depth, max_nodes, time_limit or 0.,
                                                 tt_capacity, use_ordering, stop_on_forced_loss, token, ct.byref(out), error, len(error))
         finally:
             finished.set()
