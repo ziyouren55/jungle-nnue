@@ -1,0 +1,1015 @@
+{
+  "identity": "56c11fe186af8ede73536730ca76d8d9114edbde5793a13585f81df3d2f2e983",
+  "raw": 96,
+  "accepted": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "match": {
+    "simd-misty": {
+      "mean": 0.578125,
+      "ci95": [
+        0.46875,
+        0.6875
+      ],
+      "wdl": [
+        12,
+        13,
+        7
+      ],
+      "black_white": [
+        0.59375,
+        0.5625
+      ],
+      "reasons": {
+        "den": 19,
+        "no_capture": 8,
+        "max_plies": 5
+      }
+    },
+    "e0-misty": {
+      "mean": 0.09375,
+      "ci95": [
+        0.0,
+        0.203125
+      ],
+      "wdl": [
+        2,
+        2,
+        28
+      ],
+      "black_white": [
+        0.0625,
+        0.125
+      ],
+      "reasons": {
+        "den": 30,
+        "no_capture": 1,
+        "max_plies": 1
+      }
+    },
+    "simd-e0": {
+      "mean": 0.953125,
+      "ci95": [
+        0.875,
+        1.0
+      ],
+      "wdl": [
+        29,
+        3,
+        0
+      ],
+      "black_white": [
+        0.96875,
+        0.9375
+      ],
+      "reasons": {
+        "den": 29,
+        "max_plies": 1,
+        "no_capture": 2
+      }
+    }
+  },
+  "delta": {
+    "mean": 0.484375,
+    "ci95": [
+      0.328125,
+      0.640625
+    ]
+  },
+  "family_sign": [
+    14,
+    1,
+    1
+  ],
+  "timing": {
+    "simd-misty/simd": {
+      "turns": 3577,
+      "nodes": 48262.40089460442,
+      "depth": 6.203242941012022,
+      "nps": 141329.74079830153,
+      "search_ms": 341.4879318535085,
+      "elapsed_ms": 352.6485853335389
+    },
+    "simd-misty/misty": {
+      "turns": 3577,
+      "nodes": 179891.72435001397,
+      "depth": 8.814090019569472,
+      "nps": 1879894.048941134,
+      "search_ms": 95.69248035618789,
+      "elapsed_ms": 95.69248035618789
+    },
+    "e0-misty/e0": {
+      "turns": 1763,
+      "nodes": 1129.2138400453773,
+      "depth": 2.8627339761769712,
+      "nps": 3283.440417577439,
+      "search_ms": 343.91178046060736,
+      "elapsed_ms": 343.941768985846
+    },
+    "e0-misty/misty": {
+      "turns": 1777,
+      "nodes": 172588.22847495778,
+      "depth": 8.212718064153067,
+      "nps": 1877209.9137006002,
+      "search_ms": 91.93869434384642,
+      "elapsed_ms": 91.93869434384642
+    },
+    "simd-e0/simd": {
+      "turns": 1945,
+      "nodes": 44265.113110539845,
+      "depth": 5.744987146529563,
+      "nps": 132925.7696910986,
+      "search_ms": 333.0062576534704,
+      "elapsed_ms": 342.1423985223571
+    },
+    "simd-e0/e0": {
+      "turns": 1931,
+      "nodes": 1122.755049197307,
+      "depth": 2.829104091144485,
+      "nps": 3255.888149500697,
+      "search_ms": 344.83833523872306,
+      "elapsed_ms": 344.8688305597822
+    }
+  },
+  "games": [
+    {
+      "id": 0,
+      "family": 0,
+      "pair": "simd-misty",
+      "side": 1,
+      "score": 1.0,
+      "decisions": 361,
+      "sha256": "ee817c88d41bb9d1785854c216a0b9cce630d347b29b1e7474783dcce94c1775"
+    },
+    {
+      "id": 1,
+      "family": 0,
+      "pair": "simd-misty",
+      "side": -1,
+      "score": 1.0,
+      "decisions": 106,
+      "sha256": "42999f01dd0e708c3597c86124046fc533fd0b1db0c1fa0d6dbb22ba660d4fae"
+    },
+    {
+      "id": 2,
+      "family": 0,
+      "pair": "e0-misty",
+      "side": 1,
+      "score": 0.0,
+      "decisions": 248,
+      "sha256": "f287c42e941a49d2656bc0bd99e70b20779b16131c37345b2fd27f8d327c8530"
+    },
+    {
+      "id": 3,
+      "family": 0,
+      "pair": "e0-misty",
+      "side": -1,
+      "score": 0.0,
+      "decisions": 163,
+      "sha256": "5ea22dc01f497a96b1ff7ac4b3930dab098940a3ac8bede4546fc47959f46b07"
+    },
+    {
+      "id": 4,
+      "family": 0,
+      "pair": "simd-e0",
+      "side": 1,
+      "score": 1.0,
+      "decisions": 27,
+      "sha256": "bcd2a7b3f93065bfd32998965c582e0bda10b7b7398306987cdfd1dc331f4382"
+    },
+    {
+      "id": 5,
+      "family": 0,
+      "pair": "simd-e0",
+      "side": -1,
+      "score": 1.0,
+      "decisions": 92,
+      "sha256": "2cf22c8a368c385d30b5fa20678660c818cffcdef68b670480ccddbe4bdce8e7"
+    },
+    {
+      "id": 6,
+      "family": 1,
+      "pair": "simd-misty",
+      "side": -1,
+      "score": 0.5,
+      "decisions": 351,
+      "sha256": "b6bdf55882b4138e6fa9f8b2cfa9e11fb28ea14166f2dd7a72ca765d27c7b739"
+    },
+    {
+      "id": 7,
+      "family": 1,
+      "pair": "simd-misty",
+      "side": 1,
+      "score": 0.5,
+      "decisions": 384,
+      "sha256": "21cf978ca1c96ff03110d59ada9aff605ad4caeafb879806816f5bbe7159f5ba"
+    },
+    {
+      "id": 8,
+      "family": 1,
+      "pair": "e0-misty",
+      "side": -1,
+      "score": 0.0,
+      "decisions": 59,
+      "sha256": "4321a4514b122bcb8885b196234ec06fe1eea2605bd6076b4e1efcc6223e7ee7"
+    },
+    {
+      "id": 9,
+      "family": 1,
+      "pair": "e0-misty",
+      "side": 1,
+      "score": 0.0,
+      "decisions": 30,
+      "sha256": "f3f46c95cc8de0e84fa1586fdb574dbc4da0d24671cc3cf166324c0295435b4d"
+    },
+    {
+      "id": 10,
+      "family": 1,
+      "pair": "simd-e0",
+      "side": -1,
+      "score": 1.0,
+      "decisions": 102,
+      "sha256": "2521fbdd04a8c12fed9d05149d89814424cbafa897c29a308e712a45c55f2ca6"
+    },
+    {
+      "id": 11,
+      "family": 1,
+      "pair": "simd-e0",
+      "side": 1,
+      "score": 1.0,
+      "decisions": 173,
+      "sha256": "74d34b31b4d54faa6413bbdd4a3d992f3227d24deab7518534f0e110aaa95a78"
+    },
+    {
+      "id": 12,
+      "family": 2,
+      "pair": "simd-misty",
+      "side": 1,
+      "score": 1.0,
+      "decisions": 75,
+      "sha256": "1aa9ddce340c285b48e343bf225f08e7f5f7e530e0fd3cfc9f11c42c49130481"
+    },
+    {
+      "id": 13,
+      "family": 2,
+      "pair": "simd-misty",
+      "side": -1,
+      "score": 0.0,
+      "decisions": 259,
+      "sha256": "8224e904a10d5629d2d02618ce8c977e3698f48c4b82de12a0feb7d73768c0c4"
+    },
+    {
+      "id": 14,
+      "family": 2,
+      "pair": "e0-misty",
+      "side": 1,
+      "score": 0.0,
+      "decisions": 64,
+      "sha256": "ffd1b0aab7790d63bb8c7bcaa2acc613db24ccec7c95bc66ad872a3276e6daad"
+    },
+    {
+      "id": 15,
+      "family": 2,
+      "pair": "e0-misty",
+      "side": -1,
+      "score": 0.0,
+      "decisions": 59,
+      "sha256": "ea27eabb2b14787bf1b16d4fe7b90d7eaf214c7a3b9798b2164af641b36c1f81"
+    },
+    {
+      "id": 16,
+      "family": 2,
+      "pair": "simd-e0",
+      "side": 1,
+      "score": 1.0,
+      "decisions": 79,
+      "sha256": "d1a73a2a5cdd7d1c8617b4dda7ccc54aee5da82f34f3943e01bc2f57bcdd5497"
+    },
+    {
+      "id": 17,
+      "family": 2,
+      "pair": "simd-e0",
+      "side": -1,
+      "score": 1.0,
+      "decisions": 240,
+      "sha256": "bea68115121a81029e0f363c5e61429d556aa97a1b1f832e28af993ab8e94112"
+    },
+    {
+      "id": 18,
+      "family": 3,
+      "pair": "simd-misty",
+      "side": -1,
+      "score": 0.0,
+      "decisions": 317,
+      "sha256": "13431cd98a6f1226083a12ed70ae4e97a6e00e161696c3688e745232bb9e9391"
+    },
+    {
+      "id": 19,
+      "family": 3,
+      "pair": "simd-misty",
+      "side": 1,
+      "score": 1.0,
+      "decisions": 289,
+      "sha256": "f7a5e408c4b2d4aebbf9cc7d393d8f60b79f869046f5bac4bc3460e7eddafdc4"
+    },
+    {
+      "id": 20,
+      "family": 3,
+      "pair": "e0-misty",
+      "side": -1,
+      "score": 0.0,
+      "decisions": 25,
+      "sha256": "7b738c47a5e5dbc0ee64083f30ed500325b425dc5c61d01c2535983c5a76696f"
+    },
+    {
+      "id": 21,
+      "family": 3,
+      "pair": "e0-misty",
+      "side": 1,
+      "score": 0.0,
+      "decisions": 52,
+      "sha256": "4d632d490a2f40aa14cfe8fc6d5d3db4d4135f7841c07b8b293561d75ef9740b"
+    },
+    {
+      "id": 22,
+      "family": 3,
+      "pair": "simd-e0",
+      "side": -1,
+      "score": 1.0,
+      "decisions": 132,
+      "sha256": "faf0ed1a3ae246247e390b347b8263665db2e9f1d1758f590c4a7759e03c8b28"
+    },
+    {
+      "id": 23,
+      "family": 3,
+      "pair": "simd-e0",
+      "side": 1,
+      "score": 1.0,
+      "decisions": 211,
+      "sha256": "8d435c238f3811a34c3e2270b12e5a9ff6bc4eecb78c558ba5161ae7c005e0a8"
+    },
+    {
+      "id": 24,
+      "family": 4,
+      "pair": "simd-misty",
+      "side": 1,
+      "score": 0.5,
+      "decisions": 281,
+      "sha256": "be25c5f488a18d48b093b362e6e575a325125b01f98892f7c21a79b8c448f469"
+    },
+    {
+      "id": 25,
+      "family": 4,
+      "pair": "simd-misty",
+      "side": -1,
+      "score": 0.5,
+      "decisions": 257,
+      "sha256": "435ebcfd2d9ae790b229c5626e3b827c59b7702610f49b30bc58154e3a63a8a4"
+    },
+    {
+      "id": 26,
+      "family": 4,
+      "pair": "e0-misty",
+      "side": 1,
+      "score": 0.0,
+      "decisions": 20,
+      "sha256": "7927d8ad7270a192db5ba59db030c8106445f3c200eaf96666ceb74730f9538d"
+    },
+    {
+      "id": 27,
+      "family": 4,
+      "pair": "e0-misty",
+      "side": -1,
+      "score": 0.0,
+      "decisions": 181,
+      "sha256": "c616b0b629f9ed55ce4ea1d0f4d9cb6454ceae6e01445df2a387f96c43979860"
+    },
+    {
+      "id": 28,
+      "family": 4,
+      "pair": "simd-e0",
+      "side": 1,
+      "score": 1.0,
+      "decisions": 57,
+      "sha256": "10e3082358ebc5c034d3176199672d27fc87e1bb228c907a2118a091224dc6b5"
+    },
+    {
+      "id": 29,
+      "family": 4,
+      "pair": "simd-e0",
+      "side": -1,
+      "score": 1.0,
+      "decisions": 28,
+      "sha256": "37d5f3ddbbe4fec09dc873514085de2368092f5819294d55ddc6f20fc817fbea"
+    },
+    {
+      "id": 30,
+      "family": 5,
+      "pair": "simd-misty",
+      "side": -1,
+      "score": 1.0,
+      "decisions": 210,
+      "sha256": "d5b541b6b58f98a1e842afedc53537e6b5c674079c0bdf557845e32200d123f7"
+    },
+    {
+      "id": 31,
+      "family": 5,
+      "pair": "simd-misty",
+      "side": 1,
+      "score": 0.0,
+      "decisions": 92,
+      "sha256": "68997e50a0672f63d2b54bef92a31911d6f9bebb8cfe7ff417cf7bfc8f8f2f84"
+    },
+    {
+      "id": 32,
+      "family": 5,
+      "pair": "e0-misty",
+      "side": -1,
+      "score": 0.0,
+      "decisions": 29,
+      "sha256": "3dd4382989606866f793254d2be50fb417bc3003317c0e9308d69bfd137975a8"
+    },
+    {
+      "id": 33,
+      "family": 5,
+      "pair": "e0-misty",
+      "side": 1,
+      "score": 0.0,
+      "decisions": 202,
+      "sha256": "637edc51f7b25aeaea7c9f0da3b8daef5fe97ea96e85a21880095d9ef3aafc49"
+    },
+    {
+      "id": 34,
+      "family": 5,
+      "pair": "simd-e0",
+      "side": -1,
+      "score": 1.0,
+      "decisions": 56,
+      "sha256": "2b5a9031abff271d4977037e9a5f30e2184a1f9732de540f19aeb3fc62e3cc4a"
+    },
+    {
+      "id": 35,
+      "family": 5,
+      "pair": "simd-e0",
+      "side": 1,
+      "score": 1.0,
+      "decisions": 15,
+      "sha256": "30ea2341a74492a737e19e41ca0abaedeb8338bb0b42bbaea4b0e11fa0d3bf81"
+    },
+    {
+      "id": 36,
+      "family": 6,
+      "pair": "simd-misty",
+      "side": 1,
+      "score": 1.0,
+      "decisions": 79,
+      "sha256": "408ea3de26a3f0f21786eb300927cec697ea1d33753bbf61a1662b8dfb775733"
+    },
+    {
+      "id": 37,
+      "family": 6,
+      "pair": "simd-misty",
+      "side": -1,
+      "score": 1.0,
+      "decisions": 96,
+      "sha256": "fc509eb5b29148ce2b6d2f4e04f8e8a67e25294fc28d3944d75885723cd80d8a"
+    },
+    {
+      "id": 38,
+      "family": 6,
+      "pair": "e0-misty",
+      "side": 1,
+      "score": 0.0,
+      "decisions": 90,
+      "sha256": "537235b0d9a0f284e86304ea921131bbc6427c353138be7a2371f81287cce171"
+    },
+    {
+      "id": 39,
+      "family": 6,
+      "pair": "e0-misty",
+      "side": -1,
+      "score": 0.0,
+      "decisions": 83,
+      "sha256": "43a2f88f1b93fa59588e83bf0a33ae1e4b0bfdca460eaf699b0d9133bd59ec86"
+    },
+    {
+      "id": 40,
+      "family": 6,
+      "pair": "simd-e0",
+      "side": 1,
+      "score": 1.0,
+      "decisions": 19,
+      "sha256": "4dd44fe0e84bf7979a55efdc519d6044daf6250538da1ecdc0862a1e7178d654"
+    },
+    {
+      "id": 41,
+      "family": 6,
+      "pair": "simd-e0",
+      "side": -1,
+      "score": 1.0,
+      "decisions": 62,
+      "sha256": "964812477fbf11a969c42e87967001e9920c41112d5c23c83bea4b3ab29ca3d8"
+    },
+    {
+      "id": 42,
+      "family": 7,
+      "pair": "simd-misty",
+      "side": -1,
+      "score": 1.0,
+      "decisions": 220,
+      "sha256": "39a241eadf012fccd5731edf42f0ecff100d6705895081fc6be87e5b399dd800"
+    },
+    {
+      "id": 43,
+      "family": 7,
+      "pair": "simd-misty",
+      "side": 1,
+      "score": 0.0,
+      "decisions": 52,
+      "sha256": "e2ac8c6a988b3126a3d0e0c4e2b7f6dec0d02a31b2fc76ebe8b3cefa5ba71df7"
+    },
+    {
+      "id": 44,
+      "family": 7,
+      "pair": "e0-misty",
+      "side": -1,
+      "score": 0.0,
+      "decisions": 347,
+      "sha256": "4756b17732c250625fbfbabab4327f40196d74b4f0f5f09e53d5cde1087c1857"
+    },
+    {
+      "id": 45,
+      "family": 7,
+      "pair": "e0-misty",
+      "side": 1,
+      "score": 0.0,
+      "decisions": 70,
+      "sha256": "b3c4e67cbf45761920315f600bea15782c2cd36678dee1810fca020f5572af21"
+    },
+    {
+      "id": 46,
+      "family": 7,
+      "pair": "simd-e0",
+      "side": -1,
+      "score": 1.0,
+      "decisions": 162,
+      "sha256": "dd0431124a6114837d0af81300094d19ed357759712559ef7a997cde7bcd6089"
+    },
+    {
+      "id": 47,
+      "family": 7,
+      "pair": "simd-e0",
+      "side": 1,
+      "score": 1.0,
+      "decisions": 209,
+      "sha256": "2f658bda826c63cc1c9ef921f97e2bd1541476fc271420f8a4fe33a74259dea5"
+    },
+    {
+      "id": 48,
+      "family": 8,
+      "pair": "simd-misty",
+      "side": 1,
+      "score": 0.5,
+      "decisions": 384,
+      "sha256": "aed7ae7a223f3a5f34fb4c41fd0bb22399e6f2e29017725d424386932a31da8f"
+    },
+    {
+      "id": 49,
+      "family": 8,
+      "pair": "simd-misty",
+      "side": -1,
+      "score": 0.5,
+      "decisions": 184,
+      "sha256": "78d156e7d35f3c777c2a92573ac8358437ed6cc62c118550d16e296fd1111d5e"
+    },
+    {
+      "id": 50,
+      "family": 8,
+      "pair": "e0-misty",
+      "side": 1,
+      "score": 0.0,
+      "decisions": 46,
+      "sha256": "d020867fbdde466ffc280e8cd72799699bdebd12812b86110cfbb3397d3f0e80"
+    },
+    {
+      "id": 51,
+      "family": 8,
+      "pair": "e0-misty",
+      "side": -1,
+      "score": 0.0,
+      "decisions": 83,
+      "sha256": "c512909681e40d17c8df7338e5409c380be8020d3128219603383fa62741de34"
+    },
+    {
+      "id": 52,
+      "family": 8,
+      "pair": "simd-e0",
+      "side": 1,
+      "score": 0.5,
+      "decisions": 384,
+      "sha256": "b11e99152beb483205b9afb3545f5312d22ddca1b90180c511dc62b1e336fab5"
+    },
+    {
+      "id": 53,
+      "family": 8,
+      "pair": "simd-e0",
+      "side": -1,
+      "score": 0.5,
+      "decisions": 241,
+      "sha256": "9cd2d3e7cec36d64b9444c3632ce03f4b55511c81b6bc8768a9ccb9d31568fee"
+    },
+    {
+      "id": 54,
+      "family": 9,
+      "pair": "simd-misty",
+      "side": -1,
+      "score": 1.0,
+      "decisions": 48,
+      "sha256": "73096b180a9ce8e95da057e4da7a040e0fce91317515e2ae5ec9befde640ed98"
+    },
+    {
+      "id": 55,
+      "family": 9,
+      "pair": "simd-misty",
+      "side": 1,
+      "score": 0.5,
+      "decisions": 384,
+      "sha256": "1da8a4d429193c1d8c3efc7546cb010f1b21f463205db653a90a1bd452283a9c"
+    },
+    {
+      "id": 56,
+      "family": 9,
+      "pair": "e0-misty",
+      "side": -1,
+      "score": 1.0,
+      "decisions": 56,
+      "sha256": "741389d29e32ec1463ca543690353af279c89b285a8f67b78c6044fa4c17fa74"
+    },
+    {
+      "id": 57,
+      "family": 9,
+      "pair": "e0-misty",
+      "side": 1,
+      "score": 0.5,
+      "decisions": 248,
+      "sha256": "4c19c026aabbafd5275d5377863997fe1a2a68b4e65707283f08ba348d9fc01b"
+    },
+    {
+      "id": 58,
+      "family": 9,
+      "pair": "simd-e0",
+      "side": -1,
+      "score": 1.0,
+      "decisions": 194,
+      "sha256": "97cfb1e0b681127f19c1bd46383f4239d5f4ea3f68438063cc249f5003dff8a4"
+    },
+    {
+      "id": 59,
+      "family": 9,
+      "pair": "simd-e0",
+      "side": 1,
+      "score": 1.0,
+      "decisions": 39,
+      "sha256": "f187e1dcc5696c480bdbd5d29212bc16f36ebcce3980487107d434c4c297f5c9"
+    },
+    {
+      "id": 60,
+      "family": 10,
+      "pair": "simd-misty",
+      "side": 1,
+      "score": 1.0,
+      "decisions": 275,
+      "sha256": "79984c1e05f1d52de1a688a164b2966c31eef30d550c73879ba5bd9c0cbdc496"
+    },
+    {
+      "id": 61,
+      "family": 10,
+      "pair": "simd-misty",
+      "side": -1,
+      "score": 1.0,
+      "decisions": 92,
+      "sha256": "92e5c466c5a55397a49f7d58f35fc9cc1e6d0656c220b0a462dae8385c51b540"
+    },
+    {
+      "id": 62,
+      "family": 10,
+      "pair": "e0-misty",
+      "side": 1,
+      "score": 0.0,
+      "decisions": 48,
+      "sha256": "273bb4efa208a0d57937c779b70e7332601f365677d07869283ee4f1099e5805"
+    },
+    {
+      "id": 63,
+      "family": 10,
+      "pair": "e0-misty",
+      "side": -1,
+      "score": 0.0,
+      "decisions": 55,
+      "sha256": "6f01be98fe5e2d768a795b7fb9cb9798b79a989637179195eb0e85c2663f1137"
+    },
+    {
+      "id": 64,
+      "family": 10,
+      "pair": "simd-e0",
+      "side": 1,
+      "score": 1.0,
+      "decisions": 47,
+      "sha256": "8d56511322ae2d2fcae290af1594add24e2846e8c82842a07632d834a273f72f"
+    },
+    {
+      "id": 65,
+      "family": 10,
+      "pair": "simd-e0",
+      "side": -1,
+      "score": 1.0,
+      "decisions": 36,
+      "sha256": "6cfa35e4f24ffe1f73a37d967785b9bf4fcbd2867ac4be525ad49b67340d31d9"
+    },
+    {
+      "id": 66,
+      "family": 11,
+      "pair": "simd-misty",
+      "side": -1,
+      "score": 0.5,
+      "decisions": 384,
+      "sha256": "79bf5ebe412a4d5fcc4a2d83136e086c85eaac750d2b83a7b063cba167671d35"
+    },
+    {
+      "id": 67,
+      "family": 11,
+      "pair": "simd-misty",
+      "side": 1,
+      "score": 0.0,
+      "decisions": 260,
+      "sha256": "a4753f6d55e9b44dd1d6a0a7758b20788cf7cb84f02756f35bc8b51056b0cf73"
+    },
+    {
+      "id": 68,
+      "family": 11,
+      "pair": "e0-misty",
+      "side": -1,
+      "score": 1.0,
+      "decisions": 208,
+      "sha256": "68bd7ec90f1cefa9039a79dfae6e4d873e14e2f01df07efe3b0da339d603e591"
+    },
+    {
+      "id": 69,
+      "family": 11,
+      "pair": "e0-misty",
+      "side": 1,
+      "score": 0.0,
+      "decisions": 164,
+      "sha256": "a604fc4b9fa9eae80f11d59ba6119428da354495c693c709bb786b258273f541"
+    },
+    {
+      "id": 70,
+      "family": 11,
+      "pair": "simd-e0",
+      "side": -1,
+      "score": 1.0,
+      "decisions": 84,
+      "sha256": "e950d9c68f56d3e41150818a3e2756b9f660ca77e645bcedbe3dbe5a98eadc02"
+    },
+    {
+      "id": 71,
+      "family": 11,
+      "pair": "simd-e0",
+      "side": 1,
+      "score": 1.0,
+      "decisions": 85,
+      "sha256": "f2ca3897f5b6de82c1d58b421d5d588a46eab6442897c0a2900ab3c061402c61"
+    },
+    {
+      "id": 72,
+      "family": 12,
+      "pair": "simd-misty",
+      "side": 1,
+      "score": 0.5,
+      "decisions": 296,
+      "sha256": "243ba6e984ed79551f815984f6e2e7730fffba5cce0572e793f665eeefae161f"
+    },
+    {
+      "id": 73,
+      "family": 12,
+      "pair": "simd-misty",
+      "side": -1,
+      "score": 0.5,
+      "decisions": 184,
+      "sha256": "9d297c1cb2458b66ce940f0959f271f309ee00d9162a8fdb616bb190819b7fa7"
+    },
+    {
+      "id": 74,
+      "family": 12,
+      "pair": "e0-misty",
+      "side": 1,
+      "score": 0.0,
+      "decisions": 30,
+      "sha256": "3d4ec1ca451868f8ba40115646f402dc95b37808b1bb830992c091658e4157a7"
+    },
+    {
+      "id": 75,
+      "family": 12,
+      "pair": "e0-misty",
+      "side": -1,
+      "score": 0.0,
+      "decisions": 59,
+      "sha256": "1da66aeb0ba4e99158588f3f2306c8bfb61b150a8357d1cf1548d9242c6450fb"
+    },
+    {
+      "id": 76,
+      "family": 12,
+      "pair": "simd-e0",
+      "side": 1,
+      "score": 1.0,
+      "decisions": 95,
+      "sha256": "dd6bd3b6176ceaf74f79ef454af5e4b9f237be0333617dd4c9ddeff911e97375"
+    },
+    {
+      "id": 77,
+      "family": 12,
+      "pair": "simd-e0",
+      "side": -1,
+      "score": 1.0,
+      "decisions": 110,
+      "sha256": "327548c731bfa1d4ff086ccb86f09d5ac6d74f8fab50101dd88c55123600299a"
+    },
+    {
+      "id": 78,
+      "family": 13,
+      "pair": "simd-misty",
+      "side": -1,
+      "score": 0.0,
+      "decisions": 81,
+      "sha256": "4afd7dda98f9e62df3733a943a3f6971d2471c0a5c78c704ee91512ece174187"
+    },
+    {
+      "id": 79,
+      "family": 13,
+      "pair": "simd-misty",
+      "side": 1,
+      "score": 0.5,
+      "decisions": 384,
+      "sha256": "111ac006f5f8925254f42d90d71c4c017875d1bda497d0999efba75691840b53"
+    },
+    {
+      "id": 80,
+      "family": 13,
+      "pair": "e0-misty",
+      "side": -1,
+      "score": 0.0,
+      "decisions": 275,
+      "sha256": "85024d660c4156882681b4233a7f173914e90ca04bb4895a98927f882f45ea01"
+    },
+    {
+      "id": 81,
+      "family": 13,
+      "pair": "e0-misty",
+      "side": 1,
+      "score": 0.0,
+      "decisions": 58,
+      "sha256": "bd27276434b7de7dbb84bb0098c10016bc353ae3afea7db6e2ed00b6f8900460"
+    },
+    {
+      "id": 82,
+      "family": 13,
+      "pair": "simd-e0",
+      "side": -1,
+      "score": 1.0,
+      "decisions": 90,
+      "sha256": "4ffffc7911d53fc25d9f4f9acfd5aa6711022f972002a6970d554820cf431688"
+    },
+    {
+      "id": 83,
+      "family": 13,
+      "pair": "simd-e0",
+      "side": 1,
+      "score": 1.0,
+      "decisions": 227,
+      "sha256": "8ff4434e0a86d3bf94883b3276be9f19805ce8ad3458b003bf404e798b924b77"
+    },
+    {
+      "id": 84,
+      "family": 14,
+      "pair": "simd-misty",
+      "side": 1,
+      "score": 0.5,
+      "decisions": 248,
+      "sha256": "067be286dda7429b75cb8a028d8bb62514767cee69a2a14e1fb89f5d40c667c0"
+    },
+    {
+      "id": 85,
+      "family": 14,
+      "pair": "simd-misty",
+      "side": -1,
+      "score": 0.5,
+      "decisions": 373,
+      "sha256": "a40f689e56f8f689f51cf4816cc676b8c6dd86fa99f4cd173eb6f043597879b6"
+    },
+    {
+      "id": 86,
+      "family": 14,
+      "pair": "e0-misty",
+      "side": 1,
+      "score": 0.0,
+      "decisions": 46,
+      "sha256": "da9c814c2e3bbda2ef6e0533153da88d6ee7fdfbadeee5c29db7124296708b42"
+    },
+    {
+      "id": 87,
+      "family": 14,
+      "pair": "e0-misty",
+      "side": -1,
+      "score": 0.0,
+      "decisions": 33,
+      "sha256": "40d8448b3b159f716ee18b38afb1005f66476db25b17c650d6b90fa6986893f3"
+    },
+    {
+      "id": 88,
+      "family": 14,
+      "pair": "simd-e0",
+      "side": 1,
+      "score": 1.0,
+      "decisions": 47,
+      "sha256": "f207129bc6d50fea2886171a3e7af403d47f046b8df926a735ddbbe8d5f141a1"
+    },
+    {
+      "id": 89,
+      "family": 14,
+      "pair": "simd-e0",
+      "side": -1,
+      "score": 0.5,
+      "decisions": 184,
+      "sha256": "5e6c2336e227cbf7644401ca9b2a59417e663ec9884bac67e70ed549669ca7ac"
+    },
+    {
+      "id": 90,
+      "family": 15,
+      "pair": "simd-misty",
+      "side": -1,
+      "score": 0.0,
+      "decisions": 77,
+      "sha256": "f98996a8795d52fb64053a807e2325e174085f4c7d9b35548b35d64b17e72779"
+    },
+    {
+      "id": 91,
+      "family": 15,
+      "pair": "simd-misty",
+      "side": 1,
+      "score": 1.0,
+      "decisions": 71,
+      "sha256": "1294c8a971361be87f231ee6e7f8e8e38679863bee2ee5c1d6b71415857e7752"
+    },
+    {
+      "id": 92,
+      "family": 15,
+      "pair": "e0-misty",
+      "side": -1,
+      "score": 0.0,
+      "decisions": 25,
+      "sha256": "3ae869db2fbf7059c827fe870bb2ead4b7578552cdd8244de07c127b4dff9902"
+    },
+    {
+      "id": 93,
+      "family": 15,
+      "pair": "e0-misty",
+      "side": 1,
+      "score": 0.5,
+      "decisions": 384,
+      "sha256": "7daf168838312e37dba2df4d0674673a18e3d7ae1ad6e887dc8a201d1bcc7312"
+    },
+    {
+      "id": 94,
+      "family": 15,
+      "pair": "simd-e0",
+      "side": -1,
+      "score": 1.0,
+      "decisions": 260,
+      "sha256": "020a64f60ce7b6b3186406c1d04b46f74c64c337babcc60cee3b2d796f6723d1"
+    },
+    {
+      "id": 95,
+      "family": 15,
+      "pair": "simd-e0",
+      "side": 1,
+      "score": 1.0,
+      "decisions": 89,
+      "sha256": "57bb0a1a9a36b691e87f980416a818c3a1a0da809a42e66474ce9487e1a91a9a"
+    }
+  ]
+}
