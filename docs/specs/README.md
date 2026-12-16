@@ -2,6 +2,8 @@
 
 更新日期：2026-12-16。
 
+新增[Float64 SIMD](native-simd.md)：运行时AVX2／标量回退，每个神经元保留运算顺序，独立搜索身份。新增[有限捕获补搜](native-exchange.md)：捕获与穴威胁分别限额、共享64步路径限制，启用时不以选择性终局分发布提前证明。两项分别对原E4a，[完整结果](../experiments/engine-search-v1/next-three-results.md)已复核：SIMD暂保留实验后端，有限交换未过开发保留线、不采用；E5影子剖析后暂缓实际LMR。
+
 新增[E4a原生直接入穴补搜](native-direct-den.md)：仅直接入穴威胁触发、全部真实回复、两半步路径额度与64步总上限、独立统计和可变长PV审核；验证与开发赛按[冻结协议](../experiments/engine-search-v1/e4a.md)。[结果及完整复核](../experiments/engine-search-v1/e4a-results.md)已完成，一层战术修正且无新错，32盘得分56.25%，棋力未确认；按协议暂保留实验后端，正式默认不变。
 
 新增[E3d原生根部窗口](native-aspiration.md)：上一完整层根分的有限窗口、失败扩大重搜和有界全窗回退，独立关闭入口保留E3a历史，新增统计及PV审核。[验收及独立复核](../experiments/engine-search-v1/e3d-results.md)已完成，同三层提速3.56%，未达10%门，未打对局；保留E3a实验后端。[TT剖析](../experiments/engine-search-v1/e3b-profile-results.md)已完成，暂缓E3b实现修改。

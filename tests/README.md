@@ -2,6 +2,18 @@
 
 更新日期：2026-12-16。
 
+## SIMD、E4b有限交换与E5影子剖析
+
+按[三项探索协议](../docs/experiments/engine-search-v1/next-three.md)分别冻结，父版均为原E4a，不混合三种机制。SIMD新增三项原生检查（含强制标量回退、非结合求和顺序、独立身份）及一项编排检查，三项原生另通过UBSan；实际H0/M1的256份逐层输出与64对固定预算搜索工程检查一致。修改评价源码后，原缓存／直接穴／编排相关12项回归通过。
+
+E4b新增五项原生检查（独立捕获／穴回复穷举、关闭精确对照、取消恢复和路径边界、审核拒绝）及三项编排检查，五项原生另通过UBSan。入口PYTHONPATH=src:tests artifacts/envs/wsl-cuda-train/bin/python -B -m unittest test_native_exchange test_engine_exchange_trial -v。
+
+E5新增三项影子检查，覆盖非时间结果与所有旧统计一致、实际资格计数、浅层与和棋边界排除、中断子树及篡改拒绝；入口同上使用test_native_lmr_profile。影子计数不代表实际缩减，原始候选子树存在嵌套。
+
+[三项完整验收与取舍](../docs/experiments/engine-search-v1/next-three-results.md)已完成：合计27个不同快速用例、八项原生UBSan；7,328份保存搜索、66原始盘、1,536份影子搜索独立复核通过。
+
+性能／对局与独立verify单独运行：scripts/engine_simd.sh、scripts/engine_e4b.sh及scripts/profile_engine_lmr.py；不纳入日常快速回归，不因已完成而重复搜索。
+
 ## E4a 直接入穴与防穴补搜
 
 PYTHONPATH=src:tests artifacts/envs/wsl-cuda-train/bin/python -B -m unittest test_native_direct_den test_engine_direct_den_trial -v。五项原生检查用独立合法着／转移／小树穷举核对可变深度与完整回复，覆盖关闭时原E3a计数／PV／FIFO／缓存一致、直接穴败、捕获防守、反入穴、达限和棋优先级、共享预算／取消恢复、64步上限与统计／PV篡改。三项编排检查绑定父版／候选／关闭身份，区分关闭精确对照与开启后的分值变化，并拒绝战术退化或超额成本。
