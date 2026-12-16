@@ -44,6 +44,12 @@ def exact_value(position,evaluator,depth,distance=0):
 
 
 class HistoryTrial(TrialRunner):
+    protocol_path='docs/experiments/engine-search-v1/e3a.md'
+    off_arm='history-off'
+    off_stat='history_stats'
+    label='E3a history'
+    ordering_label='history'
+
     def __init__(self,config=CONFIG):
         super().__init__(config)
         self.ARMS=('acc-native','history-native')
@@ -85,7 +91,7 @@ class HistoryTrial(TrialRunner):
         for opening in read(self.CONFIRM/'openings.json')['games']:
             blocked.update(_family(Position.from_dict(s)) for s in replay(opening['log'])[9:])
         blocked.update(_family(Position.from_dict(r['position'])) for r in cases['roots']+cases['tactics'])
-        if lease.pulse(stage='exclude_history',prior_games=194): raise InterruptedError('preparation cancelled')
+        if lease.pulse(stage='exclude_history',prior_games=len(list(self.CONFIRM.glob('game-*.json')))): raise InterruptedError('preparation cancelled')
         openings=make_openings(dict(opening_seed=self.CFG['opening_seed'],opening_count=24,opening_plies=16),blocked)
         write(self.BASE/'blocked.json',sorted(blocked)); write(self.BASE/'openings.json',openings)
         library,receipt=self.build_library(); write(self.BASE/'build/build.json',receipt)
@@ -94,7 +100,7 @@ class HistoryTrial(TrialRunner):
             folder=Path('/sys/devices/system/cpu')/f'cpu{cpu}/topology'
             topology[str(cpu)]=[(folder/'physical_package_id').read_text().strip(),(folder/'core_id').read_text().strip()]
         require(len({tuple(v) for v in topology.values()})==len(topology),'CPUs share a physical core')
-        source.append(self.bound(ROOT/'docs/experiments/engine-search-v1/e3a.md'))
+        source.append(self.bound(ROOT/self.protocol_path))
         protocol=dict(version=self.CFG['version'],experiment_date=datetime.now(ZoneInfo('Asia/Shanghai')).date().isoformat(),
                       revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
                       config=self.bound(self.CONFIG),code=[self.bound(ROOT/p) for p in self.SOURCES],source=source,
@@ -104,6 +110,7 @@ class HistoryTrial(TrialRunner):
                       blocked=self.bound(self.BASE/'blocked.json'),topology=topology,python=sys.version,
                       primary_profile='depth3',history=dict(key='side/piece/to',bound=16384,bonus_scale=32,bonus_cap=2048,
                       reset='each root; shared across completed and unfinished iterations only within that call'))
+        protocol=self.augment_protocol(protocol,lease)
         write(self.BASE/'protocol.json',protocol); return protocol
 
     def expected_identity(self,protocol,name,native=True,history_enabled=True):
@@ -133,7 +140,7 @@ class HistoryTrial(TrialRunner):
     def measure(self,p,model,searcher,arm,limits):
         enabled=gc.isenabled(); gc.disable()
         try:
-            backend=searcher.off if arm=='history-off' else searcher.arms[arm]
+            backend=searcher.off if arm==self.off_arm else searcher.arms[arm]
             start=time.perf_counter(); result=backend.search(p,**limits).to_dict()
             return dict(result=result,elapsed=time.perf_counter()-start,native_identity=backend.identity)
         finally:
@@ -144,8 +151,8 @@ class HistoryTrial(TrialRunner):
         arm=decision['arm']; safe=512-len(protocol['unsafe_columns'][name])
         if arm==self.ARMS[0]:
             return audit_acc_native(state,decision,limits,portable,self.expected_identity(protocol,name,False),safe)
-        require(arm in (self.ARMS[1],'history-off'),'unknown E3a arm')
-        identity=self.expected_identity(protocol,name,history_enabled=arm!='history-off')
+        require(arm in (self.ARMS[1],self.off_arm),'unknown E3a arm')
+        identity=self.expected_identity(protocol,name,history_enabled=arm!=self.off_arm)
         return audit_history_native(state,decision,limits,portable,identity,safe)
 
     def compare_depth(self,a,b):
@@ -155,7 +162,7 @@ class HistoryTrial(TrialRunner):
         return 0.
 
     def compare_off(self,parent,off):
-        off={k:v for k,v in off.items() if k!='history_stats'}
+        off={k:v for k,v in off.items() if k!=self.off_stat}
         require(TrialRunner.compare_fixed(self,parent,off)==0.,'history-off score is not exact')
 
     def tactical_summary(self,records,models):
@@ -188,7 +195,7 @@ class HistoryTrial(TrialRunner):
             for index,row in enumerate(cases['roots'][:16]):
                 p=Position.from_dict(row['position'])
                 a=dict(arm=self.ARMS[0],**self.measure(p,models[name],searchers[name],self.ARMS[0],dict(max_nodes=960)))
-                b=dict(arm='history-off',**self.measure(p,models[name],searchers[name],'history-off',dict(max_nodes=960)))
+                b=dict(arm=self.off_arm,**self.measure(p,models[name],searchers[name],self.off_arm,dict(max_nodes=960)))
                 self.compare_off(a['result'],b['result'])
                 for d in (a,b): self.audit_decision(row['position'],d,dict(max_nodes=960),portable[name],protocol,name)
                 controls.append(dict(model=name,index=index,data=[a,b]))
@@ -206,7 +213,7 @@ class HistoryTrial(TrialRunner):
                         d=dict(arm=arm,rep=rep,profile=profile,**self.measure(p,models['M1'],searchers['M1'],arm,limits))
                         data.append(d); group[arm]=d['result']
                     if profile=='depth3': self.compare_depth(group[self.ARMS[0]],group[self.ARMS[1]])
-            off=dict(arm='history-off',**self.measure(p,models['M1'],searchers['M1'],'history-off',dict(max_depth=3)))
+            off=dict(arm=self.off_arm,**self.measure(p,models['M1'],searchers['M1'],self.off_arm,dict(max_depth=3)))
             parent=next(d['result'] for d in data if d['arm']==self.ARMS[0] and d['profile']=='depth3' and d['rep']==0)
             self.compare_off(parent,off['result'])
             rows.append(dict(root=index,data=data,off=off,max_score_error=0.))
@@ -221,7 +228,7 @@ class HistoryTrial(TrialRunner):
             result[profile]['history_totals']={key:sum(s[key] for s in samples) for key in samples[0] if key not in ('enabled','max_abs_score')}
             result[profile]['history_max_abs']=max(s['max_abs_score'] for s in samples)
         for arm,source in (('parent',lambda row:row['off']['result']),
-                           ('history',lambda row:next(d['result'] for d in row['data'] if d['arm']==self.ARMS[1] and d['profile']=='depth3' and d['rep']==0))):
+                           (self.ordering_label,lambda row:next(d['result'] for d in row['data'] if d['arm']==self.ARMS[1] and d['profile']=='depth3' and d['rep']==0))):
             data=[source(row) for row in rows]; counts=[r['history_stats'] for r in data]; cutoffs=sum(c['beta_cutoffs'] for c in counts)
             primary.setdefault('ordering',{})[arm]=dict(first_cutoff_fraction=sum(c['first_move_cutoffs'] for c in counts)/cutoffs if cutoffs else None,
                 mean_cutoff_index=sum(c['cutoff_index_sum'] for c in counts)/cutoffs if cutoffs else None,total_nodes=sum(r['nodes'] for r in data),
@@ -244,7 +251,7 @@ class HistoryTrial(TrialRunner):
         controls=tactical['off_controls']
         require(len(controls)==32 and {(r['model'],r['index']) for r in controls}=={(name,i) for name in models for i in range(16)},'off control coverage differs')
         for item in controls:
-            require([d['arm'] for d in item['data']]==[self.ARMS[0],'history-off'],'off control arms differ')
+            require([d['arm'] for d in item['data']]==[self.ARMS[0],self.off_arm],'off control arms differ')
             self.compare_off(*(d['result'] for d in item['data']))
             for d in item['data']: self.audit_decision(cases['roots'][item['index']]['position'],d,dict(max_nodes=960),portable[item['model']],protocol,item['model'])
         rows=[]
@@ -257,7 +264,7 @@ class HistoryTrial(TrialRunner):
                 data={d['arm']:d['result'] for d in row['data'] if d['rep']==rep and d['profile']=='depth3'}
                 self.compare_depth(data[self.ARMS[0]],data[self.ARMS[1]])
             parent=next(d['result'] for d in row['data'] if d['rep']==0 and d['profile']=='depth3' and d['arm']==self.ARMS[0])
-            require(row['off']['arm']=='history-off' and row['max_score_error']==0.,'off marker or depth score differs')
+            require(row['off']['arm']==self.off_arm and row['max_score_error']==0.,'off marker or depth score differs')
             self.compare_off(parent,row['off']['result'])
             self.audit_decision(cases['roots'][i]['position'],row['off'],dict(max_depth=3),portable['M1'],protocol); rows.append(row)
         workers=[self.load_record(p,identity) for p in self.BASE.glob('worker-*.json')]
@@ -288,7 +295,7 @@ class HistoryTrial(TrialRunner):
             require(summary['tactics']==computed['scores'] and summary['max_score_error']==0.,'final acceptance fields differ')
         else:
             require(summary['status']=='speed_screen_failed' and not stats['speed_screen'] and not raw,'speed-failed run contains games')
-        print('verified E3a history:',summary['status'],'128 roots,',len(raw),'raw games',flush=True)
+        print('verified '+self.label+':',summary['status'],'128 roots,',len(raw),'raw games',flush=True)
 
 
 if __name__=='__main__':

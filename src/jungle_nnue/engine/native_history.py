@@ -46,11 +46,14 @@ class HistoryResult(AccResult):
 class NativeHistorySearcher(NativeAccSearcher):
     abi,result_class=ABI,HistoryResult
 
+    def select_run_symbol(self,history_enabled):
+        return 'jungle_search_run' if history_enabled else 'jungle_search_history_plain_run'
+
     def __init__(self,evaluator,history_enabled=True):
         if type(history_enabled) is not bool:
             raise ValueError('history switch must be boolean')
         self.history_enabled=history_enabled
-        self.run_symbol='jungle_search_run' if history_enabled else 'jungle_search_history_plain_run'
+        self.run_symbol=self.select_run_symbol(history_enabled)
         super().__init__(evaluator)
         self.lib.jungle_search_history_abi.restype=ct.c_char_p
         self.lib.jungle_search_history_stats_size.restype=ct.c_size_t
