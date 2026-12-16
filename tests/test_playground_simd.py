@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 from jungle_nnue import playground_simd as simd
 from jungle_nnue.engine.native_transport import request as native_request
-from jungle_nnue.engine.rules import initial_position, legal_moves
+from jungle_nnue.engine.rules import initial_position, legal_moves, play
 from jungle_nnue.playground import Conflict, Playground
 from jungle_nnue.playground_agent import compact_state
 from jungle_nnue.playground_opponents import MIXED_TERRA_H512
@@ -122,5 +122,65 @@ class PlaygroundSimdTests(unittest.TestCase):
             restored=self.service.undo(dict(id=state['id'],revision=2))
             self.assertEqual(restored['position'],state['position'])
             self.assertEqual(restored['native_identity'],self.identity)
+
+    def worker_key(self):
+        return ((sys.executable,'-B','-m','jungle_nnue.playground_simd','worker',str(self.root.resolve())),simd.PROTOCOL_SHA256)
+
+    def test_persistent_native_worker_reuses_model_and_recovers_after_crash(self):
+        p=initial_position();simd.choose(self.root,p,100,self.identity)
+        key=self.worker_key();first=simd._POOL[key];pid=first.process.pid
+        child=play(p,legal_moves(p)[0])
+        result,_,_=simd.choose(self.root,child,100,self.identity)
+        self.assertGreater(result['completed_depth'],0)
+        self.assertEqual(simd._POOL[key].process.pid,pid)
+        first.process.kill();first.process.wait(timeout=2)
+        simd.choose(self.root,p,100,self.identity)
+        self.assertNotEqual(simd._POOL[key].process.pid,pid)
+        self.assertIsNotNone(first.process.poll())
+        self.assertLessEqual(len(simd._POOL),4)
+
+    def test_persistent_timeout_and_cancellation_reap_then_explicit_retry(self):
+        p=initial_position();key=self.worker_key()
+        simd.choose(self.root,p,100,self.identity);old=simd._POOL[key]
+        started=time.monotonic()
+        with self.assertRaises(InterruptedError):
+            simd.choose(self.root,p,1000,self.identity,cancel=lambda:time.monotonic()-started>.06)
+        self.assertNotIn(key,simd._POOL);self.assertIsNotNone(old.process.poll())
+        simd.choose(self.root,p,100,self.identity);old=simd._POOL[key]
+        original=simd.request
+        with patch.object(simd,'request',side_effect=lambda c,p,i,t,cancel=None:original(c,p,i,.01,cancel)):
+            with self.assertRaises(TimeoutError):simd.choose(self.root,p,1000,self.identity)
+        self.assertNotIn(key,simd._POOL);self.assertIsNotNone(old.process.poll())
+        result,_,_=simd.choose(self.root,p,100,self.identity)
+        self.assertGreater(result['completed_depth'],0)
+
+    def test_persistent_frames_are_bounded_and_wrong_envelopes_discarded(self):
+        for code in ("import sys;sys.stdin.readline();print('{',flush=True)",
+                     "import sys,json;sys.stdin.readline();print(json.dumps(dict(schema='wrong',identity='frozen',data={})),flush=True)",
+                     "import sys;sys.stdin.readline();print('x'*200,flush=True)"):
+            command=[sys.executable,'-c',code]
+            with patch.object(simd,'MAX_RESPONSE',128):
+                with self.assertRaises(ValueError):simd.request(command,{},'frozen',1)
+            self.assertNotIn((tuple(command),'frozen'),simd._POOL)
+        with patch.object(simd,'MAX_REQUEST',128):
+            with self.assertRaises(ValueError):simd.request([sys.executable,'-c','pass'],{'x':'好'*60},'frozen',1)
+        command=list(self.worker_key()[0])
+        with self.assertRaises(RuntimeError):simd.request(command,{'wrong':'frame'},simd.PROTOCOL_SHA256,1)
+        self.assertNotIn(self.worker_key(),simd._POOL)
+
+    def test_portable_model_is_cached_after_checked_creation(self):
+        simd.portable_model.cache_clear()
+        with patch.object(simd,'RelationCPU',wraps=simd.RelationCPU) as constructor:
+            a=simd.validate_backend(self.root);b=simd.validate_backend(self.root)
+        self.assertEqual(a,b);self.assertEqual(constructor.call_count,1)
+
+    def test_persistent_sequence_and_extra_response_frame_rejected(self):
+        common="import sys,json,os;v=json.loads(sys.stdin.readline());r=dict(schema='jungle-simd-session-worker-v1',identity=v['identity'],sequence=v['sequence'],data={});"
+        for suffix in ("r['sequence']-=1;print(json.dumps(r),flush=True)",
+                       "r['sequence']=True;print(json.dumps(r),flush=True)",
+                       "os.write(1,(json.dumps(r)+'\\n'+json.dumps(r)+'\\n').encode())"):
+            command=[sys.executable,'-c',common+suffix]
+            with self.assertRaises(ValueError):simd.request(command,{},'frozen',1)
+            self.assertNotIn((tuple(command),'frozen'),simd._POOL)
 
 if __name__=='__main__':unittest.main()
