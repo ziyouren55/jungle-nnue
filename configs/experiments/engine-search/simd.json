@@ -1,6 +1,6 @@
 {
-  "version": "engine-simd-v1",
-  "out": "artifacts/runs/engine-search/simd-v1",
+  "version": "engine-simd-v2",
+  "out": "artifacts/runs/engine-search/simd-v2",
   "seconds": 1800,
   "reserve": 60,
   "worker_timeout": 180,
