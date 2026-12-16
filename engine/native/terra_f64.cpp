@@ -9,6 +9,10 @@
 #include <stdexcept>
 #include <vector>
 
+#ifdef JUNGLE_SIMD
+#include "terra_simd_kernels.h"
+#endif
+
 namespace {
 constexpr int H = 512, N = 3684, S = 63, ACTIVE = 256;
 constexpr size_t TABLE_SIZE = 17 * S * S * 17;
@@ -20,10 +24,23 @@ int den(int pc) { return pc>0 ? 59 : 3; }
 struct Edge { int target; uint64_t blockers; std::array<uint32_t,17> ids; };
 struct Model {
     std::vector<double> weights;
+#ifdef JUNGLE_SIMD
+    bool simd_enabled=jungle_simd_available();
+    std::vector<double> packed0,packed1,packed2;
+#endif
     std::array<std::vector<Edge>,17*S> edges;
     Model(const double* w, size_t nw, const uint32_t* table, size_t nt) {
         if (!w || !table || nw!=WEIGHTS || nt!=TABLE_SIZE) throw std::runtime_error("buffer shape differs");
         weights.assign(w,w+nw);
+#ifdef JUNGLE_SIMD
+        auto pack=[](const double* src,int rows,int cols,std::vector<double>& dst) {
+            dst.resize(rows*cols);
+            for(int j=0;j<cols;++j) for(int i=0;i<rows;++i) dst[j*rows+i]=src[i*cols+j];
+        };
+        const double* fc0=w+N*H+H; const double* fc1=fc0+32*(H+17)+32;
+        const double* fc2=fc1+32*64+32;
+        pack(fc0,32,H+17,packed0); pack(fc1,32,64,packed1); pack(fc2,3,128,packed2);
+#endif
         for (double v:weights) if (!std::isfinite(v)) throw std::runtime_error("nonfinite weight");
         for(int pc=0;pc<17;++pc) for(int src=0;src<S;++src) for(int dst=0;dst<S;++dst) {
             Edge edge{dst,0,{}}; bool present=false;
@@ -104,6 +121,15 @@ void context_block(double* out,int64_t limit,int64_t count) {
 void affine(const double* w,const double* bias,const double* x,int rows,int cols,double* out) {
     for(int i=0;i<rows;++i) { double sum=0.; for(int j=0;j<cols;++j) sum+=w[i*cols+j]*x[j]; out[i]=sum+bias[i]; }
 }
+void affine_layer(const Model& m,const double* w,const double* bias,const double* x,int rows,int cols,double* out) {
+#if defined(JUNGLE_SIMD) && defined(JUNGLE_HAS_X86_SIMD)
+    if(m.simd_enabled) {
+        const double* packed=cols==H+17?m.packed0.data():(cols==64?m.packed1.data():m.packed2.data());
+        jungle_simd_affine(packed,bias,x,rows,cols,out); return;
+    }
+#endif
+    (void)m; affine(w,bias,x,rows,cols,out);
+}
 void activate(const double* x,double* out,double scale) {
     for(int i=0;i<32;++i) { double a=x[i]/scale; out[i]=std::min(a*a,CLIP); out[32+i]=std::clamp(a,0.,CLIP); }
 }
@@ -117,7 +143,13 @@ void evaluate(const Model& m,const int* board,int side,int64_t ply,int64_t nc,in
     std::array<double,64> h0{},h1{}; std::array<double,128> tail{}; std::array<double,3> logits{};
     for(int view=0;view<2;++view) {
         bool mirror; auto ids=features(m,boards[view],mirror); std::array<double,H> front{};
-        for(int id:ids) for(int j=0;j<H;++j) front[j]+=w[id*H+j];
+        for(int id:ids) {
+#ifdef JUNGLE_SIMD
+            jungle_row_add(front.data(),w+id*H,H,false,m.simd_enabled);
+#else
+            for(int j=0;j<H;++j) front[j]+=w[id*H+j];
+#endif
+        }
         for(int j=0;j<H;++j) front[j]=std::clamp(front[j]+bias[j],0.,FRONT);
         for(int j=0;j<H/2;++j) input[view*(H/2)+j]=front[j]*front[H/2+j]/4.;
         if(trace) {
@@ -128,10 +160,10 @@ void evaluate(const Model& m,const int* board,int side,int64_t ply,int64_t nc,in
     context_block(input.data()+H,mp,ply); context_block(input.data()+H+7,mn,nc);
     const double* fc0=bias+H; const double* b0=fc0+32*(H+17); const double* fc1=b0+32;
     const double* b1=fc1+32*64; const double* fc2=b1+32; const double* b2=fc2+3*128;
-    affine(fc0,b0,input.data(),32,H+17,first.data()); activate(first.data(),h0.data(),2.);
-    affine(fc1,b1,h0.data(),32,64,second.data()); activate(second.data(),h1.data(),1.);
+    affine_layer(m,fc0,b0,input.data(),32,H+17,first.data()); activate(first.data(),h0.data(),2.);
+    affine_layer(m,fc1,b1,h0.data(),32,64,second.data()); activate(second.data(),h1.data(),1.);
     std::copy(h0.begin(),h0.end(),tail.begin()); std::copy(h1.begin(),h1.end(),tail.begin()+64);
-    affine(fc2,b2,tail.data(),3,128,logits.data()); double skip=first[30]-first[31]; logits[0]+=skip; logits[1]-=skip;
+    affine_layer(m,fc2,b2,tail.data(),3,128,logits.data()); double skip=first[30]-first[31]; logits[0]+=skip; logits[1]-=skip;
     double maximum=*std::max_element(logits.begin(),logits.end()),total=0.;
     for(int i=0;i<3;++i) { if(!std::isfinite(logits[i])) throw std::runtime_error("nonfinite inference"); out[i]=std::exp(logits[i]-maximum); total+=out[i]; }
     for(int i=0;i<3;++i) out[i]/=total;

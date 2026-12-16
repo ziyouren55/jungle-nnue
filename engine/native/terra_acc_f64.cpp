@@ -57,7 +57,13 @@ class Accumulator {
     std::vector<AccFrame> frames; JungleAccStats counts{};
     void full(AccView& view) {
         view.raw.fill(0.);
-        for(int id:view.ids) for(int j=0;j<H;++j) view.raw[j]+=model.weights[id*H+j];
+        for(int id:view.ids) {
+#ifdef JUNGLE_SIMD
+            jungle_row_add(view.raw.data(),model.weights.data()+id*H,H,false,model.simd_enabled);
+#else
+            for(int j=0;j<H;++j) view.raw[j]+=model.weights[id*H+j];
+#endif
+        }
         ++counts.full_views; counts.full_rows+=int64_t(view.ids.size());
     }
     void ensure(size_t depth) {
@@ -81,11 +87,23 @@ class Accumulator {
             std::copy(parent.raw.begin(),parent.raw.end(),out.raw.begin()); counts.copy_bytes+=sizeof(out.raw);
             for(int i=0;i<nr;++i) {
                 const double* row=model.weights.data()+removed[i]*H;
-                for(auto span:model.safe_spans) for(int j=span.first;j<span.second;++j) out.raw[j]-=row[j];
+                for(auto span:model.safe_spans) {
+#ifdef JUNGLE_SIMD
+                    jungle_row_add(out.raw.data()+span.first,row+span.first,span.second-span.first,true,model.simd_enabled);
+#else
+                    for(int j=span.first;j<span.second;++j) out.raw[j]-=row[j];
+#endif
+                }
             }
             for(int i=0;i<na;++i) {
                 const double* row=model.weights.data()+added[i]*H;
-                for(auto span:model.safe_spans) for(int j=span.first;j<span.second;++j) out.raw[j]+=row[j];
+                for(auto span:model.safe_spans) {
+#ifdef JUNGLE_SIMD
+                    jungle_row_add(out.raw.data()+span.first,row+span.first,span.second-span.first,false,model.simd_enabled);
+#else
+                    for(int j=span.first;j<span.second;++j) out.raw[j]+=row[j];
+#endif
+                }
             }
             for(int j:model.unsafe_columns) out.raw[j]=0.;
             for(int id:out.ids) for(int j:model.unsafe_columns) out.raw[j]+=model.weights[id*H+j];
@@ -133,10 +151,10 @@ public:
         context_block(input.data()+H,p.mp,p.ply); context_block(input.data()+H+7,p.mn,p.nc);
         const double* fc0=bias+H; const double* b0=fc0+32*(H+17); const double* fc1=b0+32;
         const double* b1=fc1+32*64; const double* fc2=b1+32; const double* b2=fc2+3*128;
-        affine(fc0,b0,input.data(),32,H+17,first.data()); activate(first.data(),h0.data(),2.);
-        affine(fc1,b1,h0.data(),32,64,second.data()); activate(second.data(),h1.data(),1.);
+        affine_layer(model,fc0,b0,input.data(),32,H+17,first.data()); activate(first.data(),h0.data(),2.);
+        affine_layer(model,fc1,b1,h0.data(),32,64,second.data()); activate(second.data(),h1.data(),1.);
         std::copy(h0.begin(),h0.end(),tail.begin()); std::copy(h1.begin(),h1.end(),tail.begin()+64);
-        affine(fc2,b2,tail.data(),3,128,logits.data()); double skip=first[30]-first[31]; logits[0]+=skip; logits[1]-=skip;
+        affine_layer(model,fc2,b2,tail.data(),3,128,logits.data()); double skip=first[30]-first[31]; logits[0]+=skip; logits[1]-=skip;
         double maximum=*std::max_element(logits.begin(),logits.end()),total=0.;
         for(int i=0;i<3;++i) { if(!std::isfinite(logits[i])) throw std::runtime_error("nonfinite accumulator inference"); out[i]=std::exp(logits[i]-maximum); total+=out[i]; }
         for(int i=0;i<3;++i) out[i]/=total;
