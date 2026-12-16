@@ -69,12 +69,35 @@ def export_interface():
              acceptance='engineering and opt-in HTTP passed; independent match promotion remains separate')
     (ROOT/'docs/experiments/engine-search-v1/e6-interface-summary.json').write_text(json.dumps(out,ensure_ascii=False,indent=2,allow_nan=False)+'\n');return out
 
+def export_deferred_external():
+    base=RUNS/'e6-external-v1';s=read(base/'deferred.json')
+    if s['state']!='deferred_by_user' or (base/'protocol.json').exists() or (base/'status.json').exists() or list(base.glob('game-*.json')):raise ValueError('External stage is not an unstarted user deferral')
+    return dict(**s,evidence=dict(path=str((base/'deferred.json').relative_to(ROOT)),sha256=digest(base/'deferred.json')))
+
+
+def export_scoped_rollup():
+    m1=read(ROOT/'docs/experiments/engine-search-v1/e6-m1-summary.json')
+    if m1['protocol_sha256']!=digest(RUNS/'e6-m1-v1/protocol.json') or m1['summary_sha256']!=digest(RUNS/'e6-m1-v1/summary.json'):raise ValueError('Archived M1 evidence changed')
+    h0=export_main('H0');interface=read(ROOT/'docs/experiments/engine-search-v1/e6-interface-summary.json');external=export_deferred_external()
+    out=dict(experiment_dates=dict(M1=m1['experiment_date'],H0=h0['experiment_date'],interface=interface['experiment_date']),update_date='2026-12-17',
+             scope='main confirmation and engineering; external explicitly deferred by user',scope_complete=True,
+             main=dict(M1=m1['summary'],H0=h0['summary']),external=external,engineering_pass=True,
+             M1_improvement_confirmed=m1['summary']['ci95'][0]>.5,H0_improvement_confirmed=h0['summary']['ci95'][0]>.5,
+             M1_noninferiority_5pp=m1['summary']['assessment']['noninferior_5pp'],H0_protection_pass=h0['summary']['ci95'][0]>.45,
+             formal_promotion=False,decision='retain_simd_experimental; original formal default retained',
+             primary_valid_games=384,primary_raw_games=m1['raw_games']+h0['raw_games'],
+             used_compute_seconds=m1['used_seconds']+h0['used_seconds'],main_compute_budget_seconds=8400,external_compute_not_used=6000,
+             evidence=[dict(path=str(path.relative_to(ROOT)),sha256=digest(path)) for path in (ROOT/'docs/experiments/engine-search-v1/e6-m1-summary.json',ROOT/'docs/experiments/engine-search-v1/e6-h0-summary.json',ROOT/'docs/experiments/engine-search-v1/e6-interface-summary.json',RUNS/'e6-external-v1/deferred.json')])
+    (ROOT/'docs/experiments/engine-search-v1/e6-summary.json').write_text(json.dumps(out,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
+    return out
+
 if __name__=='__main__':
     import sys
     arg=sys.argv[1] if len(sys.argv)>1 else 'all'
     if arg=='all':outputs=[export_main('M1'),export_main('H0'),export_external(),export_interface()]
+    elif arg=='scoped':print(json.dumps(export_scoped_rollup(),ensure_ascii=False));raise SystemExit(0)
     elif arg in ('M1','H0'):outputs=[export_main(arg)]
     elif arg=='external':outputs=[export_external()]
     elif arg=='interface':outputs=[export_interface()]
-    else:raise SystemExit('all | M1 | H0 | external | interface')
+    else:raise SystemExit('all | scoped | M1 | H0 | external | interface')
     print(json.dumps([dict(revision=o['revision'],used_seconds=o.get('used_seconds')) for o in outputs]))
