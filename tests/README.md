@@ -2,6 +2,12 @@
 
 更新日期：2026-12-16。
 
+## E6独立确认与显式SIMD接入
+
+[E6协议](../docs/experiments/engine-search-v1/e6.md)固定M1／H0各192盘及外部384盘；不重编原SIMD／E4a库，不混入32盘开发赛。[故障及常驻接入](../docs/experiments/engine-search-v1/e6-interface-results.md)通过：主确认编排五项、外部编排五项、常驻接入十项及原棋牌室／Agent回归17项，共37个不同用例，实际HTTP另13项。原默认与固定深度兼容；H0仅在显式simd-f64限时模式使用冻结库。
+
+短验收入口为PYTHONPATH=src:tests artifacts/envs/wsl-cuda-train/bin/python -B -m unittest test_engine_simd_confirm test_engine_simd_external test_playground_simd test_playground test_playground_agent -v。常驻测试含实际模型、四个时间档、真实进程崩溃／挂起／帧错误与恢复，非仅模拟。完整对局／独立verify使用scripts/engine_e6_main.sh及scripts/engine_e6_external.sh单独运行，verify只审核保存结果。M1的200原始盘／192有效盘已完整独立复核，不重复搜索；H0与外部保护仍在固定排程中。
+
 ## SIMD、E4b有限交换与E5影子剖析
 
 按[三项探索协议](../docs/experiments/engine-search-v1/next-three.md)分别冻结，父版均为原E4a，不混合三种机制。SIMD新增三项原生检查（含强制标量回退、非结合求和顺序、独立身份）及一项编排检查，三项原生另通过UBSan；实际H0/M1的256份逐层输出与64对固定预算搜索工程检查一致。修改评价源码后，原缓存／直接穴／编排相关12项回归通过。

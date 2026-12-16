@@ -4,7 +4,7 @@
 
 ## 2026-12-16 SIMD E6验收进行中，接入与故障检查完成
 
-[E6协议](experiments/engine-search-v1/e6.md)已冻结M1／H0各192盘主确认与384盘Misty外部保护，计算实验总上限14400秒。原SIMD与E4a库、H0/M1权重不变；M1已启动，H0及外部按顺序排队，旧32盘不混入主确认。结果仍待完整赛程与独立复核。
+[E6协议](experiments/engine-search-v1/e6.md)已冻结M1／H0各192盘主确认与384盘Misty外部保护，计算实验总上限14400秒。原SIMD与E4a库、H0/M1权重不变；[M1独立192盘](experiments/engine-search-v1/e6-m1-results.md)及200原始盘复核已完成：54胜97和41负、53.3854%，95%区间48.4375%～58.59375%，棋力未确认，5个百分点保护通过。H0已启动，外部按顺序排队，旧32盘不混入主确认；完整E6仍待后两组与复核。
 
 [故障与显式接入](experiments/engine-search-v1/e6-interface-results.md)通过37个不同相关用例和13项实际HTTP检查。一次性接线100ms请求约2.89秒；常驻复用后冷创建约2.61秒，首次0.82秒，后续0.20／0.20秒，冷启动成本分列。失败不落子，原默认保留，工作进程与服务已回收；没有浏览器视觉自动化。冻结来源M1 06b9433、H0 a955db4、外部8de8adc、HTTP v2 b720557。[后续候选安排](experiments/engine-search-v1/after-e6.md)已列出。
 
