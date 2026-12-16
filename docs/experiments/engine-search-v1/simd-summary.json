@@ -1,0 +1,1317 @@
+{
+  "experiment_date": "2026-12-16",
+  "revision": "470922ebb2b231c9fda9ebfa8013c136113faaee",
+  "status": "completed",
+  "primary_profile": "depth3",
+  "models": {
+    "M1": {
+      "source": {
+        "path": "artifacts/runs/rl-c11/20261214-v1/training/fit-1730/G8-L/model-512.json",
+        "sha256": "2a3c2e6e6387824ce39a36e45327384cd6edd74b8ec234a5c87194d9917209ec"
+      },
+      "artifact": {
+        "path": "artifacts/runs/engine-search/e2b-v1/models/M1/model.json",
+        "sha256": "d05ba24f1d4eaffe461812467c37c0fccc96e080dfe7b2bfac17c64309491957"
+      }
+    },
+    "H0": {
+      "source": {
+        "path": "artifacts/runs/wsl-pt-value-mixed/20261207-mixed-v1/terra-h512/selected-model.json",
+        "sha256": "aa351f251150557940430b02985008196c25fb3817772a05a779dd813ff4ea4d"
+      },
+      "artifact": {
+        "path": "artifacts/runs/engine-search/e2b-v1/models/H0/model.json",
+        "sha256": "74f89082ceea7cf958a50638e3161c9e3e4944114490836f077d13f848d3a1e8"
+      }
+    }
+  },
+  "library": {
+    "path": "artifacts/runs/engine-search/simd-v2/build/libjungle_simd_direct_den_history_acc_f64.so",
+    "sha256": "eefca80617f9e62e10483acf097abe13a74b9660ab63413732a5381b8c1c4ecd"
+  },
+  "baseline_library": {
+    "path": "artifacts/runs/engine-search/e4a-v1/build/libjungle_direct_den_history_acc_f64.so",
+    "sha256": "878124908fc0e78647a9620275e35584936faf3f2fe56922c20f2cae3187b237"
+  },
+  "build": {
+    "sources": {
+      "engine/native/terra_f64.cpp": "e000590b2f0b48826bbb7abbb06c9db9572b34bd07d4780fe51bbcc13b8e1eeb",
+      "engine/native/terra_acc_f64.cpp": "86130a59672e3eb81ebad91727b9a95dc85954f7c1d4c5d005dd7890d699c3e8",
+      "engine/native/terra_acc_f64.h": "06801bc6727d45ca0a2b28534dfb53b6b4b3efdd9b848b0979be340eb42e78ab",
+      "engine/native/search_f64.cpp": "ba3e8a8ef34cbd648e3ce9cba6413810e2d8bfb50dfc51498a008bcd260d28ad",
+      "engine/native/search_acc_f64.cpp": "e22d2a7fd81ec7da44bb57a8bc86559522e5e94ac6405b1bb5bf7a34a760375b",
+      "engine/native/search_history_f64.h": "52e0e409d652e8ce956ef93ecaf4d2b58e6831cd8314f5de98171708e326bee2",
+      "engine/native/search_history_acc_f64.cpp": "a4c9c5b4dedda92c60b5729812254b888fa8992dfb5aa0c5bd6387184e798a7b",
+      "engine/native/search_direct_den_f64.h": "0a19fad5250e4c65ea241c6789817c8f9a2118dcb13311b1c351feffe5291748",
+      "engine/native/search_direct_den_acc_f64.cpp": "87249438311ab6db7c458e6b0989d83c4b5eba935e6c20ebe79d6b3290a41deb",
+      "engine/native/terra_simd_kernels.h": "479635d3847867e470f934fc7a376254452dd324368823a05c698d4ec7a66cb3",
+      "engine/native/terra_simd_acc_f64.cpp": "b7c912955328af59e8f6427b9f056f9b41ced3fc80de9c634145c56d980d25eb",
+      "engine/native/search_simd_direct_den_acc_f64.cpp": "a93a8590c11e97bfe6d3b4e6b808e505e67240842cb1d75d1d8f5cac67359f4b"
+    },
+    "flags": [
+      "-std=c++17",
+      "-O3",
+      "-shared",
+      "-fPIC",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fno-tree-vectorize",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "library_sha256": "eefca80617f9e62e10483acf097abe13a74b9660ab63413732a5381b8c1c4ecd",
+    "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"
+  },
+  "history": {
+    "key": "side/piece/to",
+    "bound": 16384,
+    "bonus_scale": 32,
+    "bonus_cap": 2048,
+    "reset": "each root; shared across completed and unfinished iterations only within that call"
+  },
+  "direct_den": {
+    "extra": 2,
+    "trigger": "either side has an immediate legal den move",
+    "replies": "all legal moves; no stand-pat",
+    "total_ply_cap": 64,
+    "iteration_allowance": "min(2,64-ordinary_depth)",
+    "retains_history": true
+  },
+  "gate": {
+    "median_ratio_at_most": 0.9,
+    "p95_ratio_at_most": 1.05,
+    "exact_non_time_results": true
+  },
+  "unsafe_columns": {
+    "H0": [
+      25,
+      228,
+      411,
+      437
+    ],
+    "M1": [
+      25,
+      228,
+      411,
+      437
+    ]
+  },
+  "rules": {
+    "states": 1954,
+    "transitions": 33141,
+    "trajectories": 8,
+    "path_counts": [
+      {
+        "depth": 1,
+        "count": 20
+      },
+      {
+        "depth": 2,
+        "count": 266
+      },
+      {
+        "depth": 1,
+        "count": 10
+      },
+      {
+        "depth": 2,
+        "count": 91
+      },
+      {
+        "depth": 1,
+        "count": 15
+      },
+      {
+        "depth": 2,
+        "count": 193
+      },
+      {
+        "depth": 1,
+        "count": 14
+      },
+      {
+        "depth": 2,
+        "count": 150
+      }
+    ],
+    "digest": "aab07f43f13fbb4da536a097b0f2b6c7649b6876ffaa804943313e5b4f684650"
+  },
+  "stats": {
+    "nodes960": {
+      "direct_den-native": {
+        "count": 384,
+        "median_ms": 10.866732000067714,
+        "p95_ms": 15.68183100243914,
+        "nps": 79141.70209773399,
+        "mean_nodes": 649.0703125,
+        "depth_rates": {
+          "3": 0.53125,
+          "4": 0.03125,
+          "5": 0.03125
+        },
+        "depth64_count": 6,
+        "unfinished_node_fraction": 0.3725400512752615
+      },
+      "simd-native": {
+        "count": 384,
+        "median_ms": 6.028013500326779,
+        "p95_ms": 8.825682001770474,
+        "nps": 142006.90550753564,
+        "mean_nodes": 649.0703125,
+        "depth_rates": {
+          "3": 0.53125,
+          "4": 0.03125,
+          "5": 0.03125
+        },
+        "depth64_count": 6,
+        "unfinished_node_fraction": 0.3725400512752615
+      },
+      "paired_median_ratio": 0.5695971218186711,
+      "faster_roots": 121,
+      "p95_ratio": 0.5627966530437507,
+      "history_totals": {
+        "ordered_nodes": 49809,
+        "scored_quiets": 788988,
+        "nonzero_quiets": 325317,
+        "rewards": 20268,
+        "penalties": 11940,
+        "beta_cutoffs": 37122,
+        "first_move_cutoffs": 33090,
+        "cutoff_index_sum": 49722
+      },
+      "history_max_abs": 16384
+    },
+    "depth3": {
+      "direct_den-native": {
+        "count": 384,
+        "median_ms": 6.3523550015816,
+        "p95_ms": 15.270784999302123,
+        "nps": 78854.13492967722,
+        "mean_nodes": 491.546875,
+        "depth_rates": {
+          "3": 0.65625,
+          "4": 0,
+          "5": 0
+        },
+        "depth64_count": 0,
+        "unfinished_node_fraction": 0.0
+      },
+      "simd-native": {
+        "count": 384,
+        "median_ms": 3.8169119998201495,
+        "p95_ms": 8.35659899894381,
+        "nps": 138220.50773714978,
+        "mean_nodes": 491.546875,
+        "depth_rates": {
+          "3": 0.65625,
+          "4": 0,
+          "5": 0
+        },
+        "depth64_count": 0,
+        "unfinished_node_fraction": 0.0
+      },
+      "paired_median_ratio": 0.575819775489391,
+      "faster_roots": 125,
+      "p95_ratio": 0.5472278602131919,
+      "history_totals": {
+        "ordered_nodes": 36285,
+        "scored_quiets": 595242,
+        "nonzero_quiets": 231639,
+        "rewards": 13581,
+        "penalties": 9279,
+        "beta_cutoffs": 27444,
+        "first_move_cutoffs": 24375,
+        "cutoff_index_sum": 37206
+      },
+      "history_max_abs": 3039,
+      "ordering": {
+        "parent": {
+          "first_cutoff_fraction": 0.8881722780935724,
+          "mean_cutoff_index": 1.3557061652820288,
+          "total_nodes": 62918,
+          "total_evaluations": 34864
+        },
+        "simd": {
+          "first_cutoff_fraction": 0.8881722780935724,
+          "mean_cutoff_index": 1.3557061652820288,
+          "total_nodes": 62918,
+          "total_evaluations": 34864
+        }
+      }
+    },
+    "ms100": {
+      "direct_den-native": {
+        "count": 384,
+        "median_ms": 101.21228500247526,
+        "p95_ms": 102.29083900048863,
+        "nps": 98262.99823594023,
+        "mean_nodes": 6264.005208333333,
+        "depth_rates": {
+          "3": 0.65625,
+          "4": 0.65625,
+          "5": 0.34375
+        },
+        "depth64_count": 12,
+        "unfinished_node_fraction": 0.44707110483258766
+      },
+      "simd-native": {
+        "count": 384,
+        "median_ms": 101.92694200122787,
+        "p95_ms": 104.02172000249266,
+        "nps": 180342.84517340883,
+        "mean_nodes": 11606.627604166666,
+        "depth_rates": {
+          "3": 0.65625,
+          "4": 0.65625,
+          "5": 0.59375
+        },
+        "depth64_count": 12,
+        "unfinished_node_fraction": 0.36204664854513574
+      },
+      "paired_median_ratio": 1.0070318886542675,
+      "faster_roots": 45,
+      "p95_ratio": 1.0169211731853696,
+      "history_totals": {
+        "ordered_nodes": 958435,
+        "scored_quiets": 15786765,
+        "nonzero_quiets": 13560622,
+        "rewards": 440328,
+        "penalties": 167656,
+        "beta_cutoffs": 746802,
+        "first_move_cutoffs": 664439,
+        "cutoff_index_sum": 934151
+      },
+      "history_max_abs": 16384
+    },
+    "ms350": {
+      "direct_den-native": {
+        "count": 384,
+        "median_ms": 354.47842800022045,
+        "p95_ms": 359.38665400317404,
+        "nps": 104474.73930143901,
+        "mean_nodes": 23282.028645833332,
+        "depth_rates": {
+          "3": 0.65625,
+          "4": 0.65625,
+          "5": 0.65625
+        },
+        "depth64_count": 12,
+        "unfinished_node_fraction": 0.3764699592261959
+      },
+      "simd-native": {
+        "count": 384,
+        "median_ms": 359.23564950280706,
+        "p95_ms": 365.00253900157986,
+        "nps": 184831.54973513517,
+        "mean_nodes": 41774.9453125,
+        "depth_rates": {
+          "3": 0.65625,
+          "4": 0.65625,
+          "5": 0.65625
+        },
+        "depth64_count": 12,
+        "unfinished_node_fraction": 0.4070593674101533
+      },
+      "paired_median_ratio": 1.011673273279021,
+      "faster_roots": 46,
+      "p95_ratio": 1.0156263036922797,
+      "history_totals": {
+        "ordered_nodes": 3535703,
+        "scored_quiets": 59034271,
+        "nonzero_quiets": 54864994,
+        "rewards": 1790824,
+        "penalties": 593094,
+        "beta_cutoffs": 2779028,
+        "first_move_cutoffs": 2474711,
+        "cutoff_index_sum": 3440755
+      },
+      "history_max_abs": 16384
+    },
+    "speed_screen": true,
+    "primary_profile": "depth3"
+  },
+  "tactics": {
+    "scores": {
+      "M1": [
+        18,
+        32
+      ],
+      "H0": [
+        18,
+        32
+      ]
+    },
+    "baseline_scores": {
+      "M1": [
+        18,
+        32
+      ],
+      "H0": [
+        18,
+        32
+      ]
+    },
+    "new_errors": [],
+    "verified_alternates": [],
+    "one_ply_scores": {
+      "H0": {
+        "parent": 46,
+        "candidate": 46,
+        "improved": 0,
+        "regressed": 0
+      },
+      "M1": {
+        "parent": 46,
+        "candidate": 46,
+        "improved": 0,
+        "regressed": 0
+      }
+    }
+  },
+  "tactical_positions": 100,
+  "one_ply_positions": 100,
+  "node_off_controls": 32,
+  "depth_off_controls": 128,
+  "screen": {
+    "valid_games": 32,
+    "accepted": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "rejected": [],
+    "score": 0.53125,
+    "ci95": [
+      0.40625,
+      0.65625
+    ],
+    "wins": 8,
+    "draws": 18,
+    "losses": 6,
+    "by_colour": {
+      "black": 0.53125,
+      "white": 0.53125
+    },
+    "mean_depth": {
+      "direct_den-native": 5.632057284494629,
+      "simd-native": 6.1789647577092515
+    },
+    "mean_seconds": {
+      "direct_den-native": 0.34894836519938244,
+      "simd-native": 0.35323093026705155
+    },
+    "terminal_reasons": {
+      "den": 14,
+      "max_plies": 4,
+      "no_capture": 14
+    }
+  },
+  "by_colour_counts": {
+    "black": {
+      "games": 16,
+      "wins": 4,
+      "draws": 9,
+      "losses": 3,
+      "score": 0.53125
+    },
+    "white": {
+      "games": 16,
+      "wins": 4,
+      "draws": 9,
+      "losses": 3,
+      "score": 0.53125
+    }
+  },
+  "raw_games": 32,
+  "technical_failures": 0,
+  "used_seconds": 527.0323053779975,
+  "protocol_sha256": "6c2aa67eaae24c46d26dfaa8d58d080ed3f658b061790774537327cd9f0c3409",
+  "result_sha256": "0d360f2c652ef8251bf2c06ea07603a136e1fe59f31798a5322de4e0a83e27c8",
+  "rules_sha256": "4be95df93697d5990f958671da9261c2b148ffc99d8eb2c1e5161131480b9245",
+  "performance_sha256": "9172979aea248d5462734150c3e8d4c67541cdfee05a59d1e67dbcbf4caa7fd2",
+  "csv_sha256": "aa91a283bcc9e2e17df18ff45265064c22b7562286b6adab15ef364aa043b759",
+  "verification": {
+    "command": "bash scripts/engine_e4a.sh verify",
+    "path": "artifacts/runs/engine-search/simd-v2/verify.log",
+    "sha256": "4ef393e486cb2f812589eb5451ad6334e7ee94ba6c0aeaf8466de14445564d47",
+    "result": "verified SIMD Float64: completed 128 roots, 32 raw games"
+  },
+  "root_evidence": [
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-000.json",
+      "sha256": "4aa6950b7e1a12d766df9447bc364fb6c97380ae711f26eff7f4811db33bcf63",
+      "root": 0
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-001.json",
+      "sha256": "63d2cddcc5a351e2b2cd2d68b4fefc3a597df5b97653ed74be6fc59c517f4fb4",
+      "root": 1
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-002.json",
+      "sha256": "f9a405ea9931c2c981902fca96ea11327a039d7db7447ca369521f318dd1d0c0",
+      "root": 2
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-003.json",
+      "sha256": "1ce553eb0bcd54dd78aa1b240b2b2c6cdb1bbaf41e032ead17506d9913b0afd0",
+      "root": 3
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-004.json",
+      "sha256": "5670b9fcd0fb6f1f790c397ec63afd333e513f704fac637014959719ea019f08",
+      "root": 4
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-005.json",
+      "sha256": "974250aacc16b0021c5950bd632b5c64a9ceab15c33446177ec4125b0d91fb29",
+      "root": 5
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-006.json",
+      "sha256": "c76305d4ed795ab8bf3fa19ede33a3757f7b0af99c14672f3d2a544c0c7ac7d8",
+      "root": 6
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-007.json",
+      "sha256": "33ebe082059ae4b218e850b5f647bdce3de8cfda4e0924ec2e1890a16d342a82",
+      "root": 7
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-008.json",
+      "sha256": "d2d57243234147d95de465a0d27a8938609afa35281bc2c170c0aed896a76799",
+      "root": 8
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-009.json",
+      "sha256": "ce81ed38564ba21fb0121440b4a68b8e4e719c5008caf864c781c94b99e8cff9",
+      "root": 9
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-010.json",
+      "sha256": "8416efb13d5ec864c64dd35742b9541123aefaeffc671a4760863760b31dcbf1",
+      "root": 10
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-011.json",
+      "sha256": "c98284f64f685e05be8b186ea421e30f68fd0a9bbe749b9de53136543be011c0",
+      "root": 11
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-012.json",
+      "sha256": "1049c56270851bbdaac685eb1e754b719f8465056db83cc808f4290015fde165",
+      "root": 12
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-013.json",
+      "sha256": "a3ff978fe0f53154a019bda83d0e056e28cccef3691cfb2ba2fe44c1b5ea6e85",
+      "root": 13
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-014.json",
+      "sha256": "1fef4e42aed1b584d726296962eea397b42c1c1d4d950ef8f79dc39f70e02fd9",
+      "root": 14
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-015.json",
+      "sha256": "bc98a27988e3412ef8ce162ab168123d5cebaceb986791d64402f60056564cfb",
+      "root": 15
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-016.json",
+      "sha256": "cb11566002c2e8f4d742224ca8694b69b36f330e5953a8ba1b82e7979a1508c9",
+      "root": 16
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-017.json",
+      "sha256": "9e6013ebb0c3b89134d69ce7808672072e0412796680d3e798fb78c61f101616",
+      "root": 17
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-018.json",
+      "sha256": "a6eb72e4e80e2af846c3630c8883498dce504e9587a9812bfd2ac5a0021337a4",
+      "root": 18
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-019.json",
+      "sha256": "74577628b45aaf55de12802f5d18e6d366b22a97b5c522ee4059dbda4b6cecc0",
+      "root": 19
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-020.json",
+      "sha256": "dd266d71dfc59a919a0f49550392dddef9bb249d6074cd2ac4e1065a594e627b",
+      "root": 20
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-021.json",
+      "sha256": "878d8231c026e551651465c56eea8bd9f5003c229171882f1cdf631710271b8d",
+      "root": 21
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-022.json",
+      "sha256": "4bc7ea945bc76b8f6284cc07f48b6f7545aa2b4f7f91086648522cb04dca6527",
+      "root": 22
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-023.json",
+      "sha256": "7863c867606172128661ea7f948e760c23b07211a3c8d1ec167f72300f25d6c6",
+      "root": 23
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-024.json",
+      "sha256": "5f40ea4b48ad00c7746c7cf41ea1593fd63dadf33fe49096245c11a2b5e7e65c",
+      "root": 24
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-025.json",
+      "sha256": "22e78795be1ed20b1bd69c3b14fc50fd7afdea5f776331e439912a6a98b9da24",
+      "root": 25
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-026.json",
+      "sha256": "54762d55164cd7a2b21aa350c0bf9567d305b3da3934e13deeb77470bd8d6357",
+      "root": 26
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-027.json",
+      "sha256": "a91b4559bc6d31529627e6bd17690961a447c140b1b88534f53e4b33c8da61dd",
+      "root": 27
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-028.json",
+      "sha256": "b9b1c6d4c68806daab2b122ab7a83c6b706d4fa9780e6d423ca4114453c2ed89",
+      "root": 28
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-029.json",
+      "sha256": "78cda67f136a870b35831e297ed79e1ab19b13fe372f6eb23fa26f5b6b46b040",
+      "root": 29
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-030.json",
+      "sha256": "829022ecfec37d7fc243d3f91382d3a8e14a42a22e9276a9f6e1c48c5d6b5d8e",
+      "root": 30
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-031.json",
+      "sha256": "40c328f22605095f698c1d3896f3a61a7a8c2ecb733c8df61dbd92dbb5f6a068",
+      "root": 31
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-032.json",
+      "sha256": "9d1848e104d6e29b6a4b64552f189a8e6de7bd71b697429286199dde22fe26ed",
+      "root": 32
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-033.json",
+      "sha256": "f021d67509af647bced0f5cfa344b36f60332d8e9f20e28924e06fb032e19022",
+      "root": 33
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-034.json",
+      "sha256": "466c2543012589b5c1c3e3e09bc160538a84de3a14166b44c263911b1be94806",
+      "root": 34
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-035.json",
+      "sha256": "5dd1eb45fb1102982bafe316622ca77c593aea92800ab1c37b3dd47fff2a12f6",
+      "root": 35
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-036.json",
+      "sha256": "4b07e304f8a32767e33120a67be69d7761db6dba176898e76d4c100848722d63",
+      "root": 36
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-037.json",
+      "sha256": "c6d71dca77b077d8bfc629695adb58fe46d6b8d8350f5e085f0fb2246421014a",
+      "root": 37
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-038.json",
+      "sha256": "98f1f4eae7314badf9756d36c8b66fa39edc6dce6acba2717591f1d18bdd0871",
+      "root": 38
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-039.json",
+      "sha256": "d74ccb5e923ea835fcf24083f0fc4cdef94e75ddf338b93cb463b14556b8aa62",
+      "root": 39
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-040.json",
+      "sha256": "279412c5b80f2e7e5aa6f1633da39a948578dafe9ed46a9198c5f0b1b6a391c0",
+      "root": 40
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-041.json",
+      "sha256": "49eb3fca52146cc76d113251a73c3ce3ac5e4aba36083d89a0ddf3d3dba4f79e",
+      "root": 41
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-042.json",
+      "sha256": "56fc01c385507f448e120a9b4ec10fe93e75f5f03c887a0198bd9f480efb3165",
+      "root": 42
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-043.json",
+      "sha256": "b1a998678649fc55b47f893e46bb194c3fa35bfa13775ad6bec4101be44f3e35",
+      "root": 43
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-044.json",
+      "sha256": "d8aa920f9fb4482e5d13021c58caa88fedde28f14c9d3a6d3ab5d5fdb64de3b6",
+      "root": 44
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-045.json",
+      "sha256": "260900a88036e86bcef9d16b6ded5685e4c7e282527bdd7737f66f44ae466fa5",
+      "root": 45
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-046.json",
+      "sha256": "591d56f204070ea7714cf61f49540014d79cd5d129d7144d343f82c3733126fc",
+      "root": 46
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-047.json",
+      "sha256": "00d7007b17c2f4c4443505cf11acfcd06921525ade59420ad13117b44cb08313",
+      "root": 47
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-048.json",
+      "sha256": "39f3fc5d4931544f8af8be99b8a9130ab26f4ecd928555c589c61b1e71433d8d",
+      "root": 48
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-049.json",
+      "sha256": "26d29506ab8947c41794cc0b6087cf0e28b157ff6dbb1686a02cb53214079f95",
+      "root": 49
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-050.json",
+      "sha256": "3dd713217251693dcb724f8426b95238c914af1b517c30c46789f179e4922660",
+      "root": 50
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-051.json",
+      "sha256": "1ae51ec0346ff7f84ba9de050f9a18b97763dc9d11db56150fca487f5fa5b905",
+      "root": 51
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-052.json",
+      "sha256": "ad4d247bb31d02479995d59059bce4de7b8265ab524d3ea4475770473b51c557",
+      "root": 52
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-053.json",
+      "sha256": "c6bcd7f5082390ddf8aca191aff2ee16965328c30c759d2b3d13e3f39c8a0a83",
+      "root": 53
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-054.json",
+      "sha256": "94a653e6b1d82b0d010b56374906b30236592acf97a19041a48ea20e7f25b19c",
+      "root": 54
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-055.json",
+      "sha256": "6bcb523ff200da9c1ea8a451402b3bcd0fd5d0ee3a70e6e389129a16776c6cbe",
+      "root": 55
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-056.json",
+      "sha256": "6fb74173050db5281c685d12d64e688e6d306426a765191bcfd2de974a0f5748",
+      "root": 56
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-057.json",
+      "sha256": "23a9634cb8469c65eabd4352ed2d3d32b392b265b71c315547f1a9d30fc8c5ad",
+      "root": 57
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-058.json",
+      "sha256": "7ebdfae88933dd07c65ec7390540d6c86f08ad2a15fdf02ee110600e6f0ea53d",
+      "root": 58
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-059.json",
+      "sha256": "ed29aea3378f3ee8f6ef4d9a923da0a400557251982822c0944999361a5ce8c4",
+      "root": 59
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-060.json",
+      "sha256": "436e7a27cced7214fff424ac5cb67ee14e0eb30e5bc66c416a399b8a63225a0a",
+      "root": 60
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-061.json",
+      "sha256": "557acdb5b52440215c04845040507ea35dd03c63e99e7455c4c7697db29ff648",
+      "root": 61
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-062.json",
+      "sha256": "113288489b9939b3cf3f2295a1c959c3bc64da9a77cf803b6750a3f595407d37",
+      "root": 62
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-063.json",
+      "sha256": "be19f90083f246c78df5786db360ffece0bc5a1df93526cde8f8f89c1335395a",
+      "root": 63
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-064.json",
+      "sha256": "6f6ef1e444f78d4e8fa7a86c76b8c224ad58edc277945a3b9df3dc6d55ff2004",
+      "root": 64
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-065.json",
+      "sha256": "148927f3b5f866c0e4cf8a0803b05e9932a8c7509c39049a76dd317b784fe228",
+      "root": 65
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-066.json",
+      "sha256": "2b947ac222e3284eab9be9ad90e26d785980dfb7f53b961486e4c0aa640fecab",
+      "root": 66
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-067.json",
+      "sha256": "d07dcd6a0007b6319192e1e86630ee66aefdf7ad1d23a34ba9cda31521ec9602",
+      "root": 67
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-068.json",
+      "sha256": "2397fad1162c7792c9adc51cdc8c70f4d9b7288ae7ec5dc5dd598ae015e26803",
+      "root": 68
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-069.json",
+      "sha256": "e29cd9a063f41698e7cd26fac81bc7600b9ba6926b99abc7640608655c5a74a7",
+      "root": 69
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-070.json",
+      "sha256": "4b3cbe4b92c15ec6e4eea14f2b879d2b650c296e71e3d5dfb83381544d4e70b8",
+      "root": 70
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-071.json",
+      "sha256": "52e22a2d637ecddc0e6a30e741ba57bf3c4485cb97cacad9d7216c505d28d3f7",
+      "root": 71
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-072.json",
+      "sha256": "e2c6861aaaa36abaf25b116926718d9fb7311b22824cd2149f430bb978bf8924",
+      "root": 72
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-073.json",
+      "sha256": "1eaab5133f938dc0ad2969696c7d590b42fbf8c8df1065a424230544c9a00845",
+      "root": 73
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-074.json",
+      "sha256": "12eb62ccf25d910abcd049eb0b16dbcaf5b97a0fd8cb57e3d8e21a23e9bd545f",
+      "root": 74
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-075.json",
+      "sha256": "af460680312b24d10231794defdaee49c921fecccafbdcd23c8facc97272a96a",
+      "root": 75
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-076.json",
+      "sha256": "631f809ae25cf30174c2c673304d7b7e0defe58668b3237eaca06091788cc491",
+      "root": 76
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-077.json",
+      "sha256": "e03a52457b1f39a4b1e3cf43acf733b85608518dec3c952f1d226e4cfd97b45b",
+      "root": 77
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-078.json",
+      "sha256": "a61daacc685c44744a0961fec8525e819987c474f0a420018808c4514c79d1fa",
+      "root": 78
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-079.json",
+      "sha256": "6ad3e9c01bed4e6f8bbbad83d38b77cb7901363b97f763342dff2ddeded8805d",
+      "root": 79
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-080.json",
+      "sha256": "cace8df1882e45df3bb6d639b257ed95508bebb7b4e01d76c525f85ba2151209",
+      "root": 80
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-081.json",
+      "sha256": "af109afc9ea14911f08065bd7988798ec76ade715380a7651fc63f62a3f0b64b",
+      "root": 81
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-082.json",
+      "sha256": "d9ccbbd44234c85ab3dcb1911f016acf0719ca51054aee0260a6d6c3a6a65282",
+      "root": 82
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-083.json",
+      "sha256": "83d68b9632ef467a8160415a5b5b1a0f4b7deca978b8d4f2a6e86420186a1d4d",
+      "root": 83
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-084.json",
+      "sha256": "4d917fd09c99034224819aac0270c86e1173897217d7fd2bf4bb591cd685ef61",
+      "root": 84
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-085.json",
+      "sha256": "4141273881c0014a3e5e9531a9568e3318c6fa3c0ba3457dfb4a8eedf1344e9d",
+      "root": 85
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-086.json",
+      "sha256": "ddb59eafff31c34abae60a1d0bc15b1e08926a5d7d5707fd8f80a837ea37c55e",
+      "root": 86
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-087.json",
+      "sha256": "ee12665fcf1c8e6a4cacd50e11668530a3cdfc16d7c1025bb5938110760e2b0a",
+      "root": 87
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-088.json",
+      "sha256": "a49160ae8479b6fd02194121550f2eb4961cdbbebeebe3dc4a19e373fc0140b4",
+      "root": 88
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-089.json",
+      "sha256": "97341afc664aab490b18f0e66699f3e74903bc01c30a3b8e86eb7526472d7b4c",
+      "root": 89
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-090.json",
+      "sha256": "a13179061cb026c13c616a8e110cf4d26430700439b7bc5d02c19ed18df1b8d6",
+      "root": 90
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-091.json",
+      "sha256": "526224083e43b695e04d39deec56541be4eda090d5fce6f635984badbfa93792",
+      "root": 91
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-092.json",
+      "sha256": "e56c881e990d920cdf1fbf8f0af704c50b82a48a5669eb2d5cf2d7963b982218",
+      "root": 92
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-093.json",
+      "sha256": "ff68b5afce9ee1c57cb03f7c5d656b1a4697ad284c9a2443ed8cc316b45caa89",
+      "root": 93
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-094.json",
+      "sha256": "7ab2b4a3fca723da188ac99604a72e2dbcb6182ad59b6ba9d23f5fd1ccbf048d",
+      "root": 94
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-095.json",
+      "sha256": "7763adf3a1d19304d4970674647178b1da03aabfe2e61cf30f964ac91f6a99a8",
+      "root": 95
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-096.json",
+      "sha256": "1afb04dbc9cea6fa7bee19b6027bbee315470d9f261c6735cc8bd386a15e899a",
+      "root": 96
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-097.json",
+      "sha256": "3ca7e67e9edee1db80f9b9c256be5bc7f96a4fc930115ec26f3ae9afb2e6c7fb",
+      "root": 97
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-098.json",
+      "sha256": "2f92dc217502f4ebe902799d9c5be4f782a2b36be875c74040b7c5e30b110482",
+      "root": 98
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-099.json",
+      "sha256": "c2d5ba27d59acd1e6612f51953ab788d940050b54a66102f85520d67dfcda46f",
+      "root": 99
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-100.json",
+      "sha256": "59e5dfe32cb7dfdf8e2a5f98a870f57f7d268a5aa9f15a47d20ebe03fb15a03b",
+      "root": 100
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-101.json",
+      "sha256": "93996cb3d82306653a0c6a0c7d21c2dee3935cd7629a6277c356a9562b3c950c",
+      "root": 101
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-102.json",
+      "sha256": "70eb2b1bb6429490bb03c6dadac2d88ac31ce37ae30bbb1ec72baecb62f808b2",
+      "root": 102
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-103.json",
+      "sha256": "3e349887dd44f6f356e58b5d4875d29e97f601a9f3543df60948fec2ef62943a",
+      "root": 103
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-104.json",
+      "sha256": "15a6d2735161705036688b8814fc926e63ec1546a5de876199bf2cef1b88fc87",
+      "root": 104
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-105.json",
+      "sha256": "79089608967194206638a57331acd150173778459de00603da383cab14c3d8b8",
+      "root": 105
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-106.json",
+      "sha256": "d7ef60d2ebfe4e5a959f3cb631e9269536d65d4e8984e4030973a3c58e329b81",
+      "root": 106
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-107.json",
+      "sha256": "74c89ea4a61ae8ad9fe83e93225a41ed74d47900a395eb1c2bd7617f81e49d11",
+      "root": 107
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-108.json",
+      "sha256": "02827e3081bd88210451670931da4dbf9bd39d0ccfb639b07e6067a9691cf8f2",
+      "root": 108
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-109.json",
+      "sha256": "494190f4d83d4eab9d593f8d9d00f53f78db4d1151b7cab7ac32145a787d3f03",
+      "root": 109
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-110.json",
+      "sha256": "87d4856803f6be726fe40528716ace5675a97345ea806eac4dd0bc5e96d6ceac",
+      "root": 110
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-111.json",
+      "sha256": "31f7463e0d92e26f9c9b8f978280f47bae42c35eee4fa3e39ef4e4a36315b518",
+      "root": 111
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-112.json",
+      "sha256": "35ad01918187c2a995e623a6211a3e3e94e1a5cb434d14eea0db10fa40e16686",
+      "root": 112
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-113.json",
+      "sha256": "888d53f0c9bc455bccfa0f84e5caa17a47ce4d808f73ece69f0eb699bf377563",
+      "root": 113
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-114.json",
+      "sha256": "e7b94adff7f9a010f36d80d63583f46dcb3251e495dc37d72e8ce41275c64b53",
+      "root": 114
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-115.json",
+      "sha256": "d7dea3ef3f7932cca677b80926fc497c1244ad2bd71f12dcb7b9da6cf1b3ff6a",
+      "root": 115
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-116.json",
+      "sha256": "c9efcb972d7699f2038049389fafda474eeabbb94c8cdcb4ec6baf45d6019588",
+      "root": 116
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-117.json",
+      "sha256": "ff69f644f344703039fc20e820f940ad9296ffdff2bed0369a226c78a5c5dc4b",
+      "root": 117
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-118.json",
+      "sha256": "bb76a962ce68abccd28f54bf3ce04376140dc5990246009c4372049f6199c93d",
+      "root": 118
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-119.json",
+      "sha256": "af283e36dd7ef80177e43e65972df7228714a48c54b44efb57ed0fdebd8840b7",
+      "root": 119
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-120.json",
+      "sha256": "46a16e77e655c2c254d75e95e8371b585a2500121553add5448d009a08acf7c0",
+      "root": 120
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-121.json",
+      "sha256": "48e626193fc0496d12a7b64e18ba03c1bf20e68a87696b51da1a43726070dd54",
+      "root": 121
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-122.json",
+      "sha256": "d12b4fda1bf0fe92a06cbae92b41e8c25d33d5f8251f1ee69b384eff15bcc7c4",
+      "root": 122
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-123.json",
+      "sha256": "38353b1ba684b22f19bc581dbb4b4e4be3377db07c0abfb44ff6febb3381c667",
+      "root": 123
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-124.json",
+      "sha256": "e4f17f19a099927714b98f6c3d9ff1a309263ff0153fc7aad56f3625856df40d",
+      "root": 124
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-125.json",
+      "sha256": "bf6f7df79f901d0b037a132ef1d323d953510edf06c8758248c260e0ba3b8ce1",
+      "root": 125
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-126.json",
+      "sha256": "7de9c623a5effa3dce6a16bf17c34613dff208b099bc3ffbaccd142674431d67",
+      "root": 126
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/root-127.json",
+      "sha256": "0f0c4705d926c9545f5454375770241b34bd1bb563f67a5676acc8026a8d7188",
+      "root": 127
+    }
+  ],
+  "game_evidence": [
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-000.json",
+      "sha256": "4c780184bbae83520605d87974e9eb3ef57b69df3a5f33e8b410228c5e4dbfb2",
+      "id": 0,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-001.json",
+      "sha256": "0bbe98533910193ef8da575a97babf32fbeac0f18419c18a34eadda1648c8420",
+      "id": 1,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-002.json",
+      "sha256": "1ae58a3a92cd6dbb78f24eaa3582b4973d187a752a9179c2f3ea4404e1e19155",
+      "id": 2,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-003.json",
+      "sha256": "d709bc86855beec07013ae56c4e29f3202785c60f140ef0cb1631d78ad0a0b7f",
+      "id": 3,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-004.json",
+      "sha256": "4194a788ea25a7665b2bbd4334653bf1a657bae8dcd8240428e0517c0146c9c5",
+      "id": 4,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-005.json",
+      "sha256": "ad8aea3d7ead784226e32645ea6f6cc612a59d353632e8e59bd3ab5c45691844",
+      "id": 5,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-006.json",
+      "sha256": "63a1c770f674ff410b72ff4d3ef51913ec4f520d730438a7467a32f0de40baca",
+      "id": 6,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-007.json",
+      "sha256": "5f2512c2015767fa5938799b28786b604aedb4aee32022a7c44f6736266f400b",
+      "id": 7,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-008.json",
+      "sha256": "b145d26cf671842e848da0e8ab4ccf555012936bef02b715b38d65a78136b46b",
+      "id": 8,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-009.json",
+      "sha256": "2162ad80d08274dc9f21527fe8568e865b697332fdaa4a09ba82d36f469ed73e",
+      "id": 9,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-010.json",
+      "sha256": "0eed87367920047a3d5405a213388061e6c9e6bd682b01737881c23764c79ff1",
+      "id": 10,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-011.json",
+      "sha256": "f58c3dfeac49fda7a92d1068dc25a4ccb6eda230c4409f2182aed13527f3e189",
+      "id": 11,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-012.json",
+      "sha256": "7b9286a32869db38513a4e323f3cda471e0fb99fcdc9fd5cb0e8765dc7c4189f",
+      "id": 12,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-013.json",
+      "sha256": "1712dd1300c9b259fc7585a1a2b7a2fd5c0bdb526a44d91fba4d19733a9a738e",
+      "id": 13,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-014.json",
+      "sha256": "e54b25a8f8e08cf457b1afb256f1b8a7886e79bbae9c0c456becbdee1e7632bc",
+      "id": 14,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-015.json",
+      "sha256": "0e36b2cff17db1666ee215b9fd4dd4278dd6fbca54cdab4b503548dd6bb42049",
+      "id": 15,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-016.json",
+      "sha256": "63753b5fbef0bec6419b85852d8c53748d17c5cdbcf9f4b9d9e77a9ccf2179d6",
+      "id": 16,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-017.json",
+      "sha256": "3364a937331c3e4b6bc1134944dc00217c043ca7cd202a1466db8717e55e1246",
+      "id": 17,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-018.json",
+      "sha256": "c9defeb3da692fa3cd4eb038c6ac2607e3d48fb391a72c69713b9eb4d0e5fd91",
+      "id": 18,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-019.json",
+      "sha256": "e0b8791f6e3f6b3bc5c8f9250102618c8d347891f030145eabb30b6610c69bd6",
+      "id": 19,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-020.json",
+      "sha256": "a23ef027535a48850bd1d14a0c56704e607ce482b6599d60ebfdca98bc81c4e4",
+      "id": 20,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-021.json",
+      "sha256": "dd33d4d6c8d3949c0778340e6369e537b9f59e84b0dcbc99edc60a7adac3b40f",
+      "id": 21,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-022.json",
+      "sha256": "1b3df3dcdbb71cb32fa6cf429df0c3452a27ff272179eeb620f23af5271aa0a5",
+      "id": 22,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-023.json",
+      "sha256": "0df96ccfc07043c5e6c744a1be2e5fb4303fa5364b8eeb785ee5976676382c60",
+      "id": 23,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-024.json",
+      "sha256": "c0ef3e2d853aceedb50f390e4d0396d258071aed7db764eb3b8a9671b1c139b9",
+      "id": 24,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-025.json",
+      "sha256": "82211ee6b588f9ccc424e5ec2189e24a0d21e302d27334ec263df5cca5586ab6",
+      "id": 25,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-026.json",
+      "sha256": "1c62328d4ee0d50d319b8c354c94644516f0c2a05565bbfd0f14d2cecaf1faef",
+      "id": 26,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-027.json",
+      "sha256": "ac957bdefdf8b1ac7a3c940e6fd025f00b149b996206e8699b1ecf69df141aea",
+      "id": 27,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-028.json",
+      "sha256": "b01a110548d79733136bb96ccb7fce611c27359ae47f97f17ddfa072bd0672d4",
+      "id": 28,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-029.json",
+      "sha256": "8adbc04a2b23f8467bc5507d1cb1294fa9f4aafc89d3a651bc1ad3e45de27aa9",
+      "id": 29,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-030.json",
+      "sha256": "d311e56f8cfc2dad44f73cbe1b1bd3a0019970f105cbc71d07de07433db1aeea",
+      "id": 30,
+      "included": true
+    },
+    {
+      "path": "artifacts/runs/engine-search/simd-v2/game-031.json",
+      "sha256": "d4847228bc3ed137867d9383fca0950383156685b8e349ee67645b03b2722b55",
+      "id": 31,
+      "included": true
+    }
+  ],
+  "cpu_games": {
+    "0": 4,
+    "2": 4,
+    "4": 4,
+    "6": 4,
+    "8": 4,
+    "10": 4,
+    "12": 4,
+    "14": 4
+  },
+  "simd": {
+    "abi": "jungle-terra-simd-exact-f64-v1",
+    "backend": "avx2",
+    "precision": "Float64",
+    "ordered_reduction": true,
+    "fma": false
+  },
+  "one_ply_differences": [],
+  "earlier_proofs": [],
+  "game_decisions": 7263,
+  "final_pv_steps": 40147,
+  "iteration_pv_steps": 140332,
+  "same_completed_three": {
+    "roots": 84,
+    "paired_median_ratio": 0.5533989471390557,
+    "interpretation": "post-hoc diagnostic only; not the frozen gate"
+  },
+  "decision": "retain_experimental"
+}
