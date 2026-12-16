@@ -1,0 +1,28 @@
+{
+  "output": "artifacts/runs/rl-c14/budget-v1",
+  "families": 32,
+  "reserve": 12,
+  "seed": 74170000,
+  "bootstrap": 74170,
+  "budgets": [
+    768,
+    3072,
+    8192
+  ],
+  "opponent": 3072,
+  "seconds": 2400,
+  "cores": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22
+  ]
+}
