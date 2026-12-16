@@ -12,6 +12,9 @@
 #include <tuple>
 #include <unordered_map>
 #include <vector>
+#ifdef JUNGLE_HISTORY
+#include "search_history_f64.h"
+#endif
 #ifdef JUNGLE_ACCUMULATOR
 #include "terra_acc_f64.h"
 #include <memory>
@@ -143,6 +146,10 @@ struct Line { double value; std::vector<Move> pv; };
 enum Bound { EXACT, LOWER, UPPER };
 struct Entry { Line line; Bound bound; };
 struct Stop {};
+#ifdef JUNGLE_HISTORY
+thread_local JungleHistoryStats last_history_stats{};
+constexpr int HISTORY_LIMIT = 16384;
+#endif
 #ifdef JUNGLE_ACCUMULATOR
 thread_local JungleAccStats last_acc_stats{};
 struct AccStep {
@@ -163,6 +170,22 @@ class Search {
     std::unordered_map<Key, Entry, Hash> table; std::list<Key> fifo;
     std::unordered_map<Key, Move, Hash> hints; std::list<Key> hint_fifo;
     Result& r;
+#ifdef JUNGLE_HISTORY
+    bool history_enabled;
+    std::array<std::array<std::array<int, S>, 8>, 2> history{};
+    JungleHistoryStats history_stats{};
+    bool quiet(Move m) const { return !p.board[m.target] && m.target != den(-p.side); }
+    int history_score(Move m) const {
+        return quiet(m) ? history[p.side > 0 ? 0 : 1][std::abs(p.board[m.source])-1][m.target] : 0;
+    }
+    void update_history(Move m, int bonus) {
+        auto& score = history[p.side > 0 ? 0 : 1][std::abs(p.board[m.source])-1][m.target];
+        int64_t next = int64_t(score) + bonus - int64_t(score)*std::abs(bonus)/HISTORY_LIMIT;
+        score = int(std::clamp(next, int64_t(-HISTORY_LIMIT), int64_t(HISTORY_LIMIT)));
+        if (bonus > 0) ++history_stats.rewards; else ++history_stats.penalties;
+        history_stats.max_abs_score = std::max(history_stats.max_abs_score, int64_t(std::abs(score)));
+    }
+#endif
 #ifdef JUNGLE_ACCUMULATOR
     std::unique_ptr<void,void(*)(void*)> accumulator{nullptr,jungle_terra_acc_destroy};
 #endif
@@ -189,6 +212,21 @@ class Search {
     void order(std::vector<Move>& ms, bool use_hint) {
         Move hint{-1,-1};
         if (use_hint) { auto it = hints.find(key(p, 0)); if (it != hints.end()) hint = it->second; }
+#ifdef JUNGLE_HISTORY
+        if (history_enabled && use_hint) {
+            ++history_stats.ordered_nodes;
+            for (Move m : ms) if (quiet(m)) {
+                ++history_stats.scored_quiets;
+                if (history_score(m)) ++history_stats.nonzero_quiets;
+            }
+            std::sort(ms.begin(), ms.end(), [&](Move a, Move b) {
+                auto score = [&](Move m) { return std::make_tuple(m.target != den(-p.side), !(m == hint),
+                    -std::abs(p.board[m.target]), -history_score(m), m.source, m.target); };
+                return score(a) < score(b);
+            });
+            return;
+        }
+#endif
         std::sort(ms.begin(), ms.end(), [&](Move a, Move b) {
             auto score = [&](Move m) { return std::make_tuple(m.target != den(-p.side), !(m == hint), -std::abs(p.board[m.target]), m.source, m.target); };
             return score(a) < score(b);
@@ -225,7 +263,14 @@ class Search {
             Line line{value, {}}; save(depth, line, EXACT); return line;
         }
         double alpha_in = alpha; Line best{-std::numeric_limits<double>::infinity(), {}}; order(ms, ordering);
+#ifdef JUNGLE_HISTORY
+        std::vector<Move> previous_quiets;
+        int move_index = 0;
+#endif
         for (Move m : ms) {
+#ifdef JUNGLE_HISTORY
+            ++move_index;
+#endif
             Undo u = push(p, m); Line child;
             try {
 #ifdef JUNGLE_ACCUMULATOR
@@ -237,15 +282,36 @@ class Search {
             pop(p, m, u); double value = -child.value;
             if (value > best.value) { best = {value, {m}}; best.pv.insert(best.pv.end(), child.pv.begin(), child.pv.end()); }
             alpha = std::max(alpha, value);
-            if (alpha >= beta) { ++r.beta_cutoffs; break; }
+            if (alpha >= beta) {
+                ++r.beta_cutoffs;
+#ifdef JUNGLE_HISTORY
+                ++history_stats.beta_cutoffs; history_stats.cutoff_index_sum += move_index;
+                if (move_index == 1) ++history_stats.first_move_cutoffs;
+                if (history_enabled && quiet(m)) {
+                    int bonus = std::min(2048, 32*depth*depth);
+                    update_history(m, bonus);
+                    for (Move failed : previous_quiets) update_history(failed, -bonus);
+                }
+#endif
+                break;
+            }
+#ifdef JUNGLE_HISTORY
+            if (history_enabled && quiet(m)) previous_quiets.push_back(m);
+#endif
         }
         Bound bound = best.value <= alpha_in ? UPPER : best.value >= beta ? LOWER : EXACT;
         save(depth, best, bound); return best;
     }
 public:
-    Search(void* m, const Position& position, int md, int64_t mnodes, double tl, int cap, bool ord, bool loss, Cancel* token, Result& out)
+    Search(void* m, const Position& position, int md, int64_t mnodes, double tl, int cap, bool ord, bool loss, Cancel* token, Result& out, bool history_mode=false)
         : model(m), p(position), original(position), max_depth(md), capacity(cap), max_nodes(mnodes), limit(tl),
           ordering(ord), forced_loss(loss), cancel(token), start(Clock::now()), r(out) {
+#ifdef JUNGLE_HISTORY
+        history_enabled = history_mode && ordering; last_history_stats = {};
+        history_stats.enabled = history_enabled;
+#else
+        (void)history_mode;
+#endif
 #ifdef JUNGLE_ACCUMULATOR
         last_acc_stats={}; char err[256]{};
         accumulator.reset(jungle_terra_acc_create(m,p.board.data(),S,p.side,p.ply,p.nc,p.mp,p.mn,65,err,sizeof(err)));
@@ -279,6 +345,9 @@ public:
         if(!last_acc_stats.restored || last_acc_stats.pushes!=last_acc_stats.pops) throw std::runtime_error("accumulator root not restored");
 #endif
         r.entries = int64_t(table.size()); r.hints = int64_t(hints.size()); r.seconds = seconds();
+#ifdef JUNGLE_HISTORY
+        last_history_stats = history_stats;
+#endif
     }
 };
 void inspect(const Position& p, StateResult& out) {
@@ -302,12 +371,19 @@ uint64_t paths(Position& p, int depth) {
 } // namespace
 extern "C" {
 const char* jungle_search_abi() {
-#ifdef JUNGLE_ACCUMULATOR
+#ifdef JUNGLE_HISTORY
+    return "jungle-search-native-acc-history-f64-v1";
+#elif defined(JUNGLE_ACCUMULATOR)
     return "jungle-search-native-acc-exact-f64-v1";
 #else
     return "jungle-search-native-f64-v1";
 #endif
 }
+#ifdef JUNGLE_HISTORY
+const char* jungle_search_history_abi() { return "jungle-history-quiet-piece-to-v1"; }
+size_t jungle_search_history_stats_size() { return sizeof(JungleHistoryStats); }
+int jungle_search_history_last_stats(JungleHistoryStats* out) { if(!out) return 1; *out=last_history_stats; return 0; }
+#endif
 #ifdef JUNGLE_ACCUMULATOR
 int jungle_search_acc_last_stats(JungleAccStats* out) { if(!out) return 1; *out=last_acc_stats; return 0; }
 #endif
@@ -345,8 +421,24 @@ int jungle_search_run(void* model, const Position* p, int depth, int64_t nodes, 
         if (!model || !p || !out || depth < 1 || depth > MAX_DEPTH || nodes < 1 || !std::isfinite(limit) || limit < 0
             || capacity < 0 || capacity > 500000 || (ordering != 0 && ordering != 1) || (forced_loss != 0 && forced_loss != 1))
             throw std::runtime_error("invalid native search request");
-        validate(*p); Search search(model, *p, depth, nodes, limit, capacity, bool(ordering), bool(forced_loss), static_cast<Cancel*>(token), *out);
+        validate(*p); Search search(model, *p, depth, nodes, limit, capacity, bool(ordering), bool(forced_loss), static_cast<Cancel*>(token), *out
+#ifdef JUNGLE_HISTORY
+            , true
+#endif
+        );
         search.run(); return 0;
     } catch (const std::exception& e) { fail(err, size, e.what()); return 1; }
 }
+#ifdef JUNGLE_HISTORY
+int jungle_search_history_plain_run(void* model, const Position* p, int depth, int64_t nodes, double limit, int capacity,
+                      int ordering, int forced_loss, void* token, Result* out, char* err, size_t size) {
+    try {
+        if (!model || !p || !out || depth < 1 || depth > MAX_DEPTH || nodes < 1 || !std::isfinite(limit) || limit < 0
+            || capacity < 0 || capacity > 500000 || (ordering != 0 && ordering != 1) || (forced_loss != 0 && forced_loss != 1))
+            throw std::runtime_error("invalid native search request");
+        validate(*p); Search search(model, *p, depth, nodes, limit, capacity, bool(ordering), bool(forced_loss), static_cast<Cancel*>(token), *out, false);
+        search.run(); return 0;
+    } catch (const std::exception& e) { fail(err, size, e.what()); return 1; }
+}
+#endif
 }

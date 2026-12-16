@@ -2,6 +2,14 @@
 
 更新日期：2026-12-16。
 
+## E3a 静着历史排序
+
+PYTHONPATH=src:tests artifacts/envs/wsl-cuda-train/bin/python -B -m unittest test_native_history test_engine_history_trial -v。四项原生检查覆盖历史关闭与父版完整计数／PV／缓存一致、开启时同深度根分与独立Python一致、根间清零、直接入穴优先、取消／预算回退，以及身份和统计篡改拒绝；三项编排检查覆盖原E2b／新候选／关闭开关身份、同深度允许换序但关闭要求完全相同，以及性能门仅采信同深度。相关原生规则、缓存和原编排共20个不同快速用例通过。
+
+真实模型、128根三轮性能及条件性32盘开发赛按[E3a协议](../docs/experiments/engine-search-v1/e3a.md)在干净冻结工作树运行；入口bash scripts/engine_e3a.sh，verify只复核保存结果，不重打对局或性能。
+
+四项原生历史检查另通过UBSan未定义行为检测；标准快速检查与此项均不读取真实模型、不生产训练数据。
+
 ## E2b独立扩样复验
 
 test_engine_acc_confirm.py的四项检查覆盖双颜色碰撞整族替换和固定备用顺序／不依得分选择、扩样ID上限与CPU／协议身份、改善／退化和5个百分点非劣边界的区分，以及封存摘要先校验checksum再比较统计正文。最后一项确认正常校验字段不导致失败，但真实统计差异和checksum篡改仍被拒绝。标准unittest使用本地夹具，不读真实模型、不打对局。真实192盘按[固定协议](../docs/experiments/engine-search-v1/e2b-confirm.md)从干净冻结工作树运行，独立verify复核已有棋谱／PV／CPU／统计，不重打比赛。
