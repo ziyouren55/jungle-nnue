@@ -4,6 +4,7 @@ import csv
 from hashlib import sha256
 import json
 from pathlib import Path
+from statistics import median
 
 ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/'artifacts/runs/engine-search/e4a-v1'
@@ -38,12 +39,21 @@ def main():
         raise ValueError('E4a primary performance differs')
     expected={(rep,profile,arm) for rep in range(3) for profile in ('nodes960','depth3','ms100','ms350')
               for arm in ('history-native','direct_den-native')}
-    root_evidence=[]
+    root_evidence=[]; same_three_ratios=[]; earlier_proofs=[]
     for index in range(128):
         path=BASE/f'root-{index:03}.json'; item=record(path,identity)
         if item['root']!=index or len(item['data'])!=24 or {(d['rep'],d['profile'],d['arm']) for d in item['data']}!=expected:
             raise ValueError('E4a root coverage differs')
         root_evidence.append(evidence(path,item,root=index))
+        depth={arm:[d for d in item['data'] if d['arm']==arm and d['profile']=='depth3']
+               for arm in ('history-native','direct_den-native')}
+        if all(d['result']['completed_depth']==3 for data in depth.values() for d in data):
+            same_three_ratios.append(median(d['elapsed'] for d in depth['direct_den-native'])/
+                                     median(d['elapsed'] for d in depth['history-native']))
+        a,b=[next(d['result'] for d in depth[arm] if d['rep']==0) for arm in ('history-native','direct_den-native')]
+        if b['completed_depth']<a['completed_depth'] and b['stop_reason'].startswith('proven_'):
+            earlier_proofs.append(dict(root=index,parent_depth=a['completed_depth'],candidate_depth=b['completed_depth'],
+                                       reason=b['stop_reason'],value=b['value'],pv_plies=b['pv_plies']))
     raw_paths=sorted(BASE.glob('game-*.json')); raw=[record(p,identity) for p in raw_paths]
     game_evidence=[]; by_colour={}; screen=summary.get('screen')
     if summary['status']=='completed':
@@ -82,6 +92,13 @@ def main():
     expected_verify=f"verified E4a direct-den: {summary['status']} 128 roots, {len(raw)} raw games"
     if verify_path.read_text().strip()!=expected_verify: raise ValueError('E4a independent verification differs')
     tactics=rules['results']['tactics']
+    cases=read(ROOT/'artifacts/runs/engine-search/e0-v1/cases.json')['tactics']; differences=[]
+    for row in tactics['one_ply']:
+        a,b=[d['result'] for d in row['data']]; case=cases[row['index']]
+        old,new=a['move'] in case['answers'],b['move'] in case['answers']
+        if old!=new:
+            differences.append(dict(model=row['model'],index=row['index'],case=case['id'],parent=a['move'],candidate=b['move'],
+                                    parent_hit=old,candidate_hit=new,parent_value=a['value'],candidate_value=b['value']))
     compact=dict(experiment_date=protocol['experiment_date'],revision=protocol['revision'],status=summary['status'],
                  primary_profile='depth3',models=protocol['models'],library=protocol['library'],
                  baseline_library=protocol['baseline_library'],build=protocol['build'],history=protocol['history'],direct_den=protocol['direct_den'],gate=protocol['gate'],
@@ -96,6 +113,13 @@ def main():
                                    sha256=digest(verify_path),result=expected_verify),
                  root_evidence=root_evidence,game_evidence=game_evidence,
                  cpu_games=dict(Counter(str(g['lane']['cpu']) for g in raw)))
+    compact.update(one_ply_differences=differences,earlier_proofs=earlier_proofs,
+                   game_decisions=sum(len(g['turns']) for g in raw),
+                   final_pv_steps=sum(len(t['result']['pv']) for g in raw for t in g['turns']),
+                   iteration_pv_steps=sum(len(it['pv']) for g in raw for t in g['turns'] for it in t['result']['iterations']),
+                   same_completed_three=dict(roots=len(same_three_ratios),paired_median_ratio=median(same_three_ratios) if same_three_ratios else None,
+                                             interpretation='post-hoc diagnostic only; not the frozen gate'),
+                   decision='retain_experimental' if screen is not None and screen['score']>=.5 else 'retain_parent')
     destination=ROOT/'docs/experiments/engine-search-v1/e4a-summary.json'
     destination.write_text(json.dumps(compact,ensure_ascii=False,indent=2,allow_nan=False)+chr(10))
     primary=summary['stats']['depth3']
