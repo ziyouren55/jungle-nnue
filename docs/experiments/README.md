@@ -2,6 +2,8 @@
 
 更新日期：2026-12-17。
 
+[C14 采集方案](rl-c14/plan.md)、[补采](rl-c14/expansion.md)、[有限探索](rl-c14/explore.md)、[四组短训](rl-c14/fit.md)和[结果](rl-c14/results.md)已归档。
+
 [V2 复盘与强化学习采样](engine-search-v1/v2-replay.md)记录 D10 同色对照、预算敏感性和下一轮建议。
 
 [V2 同引擎与 Dandelion 直接对弈结果](engine-search-v1/v2-field-results.md)已归档。
