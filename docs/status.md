@@ -2,6 +2,10 @@
 
 更新日期：2026-12-17。
 
+## 2026-12-17 V2 同引擎与外部对弈完成
+
+[完整结果](experiments/engine-search-v1/v2-field-results.md)已归档。170 原始盘、160 有效盘均复核。100ms 下 M1 对 H0 得 56.25%，对 Misty 得 50%，H0 对 Misty 得 37.50%。Dandelion D10 固定访问下 M1 有 14 和，H0 有 4 和，双方均未胜。下一步建议复盘 9 个守和改善族，训练和默认不变。
+
 ## 2026-12-17 V2 起点评估完成
 
 [96 盘结果](experiments/engine-search-v1/v2-baseline-results.md)及 [V2 待办](experiments/engine-search-v1/v2.md)已归档。固定 M1，350ms 对 Misty-T100 从 2 胜 2 和 28 负提升到 12 胜 13 和 7 负，配对增益 48.44 个百分点。新版直接对初版 29 胜 3 和。已复核 14,570 次决策。等时外测待验证，E6 原外部保护仍暂缓，默认与训练不变。

@@ -1,0 +1,1674 @@
+{
+  "identity": "29fc8bfa77cb3155a7e43aa3f20cf7b11c23621e6d0ccfd49a48ecb2a7ebc371",
+  "raw": 170,
+  "accepted": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "match": {
+    "M1-H0": {
+      "mean": 0.5625,
+      "ci95": [
+        0.421875,
+        0.703125
+      ],
+      "wdl": [
+        15,
+        6,
+        11
+      ],
+      "black_white": [
+        0.5,
+        0.625
+      ],
+      "reasons": {
+        "den": 26,
+        "no_capture": 5,
+        "max_plies": 1
+      }
+    },
+    "M1-misty": {
+      "mean": 0.5,
+      "ci95": [
+        0.328125,
+        0.671875
+      ],
+      "wdl": [
+        15,
+        2,
+        15
+      ],
+      "black_white": [
+        0.4375,
+        0.5625
+      ],
+      "reasons": {
+        "den": 30,
+        "max_plies": 1,
+        "no_capture": 1
+      }
+    },
+    "H0-misty": {
+      "mean": 0.375,
+      "ci95": [
+        0.234375,
+        0.5003906249999659
+      ],
+      "wdl": [
+        10,
+        4,
+        18
+      ],
+      "black_white": [
+        0.34375,
+        0.40625
+      ],
+      "reasons": {
+        "max_plies": 2,
+        "den": 28,
+        "no_capture": 2
+      }
+    },
+    "M1-D10": {
+      "mean": 0.21875,
+      "ci95": [
+        0.140625,
+        0.296875
+      ],
+      "wdl": [
+        0,
+        14,
+        18
+      ],
+      "black_white": [
+        0.21875,
+        0.21875
+      ],
+      "reasons": {
+        "no_capture": 13,
+        "den": 18,
+        "max_plies": 1
+      }
+    },
+    "H0-D10": {
+      "mean": 0.0625,
+      "ci95": [
+        0.015625,
+        0.125
+      ],
+      "wdl": [
+        0,
+        4,
+        28
+      ],
+      "black_white": [
+        0.03125,
+        0.09375
+      ],
+      "reasons": {
+        "den": 28,
+        "no_capture": 4
+      }
+    }
+  },
+  "misty": {
+    "delta": {
+      "mean": 0.125,
+      "ci95": [
+        -0.09375,
+        0.34375
+      ]
+    },
+    "family_sign": [
+      7,
+      4,
+      5
+    ]
+  },
+  "D10": {
+    "delta": {
+      "mean": 0.15625,
+      "ci95": [
+        0.078125,
+        0.234375
+      ]
+    },
+    "family_sign": [
+      9,
+      7,
+      0
+    ]
+  },
+  "timing": {
+    "M1-H0/M1": {
+      "turns": 2878,
+      "nodes": 13419.5510771369,
+      "depth": 4.75642807505212,
+      "nps": 138216.49049917128,
+      "search_ms": 97.09081042842251,
+      "elapsed_ms": 100.826210974643
+    },
+    "M1-H0/H0": {
+      "turns": 2874,
+      "nodes": 13493.311760612387,
+      "depth": 4.624217118997913,
+      "nps": 138542.6512534261,
+      "search_ms": 97.39464084551149,
+      "elapsed_ms": 101.26203832220027
+    },
+    "M1-misty/M1": {
+      "turns": 2567,
+      "nodes": 13466.179587066616,
+      "depth": 4.81495909622127,
+      "nps": 139731.00295265077,
+      "search_ms": 96.37216725360342,
+      "elapsed_ms": 100.3175084483908
+    },
+    "M1-misty/misty": {
+      "turns": 2568,
+      "nodes": 174039.59579439252,
+      "depth": 8.730529595015577,
+      "nps": 1880225.1167782163,
+      "search_ms": 92.56316929358492,
+      "elapsed_ms": 92.56316929358492
+    },
+    "H0-misty/H0": {
+      "turns": 1998,
+      "nodes": 13179.816316316317,
+      "depth": 4.913913913913914,
+      "nps": 137883.90613497767,
+      "search_ms": 95.58632827977978,
+      "elapsed_ms": 99.21519156554072
+    },
+    "H0-misty/misty": {
+      "turns": 2003,
+      "nodes": 173117.20668996504,
+      "depth": 8.600099850224662,
+      "nps": 1901496.5090564576,
+      "search_ms": 91.0426108412198,
+      "elapsed_ms": 91.0426108412198
+    },
+    "M1-D10/M1": {
+      "turns": 2712,
+      "nodes": 15445.779498525073,
+      "depth": 5.084070796460177,
+      "nps": 158658.25159282904,
+      "search_ms": 97.3525129859882,
+      "elapsed_ms": 100.78465064305736
+    },
+    "M1-D10/D10": {
+      "turns": 2721,
+      "elapsed_ms": 165.8869539309042,
+      "median_ms": 143.11494999856222
+    },
+    "H0-D10/H0": {
+      "turns": 2271,
+      "nodes": 15154.685160722149,
+      "depth": 4.82738881549978,
+      "nps": 157635.68934593716,
+      "search_ms": 96.13739898370761,
+      "elapsed_ms": 99.65378833511282
+    },
+    "H0-D10/D10": {
+      "turns": 2284,
+      "elapsed_ms": 157.03075725655486,
+      "median_ms": 133.95104900064325
+    }
+  },
+  "games": [
+    {
+      "id": 0,
+      "family": 0,
+      "pair": "M1-H0",
+      "side": 1,
+      "score": 0,
+      "decisions": 122,
+      "sha256": "1aefcdf72b569a1a39d95da2c7cc19e1faee2f434fcd9c9fdf0f3596d948666b"
+    },
+    {
+      "id": 1,
+      "family": 0,
+      "pair": "M1-H0",
+      "side": -1,
+      "score": 0.5,
+      "decisions": 184,
+      "sha256": "f76ee569bd953c4b30bfff28fa9c87ea0f8f6cc57d330d5b43af4358b26ca09c"
+    },
+    {
+      "id": 2,
+      "family": 0,
+      "pair": "M1-misty",
+      "side": 1,
+      "score": 1,
+      "decisions": 229,
+      "sha256": "53b59ff47cc40d84a626498f8782cd53d289a706544ce97f0384407b378ee913"
+    },
+    {
+      "id": 3,
+      "family": 0,
+      "pair": "M1-misty",
+      "side": -1,
+      "score": 1,
+      "decisions": 48,
+      "sha256": "a3686cc98ec29c5b4e4524a2845287ddd1be9bb622e7334d7a228a95ccf09462"
+    },
+    {
+      "id": 4,
+      "family": 0,
+      "pair": "H0-misty",
+      "side": 1,
+      "score": 0.5,
+      "decisions": 384,
+      "sha256": "f81966b2e40b2184aab591eeeddcbce03d1451b9982657602b268345c78aa46d"
+    },
+    {
+      "id": 5,
+      "family": 0,
+      "pair": "H0-misty",
+      "side": -1,
+      "score": 1,
+      "decisions": 68,
+      "sha256": "e8a81c11217e9e42c874f4aed5c96d8f78839c2fa4197d88a9c9d93b1d07b790"
+    },
+    {
+      "id": 6,
+      "family": 0,
+      "pair": "M1-D10",
+      "side": 1,
+      "score": 0.5,
+      "decisions": 250,
+      "sha256": "1303fc95dc6a66268cfe67cc1a91b5780c1132fda7a36cab55fc28b261bd2ee8"
+    },
+    {
+      "id": 7,
+      "family": 0,
+      "pair": "M1-D10",
+      "side": -1,
+      "score": 0.5,
+      "decisions": 184,
+      "sha256": "58622683a7cc025665b8cacb4e1a690cdaef105b8cac7112c3e580feddfb2672"
+    },
+    {
+      "id": 8,
+      "family": 0,
+      "pair": "H0-D10",
+      "side": 1,
+      "score": 0,
+      "decisions": 72,
+      "sha256": "ecdd7bf97db27ff0511cab25da08e48b22c745fcb2dbd9201079c949b14d374e"
+    },
+    {
+      "id": 9,
+      "family": 0,
+      "pair": "H0-D10",
+      "side": -1,
+      "score": 0.5,
+      "decisions": 184,
+      "sha256": "ab4f5936fa17aaace6ae175d8504f2da7b7e05fcc61835209cc689c36a031f6a"
+    },
+    {
+      "id": 20,
+      "family": 2,
+      "pair": "M1-H0",
+      "side": 1,
+      "score": 0,
+      "decisions": 214,
+      "sha256": "7669f281a2b04728ca855c1925debbf5cd12dc0dabb516ddfc83c7cdef00c041"
+    },
+    {
+      "id": 21,
+      "family": 2,
+      "pair": "M1-H0",
+      "side": -1,
+      "score": 0,
+      "decisions": 185,
+      "sha256": "dcce21ff7d06531ddd521c5240c1d029b88cb1d01459245588ed7a42b8d8299e"
+    },
+    {
+      "id": 22,
+      "family": 2,
+      "pair": "M1-misty",
+      "side": 1,
+      "score": 1,
+      "decisions": 129,
+      "sha256": "95d8883d036cae27305ae64177b7a474fa9fc180a0c0543938525c29dee7a7f0"
+    },
+    {
+      "id": 23,
+      "family": 2,
+      "pair": "M1-misty",
+      "side": -1,
+      "score": 1,
+      "decisions": 280,
+      "sha256": "9a5ba9dc191610394b396813090c49689fb2c61fa19e866df656253db1ac3207"
+    },
+    {
+      "id": 24,
+      "family": 2,
+      "pair": "H0-misty",
+      "side": 1,
+      "score": 1,
+      "decisions": 99,
+      "sha256": "7c9a7e4990f8656450f7466ebd1ca8061cb3fccdfdba5e467cdeacefe03514a6"
+    },
+    {
+      "id": 25,
+      "family": 2,
+      "pair": "H0-misty",
+      "side": -1,
+      "score": 0,
+      "decisions": 71,
+      "sha256": "541b673926de5435086a0ec681d2d571c221822626e744213d4bfc24000fa984"
+    },
+    {
+      "id": 26,
+      "family": 2,
+      "pair": "M1-D10",
+      "side": 1,
+      "score": 0.5,
+      "decisions": 184,
+      "sha256": "877f2f3c2a9e84263babd272ae818ab9e37584e3e10ba8a3dcf478bcb9e75556"
+    },
+    {
+      "id": 27,
+      "family": 2,
+      "pair": "M1-D10",
+      "side": -1,
+      "score": 0,
+      "decisions": 109,
+      "sha256": "b63accd77f32e07b066a79495a0bb8e8686d88ba721c71edb8ced94cd1992eae"
+    },
+    {
+      "id": 28,
+      "family": 2,
+      "pair": "H0-D10",
+      "side": 1,
+      "score": 0,
+      "decisions": 204,
+      "sha256": "5bcf5b3e96e2bf22e4dd189aac51e4a725c5dadeb7162317ff69e6872a426672"
+    },
+    {
+      "id": 29,
+      "family": 2,
+      "pair": "H0-D10",
+      "side": -1,
+      "score": 0,
+      "decisions": 91,
+      "sha256": "b7a7f10eaa9f0dcd3b6862d6369e4e8e668c8e9ab6a21cecfd638c51fac18f72"
+    },
+    {
+      "id": 30,
+      "family": 3,
+      "pair": "M1-H0",
+      "side": -1,
+      "score": 1,
+      "decisions": 166,
+      "sha256": "97effc92beb96884cc39467d7a2135b14346a49d5a67bca142138666cfbc0aa6"
+    },
+    {
+      "id": 31,
+      "family": 3,
+      "pair": "M1-H0",
+      "side": 1,
+      "score": 0,
+      "decisions": 120,
+      "sha256": "ff669c2d135468dc0915e419ee91f2d647bf5f40643f237f906dd940da9a6d51"
+    },
+    {
+      "id": 32,
+      "family": 3,
+      "pair": "M1-misty",
+      "side": -1,
+      "score": 0,
+      "decisions": 105,
+      "sha256": "2719143d9debc6a14b8b28b0bdd35c362281704a326342a517f18f0150f9e4a6"
+    },
+    {
+      "id": 33,
+      "family": 3,
+      "pair": "M1-misty",
+      "side": 1,
+      "score": 0,
+      "decisions": 252,
+      "sha256": "4a853ab42fa46523cc0491361a96d32adadfb4489fbd166a26361483b6c637e4"
+    },
+    {
+      "id": 34,
+      "family": 3,
+      "pair": "H0-misty",
+      "side": -1,
+      "score": 0,
+      "decisions": 119,
+      "sha256": "c557685c3cc932ab7844bcc6b6a2602aad9502c19d16a22ebc8540e48e75c462"
+    },
+    {
+      "id": 35,
+      "family": 3,
+      "pair": "H0-misty",
+      "side": 1,
+      "score": 1,
+      "decisions": 131,
+      "sha256": "631fd2451be541f5dc1c5d9c04f0e8a0191e1a0d41213c3564f1c683dbb3768b"
+    },
+    {
+      "id": 36,
+      "family": 3,
+      "pair": "M1-D10",
+      "side": -1,
+      "score": 0,
+      "decisions": 207,
+      "sha256": "4e08583f3bdccf5de1ac484e6f709d1b13cc01a99e768ab99ca75b81791ea700"
+    },
+    {
+      "id": 37,
+      "family": 3,
+      "pair": "M1-D10",
+      "side": 1,
+      "score": 0,
+      "decisions": 96,
+      "sha256": "4cba93f67f7d7f6d4614df01b5dad747d042f4b328bd040d20fc6cbf72eb5b3a"
+    },
+    {
+      "id": 38,
+      "family": 3,
+      "pair": "H0-D10",
+      "side": -1,
+      "score": 0,
+      "decisions": 91,
+      "sha256": "73167c710b82d321e394ab454ef25bcc2435693700c30b9c486a8b9ee845e9be"
+    },
+    {
+      "id": 39,
+      "family": 3,
+      "pair": "H0-D10",
+      "side": 1,
+      "score": 0,
+      "decisions": 86,
+      "sha256": "b0f83421558e31b1b0f6890b53df07886f596a09bcc371fba91e228f93a74406"
+    },
+    {
+      "id": 40,
+      "family": 4,
+      "pair": "M1-H0",
+      "side": 1,
+      "score": 1,
+      "decisions": 59,
+      "sha256": "7e066c46962072e85b766cbc3eebff6f67a2607d2077230addc538f4dde4dd24"
+    },
+    {
+      "id": 41,
+      "family": 4,
+      "pair": "M1-H0",
+      "side": -1,
+      "score": 0,
+      "decisions": 159,
+      "sha256": "d4e52f7a55d49a77d3c95e2f5377dd3bbb3e02711c0212007ef8451881255495"
+    },
+    {
+      "id": 42,
+      "family": 4,
+      "pair": "M1-misty",
+      "side": 1,
+      "score": 1,
+      "decisions": 185,
+      "sha256": "3baeb8e313b7168cd1293ef945fad2f35132778db998be2a99496a5ae60fb716"
+    },
+    {
+      "id": 43,
+      "family": 4,
+      "pair": "M1-misty",
+      "side": -1,
+      "score": 0,
+      "decisions": 35,
+      "sha256": "86379dc0ded6d63d9c4b3608aefcf6a29eaee428ba24f8b0eb76bdf74534d7d6"
+    },
+    {
+      "id": 44,
+      "family": 4,
+      "pair": "H0-misty",
+      "side": 1,
+      "score": 0,
+      "decisions": 188,
+      "sha256": "b42c5f8269faeba10465accad3636d87241c4a107bac8733037435467b0a47ac"
+    },
+    {
+      "id": 45,
+      "family": 4,
+      "pair": "H0-misty",
+      "side": -1,
+      "score": 0,
+      "decisions": 113,
+      "sha256": "debf088d0135cd58df1a038eb6a9d44e8c65aec98106be9d0dc8c60aeb7af0fb"
+    },
+    {
+      "id": 46,
+      "family": 4,
+      "pair": "M1-D10",
+      "side": 1,
+      "score": 0.5,
+      "decisions": 384,
+      "sha256": "5b8820f523eff119372419a7e542c246d9c0f4027c93e64aa314d7b1c87876dd"
+    },
+    {
+      "id": 47,
+      "family": 4,
+      "pair": "M1-D10",
+      "side": -1,
+      "score": 0,
+      "decisions": 17,
+      "sha256": "2f9150e8e8bb1b6fedee6a487994be82d6849f90362c565f0867a2aa9a181b6c"
+    },
+    {
+      "id": 48,
+      "family": 4,
+      "pair": "H0-D10",
+      "side": 1,
+      "score": 0,
+      "decisions": 170,
+      "sha256": "efbc55415d1577fb2c2863234aae54acfdd9be8c8df7e501d1c28ee49e10f12b"
+    },
+    {
+      "id": 49,
+      "family": 4,
+      "pair": "H0-D10",
+      "side": -1,
+      "score": 0,
+      "decisions": 23,
+      "sha256": "19155280b3cab90ac1a11d891f379b8925e60241e9bae91a8bbef9e39f85f557"
+    },
+    {
+      "id": 50,
+      "family": 5,
+      "pair": "M1-H0",
+      "side": -1,
+      "score": 1,
+      "decisions": 44,
+      "sha256": "b2405c6d13b594ccb65972ce18d15ed94b96b66a99bd72db67077396b690b4ce"
+    },
+    {
+      "id": 51,
+      "family": 5,
+      "pair": "M1-H0",
+      "side": 1,
+      "score": 1,
+      "decisions": 95,
+      "sha256": "4480d4e480b156754792b0811508beeabee4a03d448e5a325a7cd4a0f2b6fc7f"
+    },
+    {
+      "id": 52,
+      "family": 5,
+      "pair": "M1-misty",
+      "side": -1,
+      "score": 1,
+      "decisions": 66,
+      "sha256": "30c272411e5af810d98033b6a8bef185b2d393f98e624faab448894656ba9e47"
+    },
+    {
+      "id": 53,
+      "family": 5,
+      "pair": "M1-misty",
+      "side": 1,
+      "score": 0,
+      "decisions": 282,
+      "sha256": "dea5ccc7c64823ee4db377e583cac145e1beff4b38362003fe3a0ff84fcbcd1b"
+    },
+    {
+      "id": 54,
+      "family": 5,
+      "pair": "H0-misty",
+      "side": -1,
+      "score": 0,
+      "decisions": 97,
+      "sha256": "b86eece6845264f1fee546dbfb051c31a524c9f17db04b6d89c326287bc3b3f7"
+    },
+    {
+      "id": 55,
+      "family": 5,
+      "pair": "H0-misty",
+      "side": 1,
+      "score": 0,
+      "decisions": 72,
+      "sha256": "16f7bc9114736f0906b540da1e18f5b7e26e351fc2bb524d3e85d5e8e4c1bd11"
+    },
+    {
+      "id": 56,
+      "family": 5,
+      "pair": "M1-D10",
+      "side": -1,
+      "score": 0.5,
+      "decisions": 184,
+      "sha256": "eb1b77fd7801764ac5aed7193b622797fc1ea6b371ee54f37fe567b94074525e"
+    },
+    {
+      "id": 57,
+      "family": 5,
+      "pair": "M1-D10",
+      "side": 1,
+      "score": 0.5,
+      "decisions": 184,
+      "sha256": "200c893daa8f129e55bb9ac907ba7f7380bad08e008e39aa2ffdf424b170f6c3"
+    },
+    {
+      "id": 58,
+      "family": 5,
+      "pair": "H0-D10",
+      "side": -1,
+      "score": 0.5,
+      "decisions": 184,
+      "sha256": "65e290d6f3e69faaceb8d80fd7d5a6e56d5e0a91c74c64ef6794453e96339f1e"
+    },
+    {
+      "id": 59,
+      "family": 5,
+      "pair": "H0-D10",
+      "side": 1,
+      "score": 0,
+      "decisions": 94,
+      "sha256": "40f096912c2e7a3cbbdfae32aecec784775c7659fecb950fb9a66ed59f8e15ad"
+    },
+    {
+      "id": 60,
+      "family": 6,
+      "pair": "M1-H0",
+      "side": 1,
+      "score": 1,
+      "decisions": 169,
+      "sha256": "4038e7a9722c7f6d77ce476d2200a54dfc517eb787414b978c463fccd1f75ff2"
+    },
+    {
+      "id": 61,
+      "family": 6,
+      "pair": "M1-H0",
+      "side": -1,
+      "score": 0,
+      "decisions": 165,
+      "sha256": "44fbd6e808856f18824b40bcd243f1d1eadb085f085a37d58ac8e20dd44a6ef3"
+    },
+    {
+      "id": 62,
+      "family": 6,
+      "pair": "M1-misty",
+      "side": 1,
+      "score": 0.5,
+      "decisions": 384,
+      "sha256": "4ee49668a97e7d965ed6821e9ab5cc19695d770f6abe047d89e088748c7cf1d4"
+    },
+    {
+      "id": 63,
+      "family": 6,
+      "pair": "M1-misty",
+      "side": -1,
+      "score": 0,
+      "decisions": 247,
+      "sha256": "c29884931fdbf4518ee6f2fc1667a5ffa8d78dfbb81b47265c3ea65e1783639c"
+    },
+    {
+      "id": 64,
+      "family": 6,
+      "pair": "H0-misty",
+      "side": 1,
+      "score": 1,
+      "decisions": 105,
+      "sha256": "f88d3d06764ec03e6512186b6a68c2676dde58e4778d87233fc76d14e3b09a42"
+    },
+    {
+      "id": 65,
+      "family": 6,
+      "pair": "H0-misty",
+      "side": -1,
+      "score": 0,
+      "decisions": 55,
+      "sha256": "48367d043d569f8ed0414c141a19b7d7ef0cae30d320536055b6965a03d2bae6"
+    },
+    {
+      "id": 66,
+      "family": 6,
+      "pair": "M1-D10",
+      "side": 1,
+      "score": 0,
+      "decisions": 88,
+      "sha256": "438cbcac75b8f26d27b1e5388fe12e5459b2d57c7639a7e9ef091407a11e5dd6"
+    },
+    {
+      "id": 67,
+      "family": 6,
+      "pair": "M1-D10",
+      "side": -1,
+      "score": 0.5,
+      "decisions": 184,
+      "sha256": "e45aaa0f7b21320df69c396913f7e6e07f8dbb4ce7c3473b808ee535497f22ea"
+    },
+    {
+      "id": 68,
+      "family": 6,
+      "pair": "H0-D10",
+      "side": 1,
+      "score": 0,
+      "decisions": 200,
+      "sha256": "2ca8713b5b410f2192ddb8eb1c941948684a40bb9a74bc49d8a6d34d417abf86"
+    },
+    {
+      "id": 69,
+      "family": 6,
+      "pair": "H0-D10",
+      "side": -1,
+      "score": 0,
+      "decisions": 249,
+      "sha256": "3eb1e2c66993685eb518099961d776c26a130a48d9fd988905eca9501f419d47"
+    },
+    {
+      "id": 70,
+      "family": 7,
+      "pair": "M1-H0",
+      "side": -1,
+      "score": 0.5,
+      "decisions": 292,
+      "sha256": "fd2f0b6a7d6357478e3b24580db1faf894ba00ae047dac6a58b934a58fa9b730"
+    },
+    {
+      "id": 71,
+      "family": 7,
+      "pair": "M1-H0",
+      "side": 1,
+      "score": 0,
+      "decisions": 372,
+      "sha256": "a796269a44b540381d21cfeab1afdade038599567aaf903ff562843a2c6368fd"
+    },
+    {
+      "id": 72,
+      "family": 7,
+      "pair": "M1-misty",
+      "side": -1,
+      "score": 1,
+      "decisions": 130,
+      "sha256": "3f8728f75dc85a03e62e99d13e9d6a1f4c4c67c8ca5226075f65d31ccaf86df0"
+    },
+    {
+      "id": 73,
+      "family": 7,
+      "pair": "M1-misty",
+      "side": 1,
+      "score": 0,
+      "decisions": 240,
+      "sha256": "63b015a77d789379ef893c16acd75e09c6edede74703c9ec575b78ceb1a53efe"
+    },
+    {
+      "id": 74,
+      "family": 7,
+      "pair": "H0-misty",
+      "side": -1,
+      "score": 0.5,
+      "decisions": 238,
+      "sha256": "ad33bbb0bdcd5c0ef03bbfa8989a62ab68cf55f76829d1cb16ce8a4117244424"
+    },
+    {
+      "id": 75,
+      "family": 7,
+      "pair": "H0-misty",
+      "side": 1,
+      "score": 1,
+      "decisions": 125,
+      "sha256": "dd49fe8dd9f29838e570b3a20c5adcc6d260e44667d3a789def78ea3a0b87be7"
+    },
+    {
+      "id": 76,
+      "family": 7,
+      "pair": "M1-D10",
+      "side": -1,
+      "score": 0,
+      "decisions": 135,
+      "sha256": "f62b5b90c9d37eaeb2be54e4e67bd4c893d4199ea3ab8003fcb2844b04b9ebeb"
+    },
+    {
+      "id": 77,
+      "family": 7,
+      "pair": "M1-D10",
+      "side": 1,
+      "score": 0,
+      "decisions": 286,
+      "sha256": "c0cbda2b8e1dbb3572abc11381290e02bad787523e8eca0e35b2e2aa517cab86"
+    },
+    {
+      "id": 78,
+      "family": 7,
+      "pair": "H0-D10",
+      "side": -1,
+      "score": 0,
+      "decisions": 101,
+      "sha256": "1d2eac42c475610f9337a2401bcacd9ab943aa8b7726d7d75cd9e909e9d6d18e"
+    },
+    {
+      "id": 79,
+      "family": 7,
+      "pair": "H0-D10",
+      "side": 1,
+      "score": 0,
+      "decisions": 96,
+      "sha256": "7b473a2d7f2f756e06d6843fac614a3affe5b4556e2721c8f2eadf3a1b666d09"
+    },
+    {
+      "id": 80,
+      "family": 8,
+      "pair": "M1-H0",
+      "side": 1,
+      "score": 0,
+      "decisions": 136,
+      "sha256": "8feb0efc0694600cf74554913c848b7a4ebab5bc89383c914a1f266da3efd429"
+    },
+    {
+      "id": 81,
+      "family": 8,
+      "pair": "M1-H0",
+      "side": -1,
+      "score": 0.5,
+      "decisions": 338,
+      "sha256": "ccd47e8eef79a7f379a778cc5dbe035149428cf69d1683a38d96bfd407c5c7d9"
+    },
+    {
+      "id": 82,
+      "family": 8,
+      "pair": "M1-misty",
+      "side": 1,
+      "score": 0,
+      "decisions": 86,
+      "sha256": "a643a904e9b0b1771ae524e93bc10eae7fa971705bf070d7cf07959e820ff0ca"
+    },
+    {
+      "id": 83,
+      "family": 8,
+      "pair": "M1-misty",
+      "side": -1,
+      "score": 0,
+      "decisions": 131,
+      "sha256": "33520fb97ade7dcbfb324f079c78695c2660db7c881988427562c5659cead934"
+    },
+    {
+      "id": 84,
+      "family": 8,
+      "pair": "H0-misty",
+      "side": 1,
+      "score": 0,
+      "decisions": 26,
+      "sha256": "c71c0eabe9844e7773fc341dfefc0bfb9f1af23f4545a7fec31bde7a1132aa1d"
+    },
+    {
+      "id": 85,
+      "family": 8,
+      "pair": "H0-misty",
+      "side": -1,
+      "score": 0,
+      "decisions": 59,
+      "sha256": "506e4fb779072ddb0ac8d1c61284dcfe7c2016a7b6134d961dd1435792b82c32"
+    },
+    {
+      "id": 86,
+      "family": 8,
+      "pair": "M1-D10",
+      "side": 1,
+      "score": 0,
+      "decisions": 204,
+      "sha256": "1b420f412084eff9cad50e89f305c5503abba82d60f00b76e1adbb81e46f8777"
+    },
+    {
+      "id": 87,
+      "family": 8,
+      "pair": "M1-D10",
+      "side": -1,
+      "score": 0.5,
+      "decisions": 240,
+      "sha256": "9edaf8dd1a74351904d7c2040d8cb767e072ec1ead33d28ba759c1027eda615b"
+    },
+    {
+      "id": 88,
+      "family": 8,
+      "pair": "H0-D10",
+      "side": 1,
+      "score": 0,
+      "decisions": 108,
+      "sha256": "fdfc44f90baf935dc6433268cfc6b26dc5e5dd688a6f4cced37b6429397bb552"
+    },
+    {
+      "id": 89,
+      "family": 8,
+      "pair": "H0-D10",
+      "side": -1,
+      "score": 0,
+      "decisions": 89,
+      "sha256": "b8cd2e7d6a2b9678316b24d77ad1c26db849634a47793b5d86adf57cedee904f"
+    },
+    {
+      "id": 90,
+      "family": 9,
+      "pair": "M1-H0",
+      "side": -1,
+      "score": 0.5,
+      "decisions": 344,
+      "sha256": "26eba8924ef820b8c7c510303d5434f70274fb9a165da62c12b16a1b8b2e71ad"
+    },
+    {
+      "id": 91,
+      "family": 9,
+      "pair": "M1-H0",
+      "side": 1,
+      "score": 1,
+      "decisions": 131,
+      "sha256": "d5e450cecb2672a3ac89ecfa607179a775a9a464e6c0869b1aff28d8b924067f"
+    },
+    {
+      "id": 92,
+      "family": 9,
+      "pair": "M1-misty",
+      "side": -1,
+      "score": 1,
+      "decisions": 54,
+      "sha256": "d4311365faf24821b4b0076218b8523d798b1164bba973342d2df2d755d2d57e"
+    },
+    {
+      "id": 93,
+      "family": 9,
+      "pair": "M1-misty",
+      "side": 1,
+      "score": 0.5,
+      "decisions": 218,
+      "sha256": "444ccd6fe6ed306d99af99efe3d97e7c7991161a50d109c76c6929e2e83a3182"
+    },
+    {
+      "id": 94,
+      "family": 9,
+      "pair": "H0-misty",
+      "side": -1,
+      "score": 1,
+      "decisions": 36,
+      "sha256": "798b674bbf185ecb01aa6aa9857482bae7a162104635ae7af16d87e2cea13a08"
+    },
+    {
+      "id": 95,
+      "family": 9,
+      "pair": "H0-misty",
+      "side": 1,
+      "score": 0.5,
+      "decisions": 184,
+      "sha256": "44ee57b539657edd41f790e5d20a1221d2f8a69307dffebdf1293df635154a45"
+    },
+    {
+      "id": 96,
+      "family": 9,
+      "pair": "M1-D10",
+      "side": -1,
+      "score": 0,
+      "decisions": 167,
+      "sha256": "729fbf565c3bbc1d2c5083e91d8cc6bfdd7ede3d060c681ab9387567e0d7eaaf"
+    },
+    {
+      "id": 97,
+      "family": 9,
+      "pair": "M1-D10",
+      "side": 1,
+      "score": 0,
+      "decisions": 100,
+      "sha256": "c4200e68060fa3c01a60491ad6561eaa14b9e7ae60cbfad920d019dd1122bf8d"
+    },
+    {
+      "id": 98,
+      "family": 9,
+      "pair": "H0-D10",
+      "side": -1,
+      "score": 0,
+      "decisions": 75,
+      "sha256": "d3c6809da3c70e6e32953b5b1d4759c65661e2955f3f73eda1871e3098ee5042"
+    },
+    {
+      "id": 99,
+      "family": 9,
+      "pair": "H0-D10",
+      "side": 1,
+      "score": 0,
+      "decisions": 34,
+      "sha256": "05ae74dd97aeadf1f265631be86b942eba28c2856f7ca31e5ecad4ef9b5400d4"
+    },
+    {
+      "id": 100,
+      "family": 10,
+      "pair": "M1-H0",
+      "side": 1,
+      "score": 0,
+      "decisions": 276,
+      "sha256": "1cd2e6463108cb71dca1a78928d3d6574bd02afa45a1976b6e9ded17c99d4808"
+    },
+    {
+      "id": 101,
+      "family": 10,
+      "pair": "M1-H0",
+      "side": -1,
+      "score": 1,
+      "decisions": 148,
+      "sha256": "f13668b4b7ebe15c880c30d6c7d9833b9b933e9b73818dedad1877033aa6cafa"
+    },
+    {
+      "id": 102,
+      "family": 10,
+      "pair": "M1-misty",
+      "side": 1,
+      "score": 0,
+      "decisions": 238,
+      "sha256": "e608cfcfbac2bd60821158fd0192602292b915dd79e25031343827e763fc8bcc"
+    },
+    {
+      "id": 103,
+      "family": 10,
+      "pair": "M1-misty",
+      "side": -1,
+      "score": 0,
+      "decisions": 113,
+      "sha256": "1890239206ff52f02d46fd492295d2e5ea75923af5c4a67c22fbf56bebe00a96"
+    },
+    {
+      "id": 104,
+      "family": 10,
+      "pair": "H0-misty",
+      "side": 1,
+      "score": 0,
+      "decisions": 66,
+      "sha256": "44609437c1135923885e33024bde40a2de4c00159c2486a4e39932ab2febbb8b"
+    },
+    {
+      "id": 105,
+      "family": 10,
+      "pair": "H0-misty",
+      "side": -1,
+      "score": 1,
+      "decisions": 94,
+      "sha256": "a00b9e43e80bb2ca240d7d43bda0dda764b8b2d410a79c12b43295690063d89e"
+    },
+    {
+      "id": 106,
+      "family": 10,
+      "pair": "M1-D10",
+      "side": 1,
+      "score": 0,
+      "decisions": 118,
+      "sha256": "7b746af83c527e0e371b1889510c80ed540faeba9927abd76b78357c1b91eb4b"
+    },
+    {
+      "id": 107,
+      "family": 10,
+      "pair": "M1-D10",
+      "side": -1,
+      "score": 0,
+      "decisions": 249,
+      "sha256": "ccb98d22e5674e4b6a2faba5afe47ca3a1247eaf977aeaeef5dd56a1c5b4ab80"
+    },
+    {
+      "id": 108,
+      "family": 10,
+      "pair": "H0-D10",
+      "side": 1,
+      "score": 0,
+      "decisions": 248,
+      "sha256": "feab8a668667f2cf37b3a1be003bc775e13e3af8f91ccf5e1518c9bfb7dd5d06"
+    },
+    {
+      "id": 109,
+      "family": 10,
+      "pair": "H0-D10",
+      "side": -1,
+      "score": 0,
+      "decisions": 83,
+      "sha256": "18da7ed7feac00dd38846b8a0b2869ccca38de6bd84e5f0a5679c940f1eacc33"
+    },
+    {
+      "id": 110,
+      "family": 11,
+      "pair": "M1-H0",
+      "side": -1,
+      "score": 1,
+      "decisions": 106,
+      "sha256": "78bbe906ebf6fadba0617a6761316bb497b9d3af9c9347168183a4a74eb17b9e"
+    },
+    {
+      "id": 111,
+      "family": 11,
+      "pair": "M1-H0",
+      "side": 1,
+      "score": 0,
+      "decisions": 132,
+      "sha256": "2c037f0c82c8b7bfa3aef20bd217a50e7aa3a94a32424faba1b8c1194b0e286e"
+    },
+    {
+      "id": 112,
+      "family": 11,
+      "pair": "M1-misty",
+      "side": -1,
+      "score": 1,
+      "decisions": 94,
+      "sha256": "f2fd529ef15e7a57ea5029bf6d6ed846d8b1ce88f6d35671b5ea16af917f4905"
+    },
+    {
+      "id": 113,
+      "family": 11,
+      "pair": "M1-misty",
+      "side": 1,
+      "score": 1,
+      "decisions": 173,
+      "sha256": "5e44266fba52836777def9a9fe9fd426165c7025c0d4c732f702a237f900f13a"
+    },
+    {
+      "id": 114,
+      "family": 11,
+      "pair": "H0-misty",
+      "side": -1,
+      "score": 0,
+      "decisions": 77,
+      "sha256": "090f045f9f1506e7c586764a3fef4c14a6e8aa343bcf43f6f9049db93125d13f"
+    },
+    {
+      "id": 115,
+      "family": 11,
+      "pair": "H0-misty",
+      "side": 1,
+      "score": 0,
+      "decisions": 38,
+      "sha256": "aed3d17ceb08c43af83681e8d4ef01f0f7e384e20d327b6779f5f6aac6d89986"
+    },
+    {
+      "id": 116,
+      "family": 11,
+      "pair": "M1-D10",
+      "side": -1,
+      "score": 0,
+      "decisions": 85,
+      "sha256": "1b6b81d51d5072a6baa3e81729beb9fc5549a98ad344a670376d6afef73f49da"
+    },
+    {
+      "id": 117,
+      "family": 11,
+      "pair": "M1-D10",
+      "side": 1,
+      "score": 0.5,
+      "decisions": 184,
+      "sha256": "9b34121b17a8503206218341b140f377e72fea2e65313c1c5002c1177230b7fa"
+    },
+    {
+      "id": 118,
+      "family": 11,
+      "pair": "H0-D10",
+      "side": -1,
+      "score": 0,
+      "decisions": 199,
+      "sha256": "906e39f746492e51c3f99a89f00900d66c6354f47a0f12ba0d4f1e1bc5bbe925"
+    },
+    {
+      "id": 119,
+      "family": 11,
+      "pair": "H0-D10",
+      "side": 1,
+      "score": 0,
+      "decisions": 240,
+      "sha256": "094699eaf850b027b8d8d0e5156b6462511720395eb1201c90e72498c9b7946f"
+    },
+    {
+      "id": 120,
+      "family": 12,
+      "pair": "M1-H0",
+      "side": 1,
+      "score": 1,
+      "decisions": 133,
+      "sha256": "acdd07f6b0bf16d37a09ca84ce87c062ee16c278bccec46e3f325177d2de130a"
+    },
+    {
+      "id": 121,
+      "family": 12,
+      "pair": "M1-H0",
+      "side": -1,
+      "score": 0,
+      "decisions": 167,
+      "sha256": "515f7886307f487eb55bf420c3630f2b8892e5c20454360e68bf7a4f9211be4a"
+    },
+    {
+      "id": 122,
+      "family": 12,
+      "pair": "M1-misty",
+      "side": 1,
+      "score": 1,
+      "decisions": 111,
+      "sha256": "e3b00fd64cf7e51870e85665c6c0164cdf8b3f38312e1c830f6e52d1a793afea"
+    },
+    {
+      "id": 123,
+      "family": 12,
+      "pair": "M1-misty",
+      "side": -1,
+      "score": 1,
+      "decisions": 36,
+      "sha256": "8403944750ffae8a85544695424b9c9702968de753acbe1316bb786a755b725a"
+    },
+    {
+      "id": 124,
+      "family": 12,
+      "pair": "H0-misty",
+      "side": 1,
+      "score": 0.5,
+      "decisions": 384,
+      "sha256": "2a470c7ebfecdd45315936e64d04663ee241c31682a8d257e0f7c1ca83e6a657"
+    },
+    {
+      "id": 125,
+      "family": 12,
+      "pair": "H0-misty",
+      "side": -1,
+      "score": 0,
+      "decisions": 129,
+      "sha256": "a1b392b631cbb9cb530ab5f57dc35f4b9ca967255ebeafd89f1fdc6f847d6551"
+    },
+    {
+      "id": 126,
+      "family": 12,
+      "pair": "M1-D10",
+      "side": 1,
+      "score": 0,
+      "decisions": 258,
+      "sha256": "74acc47a34190647bc754b948aff31fb0fdc13b0438b06adc82855b2cce271b3"
+    },
+    {
+      "id": 127,
+      "family": 12,
+      "pair": "M1-D10",
+      "side": -1,
+      "score": 0,
+      "decisions": 107,
+      "sha256": "9585265fe1f8d8d770ad0311586d3339f68671762df349645de1585043685f7c"
+    },
+    {
+      "id": 128,
+      "family": 12,
+      "pair": "H0-D10",
+      "side": 1,
+      "score": 0,
+      "decisions": 34,
+      "sha256": "ac0e90e84e6ac91b06693f1d6d4137dadb8a87773be7c8a4e37a1c62e7f32fa9"
+    },
+    {
+      "id": 129,
+      "family": 12,
+      "pair": "H0-D10",
+      "side": -1,
+      "score": 0,
+      "decisions": 201,
+      "sha256": "315cd6b6116c062595faee6a843af4de76828531b7bf62ae3007dc012b08792c"
+    },
+    {
+      "id": 130,
+      "family": 13,
+      "pair": "M1-H0",
+      "side": -1,
+      "score": 1,
+      "decisions": 336,
+      "sha256": "0ff587ba5cb6a4c47240b889116682b5e0646fbc3fd16c18b63f7ddd1082036d"
+    },
+    {
+      "id": 131,
+      "family": 13,
+      "pair": "M1-H0",
+      "side": 1,
+      "score": 1,
+      "decisions": 91,
+      "sha256": "edfff626811b87502c2a7d212e59e78728d283bfd7dfcf37e66335e23a6e1591"
+    },
+    {
+      "id": 132,
+      "family": 13,
+      "pair": "M1-misty",
+      "side": -1,
+      "score": 1,
+      "decisions": 30,
+      "sha256": "1a6e22886d235fe505d0701be336ac3beff58ee0487d42f62a9e52b87881de23"
+    },
+    {
+      "id": 133,
+      "family": 13,
+      "pair": "M1-misty",
+      "side": 1,
+      "score": 0,
+      "decisions": 226,
+      "sha256": "6cb7f09c1dd3586711484bb343b1f9735a9ab211ea4210265690535893820316"
+    },
+    {
+      "id": 134,
+      "family": 13,
+      "pair": "H0-misty",
+      "side": -1,
+      "score": 1,
+      "decisions": 40,
+      "sha256": "6d32d76dbc914b9c33326401958da28ba1704e6faaf3f29391be2536a4781807"
+    },
+    {
+      "id": 135,
+      "family": 13,
+      "pair": "H0-misty",
+      "side": 1,
+      "score": 0,
+      "decisions": 280,
+      "sha256": "846351fc4ab47f054820d56a62040caf5735af68b0c0bde7ae76537af3dc9767"
+    },
+    {
+      "id": 136,
+      "family": 13,
+      "pair": "M1-D10",
+      "side": -1,
+      "score": 0.5,
+      "decisions": 184,
+      "sha256": "06e16309589fa92b8da15afccd5f6847dd588ac504c8c6c17ccdadd8cafbe38a"
+    },
+    {
+      "id": 137,
+      "family": 13,
+      "pair": "M1-D10",
+      "side": 1,
+      "score": 0,
+      "decisions": 54,
+      "sha256": "73642d79568b4f6fe8f2612f8e86e875a4869a712127f71b4d62983677d6a7bb"
+    },
+    {
+      "id": 138,
+      "family": 13,
+      "pair": "H0-D10",
+      "side": -1,
+      "score": 0,
+      "decisions": 163,
+      "sha256": "71d47f0d451debe823569a2f131b1423dd6e646151a3360e78b5b69ff96ff6b2"
+    },
+    {
+      "id": 139,
+      "family": 13,
+      "pair": "H0-D10",
+      "side": 1,
+      "score": 0.5,
+      "decisions": 184,
+      "sha256": "e36afadab3cb5cdc925928a336be93a93cbc1ecf2b5f3c31184d99c0c396d945"
+    },
+    {
+      "id": 140,
+      "family": 14,
+      "pair": "M1-H0",
+      "side": 1,
+      "score": 0.5,
+      "decisions": 305,
+      "sha256": "356175334bee4687c40e0f3a41a1d46d536bd702f15163d0872af342b1cb7cf3"
+    },
+    {
+      "id": 141,
+      "family": 14,
+      "pair": "M1-H0",
+      "side": -1,
+      "score": 1,
+      "decisions": 62,
+      "sha256": "9cc4e7da9318030a20b038ea1237828d7f9829a0833fced2ac322ab57a990c25"
+    },
+    {
+      "id": 142,
+      "family": 14,
+      "pair": "M1-misty",
+      "side": 1,
+      "score": 0,
+      "decisions": 236,
+      "sha256": "7699088e0efa2eace19c0e7ab7e289ccc87076d414ed45c69c377a60ffd11b5b"
+    },
+    {
+      "id": 143,
+      "family": 14,
+      "pair": "M1-misty",
+      "side": -1,
+      "score": 0,
+      "decisions": 41,
+      "sha256": "9d5c5046a4353349eb42929e6266b9fcb023a5c2daefd2104f20b9c3a4631d45"
+    },
+    {
+      "id": 144,
+      "family": 14,
+      "pair": "H0-misty",
+      "side": 1,
+      "score": 0,
+      "decisions": 204,
+      "sha256": "094a702d6e4b084806e3fcee6c37dcd9d18cb83b2c18362d7595b70253130fda"
+    },
+    {
+      "id": 145,
+      "family": 14,
+      "pair": "H0-misty",
+      "side": -1,
+      "score": 1,
+      "decisions": 86,
+      "sha256": "f8b48f438805382f54706cb40df629d15f53262e6c951bd9df51a23aa426433b"
+    },
+    {
+      "id": 146,
+      "family": 14,
+      "pair": "M1-D10",
+      "side": 1,
+      "score": 0,
+      "decisions": 124,
+      "sha256": "b380287a94161f91a48fba3055304cb072ad80cc214eb83a69315c8cb4ca4fb5"
+    },
+    {
+      "id": 147,
+      "family": 14,
+      "pair": "M1-D10",
+      "side": -1,
+      "score": 0.5,
+      "decisions": 234,
+      "sha256": "8c4009e203a5e6719b635a3b8dd96e7517e17c9cd7d0ab399c53e53e3a8635e7"
+    },
+    {
+      "id": 148,
+      "family": 14,
+      "pair": "H0-D10",
+      "side": 1,
+      "score": 0,
+      "decisions": 338,
+      "sha256": "5b573603cd05f2a8c2407844aec47b65d6044e16a3d93e4eedaec0a33f5723a3"
+    },
+    {
+      "id": 149,
+      "family": 14,
+      "pair": "H0-D10",
+      "side": -1,
+      "score": 0.5,
+      "decisions": 184,
+      "sha256": "b322a5c4ac8601ca73b141aad3c65264f2f57d9074fc42e528415feb34d6c716"
+    },
+    {
+      "id": 150,
+      "family": 15,
+      "pair": "M1-H0",
+      "side": -1,
+      "score": 1,
+      "decisions": 108,
+      "sha256": "389e3e7b1d347709933f1561709565b895d2952474f5d3cdf8cda2308f3dcc25"
+    },
+    {
+      "id": 151,
+      "family": 15,
+      "pair": "M1-H0",
+      "side": 1,
+      "score": 1,
+      "decisions": 141,
+      "sha256": "b184dce412e5b6e5406c3cfc987f651a241c30f10aa30eecfd839f8bc17bfc10"
+    },
+    {
+      "id": 152,
+      "family": 15,
+      "pair": "M1-misty",
+      "side": -1,
+      "score": 1,
+      "decisions": 56,
+      "sha256": "e2ff4526dfd22f4da17bca4715a3f995693a8d1a3af17da730c39231b6320cf9"
+    },
+    {
+      "id": 153,
+      "family": 15,
+      "pair": "M1-misty",
+      "side": 1,
+      "score": 0,
+      "decisions": 320,
+      "sha256": "8010c0878f8de583c374569a6f6ad5ce2e070bb360328824a35f26eb565ae8ef"
+    },
+    {
+      "id": 154,
+      "family": 15,
+      "pair": "H0-misty",
+      "side": -1,
+      "score": 1,
+      "decisions": 52,
+      "sha256": "9c91824aa6706e690fd60b347eaef296352dc015376bc04acbc83755fb17e2e4"
+    },
+    {
+      "id": 155,
+      "family": 15,
+      "pair": "H0-misty",
+      "side": 1,
+      "score": 0,
+      "decisions": 62,
+      "sha256": "e6df1ac8f445a2ec403d010eb733c1bd828573c6b250acb917b6a7aed72aa937"
+    },
+    {
+      "id": 156,
+      "family": 15,
+      "pair": "M1-D10",
+      "side": -1,
+      "score": 0,
+      "decisions": 81,
+      "sha256": "603d3b1ba767122642d9623b3705f24737dafa53d713f2d5467df4313333efb7"
+    },
+    {
+      "id": 157,
+      "family": 15,
+      "pair": "M1-D10",
+      "side": 1,
+      "score": 0.5,
+      "decisions": 184,
+      "sha256": "c0060af4d113135bb0c27f0a03e43df3bf2c165dc5f82e6fd7aaf63977548b61"
+    },
+    {
+      "id": 158,
+      "family": 15,
+      "pair": "H0-D10",
+      "side": -1,
+      "score": 0,
+      "decisions": 175,
+      "sha256": "0c255c55595cbf071435081525323c51d8367ca6f18f8a92395cff04d01bbcee"
+    },
+    {
+      "id": 159,
+      "family": 15,
+      "pair": "H0-D10",
+      "side": 1,
+      "score": 0,
+      "decisions": 196,
+      "sha256": "9dddcea11ecb8104db2089901589a46e1032a7aa25255da4fe74b08e1f201d36"
+    },
+    {
+      "id": 160,
+      "family": 16,
+      "pair": "M1-H0",
+      "side": 1,
+      "score": 0.5,
+      "decisions": 384,
+      "sha256": "c38bf3e3790d67a7096d19384a6ff57a49cd9fd5a84dbdd1696556827f084825"
+    },
+    {
+      "id": 161,
+      "family": 16,
+      "pair": "M1-H0",
+      "side": -1,
+      "score": 1,
+      "decisions": 68,
+      "sha256": "4a66fdb95b81d15fec031494c735c2d34d6841ac7ba5bc851fc957392752cac2"
+    },
+    {
+      "id": 162,
+      "family": 16,
+      "pair": "M1-misty",
+      "side": 1,
+      "score": 1,
+      "decisions": 209,
+      "sha256": "0e029531b0d74258049e60e803ded6fc87dfc8b23b4d7cc30bae4d0a03eb2000"
+    },
+    {
+      "id": 163,
+      "family": 16,
+      "pair": "M1-misty",
+      "side": -1,
+      "score": 0,
+      "decisions": 151,
+      "sha256": "de717e3b9c0bae68ca617324c9e36d111c1e00e4cf9712fdcf33ee213a197d47"
+    },
+    {
+      "id": 164,
+      "family": 16,
+      "pair": "H0-misty",
+      "side": 1,
+      "score": 0,
+      "decisions": 248,
+      "sha256": "4a1d72a16b1042fe95e2e48e87a324d9b40d1c19b71af859d71795de44bed03d"
+    },
+    {
+      "id": 165,
+      "family": 16,
+      "pair": "H0-misty",
+      "side": -1,
+      "score": 0,
+      "decisions": 71,
+      "sha256": "7daeea1aa17abf9891cba866158415f0b235f7b7e9b5c8902011cd003afb2b5b"
+    },
+    {
+      "id": 166,
+      "family": 16,
+      "pair": "M1-D10",
+      "side": 1,
+      "score": 0.5,
+      "decisions": 184,
+      "sha256": "6bc6bcff5a6a64def2b3bfcef8633d12b1b25a235600112bcbba3a974cdc7e2c"
+    },
+    {
+      "id": 167,
+      "family": 16,
+      "pair": "M1-D10",
+      "side": -1,
+      "score": 0.5,
+      "decisions": 184,
+      "sha256": "393778460c6975b8bb0184e3d0e8f7b2a0bb4a5d6bcba759f367b384eaca5d32"
+    },
+    {
+      "id": 168,
+      "family": 16,
+      "pair": "H0-D10",
+      "side": 1,
+      "score": 0,
+      "decisions": 80,
+      "sha256": "9c2fe31a982dfc5d9366f8b10cb8128bbab67ec06d79ec2d0a62e7ced4eda7d1"
+    },
+    {
+      "id": 169,
+      "family": 16,
+      "pair": "H0-D10",
+      "side": -1,
+      "score": 0,
+      "decisions": 79,
+      "sha256": "edd1e5b8ee7bef47566e02e1744740c89cf051708f056eb2a14999bd657669f4"
+    }
+  ]
+}

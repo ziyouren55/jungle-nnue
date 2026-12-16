@@ -2,6 +2,8 @@
 
 更新日期：2026-12-17。
 
+[V2 同引擎与 Dandelion 直接对弈结果](engine-search-v1/v2-field-results.md)已归档。
+
 [V2 引擎待办](engine-search-v1/v2.md)与[初版、SIMD、Misty 三方实战](engine-search-v1/v2-baseline-results.md)已归档。
 
 [E1b 原生评价验收](engine-search-v1/e1b-results.md)完成：两模型逐层与固定预算一致，960 节点相对 E1a 查表配对耗时降低 60.6%；修正 CPU 调度的新开局开发赛 18 胜 8 和 6 负，得分 68.75%，独立复核通过。下一轮 E2a 整根原生搜索，默认评价器与 H0 保持原版。
