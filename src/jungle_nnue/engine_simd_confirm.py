@@ -95,7 +95,7 @@ class Confirmation(SimdTrial):
         protocol=dict(version=self.CFG['version'],experiment_date=datetime.now(ZoneInfo('Asia/Shanghai')).date().isoformat(),revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
             config=self.bound(self.CONFIG),code=[self.bound(ROOT/p) for p in self.SOURCES],source=[*refs,*pinned,parent['library'],parent['baseline_library'],self.bound(ROOT/'docs/experiments/engine-search-v1/e6.md')],
             model_name=chosen,models={'M1':parent['models'][chosen]},unsafe_columns={'M1':parent['unsafe_columns'][chosen]},library=parent['library'],build=parent['build'],baseline_library=parent['baseline_library'],baseline_build=parent['baseline_build'],
-            openings=self.bound(self.BASE/'openings.json'),blocked=self.bound(self.BASE/'blocked.json'),topology=topology,python=sys.version,pilot_score=old_summary['screen']['score'],pilot_games=32,primary_games=2*self.CFG['families'],
+            openings=self.bound(self.BASE/'openings.json'),blocked=self.bound(self.BASE/'blocked.json'),topology=topology,python=sys.version,pilot_score=old_summary['screen']['score'],pilot_games=32,pilot_model_name='M1',primary_games=2*self.CFG['families'],
             selection='First eligible families in frozen order; no outcome-based stopping.',simd=parent['simd'],direct_den=parent['direct_den'])
         write(self.BASE/'protocol.json',protocol);return protocol
 
