@@ -1,0 +1,23 @@
+{
+  "families": 16,
+  "reserve": 8,
+  "seed": 74160000,
+  "seconds": 3600,
+  "seconds_per_move": 0.1,
+  "cores": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+  ],
+  "gpu_cores": [
+    16,
+    18,
+    20
+  ],
+  "teacher_revision": "d19ee701d8997ff89e34ebc9ba00fc7316258e86"
+}
