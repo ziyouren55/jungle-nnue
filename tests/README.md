@@ -10,6 +10,8 @@ PYTHONPATH=src:tests artifacts/envs/wsl-cuda-train/bin/python -B -m unittest tes
 
 真实1,954状态、128根三轮四档与条件性32盘按[E3d协议](../docs/experiments/engine-search-v1/e3d.md)从独立干净冻结工作树运行；入口bash scripts/engine_e3d.sh，verify复核保存结果与PV，不重打性能或对局。独立本地克隆及冻结历史bundle用于主仓库Git审批服务故障时续跑；原仓库.git和旧冻结工作树保留。
 
+30个不同相关快速用例及五项窗口UBSan通过。真实1,954状态／33,141转移、3,464份保存搜索的独立verify通过；[E3d结果](../docs/experiments/engine-search-v1/e3d-results.md)同三层提速3.56%，未达10%门，按协议无对局。python3 -B scripts/export_engine_e3d.py已保存128根、协议、父库／候选库、模型与日志哈希，screen=null／raw_games=0。
+
 ## E3c 浮点PVS
 
 PYTHONPATH=src:tests artifacts/envs/wsl-cuda-train/bin/python -B -m unittest test_native_pvs test_engine_pvs_trial -v。五项原生检查覆盖关闭时与原历史排序的全部非时间计数／PV／缓存／历史一致，开启时连续浮点评分、零分相邻窗口和终局距离，真实重搜、根间重置、节点／时间／取消回退，以及身份／节点统计篡改拒绝。三项编排检查覆盖父版／候选／关闭开关与历史保留、严格关闭比较及同深度门。相关原生规则／缓存／历史共21个不同快速用例通过。

@@ -2,7 +2,7 @@
 
 更新日期：2026-12-16。
 
-新增[E3d原生根部窗口](native-aspiration.md)：上一完整层根分的有限窗口、失败扩大重搜和有界全窗回退，独立关闭入口保留E3a历史，新增统计及PV审核。实施与验收按[冻结协议](../experiments/engine-search-v1/e3d.md)。[TT剖析](../experiments/engine-search-v1/e3b-profile-results.md)已完成，暂缓E3b实现修改。
+新增[E3d原生根部窗口](native-aspiration.md)：上一完整层根分的有限窗口、失败扩大重搜和有界全窗回退，独立关闭入口保留E3a历史，新增统计及PV审核。[验收及独立复核](../experiments/engine-search-v1/e3d-results.md)已完成，同三层提速3.56%，未达10%门，未打对局；保留E3a实验后端。[TT剖析](../experiments/engine-search-v1/e3b-profile-results.md)已完成，暂缓E3b实现修改。
 
 新增[E3c原生浮点PVS](native-pvs.md)：相邻double试探、必要的同深度完整重搜、保持历史的关闭对照及预算／回退／独立统计审核。[结果与独立复核](../experiments/engine-search-v1/e3c-results.md)已完成，同三层耗时降低5.44%，未达10%升级门，未启动对局；保留可开关试验，继续使用E3a实验后端。
 
