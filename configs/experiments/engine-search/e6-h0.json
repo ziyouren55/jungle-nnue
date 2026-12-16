@@ -1,0 +1,34 @@
+{
+  "version": "engine-e6-h0-v1",
+  "out": "artifacts/runs/engine-search/e6-h0-v1",
+  "source": "artifacts/runs/engine-search/simd-v2",
+  "seconds": 4200,
+  "reserve": 60,
+  "worker_timeout": 180,
+  "cores": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+  ],
+  "host_cpu": 22,
+  "screen_time_limit": 0.35,
+  "opening_seed": 74020000,
+  "families": 96,
+  "reserve_families": 32,
+  "reserve_batch": 4,
+  "statistics_seed": 74002,
+  "noninferiority_margin": 0.05,
+  "model": "H0",
+  "exclude": [
+    "artifacts/runs/engine-search/e4b-v1",
+    "artifacts/runs/engine-search/simd-v2",
+    "artifacts/runs/engine-search/e6-m1-v1"
+  ],
+  "parent": "artifacts/runs/engine-search/e4a-v1",
+  "confirmation": "artifacts/runs/engine-search/simd-v2"
+}
