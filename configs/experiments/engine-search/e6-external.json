@@ -1,0 +1,34 @@
+{
+  "version": "engine-e6-external-v1",
+  "out": "artifacts/runs/engine-search/e6-external-v1",
+  "source": "artifacts/runs/engine-search/simd-v2",
+  "parent": "artifacts/runs/engine-search/e4a-v1",
+  "confirmation": "artifacts/runs/engine-search/e4b-v1",
+  "exclude_runs": [
+    "artifacts/runs/engine-search/e4b-v1",
+    "artifacts/runs/engine-search/simd-v2",
+    "artifacts/runs/engine-search/e6-m1-v1",
+    "artifacts/runs/engine-search/e6-h0-v1"
+  ],
+  "misty_config": "configs/experiments/misty-scale-v1.json",
+  "seconds": 6000,
+  "reserve": 60,
+  "worker_timeout": 180,
+  "cores": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+  ],
+  "host_cpu": 22,
+  "screen_time_limit": 0.35,
+  "opening_seed": 74030000,
+  "families": 48,
+  "reserve_families": 16,
+  "reserve_batch": 4,
+  "statistics_seed": 74003
+}
