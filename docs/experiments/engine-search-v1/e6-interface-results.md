@@ -20,7 +20,7 @@
 
 所有服务只绑定127.0.0.1，检查后关闭并回收工作进程。页面源文件未修改，没有新增选择器；可通过CLI／JSON创建SIMD会话后打开同一URL，网页AI按钮使用会话后端。页面实际HTTP获取和读取语义已检查，未运行浏览器视觉自动化，不把HTTP检查称为页面视觉验收。
 
-使用已有服务时，可执行：
+启动包含本次接入代码的服务后，可执行：
 
     python scripts/play_jungle_agent.py --url http://127.0.0.1:8767 new --model mixed-terra-h512 --backend simd-f64 --time-ms 1000
 

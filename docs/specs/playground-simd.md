@@ -24,7 +24,7 @@ SIMD绑定原simd-v2冻结470922ebb2b231c9fda9ebfa8013c136113faaee的协议SHA25
 
 ## CLI与页面
 
-使用已有服务上的CLI可显式创建：
+启动包含本次接入代码的服务后，可用CLI显式创建：
 
     python scripts/play_jungle_agent.py --url http://127.0.0.1:8767 new --model mixed-terra-h512 --backend simd-f64 --time-ms 1000
 
