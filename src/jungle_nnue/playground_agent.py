@@ -46,10 +46,12 @@ def compact_state(state):
         'algorithm': last['search_algorithm'],
         **{k: last[k] for k in ('completed_depth', 'nodes', 'seconds', 'value', 'stop_reason')},
         **{k: last[k] for k in ('score_cp', 'score_perspective', 'resigned') if k in last},
-        'pv': [move_text(m) for m in last['pv']]}
+        'pv': [move_text(m) for m in last['pv']],
+        **{k:last[k] for k in ('search_backend','native_identity','response_seconds') if k in last}}
     return {'schema': AGENT_STATE_SCHEMA,
             **{k: state[k] for k in ('id', 'revision', 'model', 'human_side', 'search_mode',
                                      'think_time_ms', 'limits', 'needs_ai', 'can_undo', 'result', 'human_wld')},
+            **{k:state[k] for k in ('search_backend','native_identity') if k in state},
             **compact_position(state['position']),
             'legal_moves': [move_text(m) for m in state['legal_moves']],
             'last_move': None if state['last_move'] is None else move_text(state['last_move']),
@@ -138,6 +140,7 @@ def main(argv=None):
     budget.add_argument('--depth', type=int, choices=(2,4))
     new.add_argument('--replay-id'); new.add_argument('--replay-ply', type=int)
     new.add_argument('--reply', action='store_true')
+    new.add_argument('--backend', choices=('python','simd-f64'), default='python')
     status = sub.add_parser('status'); status.add_argument('--id', required=True)
     for command in ('move','ai','undo'):
         action = sub.add_parser(command); action.add_argument('--id', required=True)
@@ -161,6 +164,8 @@ def main(argv=None):
             if (args.replay_id is None) != (args.replay_ply is None):
                 raise ValueError('接手时同时提供--replay-id和--replay-ply')
             payload = {'model':args.model, 'human_side':args.human_side}
+            if args.backend != 'python':
+                payload['search_backend'] = args.backend
             payload.update({'search_mode':'depth','depth':args.depth} if args.depth is not None else
                            {'search_mode':'time','think_time_ms':args.time_ms})
             if args.replay_id is not None:

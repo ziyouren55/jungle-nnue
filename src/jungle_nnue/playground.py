@@ -19,6 +19,7 @@ from .playground_opponents import CandidateModels, LABELS, MIXED_TERRA_H512, NAT
 from .restart_matches import _binding, _write
 from .data.development import sha256_file
 from .playground_agent import ANIMALS, compact_position, compact_state, move_text
+from . import playground_simd
 
 THINK_TIMES_MS = (100, 500, 1000, 3000)
 
@@ -43,6 +44,8 @@ class Session:
     origin: dict | None = None
     native_settings: dict | None = None
     resignation: dict | None = None
+    search_backend: str = 'python'
+    simd_identity: dict | None = None
 
 
 class Playground:
@@ -61,12 +64,20 @@ class Playground:
                                             else '冻结种子1729；数据量指补充重启局面，另含6134自然局面。')}
                            for k, v in LABELS.items()],
                 'search_depths': [2, 4], 'think_times_ms': list(THINK_TIMES_MS),
+                'search_backends': [{'id':'python', 'label':'原版'},
+                                    {'id':playground_simd.BACKEND, 'label':'SIMD实验版',
+                                     'model':MIXED_TERRA_H512, 'search_mode':'time'}],
                 'rules': {'max_plies': 400, 'max_no_capture': 200}}
 
     @staticmethod
     def search_settings(session):
         if session.native_settings is not None:
             return session.native_settings
+        if session.search_backend == playground_simd.BACKEND:
+            return {'search_mode':'time', 'think_time_ms':session.think_time_ms,
+                    'search_backend':session.search_backend, 'search_algorithm':playground_simd.ALGORITHM,
+                    'native_identity':copy.deepcopy(session.simd_identity),
+                    'limits':playground_simd.limits_for(session.think_time_ms)}
         if session.search_mode == 'time':
             limits = {'max_depth': 64, 'max_nodes': 2000000,
                       'time_limit': session.think_time_ms / 1000}
@@ -113,6 +124,11 @@ class Playground:
     def new(self, payload):
         name = payload.get('model'); side = payload.get('human_side', 1); depth = payload.get('depth', 2)
         mode = payload.get('search_mode', 'depth'); think_time = payload.get('think_time_ms')
+        backend = payload.get('search_backend', 'python')
+        if backend not in ('python', playground_simd.BACKEND):
+            raise ValueError('请选择有效搜索后端')
+        if backend == playground_simd.BACKEND and (name != MIXED_TERRA_H512 or mode != 'time'):
+            raise ValueError('SIMD实验版仅支持混合H0模型按时思考')
         if name not in LABELS or type(side) is not int or side not in (1, -1):
             raise ValueError('模型或执子方无效')
         native = name in NATIVE
@@ -132,6 +148,7 @@ class Playground:
         opponent = self.loader(name)  # Validate frozen assets before creating a session.
         native_settings = ({'search_mode': 'native', 'think_time_ms': None,
                             'search_algorithm': opponent.kind, 'limits': opponent.limits} if native else None)
+        simd_identity = playground_simd.validate_backend(self.root) if backend == playground_simd.BACKEND else None
         game = Game(initial_position()); origin = None
         if payload.get('replay_id') is not None:
             source = self.replay(payload['replay_id']); index = payload.get('replay_index')
@@ -146,7 +163,7 @@ class Playground:
         identifier = uuid.uuid4().hex
         session = Session(identifier, name, side, depth, game, search_mode=mode,
                           think_time_ms=think_time, base_plies=len(game.moves), origin=origin,
-                          native_settings=native_settings)
+                          native_settings=native_settings, search_backend=backend, simd_identity=simd_identity)
         # Archive all games; retain only a bounded number of active browser sessions.
         if len(self.sessions) >= 32:
             self.sessions.pop(next(iter(self.sessions)))
@@ -208,6 +225,8 @@ class Playground:
         settings = self.search_settings(session)
         if session.native_settings is not None:
             return self.native_ai(session, settings)
+        if session.search_backend == playground_simd.BACKEND:
+            return self.simd_ai(session, settings)
         search_fn = optimized_search if session.search_mode == 'time' else search
         result = search_fn(p, self.loader(session.model), **settings['limits'])
         if result.completed_depth == 0 or result.move is None:
@@ -223,6 +242,29 @@ class Playground:
         session.revision += 1; session.last_search = {**result.to_dict(), **settings}
         session.decisions.append({'actor': 'model', 'ply_before': p.ply,
                                   **settings, 'search': result.to_dict()})
+        self.save(session)
+        return self.state(session)
+
+    def simd_ai(self, session, settings):
+        p = session.game.position
+        try:
+            result, decision, response_seconds = playground_simd.choose(
+                self.root, p, session.think_time_ms, session.simd_identity)
+        except (TimeoutError, InterruptedError, RuntimeError, OSError) as exc:
+            raise ValueError('SIMD工作进程未完成，棋盘未落子；可以重试') from exc
+        move = Move(*result['move'])
+        if move not in legal_moves(p):
+            raise ValueError('SIMD返回非法着，棋盘未落子')
+        expected = independent_play(p.to_dict(), move.to_list())
+        session.game.push(move)
+        if session.game.position.to_dict() != expected:
+            session.game.pop()
+            raise RuntimeError('independent SIMD transition differs')
+        session.revision += 1
+        session.last_search = {**result, **settings, 'response_seconds':response_seconds}
+        session.decisions.append({'actor':'model', 'ply_before':p.ply, **settings,
+                                  'search':result, 'native_identity':decision['native_identity'],
+                                  'response_seconds':response_seconds})
         self.save(session)
         return self.state(session)
 
