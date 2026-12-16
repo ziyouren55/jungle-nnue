@@ -54,6 +54,7 @@ SOURCES = ('engine/native/terra_f64.cpp', 'engine/native/search_f64.cpp',
 
 class TrialRunner:
     """Shared frozen trial mechanics; each backend owns configuration and adapters."""
+    gate_failure_status = 'speed_screen_failed'
     def __init__(self, config=CONFIG):
         self.CONFIG = Path(config)
         self.CFG = read(self.CONFIG)
@@ -418,7 +419,7 @@ class TrialRunner:
                 stats = self.summarize(rows); self.save_record(self.BASE / 'performance.json', dict(stats=stats, roots=128), identity)
                 print(json.dumps(stats, indent=2), flush=True)
                 if not stats['speed_screen']:
-                    self.save_record(self.BASE / 'summary.json', dict(status='speed_screen_failed', stats=stats, rules=checked['results']['rules']), identity)
+                    self.save_record(self.BASE / 'summary.json', dict(status=self.gate_failure_status, stats=stats, rules=checked['results']['rules']), identity)
                     lease.pulse(stage='completed', speed_screen=False); return
                 accepted, rejected = [], []
                 for families in (range(4), range(4, 16), *[(f,) for f in range(16, 24)]):

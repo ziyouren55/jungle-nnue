@@ -18,6 +18,9 @@
 #ifdef JUNGLE_ASPIRATION
 #include "search_aspiration_f64.h"
 #endif
+#ifdef JUNGLE_DIRECT_DEN
+#include "search_direct_den_f64.h"
+#endif
 #ifdef JUNGLE_PVS
 #include "search_pvs_f64.h"
 #endif
@@ -172,6 +175,17 @@ struct Line { double value; std::vector<Move> pv; };
 enum Bound { EXACT, LOWER, UPPER };
 struct Entry { Line line; Bound bound; };
 struct Stop {};
+#ifdef JUNGLE_DIRECT_DEN
+thread_local JungleDenStats last_den_stats{};
+bool immediate_den(const Position& p,int side) {
+    if (side>0) return p.board[2]>0 || p.board[4]>0 || p.board[10]>0;
+    return p.board[52]<0 || p.board[58]<0 || p.board[60]<0;
+}
+JungleDenCounts difference(JungleDenCounts a,JungleDenCounts b) {
+    return {a.checks-b.checks,a.triggers-b.triggers,a.own_threats-b.own_threats,
+            a.opponent_threats-b.opponent_threats,a.nodes-b.nodes,a.limit_leaves-b.limit_leaves};
+}
+#endif
 #ifdef JUNGLE_ASPIRATION
 thread_local JungleAspirationStats last_aspiration_stats{};
 #endif
@@ -207,6 +221,10 @@ class Search {
     std::unordered_map<Key, Entry, Hash> table; std::list<Key> fifo;
     std::unordered_map<Key, Move, Hash> hints; std::list<Key> hint_fifo;
     Result& r;
+#ifdef JUNGLE_DIRECT_DEN
+    int den_extra, iteration_extra=0;
+    JungleDenStats den_stats{};
+#endif
 #ifdef JUNGLE_ASPIRATION
     bool aspiration_enabled, window_active=false, root_research=false;
     JungleAspirationStats aspiration_stats{};
@@ -307,11 +325,18 @@ class Search {
             return score(a) < score(b);
         });
     }
-    Line visit(int depth, double alpha, double beta, int distance, bool scout_window=false) {
+    Line visit(int depth, double alpha, double beta, int distance, bool scout_window=false, int extra=0) {
         if (r.nodes >= max_nodes) { r.reason = NODE_BUDGET; throw Stop{}; }
         if (limit > 0 && seconds() >= limit) { r.reason = TIME_BUDGET; throw Stop{}; }
         if (cancel && cancel->requested.load(std::memory_order_relaxed)) { r.reason = CANCELLED; throw Stop{}; }
         ++r.nodes; r.reached = std::max(r.reached, distance);
+        int table_depth=depth;
+#ifdef JUNGLE_DIRECT_DEN
+        if (extra<iteration_extra) ++den_stats.totals.nodes;
+        if (den_extra) table_depth=3*depth+extra;
+#else
+        (void)extra;
+#endif
 #ifdef JUNGLE_ASPIRATION
         if (window_active) ++aspiration_stats.window_nodes; else ++aspiration_stats.full_window_nodes;
         if (root_research) ++aspiration_stats.research_nodes;
@@ -326,7 +351,7 @@ class Search {
 #ifdef JUNGLE_TT_PROFILE
             TTTimer timer(tt_profile.probe_calls,tt_profile.probe_ns);
 #endif
-            ++r.probes; auto it = table.find(key(p, depth));
+            ++r.probes; auto it = table.find(key(p, table_depth));
             if (it != table.end()) {
                 ++r.hits; const Entry& e = it->second;
                 if (e.bound == EXACT || (e.bound == LOWER && e.line.value >= beta) || (e.bound == UPPER && e.line.value <= alpha)) {
@@ -336,9 +361,22 @@ class Search {
         }
         auto ms = moves(p); int winner;
         if (adjudicate(p, ms, winner)) {
-            Line line{winner ? (MATE - distance) * winner * p.side : 0., {}}; save(depth, line, EXACT); return line;
+            Line line{winner ? (MATE - distance) * winner * p.side : 0., {}}; save(table_depth, line, EXACT); return line;
         }
-        if (!depth) {
+        bool extend=false;
+#ifdef JUNGLE_DIRECT_DEN
+        if (!depth && den_extra) {
+            ++den_stats.totals.checks;
+            bool own=immediate_den(p,p.side), opponent=immediate_den(p,-p.side);
+            if (own) ++den_stats.totals.own_threats;
+            if (opponent) ++den_stats.totals.opponent_threats;
+            if (own || opponent) {
+                if (extra) { extend=true; ++den_stats.totals.triggers; }
+                else ++den_stats.totals.limit_leaves;
+            }
+        }
+#endif
+        if (!depth && !extend) {
             ++r.evaluations; double out[3]; char err[256]{};
 #ifdef JUNGLE_ACCUMULATOR
             if(jungle_terra_acc_evaluate(accumulator.get(),out,nullptr,err,sizeof(err)))
@@ -348,7 +386,7 @@ class Search {
                 throw std::runtime_error(err);
             double value = out[0] - out[1];
             if (!std::isfinite(value) || value < -1. || value > 1.) throw std::runtime_error("invalid native utility");
-            Line line{value, {}}; save(depth, line, EXACT); return line;
+            Line line{value, {}}; save(table_depth, line, EXACT); return line;
         }
         double alpha_in = alpha; Line best{-std::numeric_limits<double>::infinity(), {}}; order(ms, ordering);
 #ifdef JUNGLE_HISTORY
@@ -387,6 +425,8 @@ class Search {
                     if (pvs_enabled && !first_move) ++pvs_stats.fallbacks;
                     child=visit(depth-1,-beta,-alpha,distance+1,scout_window);
                 }
+#elif defined(JUNGLE_DIRECT_DEN)
+                child = visit(std::max(0,depth-1),-beta,-alpha,distance+1,false,depth ? extra : extra-1);
 #else
                 child = visit(depth - 1, -beta, -alpha, distance + 1);
 #endif
@@ -403,7 +443,7 @@ class Search {
 #ifdef JUNGLE_HISTORY
                 ++history_stats.beta_cutoffs; history_stats.cutoff_index_sum += move_index;
                 if (move_index == 1) ++history_stats.first_move_cutoffs;
-                if (history_enabled && quiet(m)) {
+                if (history_enabled && depth>0 && quiet(m)) {
                     int bonus = std::min(2048, 32*depth*depth);
                     update_history(m, bonus);
                     for (Move failed : previous_quiets) update_history(failed, -bonus);
@@ -416,12 +456,17 @@ class Search {
 #endif
         }
         Bound bound = best.value <= alpha_in ? UPPER : best.value >= beta ? LOWER : EXACT;
-        save(depth, best, bound); return best;
+        save(table_depth, best, bound); return best;
     }
 public:
-    Search(void* m, const Position& position, int md, int64_t mnodes, double tl, int cap, bool ord, bool loss, Cancel* token, Result& out, bool history_mode=false, bool pvs_mode=false, bool aspiration_mode=false)
+    Search(void* m, const Position& position, int md, int64_t mnodes, double tl, int cap, bool ord, bool loss, Cancel* token, Result& out, bool history_mode=false, bool pvs_mode=false, bool aspiration_mode=false, int den_mode=0)
         : model(m), p(position), original(position), max_depth(md), capacity(cap), max_nodes(mnodes), limit(tl),
           ordering(ord), forced_loss(loss), cancel(token), start(Clock::now()), r(out) {
+#ifdef JUNGLE_DIRECT_DEN
+        den_extra=den_mode; last_den_stats={}; den_stats.enabled=den_mode!=0; den_stats.extra=den_mode;
+#else
+        (void)den_mode;
+#endif
 #ifdef JUNGLE_TT_PROFILE
         tt_profile={}; tt_profile.key_bytes=sizeof(Key);
 #endif
@@ -461,8 +506,14 @@ public:
             order(ms, false); r.length = 1; r.pv[0] = ms[0]; r.value = std::numeric_limits<double>::quiet_NaN();
             for (int depth = 1; depth <= max_depth; ++depth) {
                 int64_t before_nodes = r.nodes, before_evaluations = r.evaluations; double before_time = seconds(); Line line;
+#ifdef JUNGLE_DIRECT_DEN
+                iteration_extra=std::min(den_extra,MAX_DEPTH-depth);
+                auto before_den=den_stats.totals;
+#endif
                 try {
-#ifdef JUNGLE_ASPIRATION
+#ifdef JUNGLE_DIRECT_DEN
+                    line=visit(depth,-std::numeric_limits<double>::infinity(),std::numeric_limits<double>::infinity(),0,false,iteration_extra);
+#elif defined(JUNGLE_ASPIRATION)
                     line=root(depth);
 #else
                     line = visit(depth, -std::numeric_limits<double>::infinity(), std::numeric_limits<double>::infinity(), 0);
@@ -475,8 +526,13 @@ public:
                 std::copy(line.pv.begin(), line.pv.end(), it.pv); it.nodes = r.nodes - before_nodes;
                 it.evaluations = r.evaluations - before_evaluations; it.cumulative_nodes = r.nodes;
                 it.seconds = seconds() - before_time; it.cumulative_seconds = seconds();
-                if (line.value >= MATE - depth) { r.reason = PROVEN_WIN; break; }
-                if (forced_loss && line.value <= -MATE + depth) { r.reason = PROVEN_LOSS; break; }
+                int proof_depth=depth;
+#ifdef JUNGLE_DIRECT_DEN
+                den_stats.iterations[depth-1]=difference(den_stats.totals,before_den);
+                proof_depth+=iteration_extra;
+#endif
+                if (line.value >= MATE - proof_depth) { r.reason = PROVEN_WIN; break; }
+                if (forced_loss && line.value <= -MATE + proof_depth) { r.reason = PROVEN_LOSS; break; }
             }
         }
         r.restored = p == original; if (!r.restored) throw std::runtime_error("native root not restored");
@@ -484,6 +540,9 @@ public:
         char err[256]{};
         if(jungle_terra_acc_stats(accumulator.get(),&last_acc_stats,err,sizeof(err))) throw std::runtime_error(err);
         if(!last_acc_stats.restored || last_acc_stats.pushes!=last_acc_stats.pops) throw std::runtime_error("accumulator root not restored");
+#endif
+#ifdef JUNGLE_DIRECT_DEN
+        last_den_stats=den_stats;
 #endif
         r.entries = int64_t(table.size()); r.hints = int64_t(hints.size()); r.seconds = seconds();
 #ifdef JUNGLE_HISTORY
@@ -524,7 +583,9 @@ size_t jungle_search_tt_profile_size() { return sizeof(JungleTTProfile); }
 int jungle_search_tt_profile_last(JungleTTProfile* out) { if(!out) return 1; *out=tt_profile; return 0; }
 #endif
 const char* jungle_search_abi() {
-#ifdef JUNGLE_ASPIRATION
+#ifdef JUNGLE_DIRECT_DEN
+    return "jungle-search-native-acc-history-direct-den-f64-v1";
+#elif defined(JUNGLE_ASPIRATION)
     return "jungle-search-native-acc-history-aspiration-f64-v1";
 #elif defined(JUNGLE_PVS)
     return "jungle-search-native-acc-history-pvs-f64-v1";
@@ -536,6 +597,11 @@ const char* jungle_search_abi() {
     return "jungle-search-native-f64-v1";
 #endif
 }
+#ifdef JUNGLE_DIRECT_DEN
+const char* jungle_search_direct_den_abi() { return "jungle-direct-den-two-ply-v1"; }
+size_t jungle_search_direct_den_stats_size() { return sizeof(JungleDenStats); }
+int jungle_search_direct_den_last_stats(JungleDenStats* out) { if(!out) return 1; *out=last_den_stats; return 0; }
+#endif
 #ifdef JUNGLE_ASPIRATION
 const char* jungle_search_aspiration_abi() { return "jungle-aspiration-root-f64-v1"; }
 size_t jungle_search_aspiration_stats_size() { return sizeof(JungleAspirationStats); }
@@ -589,7 +655,9 @@ int jungle_search_run(void* model, const Position* p, int depth, int64_t nodes, 
             || capacity < 0 || capacity > 500000 || (ordering != 0 && ordering != 1) || (forced_loss != 0 && forced_loss != 1))
             throw std::runtime_error("invalid native search request");
         validate(*p); Search search(model, *p, depth, nodes, limit, capacity, bool(ordering), bool(forced_loss), static_cast<Cancel*>(token), *out
-#ifdef JUNGLE_ASPIRATION
+#ifdef JUNGLE_DIRECT_DEN
+            , true, false, false, 2
+#elif defined(JUNGLE_ASPIRATION)
             , true, false, true
 #elif defined(JUNGLE_PVS)
             , true, true
@@ -636,4 +704,17 @@ int jungle_search_aspiration_plain_run(void* model, const Position* p, int depth
     } catch (const std::exception& e) { fail(err,size,e.what()); return 1; }
 }
 #endif
+#ifdef JUNGLE_DIRECT_DEN
+int jungle_search_direct_den_plain_run(void* model, const Position* p, int depth, int64_t nodes, double limit, int capacity,
+                      int ordering, int forced_loss, void* token, Result* out, char* err, size_t size) {
+    try {
+        if (!model || !p || !out || depth < 1 || depth > MAX_DEPTH || nodes < 1 || !std::isfinite(limit) || limit < 0
+            || capacity < 0 || capacity > 500000 || (ordering != 0 && ordering != 1) || (forced_loss != 0 && forced_loss != 1))
+            throw std::runtime_error("invalid native search request");
+        validate(*p); Search search(model,*p,depth,nodes,limit,capacity,bool(ordering),bool(forced_loss),static_cast<Cancel*>(token),*out,true,false,false,0);
+        search.run(); return 0;
+    } catch (const std::exception& e) { fail(err,size,e.what()); return 1; }
+}
+#endif
+
 }

@@ -2,6 +2,12 @@
 
 更新日期：2026-12-16。
 
+## E4a 直接入穴与防穴补搜
+
+PYTHONPATH=src:tests artifacts/envs/wsl-cuda-train/bin/python -B -m unittest test_native_direct_den test_engine_direct_den_trial -v。五项原生检查用独立合法着／转移／小树穷举核对可变深度与完整回复，覆盖关闭时原E3a计数／PV／FIFO／缓存一致、直接穴败、捕获防守、反入穴、达限和棋优先级、共享预算／取消恢复、64步上限与统计／PV篡改。三项编排检查绑定父版／候选／关闭身份，区分关闭精确对照与开启后的分值变化，并拒绝战术退化或超额成本。
+
+真实模型、128根三轮四档、H0/M1各50题的一层／三层与有条件32盘按[E4a协议](../docs/experiments/engine-search-v1/e4a.md)单独执行，入口bash scripts/engine_e4a.sh。独立可变长PV审计不放宽旧审计器；verify核对保存结果，不重跑性能或对局。关闭对照仍要求全部非时间结果相同。
+
 ## E3b TT剖析与E3d根部窗口
 
 E3b按[剖析协议](../docs/experiments/engine-search-v1/e3b-profile.md)完成1536次原版／计时版搜索，全部非时间结果一致；独立verify重算全部区域与嵌套统计，不重复搜索。脚本scripts/export_engine_e3b_profile.py只导出保存证据。计时有扰动，不能将区域占比写成原版真实耗时或提速结果。

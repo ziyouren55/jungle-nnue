@@ -294,7 +294,7 @@ class HistoryTrial(TrialRunner):
             require(sum(float(r['score_native']) for r in csv_rows)/32==s['score'],'game CSV score differs')
             require(summary['tactics']==computed['scores'] and summary['max_score_error']==0.,'final acceptance fields differ')
         else:
-            require(summary['status']=='speed_screen_failed' and not stats['speed_screen'] and not raw,'speed-failed run contains games')
+            require(summary['status']==self.gate_failure_status and not stats['speed_screen'] and not raw,'gate-failed run contains games')
         print('verified '+self.label+':',summary['status'],'128 roots,',len(raw),'raw games',flush=True)
 
 
