@@ -18,7 +18,9 @@ from .restart_matches import _binding, _family, _write, make_openings
 from .data.development import sha256_file
 from .c12_session import Session
 
-CFG = read(ROOT/'configs/experiments/rl-c14/budget.json')
+PHASE = os.environ.get('C14_PHASE','budget')
+require(PHASE in ('budget','expand'),'unknown phase')
+CFG = read(ROOT/f'configs/experiments/rl-c14/{PHASE}.json')
 BASE = ROOT/CFG['output']
 RUNS = ROOT/'artifacts/runs/engine-search'
 TRIAL = SimdTrial()
@@ -46,6 +48,22 @@ def prepare(lease):
         saved = read(dest)
         require(sha256_file(BASE/'blocked.json')==saved['history_hash'],'protected set changed')
         blocked = set(read(BASE/'blocked.json'))
+    elif PHASE=='expand':
+        pilot = BASE.parent/'budget-v1'
+        require(lease is not None and sha256_file(pilot/'summary.json')==CFG['pilot_sha256'],'pilot changed')
+        previous = read(pilot/'protocol.json')
+        require(previous['history_hash']==sha256_file(pilot/'blocked.json'),'pilot history')
+        blocked = set(read(pilot/'blocked.json'))
+        for item in previous['book']:
+            blocked.update(_family(Position.from_dict(s)) for s in replay(item['log'])[9:])
+        for j,path0 in enumerate(sorted(pilot.glob('game-*.json'))):
+            item = read(path0)
+            require(item['sha256']==fingerprint(item['data']) and
+                    item['data']['run']==fingerprint(previous),'pilot game changed')
+            blocked.update(_family(Position.from_dict(s)) for s in replay(item['data']['log'])[9:])
+            if j%20==0 and lease.pulse(stage='pilot',done=j):
+                return False
+        _write(BASE/'blocked.json',sorted(blocked))
     else:
         require(lease is not None,'no protocol')
         blocked = set(read(prior/'blocked.json'))
