@@ -2,6 +2,8 @@
 
 更新日期：2026-12-17。
 
+[V2 复盘与强化学习采样](engine-search-v1/v2-replay.md)记录 D10 同色对照、预算敏感性和下一轮建议。
+
 [V2 同引擎与 Dandelion 直接对弈结果](engine-search-v1/v2-field-results.md)已归档。
 
 [V2 引擎待办](engine-search-v1/v2.md)与[初版、SIMD、Misty 三方实战](engine-search-v1/v2-baseline-results.md)已归档。
