@@ -1,0 +1,2034 @@
+{
+  "experiment_date": "2026-12-16",
+  "revision": "1c2e5a15a298e1f387b276c787d7330874f609f5",
+  "status": "completed",
+  "used_seconds": 57.63275047799834,
+  "records": 1536,
+  "protocol_sha256": "d8bf4800c3256794980c86b1811da0be4550d384aaa0cc5ccd2087bb1470e7de",
+  "summary_sha256": "b71608fe3154f39289426f10ad7a464b427f6217c16eb1daa28dabad37515ede",
+  "verification": {
+    "result": "verified LMR profile: 1536 searches; all aggregates rebuilt",
+    "sha256": "af2116c05effb52610b24053695638a0436312b57ada503bf8a5e453142a51a0"
+  },
+  "model": {
+    "source": {
+      "path": "artifacts/runs/rl-c11/20261214-v1/training/fit-1730/G8-L/model-512.json",
+      "sha256": "2a3c2e6e6387824ce39a36e45327384cd6edd74b8ec234a5c87194d9917209ec"
+    },
+    "artifact": {
+      "path": "artifacts/runs/engine-search/e2b-v1/models/M1/model.json",
+      "sha256": "d05ba24f1d4eaffe461812467c37c0fccc96e080dfe7b2bfac17c64309491957"
+    }
+  },
+  "library": {
+    "path": "artifacts/runs/engine-search/e5-profile-v1/build/libjungle_lmr_profile_f64.so",
+    "sha256": "41ea97eee701e4f8f494777925efea4c4030a6fb7849c9dcd9ee7196590205f3"
+  },
+  "baseline_library": {
+    "path": "artifacts/runs/engine-search/e4a-v1/build/libjungle_direct_den_history_acc_f64.so",
+    "sha256": "878124908fc0e78647a9620275e35584936faf3f2fe56922c20f2cae3187b237"
+  },
+  "statistics": {
+    "nodes960": {
+      "searches": 384,
+      "by_depth": [
+        {
+          "examined": 30951,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 175680,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 25491,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 5715,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 534,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 267,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 267,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 267,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 267,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 267,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 267,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 267,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 267,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 267,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 267,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 267,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 267,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 267,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 267,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 267,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 267,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 267,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 267,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 267,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 267,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 267,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 267,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 267,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 258,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 201,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 168,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 147,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 96,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 78,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        }
+      ],
+      "totals": {
+        "examined": 247878,
+        "eligible": 0,
+        "completed": 0,
+        "subtree_nodes": 0,
+        "outermost_nodes": 0,
+        "alpha_improvements": 0,
+        "beta_cutoffs": 0,
+        "best_changes": 0
+      },
+      "nodes": 249243,
+      "outermost_node_fraction": 0.0,
+      "completed_depths": {
+        "3": 192,
+        "1": 132,
+        "2": 48,
+        "31": 3,
+        "64": 6,
+        "28": 3
+      },
+      "stop_reasons": {
+        "node_budget": 246,
+        "proven_loss": 60,
+        "proven_win": 72,
+        "max_depth": 6
+      }
+    },
+    "depth5": {
+      "searches": 384,
+      "by_depth": [
+        {
+          "examined": 176640,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 1831275,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 375138,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 117456,
+          "eligible": 4743,
+          "completed": 4743,
+          "subtree_nodes": 91020,
+          "outermost_nodes": 89061,
+          "alpha_improvements": 114,
+          "beta_cutoffs": 39,
+          "best_changes": 216
+        },
+        {
+          "examined": 16284,
+          "eligible": 699,
+          "completed": 699,
+          "subtree_nodes": 36711,
+          "outermost_nodes": 36711,
+          "alpha_improvements": 18,
+          "beta_cutoffs": 12,
+          "best_changes": 18
+        },
+        {
+          "examined": 4353,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        },
+        {
+          "examined": 0,
+          "eligible": 0,
+          "completed": 0,
+          "subtree_nodes": 0,
+          "outermost_nodes": 0,
+          "alpha_improvements": 0,
+          "beta_cutoffs": 0,
+          "best_changes": 0
+        }
+      ],
+      "totals": {
+        "examined": 2521146,
+        "eligible": 5442,
+        "completed": 5442,
+        "subtree_nodes": 127731,
+        "outermost_nodes": 125772,
+        "alpha_improvements": 132,
+        "beta_cutoffs": 51,
+        "best_changes": 234
+      },
+      "nodes": 2522538,
+      "outermost_node_fraction": 0.04985930836324368,
+      "completed_depths": {
+        "5": 252,
+        "1": 132
+      },
+      "stop_reasons": {
+        "max_depth": 252,
+        "proven_loss": 60,
+        "proven_win": 72
+      }
+    }
+  },
+  "root_evidence": [
+    {
+      "root": 0,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-000.json",
+      "sha256": "05607f3b3f05695b725cc2af8526d0cd804c994b6a981fe3cf0b76131744da59"
+    },
+    {
+      "root": 1,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-001.json",
+      "sha256": "97b34f979db06f54e599b4c3dcf5b604e231214da36698b28c4344912b30f9c1"
+    },
+    {
+      "root": 2,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-002.json",
+      "sha256": "1f10c056302a4b32f461ea2d6fc5ce072c6af157b384cde5207ecdf0782bedbb"
+    },
+    {
+      "root": 3,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-003.json",
+      "sha256": "738cdd8782de2ae990599ee6d487363d8a2ee6d168066508ed63d55e2413bc09"
+    },
+    {
+      "root": 4,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-004.json",
+      "sha256": "04b82761e11646fbdb12c2684e3873b60c89944297ba1dd778897711bebb5075"
+    },
+    {
+      "root": 5,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-005.json",
+      "sha256": "f7f361ea72602c8af65482a3da6c8d80b61f92f7974301748b248c292f31b68b"
+    },
+    {
+      "root": 6,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-006.json",
+      "sha256": "be1ae91fcaca2ef868fa81254dc05cf2962a0a750aaade4bda071e35f9018ee5"
+    },
+    {
+      "root": 7,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-007.json",
+      "sha256": "9c186837a0cbb041db4eb347797ab95f76eee4e39680b189aa71e003be1f921a"
+    },
+    {
+      "root": 8,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-008.json",
+      "sha256": "b627f120865a96c46ef0ecd6d363c72fbccd5c15027786f296f0e1496028e4f9"
+    },
+    {
+      "root": 9,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-009.json",
+      "sha256": "52922bcbcef7ee73bc4f023a3346c3ae1c5d7f28e01136c6e3cdd316e8aa7efe"
+    },
+    {
+      "root": 10,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-010.json",
+      "sha256": "c6f5e9745c323ba82348bec586665e4bbf5d63a713fd05cdbc475b7cc230e780"
+    },
+    {
+      "root": 11,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-011.json",
+      "sha256": "7d466567b988d535f284ba498975842861112670f18426f90b7d012031a645bd"
+    },
+    {
+      "root": 12,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-012.json",
+      "sha256": "189693d3354521af17af87ff087f89bd9149b4dda5bdf4ef4cbee56169893a81"
+    },
+    {
+      "root": 13,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-013.json",
+      "sha256": "b80671a3cea3035cf9cd1d7ef282c18df464ab5f1232384a06bb88f8a6013e44"
+    },
+    {
+      "root": 14,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-014.json",
+      "sha256": "fb8cbdc3fb1cf2956a829889481f28989f062cb5f6a67e0a6335dba63adfb38e"
+    },
+    {
+      "root": 15,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-015.json",
+      "sha256": "247e3046990e810f9048a6d90623905d3a1d74fa372bef3e4dcca194ed924059"
+    },
+    {
+      "root": 16,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-016.json",
+      "sha256": "845913e4e5865683f984a3c022467ad1f1f6da17ab781a34b5342845cc4fc23e"
+    },
+    {
+      "root": 17,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-017.json",
+      "sha256": "884751ac5b036533b5bb8d6cdf0d82dccf5d2cad320fb37f08017f480e6deec1"
+    },
+    {
+      "root": 18,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-018.json",
+      "sha256": "7903aa033311f88ce0a920085053f59cef99c4b2b4e7cf9595020a906b770621"
+    },
+    {
+      "root": 19,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-019.json",
+      "sha256": "a06ad7dcd72993bb698c99d4dba5b71de74bb3f5277154346e200a655d43f64a"
+    },
+    {
+      "root": 20,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-020.json",
+      "sha256": "bd35f6b00f00598061f36a4f3f8a8fb49f71da9fdfdd90f120443a7b689d6a14"
+    },
+    {
+      "root": 21,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-021.json",
+      "sha256": "08a9cc0816ba15e616576e3767bc0c600f68fff38f5b9e38faf5027138d7efad"
+    },
+    {
+      "root": 22,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-022.json",
+      "sha256": "2543b9199909701872bdb19ad2f3d6b9b2acb74148a06c95724659040602b932"
+    },
+    {
+      "root": 23,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-023.json",
+      "sha256": "909197d3478cf979c57be09f4f85f13c102418002b4d1e7b08518dd6ddeacfa9"
+    },
+    {
+      "root": 24,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-024.json",
+      "sha256": "c57e35d3837c0698e785652690cf9bdaa7192f9df1e094bfdbf694e70b863f73"
+    },
+    {
+      "root": 25,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-025.json",
+      "sha256": "e95e38d6e9d0af747edc3dda73faae57b079d0efa31056bd5eed272d59673313"
+    },
+    {
+      "root": 26,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-026.json",
+      "sha256": "0065009017bfb2db0c39f332e17479292a1580ba6af896e07f154bd3eca72eae"
+    },
+    {
+      "root": 27,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-027.json",
+      "sha256": "e5dac72566614e147c5351db7cb3aa2ae17d3ffd76c3a6badc347a670f47271f"
+    },
+    {
+      "root": 28,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-028.json",
+      "sha256": "b7641e04d45ca2b60ea1d146595ba7b11111866eb856f99b8019704d2fc2fa1e"
+    },
+    {
+      "root": 29,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-029.json",
+      "sha256": "cb4c798e0aff0405bd78c3d2c03f0fd5686abe711d1e10b0d796e2584b0a152a"
+    },
+    {
+      "root": 30,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-030.json",
+      "sha256": "cb5a96ed26aa6c59f0c20bc92bf8427fc2e1eaabdbd945aa24d76a6d52993769"
+    },
+    {
+      "root": 31,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-031.json",
+      "sha256": "020a66eabdf7538c8b52dec4df026e95e2babc1c98e711fbaf361feff6534b59"
+    },
+    {
+      "root": 32,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-032.json",
+      "sha256": "f70179af080ecfd5058d9d0ab17797d94731d9ec2a9ad97f63a761f039ecabac"
+    },
+    {
+      "root": 33,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-033.json",
+      "sha256": "096ad83c3c511cb27b534a61aa0dac3753cdec307bf954cddea504570a0a0fc3"
+    },
+    {
+      "root": 34,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-034.json",
+      "sha256": "6637acd647f658bb6ca486a6b8a48a290c9dfb1c4dbd57389088b4ceba9d8257"
+    },
+    {
+      "root": 35,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-035.json",
+      "sha256": "1b8869a76890bac045c72d4bb3b3e12136006cca1445811484cebcce03a881d6"
+    },
+    {
+      "root": 36,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-036.json",
+      "sha256": "1f287243f161bc133a6c276dc0114319d25dfb7e9ffad8b532f2496df55b3aaf"
+    },
+    {
+      "root": 37,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-037.json",
+      "sha256": "e7a24f6fe4e1f621e04341471bf72658613e69a5eeef4c804545f8ec3d1c3f19"
+    },
+    {
+      "root": 38,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-038.json",
+      "sha256": "bf7272a94326e391902bbfc7bd802f950a2e29072af586e17d5d41969dbbabd6"
+    },
+    {
+      "root": 39,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-039.json",
+      "sha256": "97e82b4386188b3f5cae9c2f79fc98dd44a8ae07b8b177973c98db183c336418"
+    },
+    {
+      "root": 40,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-040.json",
+      "sha256": "93bffc84a3ac102a6e4329dc8692abe64ced6ff0f3c0084805dfa36104305d2d"
+    },
+    {
+      "root": 41,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-041.json",
+      "sha256": "c57ecab577846a6e9ba809578c527787698ec8b88fe3acdb3d5e72ad6dc76348"
+    },
+    {
+      "root": 42,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-042.json",
+      "sha256": "fde1b98ad3ab4b2afef942fe1ac085ee16dd03212d476b4da47a6514732d4236"
+    },
+    {
+      "root": 43,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-043.json",
+      "sha256": "a22a85b8b0c68b5013fce566b3be91010977479ee6e52efa666bcc93bd230b7d"
+    },
+    {
+      "root": 44,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-044.json",
+      "sha256": "49a4021e068d17d2fd8c6211aaa599c5156e646904b08b1d80389dcc74f5e6d8"
+    },
+    {
+      "root": 45,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-045.json",
+      "sha256": "670f3a02fac47fa8cb1dab7759465baa6e9e109bf37e45bcc8aa23ddf2c828b2"
+    },
+    {
+      "root": 46,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-046.json",
+      "sha256": "8f19236ddf81f169af358d5f9450747bbeae5e60f4fa35de3c1d3e5a9bbcfb0f"
+    },
+    {
+      "root": 47,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-047.json",
+      "sha256": "9dc852cbf3c8f9e519fde5b3288ce272c44c75d70eb7aafb6e7bf3387b707cc4"
+    },
+    {
+      "root": 48,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-048.json",
+      "sha256": "7cd6075d48ac5fb3db3d36286baa254d848cc6c92b85b1be514076a854c7626b"
+    },
+    {
+      "root": 49,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-049.json",
+      "sha256": "0301750fcd1f308ea6bc954fa9d3e73f0d713879a064a309716cb0f02745b398"
+    },
+    {
+      "root": 50,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-050.json",
+      "sha256": "69ce4fbd707fcc22a911ec099f45a2bbcd3c30ff48c58a52f16defc9f7f747b1"
+    },
+    {
+      "root": 51,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-051.json",
+      "sha256": "b941d54b797eea3a274ff22fd57f922f214e31688c3a436ff4fc8a98edc8e5a5"
+    },
+    {
+      "root": 52,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-052.json",
+      "sha256": "e9d1574f970877e2fab8ec07d01a84792c15d3cc9ce29bcf7277ee25d12996d3"
+    },
+    {
+      "root": 53,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-053.json",
+      "sha256": "6f1b2534438f737523cb708818e1bd3ba8e2cd97020f2fa2d13351434c0e2b1d"
+    },
+    {
+      "root": 54,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-054.json",
+      "sha256": "b34b0b8d72169ce614f171c616584a6e56cf852f56d808872d30d313905eed2a"
+    },
+    {
+      "root": 55,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-055.json",
+      "sha256": "ecace9ef9c93f7217936677921c7107905496ab8cf4ffe3136fcd5d2112aafe2"
+    },
+    {
+      "root": 56,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-056.json",
+      "sha256": "f41a4cdc23479b4e5fe38d7007dba468a909bb2c2d40f6ed477dda6ae068ddfc"
+    },
+    {
+      "root": 57,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-057.json",
+      "sha256": "28ca86a0e92464c0bd61b772de0a47a9ec8a7ee88a9c4b9a64e70d20f4e6c931"
+    },
+    {
+      "root": 58,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-058.json",
+      "sha256": "9c5982bd7dc5c6fe934caed9402b6b1e3a0de01c8504e6adaf0acb861bd8746e"
+    },
+    {
+      "root": 59,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-059.json",
+      "sha256": "68f219d446469a7e1cd40f06be09928dad61a9487993e10df7568a37109856a6"
+    },
+    {
+      "root": 60,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-060.json",
+      "sha256": "6197d439e06fa577f75f7a66ea4cae9ddeaf43a1e7c45d2adca492ca388602d1"
+    },
+    {
+      "root": 61,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-061.json",
+      "sha256": "c839e1c285193a27a674131fc97d035d73068a60c5e974950d226ead748376b3"
+    },
+    {
+      "root": 62,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-062.json",
+      "sha256": "fb24f78218fe95018619d9b394551669643089031339bdefbb721b44847a2e45"
+    },
+    {
+      "root": 63,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-063.json",
+      "sha256": "4aae033e3e49e3ae657f7be40248dc406f8fa30945becbbcd811ef9d0fd1ce01"
+    },
+    {
+      "root": 64,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-064.json",
+      "sha256": "2780be3967803a89f0783cb6898e295b8de9f4cdee18b5c0ee4dccef8ca6e583"
+    },
+    {
+      "root": 65,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-065.json",
+      "sha256": "f63cb66a5b604b876ddbaddb8bb6115c3082e763563f4654003b4f76943d5bb1"
+    },
+    {
+      "root": 66,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-066.json",
+      "sha256": "4b8bd30264c6d68fac3db8f03a036396c36c5820048ff5de0f661fe8c2052e5e"
+    },
+    {
+      "root": 67,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-067.json",
+      "sha256": "e6fea7ef28ec2ecfde3bd3c89c48f5322f0a5b67674afb2c29a8aed9ddfd99a4"
+    },
+    {
+      "root": 68,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-068.json",
+      "sha256": "0f90f6afd15eb1aa2f90ecc395d3892959558ca9363e20108090667ea54392ee"
+    },
+    {
+      "root": 69,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-069.json",
+      "sha256": "d7d23720575a4b956a82efac5617f866d8a1fea989eff514f23db1cbbd2fa553"
+    },
+    {
+      "root": 70,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-070.json",
+      "sha256": "5977a61942be41dd089eddb01cf0ac1f6adf6afa11be4e59d778881f95bc2541"
+    },
+    {
+      "root": 71,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-071.json",
+      "sha256": "a08b36fe50d352ccfda4c80ff4bec026b7baa7514799e6b3ec6e1ab6a592d0dd"
+    },
+    {
+      "root": 72,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-072.json",
+      "sha256": "4563eabbbc47e35ac611ead1fb24a4a5182b7137649b7a9829695804e31ea116"
+    },
+    {
+      "root": 73,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-073.json",
+      "sha256": "4a1432dfb862955eeff42628b46a6201b261b4dd05fb462e83de52bcfc4fddda"
+    },
+    {
+      "root": 74,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-074.json",
+      "sha256": "bf767faa75d30573fd4b81e36b87fc438f8864d71a39fcf371c44a4d1497394d"
+    },
+    {
+      "root": 75,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-075.json",
+      "sha256": "1040d866815cca1f097ce9fb4cde5888e62a6ec15d3cda31b26b1e61e6bcc3fd"
+    },
+    {
+      "root": 76,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-076.json",
+      "sha256": "772a3fb5ea70d93b8c11cce0a419ca23fd159c5b892671c708d2e258072784cb"
+    },
+    {
+      "root": 77,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-077.json",
+      "sha256": "3b29fea03c56486b5bb9f53a3acc6cca22bba9533294b08a92df2f1f94cc326b"
+    },
+    {
+      "root": 78,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-078.json",
+      "sha256": "32f99cc7d6bc3d109107eca60d1b87b81194a07e9559f3d139f01847003c7c37"
+    },
+    {
+      "root": 79,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-079.json",
+      "sha256": "3880e8ed6ca5e1c18440c7068e56d1849334d1ed7c4c5504098ef17e4629ba08"
+    },
+    {
+      "root": 80,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-080.json",
+      "sha256": "e23129b45273b682af2bc6fea86537542d80f642adf13a71c825dfb821b94ee4"
+    },
+    {
+      "root": 81,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-081.json",
+      "sha256": "b2fb31c14734b5c01369c0950f6fa41bfdfc8bacef8b85cb5adc875b9c8fa976"
+    },
+    {
+      "root": 82,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-082.json",
+      "sha256": "64f48965b5a94db8a0bfa433c533c5008b416f4f4379bd00002a7577f1274fbd"
+    },
+    {
+      "root": 83,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-083.json",
+      "sha256": "81af97011f7aac7f1ed6cba506bd03aa287c48dc80cd636fad4fc99ec593d97b"
+    },
+    {
+      "root": 84,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-084.json",
+      "sha256": "1703814a34fce00dd433bcf75c998c098d8f1ca6ede80d7a125353ef2aa3f068"
+    },
+    {
+      "root": 85,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-085.json",
+      "sha256": "25bd2f0ba73b11f05ac91d172a66f5b2330646a1c972dec452ab30f529b3dcf8"
+    },
+    {
+      "root": 86,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-086.json",
+      "sha256": "486c07778cf3b7c82c2a3f551a590d6d3a949599afb61472007a094e6d87b662"
+    },
+    {
+      "root": 87,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-087.json",
+      "sha256": "7c8ec7eadafa38a3b279dfe58e928b15a8884f1e5316296b3ed1a9ef9a8ee688"
+    },
+    {
+      "root": 88,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-088.json",
+      "sha256": "ee27450aaad2302ab534ee3b7339db9b1c8bb7491c97c8065b90d7e73bddcf86"
+    },
+    {
+      "root": 89,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-089.json",
+      "sha256": "7cd700a6100223b5d9ab7e983c7006c9023ab1d4232629b5c1bbdb9b80902df4"
+    },
+    {
+      "root": 90,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-090.json",
+      "sha256": "e1a1c5cf1ec465b14a6c18308f25cbc2cf2e0ed2fb150cf93a437f704bd3fd0f"
+    },
+    {
+      "root": 91,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-091.json",
+      "sha256": "d6cba972f322471b9e35a56b7df3c947eae8ac75e140a314c84c9bf67de3eb81"
+    },
+    {
+      "root": 92,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-092.json",
+      "sha256": "6dd4d1cfa629f4c0c8e979c2fefe90995849ff12e01c4cff98b5c0fbcd343f7d"
+    },
+    {
+      "root": 93,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-093.json",
+      "sha256": "04e5efd191c0e1e2e1c5c67c478571dd1f787799367ac5f1dee804cd88b57cd2"
+    },
+    {
+      "root": 94,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-094.json",
+      "sha256": "1facb45fc516ce3a6c31952be9518887f4b47d933ef245fe9461539ec180a11e"
+    },
+    {
+      "root": 95,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-095.json",
+      "sha256": "1fba0228d593637942d22572f6e6ca6b3f9392ac92384ada8b8410de9d024674"
+    },
+    {
+      "root": 96,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-096.json",
+      "sha256": "bc17699c80fa3e2f2bcff3959811767b3a050a923b52fd4b44b7c2febf6a0fad"
+    },
+    {
+      "root": 97,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-097.json",
+      "sha256": "e5fd9f098f0b6841dea656b32486459337a78ab94a4030a820337eb373b91992"
+    },
+    {
+      "root": 98,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-098.json",
+      "sha256": "99a056d642b4a804670b280342996ff0498fcb6929d440cf0c9bed600a41ec98"
+    },
+    {
+      "root": 99,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-099.json",
+      "sha256": "e487bc7b769dd9dd0be3edc14b89e922b18c6d496241226fa302829abec89d95"
+    },
+    {
+      "root": 100,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-100.json",
+      "sha256": "4910dbd9ff1e7bf5369b5f201d31c6c4cb8a62cf0913af6af7a583887f026a1f"
+    },
+    {
+      "root": 101,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-101.json",
+      "sha256": "cb4e325fdc73ce29500e4b6ece28859a9c4d548036d98e5380f12273efbe41d2"
+    },
+    {
+      "root": 102,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-102.json",
+      "sha256": "7c0c9f5fe33e13bfcc045f541dc18a7520ad6582057561b6b176d29c18122ee2"
+    },
+    {
+      "root": 103,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-103.json",
+      "sha256": "d9553063a052b1bbf0e447d8df69f8f6d50a0bad3370920ff7a13545b6b6b6ca"
+    },
+    {
+      "root": 104,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-104.json",
+      "sha256": "435645bab52233d16e4bec79e114b895c3d99e557f3c1ac390ce40d2613a530e"
+    },
+    {
+      "root": 105,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-105.json",
+      "sha256": "75936bd180d5541e0509e4a7b15799de171f990b71344f689fb40ffd01fc659a"
+    },
+    {
+      "root": 106,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-106.json",
+      "sha256": "7ac259f0da26fe1d650cf637bb04f1de6eb318c0994f10f72417cb7c78cf79bd"
+    },
+    {
+      "root": 107,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-107.json",
+      "sha256": "4dcf9e84762fbae6db8399bc1ad2823b1ac3b6a3c47b9d52840ade10accb1e4d"
+    },
+    {
+      "root": 108,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-108.json",
+      "sha256": "304b2562e64203495a444096f825e3a0bb9ea8b92b4bc0acaa91fa4d198b6543"
+    },
+    {
+      "root": 109,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-109.json",
+      "sha256": "2d0e87440e05613aff0db98796df831dfde54e30c8a0c0e62842e1a15070fb30"
+    },
+    {
+      "root": 110,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-110.json",
+      "sha256": "549e3aa5a7141e715e30ad0dc637011aa697256c23eb9d9fa35e0a55f4f2e365"
+    },
+    {
+      "root": 111,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-111.json",
+      "sha256": "7ef8b1938e09c766598ee3129b27e833e4a62ba870cd662d770f62df5b08dc21"
+    },
+    {
+      "root": 112,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-112.json",
+      "sha256": "8a9a3890b1aecc038aee9995327f7f6796013a66a46bafdfa69bf21b047d58a8"
+    },
+    {
+      "root": 113,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-113.json",
+      "sha256": "69416ab568b298434239e2854f640ab1cd3f319abaa1132e6f0c93e982b1ef68"
+    },
+    {
+      "root": 114,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-114.json",
+      "sha256": "4ac12ad4f8802ef1102d39e8f0851e3adddf6e30f59f35e0f8fbcab1fa67f468"
+    },
+    {
+      "root": 115,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-115.json",
+      "sha256": "26c1307c9774c9698301b0c25409eb306b00bd27399e78f215a8296dbee8b5d9"
+    },
+    {
+      "root": 116,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-116.json",
+      "sha256": "ad2b240028fa7f1455763da08257ad1e0dc465264bf84450dfedf5f1018b6e8d"
+    },
+    {
+      "root": 117,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-117.json",
+      "sha256": "ea84e3bef691a516ae4690d503923eaf815ca493ee586146e234b391ef27d2a9"
+    },
+    {
+      "root": 118,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-118.json",
+      "sha256": "6743b6e579129b28fcd3a191e0dc4795d2f02de43831ae67d126f747204e2dee"
+    },
+    {
+      "root": 119,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-119.json",
+      "sha256": "38039064ddd5d23447e3baab2a6371d29131cf04a2e129950221cc8d553fc272"
+    },
+    {
+      "root": 120,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-120.json",
+      "sha256": "9b0b5895afb1fc77c4746a670f803512b336e1a40c77fcf196c609326ad882e0"
+    },
+    {
+      "root": 121,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-121.json",
+      "sha256": "e5eb258523e7c11a4f045a29cc9c3c477d476867d770ed065dc37806dba45ad2"
+    },
+    {
+      "root": 122,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-122.json",
+      "sha256": "f772532b387a3ce6686c27f24f651092886438a4f36c38900bd59a53e45ac078"
+    },
+    {
+      "root": 123,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-123.json",
+      "sha256": "aff9510159fc42cd62729625084d612808d9c143a4ab305b73cb05f43a46e160"
+    },
+    {
+      "root": 124,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-124.json",
+      "sha256": "8668b75df132b7172d1cdf31a1d6026219407232a918e5bfad17d6fde61aacd5"
+    },
+    {
+      "root": 125,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-125.json",
+      "sha256": "d14e1b18d3e34d204bb04774a570ddd108333f667af669f28dceb865e714bc3a"
+    },
+    {
+      "root": 126,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-126.json",
+      "sha256": "2df484a3d358b34f338113a01e10fb8c036142d522892a223f0755d7d68c1d4c"
+    },
+    {
+      "root": 127,
+      "path": "artifacts/runs/engine-search/e5-profile-v1/root-127.json",
+      "sha256": "aecda0ebbd1330ee3d261f65bf47844838e159f39d529e2e70ff9c1c29e95365"
+    }
+  ],
+  "interpretation": "Shadow coverage only. Nested subtree counts overlap; outermost coverage is not saved work or speedup. Incomplete runs support no adoption conclusion.",
+  "decision": "defer_actual_lmr_pending_separate_selective_search_contract"
+}
