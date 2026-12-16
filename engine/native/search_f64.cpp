@@ -12,6 +12,9 @@
 #include <tuple>
 #include <unordered_map>
 #include <vector>
+#ifdef JUNGLE_PVS
+#include "search_pvs_f64.h"
+#endif
 #ifdef JUNGLE_HISTORY
 #include "search_history_f64.h"
 #endif
@@ -146,6 +149,14 @@ struct Line { double value; std::vector<Move> pv; };
 enum Bound { EXACT, LOWER, UPPER };
 struct Entry { Line line; Bound bound; };
 struct Stop {};
+#ifdef JUNGLE_PVS
+thread_local JunglePvsStats last_pvs_stats{};
+struct ResearchStep {
+    int& level;
+    explicit ResearchStep(int& value) : level(value) { ++level; }
+    ~ResearchStep() { --level; }
+};
+#endif
 #ifdef JUNGLE_HISTORY
 thread_local JungleHistoryStats last_history_stats{};
 constexpr int HISTORY_LIMIT = 16384;
@@ -170,6 +181,11 @@ class Search {
     std::unordered_map<Key, Entry, Hash> table; std::list<Key> fifo;
     std::unordered_map<Key, Move, Hash> hints; std::list<Key> hint_fifo;
     Result& r;
+#ifdef JUNGLE_PVS
+    bool pvs_enabled;
+    int research_level=0;
+    JunglePvsStats pvs_stats{};
+#endif
 #ifdef JUNGLE_HISTORY
     bool history_enabled;
     std::array<std::array<std::array<int, S>, 8>, 2> history{};
@@ -232,11 +248,17 @@ class Search {
             return score(a) < score(b);
         });
     }
-    Line visit(int depth, double alpha, double beta, int distance) {
+    Line visit(int depth, double alpha, double beta, int distance, bool scout_window=false) {
         if (r.nodes >= max_nodes) { r.reason = NODE_BUDGET; throw Stop{}; }
         if (limit > 0 && seconds() >= limit) { r.reason = TIME_BUDGET; throw Stop{}; }
         if (cancel && cancel->requested.load(std::memory_order_relaxed)) { r.reason = CANCELLED; throw Stop{}; }
         ++r.nodes; r.reached = std::max(r.reached, distance);
+#ifdef JUNGLE_PVS
+        if (scout_window) ++pvs_stats.scout_window_nodes; else ++pvs_stats.full_window_nodes;
+        if (research_level) ++pvs_stats.research_nodes;
+#else
+        (void)scout_window;
+#endif
         if (capacity) {
             ++r.probes; auto it = table.find(key(p, depth));
             if (it != table.end()) {
@@ -267,6 +289,9 @@ class Search {
         std::vector<Move> previous_quiets;
         int move_index = 0;
 #endif
+#ifdef JUNGLE_PVS
+        bool first_move=true;
+#endif
         for (Move m : ms) {
 #ifdef JUNGLE_HISTORY
             ++move_index;
@@ -276,9 +301,34 @@ class Search {
 #ifdef JUNGLE_ACCUMULATOR
                 AccStep step(accumulator.get(),p);
 #endif
+#ifdef JUNGLE_PVS
+                if (pvs_enabled && !first_move && std::isfinite(alpha)) {
+                    double upper=std::min(beta,std::nextafter(alpha,std::numeric_limits<double>::infinity()));
+                    if (upper>alpha) {
+                        ++pvs_stats.scout_calls;
+                        child=visit(depth-1,-upper,-alpha,distance+1,true);
+                        double probe=-child.value;
+                        if (probe>alpha) ++pvs_stats.fail_highs; else ++pvs_stats.fail_lows;
+                        if (probe>alpha && probe<beta) {
+                            ++pvs_stats.researches; ResearchStep scope(research_level);
+                            child=visit(depth-1,-beta,-alpha,distance+1,scout_window);
+                        }
+                    } else {
+                        ++pvs_stats.fallbacks;
+                        child=visit(depth-1,-beta,-alpha,distance+1,scout_window);
+                    }
+                } else {
+                    if (pvs_enabled && !first_move) ++pvs_stats.fallbacks;
+                    child=visit(depth-1,-beta,-alpha,distance+1,scout_window);
+                }
+#else
                 child = visit(depth - 1, -beta, -alpha, distance + 1);
+#endif
             }
             catch (...) { pop(p, m, u); throw; }
+#ifdef JUNGLE_PVS
+            first_move=false;
+#endif
             pop(p, m, u); double value = -child.value;
             if (value > best.value) { best = {value, {m}}; best.pv.insert(best.pv.end(), child.pv.begin(), child.pv.end()); }
             alpha = std::max(alpha, value);
@@ -303,9 +353,14 @@ class Search {
         save(depth, best, bound); return best;
     }
 public:
-    Search(void* m, const Position& position, int md, int64_t mnodes, double tl, int cap, bool ord, bool loss, Cancel* token, Result& out, bool history_mode=false)
+    Search(void* m, const Position& position, int md, int64_t mnodes, double tl, int cap, bool ord, bool loss, Cancel* token, Result& out, bool history_mode=false, bool pvs_mode=false)
         : model(m), p(position), original(position), max_depth(md), capacity(cap), max_nodes(mnodes), limit(tl),
           ordering(ord), forced_loss(loss), cancel(token), start(Clock::now()), r(out) {
+#ifdef JUNGLE_PVS
+        pvs_enabled=pvs_mode; last_pvs_stats={}; pvs_stats.enabled=pvs_enabled;
+#else
+        (void)pvs_mode;
+#endif
 #ifdef JUNGLE_HISTORY
         history_enabled = history_mode && ordering; last_history_stats = {};
         history_stats.enabled = history_enabled;
@@ -322,6 +377,9 @@ public:
         r = {}; auto ms = moves(p); int winner;
         if (adjudicate(p, ms, winner)) {
             r.reason = TERMINAL; r.nodes = 1; r.value = MATE * winner * p.side;
+#ifdef JUNGLE_PVS
+            pvs_stats.full_window_nodes=1;
+#endif
         } else {
             order(ms, false); r.length = 1; r.pv[0] = ms[0]; r.value = std::numeric_limits<double>::quiet_NaN();
             for (int depth = 1; depth <= max_depth; ++depth) {
@@ -348,6 +406,10 @@ public:
 #ifdef JUNGLE_HISTORY
         last_history_stats = history_stats;
 #endif
+#ifdef JUNGLE_PVS
+        if (research_level) throw std::runtime_error("PVS research scope not restored");
+        last_pvs_stats=pvs_stats;
+#endif
     }
 };
 void inspect(const Position& p, StateResult& out) {
@@ -371,7 +433,9 @@ uint64_t paths(Position& p, int depth) {
 } // namespace
 extern "C" {
 const char* jungle_search_abi() {
-#ifdef JUNGLE_HISTORY
+#ifdef JUNGLE_PVS
+    return "jungle-search-native-acc-history-pvs-f64-v1";
+#elif defined(JUNGLE_HISTORY)
     return "jungle-search-native-acc-history-f64-v1";
 #elif defined(JUNGLE_ACCUMULATOR)
     return "jungle-search-native-acc-exact-f64-v1";
@@ -379,6 +443,11 @@ const char* jungle_search_abi() {
     return "jungle-search-native-f64-v1";
 #endif
 }
+#ifdef JUNGLE_PVS
+const char* jungle_search_pvs_abi() { return "jungle-pvs-nextafter-f64-v1"; }
+size_t jungle_search_pvs_stats_size() { return sizeof(JunglePvsStats); }
+int jungle_search_pvs_last_stats(JunglePvsStats* out) { if(!out) return 1; *out=last_pvs_stats; return 0; }
+#endif
 #ifdef JUNGLE_HISTORY
 const char* jungle_search_history_abi() { return "jungle-history-quiet-piece-to-v1"; }
 size_t jungle_search_history_stats_size() { return sizeof(JungleHistoryStats); }
@@ -422,7 +491,9 @@ int jungle_search_run(void* model, const Position* p, int depth, int64_t nodes, 
             || capacity < 0 || capacity > 500000 || (ordering != 0 && ordering != 1) || (forced_loss != 0 && forced_loss != 1))
             throw std::runtime_error("invalid native search request");
         validate(*p); Search search(model, *p, depth, nodes, limit, capacity, bool(ordering), bool(forced_loss), static_cast<Cancel*>(token), *out
-#ifdef JUNGLE_HISTORY
+#ifdef JUNGLE_PVS
+            , true, true
+#elif defined(JUNGLE_HISTORY)
             , true
 #endif
         );
@@ -439,6 +510,18 @@ int jungle_search_history_plain_run(void* model, const Position* p, int depth, i
         validate(*p); Search search(model, *p, depth, nodes, limit, capacity, bool(ordering), bool(forced_loss), static_cast<Cancel*>(token), *out, false);
         search.run(); return 0;
     } catch (const std::exception& e) { fail(err, size, e.what()); return 1; }
+}
+#endif
+#ifdef JUNGLE_PVS
+int jungle_search_pvs_plain_run(void* model, const Position* p, int depth, int64_t nodes, double limit, int capacity,
+                      int ordering, int forced_loss, void* token, Result* out, char* err, size_t size) {
+    try {
+        if (!model || !p || !out || depth < 1 || depth > MAX_DEPTH || nodes < 1 || !std::isfinite(limit) || limit < 0
+            || capacity < 0 || capacity > 500000 || (ordering != 0 && ordering != 1) || (forced_loss != 0 && forced_loss != 1))
+            throw std::runtime_error("invalid native search request");
+        validate(*p); Search search(model,*p,depth,nodes,limit,capacity,bool(ordering),bool(forced_loss),static_cast<Cancel*>(token),*out,true,false);
+        search.run(); return 0;
+    } catch (const std::exception& e) { fail(err,size,e.what()); return 1; }
 }
 #endif
 }

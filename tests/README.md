@@ -2,6 +2,14 @@
 
 更新日期：2026-12-16。
 
+## E3c 浮点PVS
+
+PYTHONPATH=src:tests artifacts/envs/wsl-cuda-train/bin/python -B -m unittest test_native_pvs test_engine_pvs_trial -v。五项原生检查覆盖关闭时与原历史排序的全部非时间计数／PV／缓存／历史一致，开启时连续浮点评分、零分相邻窗口和终局距离，真实重搜、根间重置、节点／时间／取消回退，以及身份／节点统计篡改拒绝。三项编排检查覆盖父版／候选／关闭开关与历史保留、严格关闭比较及同深度门。相关原生规则／缓存／历史共21个不同快速用例通过。
+
+真实1,954状态、128根三轮四档与条件性32盘按[E3c协议](../docs/experiments/engine-search-v1/e3c.md)从干净冻结工作树运行；入口bash scripts/engine_e3c.sh，verify独立核对保存结果，不重打对局或性能。
+
+五项PVS原生检查另通过UBSan未定义行为检测，包含真实重搜、零分窗口和预算／取消回退；轻量检查不读取真实模型或训练数据。
+
 ## E3a 静着历史排序
 
 PYTHONPATH=src:tests artifacts/envs/wsl-cuda-train/bin/python -B -m unittest test_native_history test_engine_history_trial -v。四项原生检查覆盖历史关闭与父版完整计数／PV／缓存一致、开启时同深度根分与独立Python一致、根间清零、直接入穴优先、取消／预算回退，以及身份和统计篡改拒绝；三项编排检查覆盖原E2b／新候选／关闭开关身份、同深度允许换序但关闭要求完全相同，以及性能门仅采信同深度。相关原生规则、缓存和原编排共20个不同快速用例通过。

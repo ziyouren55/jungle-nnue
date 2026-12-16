@@ -1,0 +1,24 @@
+{
+  "version": "engine-e3c-v1",
+  "out": "artifacts/runs/engine-search/e3c-v1",
+  "seconds": 1800,
+  "reserve": 60,
+  "worker_timeout": 180,
+  "parent": "artifacts/runs/engine-search/e3a-v1",
+  "confirmation": "artifacts/runs/engine-search/e3a-v1",
+  "base_cases_sha256": "2e3b856e0a938bdfa6b0aadb2334f374506f3204bbddbd5259db5b1b61a0d30e",
+  "cores": [0, 2, 4, 6, 8, 10, 12, 14],
+  "host_cpu": 22,
+  "repeats": 3,
+  "profiles": {
+    "nodes960": {"max_nodes": 960},
+    "depth3": {"max_depth": 3},
+    "ms100": {"time_limit": 0.1},
+    "ms350": {"time_limit": 0.35}
+  },
+  "opening_seed": 73770000,
+  "screen_families": 16,
+  "reserve_families": 8,
+  "screen_time_limit": 0.35,
+  "statistics_seed": 73707
+}
