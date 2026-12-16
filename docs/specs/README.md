@@ -2,7 +2,7 @@
 
 更新日期：2026-12-16。
 
-新增[E3c原生浮点PVS](native-pvs.md)：相邻double试探、必要的同深度完整重搜、保持历史的关闭对照及预算／回退／独立统计审核；按[E3c冻结协议](../experiments/engine-search-v1/e3c.md)执行，真实性能和棋力尚待验收。
+新增[E3c原生浮点PVS](native-pvs.md)：相邻double试探、必要的同深度完整重搜、保持历史的关闭对照及预算／回退／独立统计审核。[结果与独立复核](../experiments/engine-search-v1/e3c-results.md)已完成，同三层耗时降低5.44%，未达10%升级门，未启动对局；保留可开关试验，继续使用E3a实验后端。
 
 新增[E3a原生静着历史排序](native-history.md)：根内颜色／棋子／落点历史、有界奖励与惩罚、原E2b关闭对照和独立身份／统计校验。[完整验收](../experiments/engine-search-v1/e3a-results.md)及独立复核通过，同三层耗时减少19.02%，32盘得分59.38%，棋力增益未确认，保留实验后端。
 
