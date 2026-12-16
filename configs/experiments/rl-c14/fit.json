@@ -1,0 +1,10 @@
+{
+  "output": "artifacts/runs/rl-c14/fit-v1",
+  "seed": 1742,
+  "seconds": 1200,
+  "checkpoint": "936fa6419fb6f75a96719da81ec0e5d10bdf0d64f7abd0813dd12da91e148123",
+  "inputs": {
+    "budget-v1": "ef34fbd8b09df3c868d8db34f704be70f49260746c3e89971f7a2ee0fc36e662",
+    "expand-v1": "93480d631756dc6d4e7ca168a3927aa9d39640afcfc21cba98b9670f7308b071"
+  }
+}

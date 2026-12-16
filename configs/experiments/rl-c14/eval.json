@@ -1,0 +1,23 @@
+{
+  "output": "artifacts/runs/rl-c14/eval-v1",
+  "seed": 74190000,
+  "bootstrap": 74190,
+  "nodes": 3072,
+  "cores": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22
+  ],
+  "families": 16,
+  "reserve": 12,
+  "seconds": 2400
+}

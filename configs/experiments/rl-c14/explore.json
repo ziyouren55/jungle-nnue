@@ -1,0 +1,21 @@
+{
+  "output": "artifacts/runs/rl-c14/explore-v1",
+  "seed": 74200000,
+  "rng": 74201,
+  "expansion": "93480d631756dc6d4e7ca168a3927aa9d39640afcfc21cba98b9670f7308b071",
+  "cores": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18
+  ],
+  "families": 16,
+  "reserve": 8,
+  "seconds": 1200
+}
