@@ -12,6 +12,9 @@
 #include <tuple>
 #include <unordered_map>
 #include <vector>
+#ifdef JUNGLE_LMR_PROFILE
+#include "search_lmr_profile_f64.h"
+#endif
 #ifdef JUNGLE_TT_PROFILE
 #include "search_tt_profile_f64.h"
 #endif
@@ -274,6 +277,18 @@ class Search {
 #ifdef JUNGLE_ACCUMULATOR
     std::unique_ptr<void,void(*)(void*)> accumulator{nullptr,jungle_terra_acc_destroy};
 #endif
+#ifdef JUNGLE_LMR_PROFILE
+    int lmr_nesting=0;
+    bool lmr_candidate(Move m,int depth,int distance,int index,double alpha,double beta) const {
+        if (depth<3 || !distance || index<4 || !quiet(m) || history_score(m)>0
+            || !std::isfinite(alpha) || !std::isfinite(beta)) return false;
+        auto hint=hints.find(key(p,0)); if(hint!=hints.end() && hint->second==m) return false;
+        for(int sq:{m.source,m.target}) if(sq/7<=1 || sq/7>=7 || water(sq) || trap(sq,1) || trap(sq,-1)) return false;
+        if(std::abs(m.target-m.source)!=1 && std::abs(m.target-m.source)!=7) return false;
+        if((p.mp && p.mp-p.ply<=8) || (p.mn && p.mn-p.nc<=8)) return false;
+        return !immediate_den(p,1) && !immediate_den(p,-1);
+    }
+#endif
     double seconds() const { return std::chrono::duration<double>(Clock::now() - start).count(); }
     void save(int depth, const Line& line, Bound bound) {
 #ifdef JUNGLE_TT_PROFILE
@@ -400,7 +415,15 @@ class Search {
 #ifdef JUNGLE_HISTORY
             ++move_index;
 #endif
+#ifdef JUNGLE_LMR_PROFILE
+            auto& lmr=last_lmr_profile.by_depth[depth]; ++lmr.examined;
+            bool eligible=lmr_candidate(m,depth,distance,move_index,alpha,beta);
+#endif
             Undo u = push(p, m); Line child;
+#ifdef JUNGLE_LMR_PROFILE
+            eligible=eligible && !immediate_den(p,1) && !immediate_den(p,-1);
+            LmrScope lmr_scope(lmr,r.nodes,lmr_nesting,eligible);
+#endif
             try {
 #ifdef JUNGLE_ACCUMULATOR
                 AccStep step(accumulator.get(),p);
@@ -436,6 +459,14 @@ class Search {
             first_move=false;
 #endif
             pop(p, m, u); double value = -child.value;
+#ifdef JUNGLE_LMR_PROFILE
+            if(eligible) {
+                ++lmr.completed;
+                lmr.alpha_improvements+=value>alpha;
+                lmr.beta_cutoffs+=value>=beta;
+                lmr.best_changes+=value>best.value;
+            }
+#endif
             if (value > best.value) { best = {value, {m}}; best.pv.insert(best.pv.end(), child.pv.begin(), child.pv.end()); }
             alpha = std::max(alpha, value);
             if (alpha >= beta) {
@@ -464,6 +495,9 @@ public:
           ordering(ord), forced_loss(loss), cancel(token), start(Clock::now()), r(out) {
 #ifdef JUNGLE_DIRECT_DEN
         den_extra=den_mode; last_den_stats={}; den_stats.enabled=den_mode!=0; den_stats.extra=den_mode;
+#ifdef JUNGLE_LMR_PROFILE
+        last_lmr_profile={};
+#endif
 #else
         (void)den_mode;
 #endif
