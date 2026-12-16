@@ -1,0 +1,138 @@
+{
+  "experiment_date": "2026-12-16",
+  "revision": "b7205578ff45962a1ab06368bcec626895346958",
+  "engineering": {
+    "date": "2026-12-16",
+    "revision": "b7205578ff45962a1ab06368bcec626895346958",
+    "interface_tests": 10,
+    "legacy_regression": 17,
+    "main_orchestration_tests": 5,
+    "external_orchestration_tests": 5,
+    "tested_sources": {
+      "src/jungle_nnue/playground_simd.py": "0b72c342c891ff289fbe081f32c8f4dd8f055b1a383bf10a7e3077260a4761bc",
+      "src/jungle_nnue/playground.py": "be7a634e3bf64b8417a7b501d02fdf380d8c4f85de1645279b88d2c05c584edf",
+      "src/jungle_nnue/playground_agent.py": "b01992b9b805ce78e85dfb198f704834b767a38db2e6dd935efc1d77a6b4657f",
+      "tests/test_playground_simd.py": "8fcef97b45e8f19913909e6cbb24e40afea132f663734e23101851cf2c9f6255",
+      "docs/specs/playground-simd.md": "f91b331c1cfb3bd1971b7528cbbc3939482371847186f96d10bc8790406985aa",
+      "scripts/check_engine_e6_http.py": "bb69f67ac171ade681e30c0e493f3f4ba90502fd4e49b5c1d99fd9a36eb8c9b8"
+    },
+    "tests_log_sha256": "d69dfc444bab02f0fcf168e6925a97e903d674a6e3dca7322eeadd3e543ab0e2",
+    "passed": true
+  },
+  "http_v1": {
+    "date": "2026-12-16",
+    "revision": "a955db4c26a7cdb7e62bdf0b10a2108509d9d12f",
+    "checks": [
+      "explicit backend option",
+      "unsupported model rejected",
+      "H0 SIMD HTTP creation",
+      "compact/full identity and read-only state",
+      "independent human move",
+      "real 100ms SIMD HTTP turn",
+      "stale revision cannot mutate",
+      "export keeps native identity",
+      "undo restores board and backend",
+      "same-session page fetch is read-only",
+      "foreign origin rejected",
+      "legacy timed default retained"
+    ],
+    "passed": true,
+    "response_seconds": 2.891411359000017,
+    "native_response_seconds": 2.8631104309999955,
+    "native_search_seconds": 0.100045878,
+    "identity": {
+      "abi": "jungle-terra-native-f64-v1",
+      "source_sha256": "aa351f251150557940430b02985008196c25fb3817772a05a779dd813ff4ea4d",
+      "artifact_sha256": "74f89082ceea7cf958a50638e3161c9e3e4944114490836f077d13f848d3a1e8",
+      "library_sha256": "eefca80617f9e62e10483acf097abe13a74b9660ab63413732a5381b8c1c4ecd",
+      "search_abi": "jungle-search-native-acc-history-direct-den-simd-f64-v1",
+      "accumulator_abi": "jungle-terra-acc-exact-f64-v1",
+      "column_mask_sha256": "57e323381a6662fdf6d103e3e70edcb8341f44f3966861bdc6b341cb3bd51714",
+      "history_abi": "jungle-history-quiet-piece-to-v1",
+      "history_enabled": true,
+      "direct_den_abi": "jungle-direct-den-two-ply-v1",
+      "den_enabled": true,
+      "simd_abi": "jungle-terra-simd-exact-f64-v1",
+      "simd_backend": "avx2"
+    },
+    "responses_sha256": "3a91414beb79b1f6174d2646b788ec46d0ee0601c993e146550d836e56fdcaf2",
+    "visual_browser_test": false
+  },
+  "http_v2": {
+    "date": "2026-12-16",
+    "revision": "b7205578ff45962a1ab06368bcec626895346958",
+    "checks": [
+      "explicit backend option",
+      "unsupported model rejected",
+      "H0 SIMD HTTP creation",
+      "compact/full identity and read-only state",
+      "independent human move",
+      "real 100ms SIMD HTTP turn",
+      "three real turns reuse one native process",
+      "stale revision cannot mutate",
+      "export keeps native identity",
+      "undo restores board and backend",
+      "same-session page fetch is read-only",
+      "foreign origin rejected",
+      "legacy timed default retained"
+    ],
+    "passed": true,
+    "creation_seconds": 2.6136000460001014,
+    "response_seconds": [
+      0.8212737789999665,
+      0.20127866400002858,
+      0.19582040399996004
+    ],
+    "persistent_process_pids": [
+      39105,
+      39105,
+      39105
+    ],
+    "native_response_seconds": 0.1893713500001013,
+    "native_search_seconds": 0.100044805,
+    "identity": {
+      "abi": "jungle-terra-native-f64-v1",
+      "source_sha256": "aa351f251150557940430b02985008196c25fb3817772a05a779dd813ff4ea4d",
+      "artifact_sha256": "74f89082ceea7cf958a50638e3161c9e3e4944114490836f077d13f848d3a1e8",
+      "library_sha256": "eefca80617f9e62e10483acf097abe13a74b9660ab63413732a5381b8c1c4ecd",
+      "search_abi": "jungle-search-native-acc-history-direct-den-simd-f64-v1",
+      "accumulator_abi": "jungle-terra-acc-exact-f64-v1",
+      "column_mask_sha256": "57e323381a6662fdf6d103e3e70edcb8341f44f3966861bdc6b341cb3bd51714",
+      "history_abi": "jungle-history-quiet-piece-to-v1",
+      "history_enabled": true,
+      "direct_den_abi": "jungle-direct-den-two-ply-v1",
+      "den_enabled": true,
+      "simd_abi": "jungle-terra-simd-exact-f64-v1",
+      "simd_backend": "avx2"
+    },
+    "responses_sha256": "1366794d695d612c6045cfa461f10d9888371fae6764818e53aa33c9842481d7",
+    "visual_browser_test": false
+  },
+  "evidence": [
+    {
+      "path": "artifacts/runs/engine-search/e6-engineering-v2/tests.log",
+      "sha256": "d69dfc444bab02f0fcf168e6925a97e903d674a6e3dca7322eeadd3e543ab0e2"
+    },
+    {
+      "path": "artifacts/runs/engine-search/e6-engineering-v2/summary.json",
+      "sha256": "777bc344600e8f828f71d8728589ed6e3c3e6591cc25c98608bad8c37f1c8929"
+    },
+    {
+      "path": "artifacts/runs/engine-search/e6-http-v1/summary.json",
+      "sha256": "a3063720aa8d6fc8dd473c82e9b4ee403e87e114cff35e51ca55043088505d29"
+    },
+    {
+      "path": "artifacts/runs/engine-search/e6-http-v1/responses.json",
+      "sha256": "3a91414beb79b1f6174d2646b788ec46d0ee0601c993e146550d836e56fdcaf2"
+    },
+    {
+      "path": "artifacts/runs/engine-search/e6-http-v2/summary.json",
+      "sha256": "c3d0c338bff55e46943ac99c7e6c091405487c3367aca3e007dd674ca5897ea2"
+    },
+    {
+      "path": "artifacts/runs/engine-search/e6-http-v2/responses.json",
+      "sha256": "1366794d695d612c6045cfa461f10d9888371fae6764818e53aa33c9842481d7"
+    }
+  ],
+  "acceptance": "engineering and opt-in HTTP passed; independent match promotion remains separate"
+}
