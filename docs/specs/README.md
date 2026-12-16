@@ -1,8 +1,8 @@
 # 规范入口
 
-更新日期：2026-12-16。
+更新日期：2026-12-17。
 
-新增[棋牌室显式H0限时SIMD](playground-simd.md)：常驻工作进程、有界帧和递增序号、逐次来源哈希与独立PV审核，失败不落子。[工程及HTTP验收](../experiments/engine-search-v1/e6-interface-results.md)已通过，正式默认保留，完整E6棋力确认另行判定。
+新增[棋牌室显式H0限时SIMD](playground-simd.md)：常驻工作进程、有界帧和递增序号、逐次来源哈希与独立PV审核，失败不落子。[工程及HTTP验收](../experiments/engine-search-v1/e6-interface-results.md)已通过，正式默认保留，[主确认阶段收尾](../experiments/engine-search-v1/e6-results.md)已完成，棋力优势未确认、外部未执行，未正式晋级。
 
 新增[Float64 SIMD](native-simd.md)：运行时AVX2／标量回退，每个神经元保留运算顺序，独立搜索身份。新增[有限捕获补搜](native-exchange.md)：捕获与穴威胁分别限额、共享64步路径限制，启用时不以选择性终局分发布提前证明。两项分别对原E4a，[完整结果](../experiments/engine-search-v1/next-three-results.md)已复核：SIMD暂保留实验后端，有限交换未过开发保留线、不采用；E5影子剖析后暂缓实际LMR。
 
