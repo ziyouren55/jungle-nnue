@@ -445,7 +445,7 @@
   "performance_sha256": "9172979aea248d5462734150c3e8d4c67541cdfee05a59d1e67dbcbf4caa7fd2",
   "csv_sha256": "aa91a283bcc9e2e17df18ff45265064c22b7562286b6adab15ef364aa043b759",
   "verification": {
-    "command": "bash scripts/engine_e4a.sh verify",
+    "command": "bash scripts/engine_simd.sh verify",
     "path": "artifacts/runs/engine-search/simd-v2/verify.log",
     "sha256": "4ef393e486cb2f812589eb5451ad6334e7ee94ba6c0aeaf8466de14445564d47",
     "result": "verified SIMD Float64: completed 128 roots, 32 raw games"

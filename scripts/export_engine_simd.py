@@ -109,7 +109,7 @@ def main():
                  used_seconds=status['used'],protocol_sha256=identity,result_sha256=digest(BASE/'summary.json'),
                  rules_sha256=digest(BASE/'rules.json'),performance_sha256=digest(BASE/'performance.json'),
                  csv_sha256=digest(BASE/'games.csv') if screen else None,
-                 verification=dict(command='bash scripts/engine_e4a.sh verify',path=str(verify_path.relative_to(ROOT)),
+                 verification=dict(command='bash scripts/engine_simd.sh verify',path=str(verify_path.relative_to(ROOT)),
                                    sha256=digest(verify_path),result=expected_verify),
                  root_evidence=root_evidence,game_evidence=game_evidence,
                  cpu_games=dict(Counter(str(g['lane']['cpu']) for g in raw)))
