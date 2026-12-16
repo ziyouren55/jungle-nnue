@@ -1,0 +1,1599 @@
+{
+  "experiment_date": "2026-12-16",
+  "revision": "06b9433457e32f04b044ecc1ab12504317faf65c",
+  "model_name": "M1",
+  "summary": {
+    "valid_games": 192,
+    "accepted": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      37,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99
+    ],
+    "rejected": [
+      36,
+      38,
+      63,
+      87
+    ],
+    "score": 0.5338541666666666,
+    "ci95": [
+      0.484375,
+      0.5859375
+    ],
+    "wins": 54,
+    "draws": 97,
+    "losses": 41,
+    "by_colour": {
+      "black": 0.5416666666666666,
+      "white": 0.5260416666666666
+    },
+    "mean_depth": {
+      "direct_den-native": 5.663560029894052,
+      "simd-native": 6.0447472527472526
+    },
+    "mean_seconds": {
+      "direct_den-native": 0.3497958710240909,
+      "simd-native": 0.35486481883727455
+    },
+    "terminal_reasons": {
+      "den": 95,
+      "max_plies": 29,
+      "no_capture": 68
+    },
+    "assessment": {
+      "direction": "undetermined",
+      "noninferior_5pp": true,
+      "degradation_upper95_pp": 1.5625
+    },
+    "scope": "Independent M1 350ms SIMD/E4a E6 comparison; separate from pilot and external protection.",
+    "model_name": "M1",
+    "promotion_direction": false,
+    "pilot_in_primary": false
+  },
+  "raw_games": 200,
+  "used_seconds": 2659.455648667,
+  "technical_failures": 0,
+  "models": {
+    "M1": {
+      "source": {
+        "path": "artifacts/runs/rl-c11/20261214-v1/training/fit-1730/G8-L/model-512.json",
+        "sha256": "2a3c2e6e6387824ce39a36e45327384cd6edd74b8ec234a5c87194d9917209ec"
+      },
+      "artifact": {
+        "path": "artifacts/runs/engine-search/e2b-v1/models/M1/model.json",
+        "sha256": "d05ba24f1d4eaffe461812467c37c0fccc96e080dfe7b2bfac17c64309491957"
+      }
+    }
+  },
+  "library": {
+    "path": "artifacts/runs/engine-search/simd-v2/build/libjungle_simd_direct_den_history_acc_f64.so",
+    "sha256": "eefca80617f9e62e10483acf097abe13a74b9660ab63413732a5381b8c1c4ecd"
+  },
+  "baseline_library": {
+    "path": "artifacts/runs/engine-search/e4a-v1/build/libjungle_direct_den_history_acc_f64.so",
+    "sha256": "878124908fc0e78647a9620275e35584936faf3f2fe56922c20f2cae3187b237"
+  },
+  "protocol_sha256": "19b309670e9157f798a313ca03ff630b659e52aa6793d12dd42cb1f739783d50",
+  "summary_sha256": "782c7f4f68cbef6de67e5d36ae4eaa7f647bdf93a4d74d461e53578293a7ae49",
+  "csv_sha256": "4c6a43ccc0f62b87dd8951baedf1a533de93fa00da2dae0bb071b8e6a43f3728",
+  "verification": {
+    "command": "bash scripts/engine_e6_main.sh verify m1",
+    "result": "verified E6 M1 confirmation: 192 valid games, 200 raw games",
+    "sha256": "3e033e59a501dd4659adaaa0eb76c94571963b9db1cc1399603bc135b48d809e"
+  },
+  "by_colour_counts": {
+    "black": {
+      "games": 96,
+      "wins": 26,
+      "draws": 52,
+      "losses": 18,
+      "score": 0.5416666666666666
+    },
+    "white": {
+      "games": 96,
+      "wins": 28,
+      "draws": 45,
+      "losses": 23,
+      "score": 0.5260416666666666
+    }
+  },
+  "game_evidence": [
+    {
+      "id": 0,
+      "family": 0,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-000.json",
+      "sha256": "51bd1829320edf5d5780db0c5342e8cd75612c5ca2790fb9ca8331664e77cbe4"
+    },
+    {
+      "id": 1,
+      "family": 0,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-001.json",
+      "sha256": "8334c07a88b8558edb490a3cfb50eeff46efe0fdd9e44ac034d0118ac05ff5ae"
+    },
+    {
+      "id": 2,
+      "family": 1,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-002.json",
+      "sha256": "b522f9b7768f4b8206567b3990b9f29008d540083e044c241d6bbeff8bf9d647"
+    },
+    {
+      "id": 3,
+      "family": 1,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-003.json",
+      "sha256": "bcc24d89b440fc791fd38c5dea03263939e2defc435efeb7e17abef72b66158d"
+    },
+    {
+      "id": 4,
+      "family": 2,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-004.json",
+      "sha256": "38e17582775ec59707c0e9af2348a7cdac12dfcdf890b3d9276c76cf33283f96"
+    },
+    {
+      "id": 5,
+      "family": 2,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-005.json",
+      "sha256": "07c92d0e787fd1cb40ae91825ca5e4fdd9b703e52e460452adcdb76739558e45"
+    },
+    {
+      "id": 6,
+      "family": 3,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-006.json",
+      "sha256": "a5abbc5d21c803746fade22ce7e8ea4ad21421ee996bdd236cb34c8f2d0371b2"
+    },
+    {
+      "id": 7,
+      "family": 3,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-007.json",
+      "sha256": "bf500ad4afcea9af11118c23075c8232206f9f241be489b7e83c4cbc39f2b78c"
+    },
+    {
+      "id": 8,
+      "family": 4,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-008.json",
+      "sha256": "13c86d074f51e9c30a34b8ba55eee283df42e466e4a992aeed480d0f8292aedc"
+    },
+    {
+      "id": 9,
+      "family": 4,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-009.json",
+      "sha256": "6f4a85540cdfa0bda8f5170e531ba00f49d36c6685e36050ee9104ee7bf09123"
+    },
+    {
+      "id": 10,
+      "family": 5,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-010.json",
+      "sha256": "eb05d2823f2491be7b9862f5a8752c408e0c6b686d4bbb7fa5a00762c673d35e"
+    },
+    {
+      "id": 11,
+      "family": 5,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-011.json",
+      "sha256": "c63214b6b069735c8d193b8d1656f3256535204aeff79bd3c1726901d37a67ac"
+    },
+    {
+      "id": 12,
+      "family": 6,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-012.json",
+      "sha256": "274c3144d6a4804a01b721729924c4b9b66721aeceba0456ab349379480bb746"
+    },
+    {
+      "id": 13,
+      "family": 6,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-013.json",
+      "sha256": "4de8e5fb9071cdd14971e71c374fe7d0a24e4a25969dd2a8689f1d0577a29c51"
+    },
+    {
+      "id": 14,
+      "family": 7,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-014.json",
+      "sha256": "36b395047c55c6c1bef585018db9cc94e0b515462a1e9c256b95a0fcf8c55bba"
+    },
+    {
+      "id": 15,
+      "family": 7,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-015.json",
+      "sha256": "22e6be5f60f05b0406226e6ce7e9e563b244106cfebcdce22e7d39966491b8b5"
+    },
+    {
+      "id": 16,
+      "family": 8,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-016.json",
+      "sha256": "7fef67854f128d2dc3d0663a4b9043c491ca4418f42bf62a12e58d560e6581b1"
+    },
+    {
+      "id": 17,
+      "family": 8,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-017.json",
+      "sha256": "490eeba880dde0161d27f415e6c6b93370603638ab27f5ec4e635edcd23fed7b"
+    },
+    {
+      "id": 18,
+      "family": 9,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-018.json",
+      "sha256": "bf350b01d202dfcd1bcb67d80e121cf363b6aa9aa1f62799563a6a021322ba60"
+    },
+    {
+      "id": 19,
+      "family": 9,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-019.json",
+      "sha256": "ed419b82cd8571450b6c9b739231312b66c031ada00f051127941d1b2be4dd62"
+    },
+    {
+      "id": 20,
+      "family": 10,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-020.json",
+      "sha256": "9c2783d0edd476d0f25143c3c5a8fc7d9403a2a8dd365ea32b425bafeb3de6f2"
+    },
+    {
+      "id": 21,
+      "family": 10,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-021.json",
+      "sha256": "c281e22fc83add06dc6af670a2389c6c4d846f95eb1435a908491340a39859db"
+    },
+    {
+      "id": 22,
+      "family": 11,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-022.json",
+      "sha256": "9ddaea3dc96d5f7a43a8dd8804879864d7d3d7b78fddc9d2603c786369854714"
+    },
+    {
+      "id": 23,
+      "family": 11,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-023.json",
+      "sha256": "598919631a0b431bfb24dbed193d81d55cdb9ddf7de8e218c10083ceb8a478bd"
+    },
+    {
+      "id": 24,
+      "family": 12,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-024.json",
+      "sha256": "f409e4c18fcbc1b87adb2e0b8c25b9d8b0be0a19451959a466a7b944ee9b7403"
+    },
+    {
+      "id": 25,
+      "family": 12,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-025.json",
+      "sha256": "19beaa0ea7e22a1469a1caf3f552d3726fe98482398639c1287094eaad92be34"
+    },
+    {
+      "id": 26,
+      "family": 13,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-026.json",
+      "sha256": "7351c2825d6cea83f0b5cf9619823e8258fa7fd8c821ee7e2f8071c20091408a"
+    },
+    {
+      "id": 27,
+      "family": 13,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-027.json",
+      "sha256": "b5253d193e66c312ca3f4f617ee839d31afff3b8bd3fceb7ae48d297f963013f"
+    },
+    {
+      "id": 28,
+      "family": 14,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-028.json",
+      "sha256": "099fe7ab4032a0993223df08edbdf3b33ae7a4c52ef896d46260607397646ca8"
+    },
+    {
+      "id": 29,
+      "family": 14,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-029.json",
+      "sha256": "8f52731e1a27f498f736f7eda7ba1ac3ec5e5985962095bd1e24faf18bf73531"
+    },
+    {
+      "id": 30,
+      "family": 15,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-030.json",
+      "sha256": "8a5181b0bc40eff1b7dd4b1b73e6ef53085dc0537619cd536e6048a05d117488"
+    },
+    {
+      "id": 31,
+      "family": 15,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-031.json",
+      "sha256": "fb118984c611a8dc7467d2a5abc1ec778107e7b0d2934a4e976d9126a2f3aee4"
+    },
+    {
+      "id": 32,
+      "family": 16,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-032.json",
+      "sha256": "2909b92a4a47f4d4a524c236baf19aff79aca8ad4f8a6bb3db8e7c31cca133c6"
+    },
+    {
+      "id": 33,
+      "family": 16,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-033.json",
+      "sha256": "3becb04407be871192764aa6b83fe3714e48a175aacf9a760a868e73e2119446"
+    },
+    {
+      "id": 34,
+      "family": 17,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-034.json",
+      "sha256": "2c746d0440539639950a951afa3ffae6a3802b1a4b6907012e479b1410105c17"
+    },
+    {
+      "id": 35,
+      "family": 17,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-035.json",
+      "sha256": "de21cff077ac20467946e3fa490356405cf8ccddf37d8eef9d095bc445f09447"
+    },
+    {
+      "id": 36,
+      "family": 18,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-036.json",
+      "sha256": "6ec21de81f639b38fca2fe18dc655a382518882cc5f3f46bf400047d988c9793"
+    },
+    {
+      "id": 37,
+      "family": 18,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-037.json",
+      "sha256": "64066521347d101e3336ab8f4489726ba14cbf5a60a9e520b5841992317b7282"
+    },
+    {
+      "id": 38,
+      "family": 19,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-038.json",
+      "sha256": "278cfb0146947df5cc58c9641d1b39ca0a12462ead9136699ed4353c489d0c10"
+    },
+    {
+      "id": 39,
+      "family": 19,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-039.json",
+      "sha256": "34bec567359f410ff9bc0cace93bed89ab2faf756c89642a936ce15052eeeb7d"
+    },
+    {
+      "id": 40,
+      "family": 20,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-040.json",
+      "sha256": "4b8c042bfa5c82ad57780daae9ddb1aef6e4df975e706f1e02db94df7e4a72b0"
+    },
+    {
+      "id": 41,
+      "family": 20,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-041.json",
+      "sha256": "55542b302216c6bc89f583c34a3c8794a70da58ad9145559995514d845ee416d"
+    },
+    {
+      "id": 42,
+      "family": 21,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-042.json",
+      "sha256": "f3118762283d3a3b7185b9083a1bf45055f51f792219fbe7249149ae7a707778"
+    },
+    {
+      "id": 43,
+      "family": 21,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-043.json",
+      "sha256": "507f94de984ee00a1ffd0ef9a90bea5736c6f3ea0ad149064689d2c0a085fe17"
+    },
+    {
+      "id": 44,
+      "family": 22,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-044.json",
+      "sha256": "bd6ad96b6b09668542daddfedd946fd99faa1909d3ff386de12a0fb6fd82568c"
+    },
+    {
+      "id": 45,
+      "family": 22,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-045.json",
+      "sha256": "e0605c92de56099da942cfeb2fac89fc7b3ab7e65fcf13a6c7a38ed115fb8573"
+    },
+    {
+      "id": 46,
+      "family": 23,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-046.json",
+      "sha256": "ca308f5c6030db4138168502bd9e107b80a2c028f1474014eba91992d10984e3"
+    },
+    {
+      "id": 47,
+      "family": 23,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-047.json",
+      "sha256": "f01ed26a96bc591234a981f153c8d900c6707012dae0f62f1d4c30f0e7b963cf"
+    },
+    {
+      "id": 48,
+      "family": 24,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-048.json",
+      "sha256": "a6d7fde51384fabc59f0f8015c3abade52dbf97d10fe79c94597f087ba1b03d2"
+    },
+    {
+      "id": 49,
+      "family": 24,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-049.json",
+      "sha256": "af8dc6d94c5acce0137857de1c10a6ea2576b3f160441661458bf73442f0c0f7"
+    },
+    {
+      "id": 50,
+      "family": 25,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-050.json",
+      "sha256": "be38223be80e8f4d6b4d28bf8d32c5e03992fc9e5062894b881e27ae337b8f1b"
+    },
+    {
+      "id": 51,
+      "family": 25,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-051.json",
+      "sha256": "46708f13a4c41330037e0a773aea647cc8a7bc5ed14e5961cf0b4aa57a598e51"
+    },
+    {
+      "id": 52,
+      "family": 26,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-052.json",
+      "sha256": "35efe394ad6d05370a1648481ae580e220c7c5b3a888e8eb6cf03339067a3067"
+    },
+    {
+      "id": 53,
+      "family": 26,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-053.json",
+      "sha256": "ef0716fee40cbcf08b03a8772f43ec82ad1ba6da8c64f6c13527f23c31383ce1"
+    },
+    {
+      "id": 54,
+      "family": 27,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-054.json",
+      "sha256": "b74f5271f20639bc11452e7ab8e51720b3f098c41863c89a047f38f29db42ff7"
+    },
+    {
+      "id": 55,
+      "family": 27,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-055.json",
+      "sha256": "e264cf2e2527db3aaa42df27066fdd8af6e511b2781665eca3a7171e531d6350"
+    },
+    {
+      "id": 56,
+      "family": 28,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-056.json",
+      "sha256": "a578ab77bf06a691dc589243d20714a9d87c90f34aa7b07a176f40bb6cdffd28"
+    },
+    {
+      "id": 57,
+      "family": 28,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-057.json",
+      "sha256": "8bab591603a77e7f2912153ca8c1d3eeeb83d014ea3395828678074dae5a19cf"
+    },
+    {
+      "id": 58,
+      "family": 29,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-058.json",
+      "sha256": "9669047031f73d11ac15f628046a0e96ea2bc8eea294a585bba2e403d5882f74"
+    },
+    {
+      "id": 59,
+      "family": 29,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-059.json",
+      "sha256": "ec268105827b9bbc57f96b6c044ceb9541fe14976be3d7d0b0c6efdf013595c4"
+    },
+    {
+      "id": 60,
+      "family": 30,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-060.json",
+      "sha256": "d6ed67e79e6dc76ccbe1dd5efd67d4df251e695ea97d631a729153af5ccec56c"
+    },
+    {
+      "id": 61,
+      "family": 30,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-061.json",
+      "sha256": "33e7534e7a7ea207cef4eb73596261dbf49d1fbed5242a3a7a7e3883585e6553"
+    },
+    {
+      "id": 62,
+      "family": 31,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-062.json",
+      "sha256": "130ef7f0557f581438db6b64d9297ed919dd577bc4337bcfa2e718e4c8269023"
+    },
+    {
+      "id": 63,
+      "family": 31,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-063.json",
+      "sha256": "87decaca50b0839f787be2a11d6be5c5b0453cb3d8cd34674d32308ecc6bb5f3"
+    },
+    {
+      "id": 64,
+      "family": 32,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-064.json",
+      "sha256": "620d8faec0d3e3fd0db451778af4d7835b197b3f41575f9fd3171bd602213438"
+    },
+    {
+      "id": 65,
+      "family": 32,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-065.json",
+      "sha256": "20e52c75ea148490555f71af1bd842125f3368a8372cf1907f02ec72c332cd0b"
+    },
+    {
+      "id": 66,
+      "family": 33,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-066.json",
+      "sha256": "16f90b959cca048c1ed06ef193c59b2311e2fa5a9b911cf21944c36b5b329d6a"
+    },
+    {
+      "id": 67,
+      "family": 33,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-067.json",
+      "sha256": "77355a5c5cebed9fc1fc801e80fee8277537f67b0cf903da81ef8db6f157feec"
+    },
+    {
+      "id": 68,
+      "family": 34,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-068.json",
+      "sha256": "07962c2362382f498f7ad6551fede483d15f9e5e0bdbada9623bfcb86254d484"
+    },
+    {
+      "id": 69,
+      "family": 34,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-069.json",
+      "sha256": "8b69b60a0e181ebce917560b75df2fcd07a373448b01d831fd942424f7fbf3c0"
+    },
+    {
+      "id": 70,
+      "family": 35,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-070.json",
+      "sha256": "6aab49e8c158403a04390f77f9fb74019b66360c97ac2fef9c9bc1c5761553fa"
+    },
+    {
+      "id": 71,
+      "family": 35,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-071.json",
+      "sha256": "f669a91c83836279cafbc21011f1194a413dd5ac3ab436dc82f33b41c4ac5546"
+    },
+    {
+      "id": 72,
+      "family": 36,
+      "included": false,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-072.json",
+      "sha256": "97c19ccba773c3642807f2f60edb26986d5e6bbead8ab1343098d5e3b63d968e"
+    },
+    {
+      "id": 73,
+      "family": 36,
+      "included": false,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-073.json",
+      "sha256": "d37e2438c5f8b88eaccdede781cad1d122245689724ce5a90d3a6e069ca2ab5f"
+    },
+    {
+      "id": 74,
+      "family": 37,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-074.json",
+      "sha256": "c699066a587035dba3d19702fa63e7aeb00d22f31e73cf82dc69aacdd5639163"
+    },
+    {
+      "id": 75,
+      "family": 37,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-075.json",
+      "sha256": "e9a671b770f60c63baceb0ff1f85f0733e27231731bbd5d32f39e597f9fe4d93"
+    },
+    {
+      "id": 76,
+      "family": 38,
+      "included": false,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-076.json",
+      "sha256": "9e2a7f633999843e930f46aaeea6d08a2d1eca36fe1d9cf183b829be5948e77e"
+    },
+    {
+      "id": 77,
+      "family": 38,
+      "included": false,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-077.json",
+      "sha256": "acb421d0e07dee8c604bbc74e5845e7343f58fbb2f5c602e6eb402cf62fedfcc"
+    },
+    {
+      "id": 78,
+      "family": 39,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-078.json",
+      "sha256": "bf6ee17bb4009bd64a8e1653ed26af4baa85c6c1f599c72fb8684c915ede6dd0"
+    },
+    {
+      "id": 79,
+      "family": 39,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-079.json",
+      "sha256": "7a8d7396396ec4bfbe924c97d64f96133307e084500c554b31b654602919bf2e"
+    },
+    {
+      "id": 80,
+      "family": 40,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-080.json",
+      "sha256": "855d5dcf278c14ae8df8b2fa277cec1bb6f2c128cc23b747d7bbe0a8a56e9d10"
+    },
+    {
+      "id": 81,
+      "family": 40,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-081.json",
+      "sha256": "83358c6b70c278af0480a053a3d959d9b39cb48aeb9ff9ebe3ed087021683418"
+    },
+    {
+      "id": 82,
+      "family": 41,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-082.json",
+      "sha256": "36b2bd155dd676f892fc01b671f143ae91a86be768f4d5d6d07b6b9db77aedca"
+    },
+    {
+      "id": 83,
+      "family": 41,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-083.json",
+      "sha256": "2328424f874c2e11d1a241805bdf94298131280a0f419666402805e38f93f899"
+    },
+    {
+      "id": 84,
+      "family": 42,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-084.json",
+      "sha256": "e4fb9ea2e8dcce7b80a8620d3ba7cd610c183666f0ed6dcaef0e001ad83f8edc"
+    },
+    {
+      "id": 85,
+      "family": 42,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-085.json",
+      "sha256": "caa296985cd33d050a6d3a03321333759beca41b7a1ed3b153273e32a6cb1a08"
+    },
+    {
+      "id": 86,
+      "family": 43,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-086.json",
+      "sha256": "09b5ea2a2d02f4469cd2a31652c13a62e9c206350668c721437bf1d7ccc0fa35"
+    },
+    {
+      "id": 87,
+      "family": 43,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-087.json",
+      "sha256": "c5b368861d392c456989bede523161eabf884e522d55dfaf3df49872d8810461"
+    },
+    {
+      "id": 88,
+      "family": 44,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-088.json",
+      "sha256": "42e78ad08a7c041635a31bc99c442f0a704c49a5f3e118f6527d07f0e1272580"
+    },
+    {
+      "id": 89,
+      "family": 44,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-089.json",
+      "sha256": "c4f802b28a8ba168c5272c874ddb3b3025af8338443ad5b102a0f53997e154c6"
+    },
+    {
+      "id": 90,
+      "family": 45,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-090.json",
+      "sha256": "cf2e8f853bea7936903d4efedc7dea015aaa1c7497fc14aec433fc08e8364eed"
+    },
+    {
+      "id": 91,
+      "family": 45,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-091.json",
+      "sha256": "b4d7e258ffcb6bbf0a9dbee1b4c332b0d02acd746ae486ec3d0a50e0f9710af4"
+    },
+    {
+      "id": 92,
+      "family": 46,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-092.json",
+      "sha256": "81f40783299ead5730f5fa53a95ebdc4ce9edf83b454210d2e10099358587cdc"
+    },
+    {
+      "id": 93,
+      "family": 46,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-093.json",
+      "sha256": "4a3de57c9d5690eefcaf52deb56c4aab967a2ca95c2629215d9e720b708520c4"
+    },
+    {
+      "id": 94,
+      "family": 47,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-094.json",
+      "sha256": "29a785d24c7a88824ebe808d14d49dde0f040f12c353f985ee04e9fe3ea57290"
+    },
+    {
+      "id": 95,
+      "family": 47,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-095.json",
+      "sha256": "b99f901d1fefeacfaccb4de8041f8fbc04984bc3115c020333de65a8cfed09ea"
+    },
+    {
+      "id": 96,
+      "family": 48,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-096.json",
+      "sha256": "9af67471c146aa3b9759db9aa707e24f7ddc94044eb4a561b8304d26589412e7"
+    },
+    {
+      "id": 97,
+      "family": 48,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-097.json",
+      "sha256": "632dfe4e32f89883cd5836057c65a3ace2548db82f71e1f31bf24ed027f3f6ae"
+    },
+    {
+      "id": 98,
+      "family": 49,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-098.json",
+      "sha256": "718636d6469d70742892dbe44d8133233e6b2ce966d1fc5f0817eb6296bb1a0c"
+    },
+    {
+      "id": 99,
+      "family": 49,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-099.json",
+      "sha256": "741e4bccb2c6eac1027662aeb1bf663508061f10a73709a58dd019303a43295c"
+    },
+    {
+      "id": 100,
+      "family": 50,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-100.json",
+      "sha256": "647b20c8da843f709641baf607b76d4f99eedbd81c222c87f5ab8f775403256c"
+    },
+    {
+      "id": 101,
+      "family": 50,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-101.json",
+      "sha256": "8ac22a10682ed078dad6ff04f5114b595aa0c90025b6b53a45221af01abb58b0"
+    },
+    {
+      "id": 102,
+      "family": 51,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-102.json",
+      "sha256": "96a8e522790ba8acedaa74012852960e19cf55aa89b6485be2d5615c6ba74411"
+    },
+    {
+      "id": 103,
+      "family": 51,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-103.json",
+      "sha256": "8b63f1fe67d460f405e39b49fec7594281d3feee3a000672262dd17e082868cd"
+    },
+    {
+      "id": 104,
+      "family": 52,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-104.json",
+      "sha256": "3b04503535863148337ff0746829a2977683f738c68cc7a59164f5cd1dc4f9f3"
+    },
+    {
+      "id": 105,
+      "family": 52,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-105.json",
+      "sha256": "af5bd1d3b8dda494fa8ee62c792eb09e4fcf0ac36954528c540a54c4334d7286"
+    },
+    {
+      "id": 106,
+      "family": 53,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-106.json",
+      "sha256": "bddb3357854807bbae02abe832e350d97641b5f9c9dac1ba461280c1175cf9d6"
+    },
+    {
+      "id": 107,
+      "family": 53,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-107.json",
+      "sha256": "66773e020e77362342965f247d7e991948c26c6a291ae7993ca7ded73d10374e"
+    },
+    {
+      "id": 108,
+      "family": 54,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-108.json",
+      "sha256": "a7e3c6bcecdda0a0b3f64a6ca41922d40682efbfd494cba0ba42ca1f05042037"
+    },
+    {
+      "id": 109,
+      "family": 54,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-109.json",
+      "sha256": "bf825f45c2f054d09fdda8dcea2dc6c25585c139df22cd7f5c51337f60e8a174"
+    },
+    {
+      "id": 110,
+      "family": 55,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-110.json",
+      "sha256": "e8db47396958a061ce713c17f19c24ff6534a3cbbf9096e8211b408bfc8c134d"
+    },
+    {
+      "id": 111,
+      "family": 55,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-111.json",
+      "sha256": "14003f1fdb19ebca62f46c588aec80df7f45a651a68a867189551df759e500e6"
+    },
+    {
+      "id": 112,
+      "family": 56,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-112.json",
+      "sha256": "a0335001db3edb32ab42d6f10f20a9965f1581f37cf961a5a3d6391ba8638f33"
+    },
+    {
+      "id": 113,
+      "family": 56,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-113.json",
+      "sha256": "6c5c55e0ef9e310f367ce3cfd0f3dc7711e7e7c040e5b055aa2c1aba4146cc0b"
+    },
+    {
+      "id": 114,
+      "family": 57,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-114.json",
+      "sha256": "03927fc05a29c621b95d2a3d99dc1f42393ea3f97dbd5b0071ac402d3e8de571"
+    },
+    {
+      "id": 115,
+      "family": 57,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-115.json",
+      "sha256": "3357105d8cf4725e15da190051ca51c9fa862c35298dcb4edf8f88f36dcb47b4"
+    },
+    {
+      "id": 116,
+      "family": 58,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-116.json",
+      "sha256": "8db4b2b096c877c33047099e55c0604ad6e44be9db0d1e709d30612cbabf9e3d"
+    },
+    {
+      "id": 117,
+      "family": 58,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-117.json",
+      "sha256": "11d3fff89561701c8d2bae50e9fa2e46b40e929d2be8b6dcd9c6d1656013839f"
+    },
+    {
+      "id": 118,
+      "family": 59,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-118.json",
+      "sha256": "f410766611a3ec1eb7ef27c17d1eab74afa8907bd5e26a0404d34d2f527379fe"
+    },
+    {
+      "id": 119,
+      "family": 59,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-119.json",
+      "sha256": "c6fada1e5752b5b97c8215b6e860e78b7b9a62ca75f6eaf31b6d689d416da40b"
+    },
+    {
+      "id": 120,
+      "family": 60,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-120.json",
+      "sha256": "c5fc395ba1b9fe749cea2fa1d68cf8af5eefcc0669c012689994e0b73dfeb148"
+    },
+    {
+      "id": 121,
+      "family": 60,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-121.json",
+      "sha256": "9177498a864ec9cef66c5e322d8c1911b10fc76e2519dacc47ba68e72873a73b"
+    },
+    {
+      "id": 122,
+      "family": 61,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-122.json",
+      "sha256": "254cccadb20a4a779d904832d25c174e66370a9014aaa88718202ee74a69bd81"
+    },
+    {
+      "id": 123,
+      "family": 61,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-123.json",
+      "sha256": "c51c5629687b92d5b4b074dd686a0ac372a6b903ec36c029b789241be5885c6e"
+    },
+    {
+      "id": 124,
+      "family": 62,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-124.json",
+      "sha256": "f595fd4c29950280ff1cb5b7f4943f88196c44f3ce70029dbac37b3a2c013dcb"
+    },
+    {
+      "id": 125,
+      "family": 62,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-125.json",
+      "sha256": "6d5a9fca0e26ec85d228c6ec021be726e532fca3bd1dcb0a58123fbb387220ea"
+    },
+    {
+      "id": 126,
+      "family": 63,
+      "included": false,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-126.json",
+      "sha256": "2d06f4386ba7da1842b757007a1d0257f0f0a1cf77cdb19d1c483072ec7c9e89"
+    },
+    {
+      "id": 127,
+      "family": 63,
+      "included": false,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-127.json",
+      "sha256": "76bb3cba855bfe7ed5ab1395d7b383b9d80eb16485815ec555b9951b2d82b2ab"
+    },
+    {
+      "id": 128,
+      "family": 64,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-128.json",
+      "sha256": "98bfdc1a2a22ca5f3966b1056256bd41ce601842b4c9a6531448c2f737569590"
+    },
+    {
+      "id": 129,
+      "family": 64,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-129.json",
+      "sha256": "7ba8c0535443009cc3523c72033bb44b68bdb471223d800fd73ed0e8427e9d23"
+    },
+    {
+      "id": 130,
+      "family": 65,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-130.json",
+      "sha256": "ced690bbae2e7540c59592181545559585e4f5b4242e4ee1813ffab3fe90db7a"
+    },
+    {
+      "id": 131,
+      "family": 65,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-131.json",
+      "sha256": "f5e05c09fdb9c461978c22548b339296fd11dd3ffd513d9c17955df1b4743911"
+    },
+    {
+      "id": 132,
+      "family": 66,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-132.json",
+      "sha256": "4f64f2455b5711aafc6974e604080aedbdb1d36f1937fc19724b7395f1ac4c33"
+    },
+    {
+      "id": 133,
+      "family": 66,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-133.json",
+      "sha256": "e3a1c5db36644558aba6bba3b2535fdc9ad4060376dea0d79d8e84c94320c630"
+    },
+    {
+      "id": 134,
+      "family": 67,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-134.json",
+      "sha256": "88cfe74d41d05a9a33307a741bb2f44a50a62befc08d78ebbcb543c6dea2f423"
+    },
+    {
+      "id": 135,
+      "family": 67,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-135.json",
+      "sha256": "95801d7dc2910b26631d330fcd3f3d6b226d3b63b52423b18779e14eda4afa26"
+    },
+    {
+      "id": 136,
+      "family": 68,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-136.json",
+      "sha256": "1e240ad5111436c3b7a34888ece05324bdc58fd0f3154b2cfa50fde921e7e160"
+    },
+    {
+      "id": 137,
+      "family": 68,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-137.json",
+      "sha256": "fc2fe77a1223997cbfef8a252abec780ca9f0d588bb0e0bbfc40e0d7d0e6c227"
+    },
+    {
+      "id": 138,
+      "family": 69,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-138.json",
+      "sha256": "f8f55708a3cfaba3b1ae3c5680a91db50fc96c1a45e6f72931f4b79a0e2e2aeb"
+    },
+    {
+      "id": 139,
+      "family": 69,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-139.json",
+      "sha256": "960b312b1bd79ff863108d60fd1d5fbb30bf3810181a79027a6ceb6d6bfa9e76"
+    },
+    {
+      "id": 140,
+      "family": 70,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-140.json",
+      "sha256": "a873136d9ae213d32e182efd412eeeb93e115cccc90f6e288c131245d280899d"
+    },
+    {
+      "id": 141,
+      "family": 70,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-141.json",
+      "sha256": "f361ff0078a2cc3ed81dcb7b2d77fd84b5ee95447ccbffc36ab64d625977c138"
+    },
+    {
+      "id": 142,
+      "family": 71,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-142.json",
+      "sha256": "bfc303696174398af0e5a154310bcc8b5122a723bf5e2c9e324423d5dbab1f5a"
+    },
+    {
+      "id": 143,
+      "family": 71,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-143.json",
+      "sha256": "58bf3718409326f3a52544eface9e511512b3fede60e65640be5fd9212e37360"
+    },
+    {
+      "id": 144,
+      "family": 72,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-144.json",
+      "sha256": "6afade158df4822508428ebf39eea7d82022f9a5d02684e7d34f87deb02ea6c2"
+    },
+    {
+      "id": 145,
+      "family": 72,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-145.json",
+      "sha256": "0023a0550d3aba92f97c4982a87e06cefde7b3b517e7240f4f4c490de3b8e2ff"
+    },
+    {
+      "id": 146,
+      "family": 73,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-146.json",
+      "sha256": "7c9d26ce4e4d659da6fe2fcca71a9a7c9962f81993719a558624e862b9e140c0"
+    },
+    {
+      "id": 147,
+      "family": 73,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-147.json",
+      "sha256": "854cdc44b12b3523b5be1050809472942414fb66bf82260f8d152c93edc3fcef"
+    },
+    {
+      "id": 148,
+      "family": 74,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-148.json",
+      "sha256": "19e905c1a8f6771936e385e9c439c03a7db906311913a7276d01edf07e159cc1"
+    },
+    {
+      "id": 149,
+      "family": 74,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-149.json",
+      "sha256": "f5d852107fd0adee7df7eb4254085da29a3839739f369acf381ee4bf6473ce49"
+    },
+    {
+      "id": 150,
+      "family": 75,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-150.json",
+      "sha256": "3f68a35fcd8af40cd77add85cfee5de8f288ce9af418ec5a1b471dd0dc6d365c"
+    },
+    {
+      "id": 151,
+      "family": 75,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-151.json",
+      "sha256": "86a68ed59d03aef6d60924ab5541cc4d48ed45400bac647502fcab6cd06b2fa5"
+    },
+    {
+      "id": 152,
+      "family": 76,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-152.json",
+      "sha256": "192c3790e7475e7cfdb13f72c10321d53ed1e09232890ee14f8be4dc94f0cf9a"
+    },
+    {
+      "id": 153,
+      "family": 76,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-153.json",
+      "sha256": "240578d804f089e10ad041f902891347a05358e7e6f5d0a8f7eadf840ed5e6a4"
+    },
+    {
+      "id": 154,
+      "family": 77,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-154.json",
+      "sha256": "36d7012ba780801f5fc8172f615612fa028eed768a1cf111b8c163c1c4cdd334"
+    },
+    {
+      "id": 155,
+      "family": 77,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-155.json",
+      "sha256": "a742400b8728b36d6f527928a025de0e854fc8b5e44542c053c3ddbc0fea0c13"
+    },
+    {
+      "id": 156,
+      "family": 78,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-156.json",
+      "sha256": "0454a7e3b2186b29ef683ee93aa7be4d5e953c11a0cc09026179b762e5a1ddff"
+    },
+    {
+      "id": 157,
+      "family": 78,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-157.json",
+      "sha256": "d3cdaa8b3baf84ffcb70808f1bd1965e1083e9eefdd7af059448c50cfb58a642"
+    },
+    {
+      "id": 158,
+      "family": 79,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-158.json",
+      "sha256": "5c7fb300a36dd81ed4a48f2588d72feb5380492c88a6a223a17e78591e41232e"
+    },
+    {
+      "id": 159,
+      "family": 79,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-159.json",
+      "sha256": "96fab20db9ec671b4ac75a54987f5a894976d1528001eb3793217bb9fd28424d"
+    },
+    {
+      "id": 160,
+      "family": 80,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-160.json",
+      "sha256": "5d940e7eeac49da486e38f47536491f43da9f091e0b2b6f719912005e231b460"
+    },
+    {
+      "id": 161,
+      "family": 80,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-161.json",
+      "sha256": "9409e8bf9cfecf00ce78f18aab382b116d3380fbeb475a89b1008c34a7ea0a23"
+    },
+    {
+      "id": 162,
+      "family": 81,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-162.json",
+      "sha256": "5aed3b9a23e2f1367198b2cd6df51d8e6b42b93d8ef9c21df911a6d3aacb9af7"
+    },
+    {
+      "id": 163,
+      "family": 81,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-163.json",
+      "sha256": "2c1e9c788284cc8cb101b592aaa48ed9388572d2e5c4a431fa87b5e3adf07bdf"
+    },
+    {
+      "id": 164,
+      "family": 82,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-164.json",
+      "sha256": "85d4c13b44fc86d38fbeba37ba184f51ebc7d3414956c0660921d409e269c64a"
+    },
+    {
+      "id": 165,
+      "family": 82,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-165.json",
+      "sha256": "96e4bc9907289c3128ecb8706e6d65da41ac345b8acf7fad0c7c31d9a79b2b52"
+    },
+    {
+      "id": 166,
+      "family": 83,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-166.json",
+      "sha256": "c2da664381301f1ba9b906fa1c59769762106f06f885d11ff7ed4f273f4253e6"
+    },
+    {
+      "id": 167,
+      "family": 83,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-167.json",
+      "sha256": "1698f509ce92b5d43e3d0561755bc5aed2d0368c7b2c5aeb1793fa1117bd24b1"
+    },
+    {
+      "id": 168,
+      "family": 84,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-168.json",
+      "sha256": "d6af6028a36cfa659ea94ccf5e5ec5c13ae8c86ccb3c9d8149110d8f87212f1c"
+    },
+    {
+      "id": 169,
+      "family": 84,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-169.json",
+      "sha256": "bdb913bf54ebdc57e9d70e0c5c1aabc2ee0cf9c41ed3e3b5a89ab158ba3db55f"
+    },
+    {
+      "id": 170,
+      "family": 85,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-170.json",
+      "sha256": "905083dc8826db5a272416cfd386d9faeec601c0df0e5dc79e2ea981e2529e51"
+    },
+    {
+      "id": 171,
+      "family": 85,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-171.json",
+      "sha256": "610b369d706ffa22895317961160a248eee58644c695383a61f41df9e44a94f4"
+    },
+    {
+      "id": 172,
+      "family": 86,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-172.json",
+      "sha256": "612db2893a17cda5c46f72e77f41cef216e04e60b0fb0dacd2f82b08113db6d2"
+    },
+    {
+      "id": 173,
+      "family": 86,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-173.json",
+      "sha256": "18978fee70f70a2bff1aad6e180d35028a6d5bdf584fc73d87de0f69d75ad12d"
+    },
+    {
+      "id": 174,
+      "family": 87,
+      "included": false,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-174.json",
+      "sha256": "e0cd488a4d2eac1b5022d52e15e5aa08c51436fa58838fb6d287e4fbdc81e780"
+    },
+    {
+      "id": 175,
+      "family": 87,
+      "included": false,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-175.json",
+      "sha256": "9be2fd0473c9f197ac6b8de9690d8e92a9a66d394e842a2b384a3eae594ebed6"
+    },
+    {
+      "id": 176,
+      "family": 88,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-176.json",
+      "sha256": "4a0da2a012918c5a8aea441c41bcc1a28b60a0a1c5e2c9afdbc3ff39099404bf"
+    },
+    {
+      "id": 177,
+      "family": 88,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-177.json",
+      "sha256": "9af7b27d4d3b54b7d9672ec114f7f8815017c66455b62bab235a879b389dad48"
+    },
+    {
+      "id": 178,
+      "family": 89,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-178.json",
+      "sha256": "3e2db8a5690d05b52e48144a936257a340340ed964072bcf21461fbbbfe49a14"
+    },
+    {
+      "id": 179,
+      "family": 89,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-179.json",
+      "sha256": "65048e1feacd69dc90217dd0cf1fa46fe4bf03dd53df68692209816cd5228e50"
+    },
+    {
+      "id": 180,
+      "family": 90,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-180.json",
+      "sha256": "3795234b6e275cba3ec7475f6e18fe5c7815b8975192ea0d9fe56a2ec8502210"
+    },
+    {
+      "id": 181,
+      "family": 90,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-181.json",
+      "sha256": "41e19dd243fb626a821b33f5aab8e7dc086f350b9f197eb3929d5794a2e0f6f6"
+    },
+    {
+      "id": 182,
+      "family": 91,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-182.json",
+      "sha256": "32881e5c46ffc5b0348177e9b2b271e7e3fe92d996335afa0874b07e657381e8"
+    },
+    {
+      "id": 183,
+      "family": 91,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-183.json",
+      "sha256": "06ff30bf60a142faa62e250e18499ae98e866db48dba3faa995fe20e3098c129"
+    },
+    {
+      "id": 184,
+      "family": 92,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-184.json",
+      "sha256": "2704e23eedfad87e0f34679447c4a5ab48e404d9387316c917c9fcaf25bb3e0b"
+    },
+    {
+      "id": 185,
+      "family": 92,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-185.json",
+      "sha256": "05c8ca8c203b83dc222b4423575bd3b92201bde1ddaacba6a40154a5bc7ac75c"
+    },
+    {
+      "id": 186,
+      "family": 93,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-186.json",
+      "sha256": "d6205cd8e9d0c73ba83d23a00e3d823b31ad7a3ea060515e4cab777568a4926b"
+    },
+    {
+      "id": 187,
+      "family": 93,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-187.json",
+      "sha256": "03bc74b06ffd93e4551f3eec435e0b35238f7bd0d09af76ab5d016889cddcc09"
+    },
+    {
+      "id": 188,
+      "family": 94,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-188.json",
+      "sha256": "852bd88f15eebf97ea34fac45b364f7df6b6d72d3db47a181d3f31bc9a8dff5e"
+    },
+    {
+      "id": 189,
+      "family": 94,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-189.json",
+      "sha256": "11d10d4ba61d2375ccac329fabdcaa68dd00278ab78dc2561970a2a8b2bb7c80"
+    },
+    {
+      "id": 190,
+      "family": 95,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-190.json",
+      "sha256": "87a5d75a99e4d8db8597ed608b88c7b082f28f452cb773ea9ac6ed4fa88f80d6"
+    },
+    {
+      "id": 191,
+      "family": 95,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-191.json",
+      "sha256": "9e96255f79514dae5a3fbe1c2df77d4afc4246c13690f562a33c88fd6289c915"
+    },
+    {
+      "id": 192,
+      "family": 96,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-192.json",
+      "sha256": "9efe2158c187487fa88aa64833edce3f4e520cb6a26ca513f77e909d649c7bb6"
+    },
+    {
+      "id": 193,
+      "family": 96,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-193.json",
+      "sha256": "19d91ed9e90d0fff2611f269fd3fb37278e5363c6f226012526930002223b633"
+    },
+    {
+      "id": 194,
+      "family": 97,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-194.json",
+      "sha256": "99075d4af98e6623f2f3e00844e23f1253bca0bff10f62434aab2626edd41c8f"
+    },
+    {
+      "id": 195,
+      "family": 97,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-195.json",
+      "sha256": "0e76f228f39504c2ff3d0026ab556a64e18035669ca868159230ac0afbb8ec30"
+    },
+    {
+      "id": 196,
+      "family": 98,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-196.json",
+      "sha256": "69d1e5b69264c594c2c29e143a2d2de56bd8215c7a65d0403e4b01fc79127007"
+    },
+    {
+      "id": 197,
+      "family": 98,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-197.json",
+      "sha256": "c1ba8cf4797ab2389a1fbe4ee16ffba7a37423a76525a5fa49f36d81d209f549"
+    },
+    {
+      "id": 198,
+      "family": 99,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-198.json",
+      "sha256": "df3158ea3add980dd9daa4c64e860faf8b2dfdac9a027c7e62cfd4927e2c8d09"
+    },
+    {
+      "id": 199,
+      "family": 99,
+      "included": true,
+      "path": "artifacts/runs/engine-search/e6-m1-v1/game-199.json",
+      "sha256": "578af72797d22d382fb473b3bcce0a5fee6a1e0ee3f10cf4fc288283c76177ff"
+    }
+  ],
+  "raw_decisions": 47270,
+  "raw_final_pv_steps": 259287,
+  "raw_iteration_pv_steps": 904117,
+  "pilot_in_primary": false
+}
