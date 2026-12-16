@@ -2,7 +2,7 @@
 
 更新日期：2026-12-16。
 
-新增[E3a原生静着历史排序](native-history.md)：根内颜色／棋子／落点历史、有界奖励与惩罚、原E2b关闭对照和独立身份／统计校验；执行按[E3a冻结协议](../experiments/engine-search-v1/e3a.md)，性能与棋力尚待完整验收。
+新增[E3a原生静着历史排序](native-history.md)：根内颜色／棋子／落点历史、有界奖励与惩罚、原E2b关闭对照和独立身份／统计校验。[完整验收](../experiments/engine-search-v1/e3a-results.md)及独立复核通过，同三层耗时减少19.02%，32盘得分59.38%，棋力增益未确认，保留实验后端。
 
 新增[E2b原生首层精确增量](native-accumulator.md)：固定双视角、按需就绪帧、Float64精确列与4列全量回算、镜像刷新和快照回退。52个不同快速用例、[真实模型逐层／完整基准和开发赛](../experiments/engine-search-v1/e2b-results.md)通过工程验收，保留实验后端，棋力收益未确认。
 
