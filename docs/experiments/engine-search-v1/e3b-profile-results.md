@@ -25,4 +25,4 @@ Key为280字节，Hash每次扫描63格；同三层Hash约占计时版内部时�
 
 计时区域不足以支持以TT管理大改争取10%整根提速；即使把计时区域全部消除，按此诊断规模也只有约5.22%的内部时间。故本轮暂缓替换表／紧凑键／增量Hash实现，保留既有完整状态与FIFO，不把计时版作为新实验后端。该估计不能证明任何未来TT方案必然无收益，只表明目前收益依据不足。下一步按[原计划E3d](tasks.md)检验根部窗口，不叠加PVS。
 
-剖析冻结提交75b68f7，独立仓库/tmp/jungle-e3b-isolated，干净工作树artifacts/worktrees/wsl-engine-e3b-profile，分支engine/e3b-profile-v1。因主仓库Git自动审批服务容量故障，先用允许写入的/tmp本地克隆冻结，原仓库.git未写入。原始记录保存在主仓库artifacts/runs/engine-search/e3b-profile-v1，全部来源、父库、模型、计时库及128根哈希随轻量证据归档；冻结历史另以本地bundle保留，主仓库集成待审批服务恢复。独立verify未重跑搜索。
+剖析冻结提交75b68f7，独立仓库/tmp/jungle-e3b-isolated，干净工作树artifacts/worktrees/wsl-engine-e3b-profile，分支engine/e3b-profile-v1。因主仓库Git自动审批服务容量故障，先用允许写入的/tmp本地克隆冻结，原仓库.git未写入。原始记录保存在主仓库artifacts/runs/engine-search/e3b-profile-v1，全部来源、父库、模型、计时库及128根哈希随轻量证据归档；冻结历史另以本地bundle保留。审批恢复后，四批提交已完整快进主仓库，并在主仓库同名常规路径重建75b68f7冻结工作树，旧临时副本与原始证据仍保留。独立verify未重跑搜索。

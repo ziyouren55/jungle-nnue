@@ -31,4 +31,4 @@ E3d冻结9a0bfd8，分支engine/e3d-v1，独立仓库/tmp/jungle-e3b-isolated的
 
 全部原始输出在artifacts/runs/engine-search/e3d-v1，exporter已绑定128根、规则、性能、协议、原E3a库／候选库、模型和复核日志哈希。冻结代码bundle为该目录frozen-source.bundle，要求原3af287b作为已有基点；其3个分支引用及完整性已核验，交付文档另由delivery.bundle保存。旧冻结E3a／E3c工作树、模型、数据与日志保留。
 
-主仓库Git暂存请求被自动审批服务容量错误拒绝执行；该错误不是安全判断。使用/tmp独立克隆完成冻结及本地语义提交，原仓库.git只读。结果与代码已回填主目录，但主目录仍有待提交变更，尚不能声称工作区已清空；待审批服务恢复后集成本地bundle。未推送。
+运行期间主仓库Git暂存请求曾因自动审批服务容量错误未执行，故先在/tmp独立克隆冻结。审批恢复后已逐字节核对全部27个工作区变更与交付提交一致，将75b68f7／25d01e3／9a0bfd8／21f7489四批提交完整快进主仓库，工作区已清空；常规路径artifacts/worktrees/wsl-engine-e3b-profile与wsl-engine-e3d已按原冻结HEAD重建，临时副本与bundle保留。没有重打实验或改写提交，未推送。
