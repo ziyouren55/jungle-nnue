@@ -15,6 +15,9 @@
 #ifdef JUNGLE_TT_PROFILE
 #include "search_tt_profile_f64.h"
 #endif
+#ifdef JUNGLE_ASPIRATION
+#include "search_aspiration_f64.h"
+#endif
 #ifdef JUNGLE_PVS
 #include "search_pvs_f64.h"
 #endif
@@ -169,6 +172,9 @@ struct Line { double value; std::vector<Move> pv; };
 enum Bound { EXACT, LOWER, UPPER };
 struct Entry { Line line; Bound bound; };
 struct Stop {};
+#ifdef JUNGLE_ASPIRATION
+thread_local JungleAspirationStats last_aspiration_stats{};
+#endif
 #ifdef JUNGLE_PVS
 thread_local JunglePvsStats last_pvs_stats{};
 struct ResearchStep {
@@ -201,6 +207,31 @@ class Search {
     std::unordered_map<Key, Entry, Hash> table; std::list<Key> fifo;
     std::unordered_map<Key, Move, Hash> hints; std::list<Key> hint_fifo;
     Result& r;
+#ifdef JUNGLE_ASPIRATION
+    bool aspiration_enabled, window_active=false, root_research=false;
+    JungleAspirationStats aspiration_stats{};
+    Line root(int depth) {
+        const double infinity=std::numeric_limits<double>::infinity();
+        const bool use_window=aspiration_enabled && r.depth>0 && std::isfinite(r.value) && std::abs(r.value)<=1.;
+        const double center=r.value;
+        double width=.125;
+        root_research=false;
+        for (;;) {
+            window_active=use_window && width<2.;
+            double alpha=window_active ? center-width : -infinity;
+            double beta=window_active ? center+width : infinity;
+            ++aspiration_stats.root_calls;
+            if (window_active) ++aspiration_stats.window_calls;
+            Line line=visit(depth,alpha,beta,0);
+            if (!window_active || (line.value>alpha && line.value<beta)) {
+                window_active=false; root_research=false; return line;
+            }
+            if (line.value<=alpha) ++aspiration_stats.fail_lows; else ++aspiration_stats.fail_highs;
+            ++aspiration_stats.researches; root_research=true; width*=2.;
+            if (width>=2.) ++aspiration_stats.fallbacks;
+        }
+    }
+#endif
 #ifdef JUNGLE_PVS
     bool pvs_enabled;
     int research_level=0;
@@ -281,6 +312,10 @@ class Search {
         if (limit > 0 && seconds() >= limit) { r.reason = TIME_BUDGET; throw Stop{}; }
         if (cancel && cancel->requested.load(std::memory_order_relaxed)) { r.reason = CANCELLED; throw Stop{}; }
         ++r.nodes; r.reached = std::max(r.reached, distance);
+#ifdef JUNGLE_ASPIRATION
+        if (window_active) ++aspiration_stats.window_nodes; else ++aspiration_stats.full_window_nodes;
+        if (root_research) ++aspiration_stats.research_nodes;
+#endif
 #ifdef JUNGLE_PVS
         if (scout_window) ++pvs_stats.scout_window_nodes; else ++pvs_stats.full_window_nodes;
         if (research_level) ++pvs_stats.research_nodes;
@@ -384,11 +419,16 @@ class Search {
         save(depth, best, bound); return best;
     }
 public:
-    Search(void* m, const Position& position, int md, int64_t mnodes, double tl, int cap, bool ord, bool loss, Cancel* token, Result& out, bool history_mode=false, bool pvs_mode=false)
+    Search(void* m, const Position& position, int md, int64_t mnodes, double tl, int cap, bool ord, bool loss, Cancel* token, Result& out, bool history_mode=false, bool pvs_mode=false, bool aspiration_mode=false)
         : model(m), p(position), original(position), max_depth(md), capacity(cap), max_nodes(mnodes), limit(tl),
           ordering(ord), forced_loss(loss), cancel(token), start(Clock::now()), r(out) {
 #ifdef JUNGLE_TT_PROFILE
         tt_profile={}; tt_profile.key_bytes=sizeof(Key);
+#endif
+#ifdef JUNGLE_ASPIRATION
+        aspiration_enabled=aspiration_mode; last_aspiration_stats={}; aspiration_stats.enabled=aspiration_enabled;
+#else
+        (void)aspiration_mode;
 #endif
 #ifdef JUNGLE_PVS
         pvs_enabled=pvs_mode; last_pvs_stats={}; pvs_stats.enabled=pvs_enabled;
@@ -411,6 +451,9 @@ public:
         r = {}; auto ms = moves(p); int winner;
         if (adjudicate(p, ms, winner)) {
             r.reason = TERMINAL; r.nodes = 1; r.value = MATE * winner * p.side;
+#ifdef JUNGLE_ASPIRATION
+            aspiration_stats.full_window_nodes=1;
+#endif
 #ifdef JUNGLE_PVS
             pvs_stats.full_window_nodes=1;
 #endif
@@ -418,7 +461,13 @@ public:
             order(ms, false); r.length = 1; r.pv[0] = ms[0]; r.value = std::numeric_limits<double>::quiet_NaN();
             for (int depth = 1; depth <= max_depth; ++depth) {
                 int64_t before_nodes = r.nodes, before_evaluations = r.evaluations; double before_time = seconds(); Line line;
-                try { line = visit(depth, -std::numeric_limits<double>::infinity(), std::numeric_limits<double>::infinity(), 0); }
+                try {
+#ifdef JUNGLE_ASPIRATION
+                    line=root(depth);
+#else
+                    line = visit(depth, -std::numeric_limits<double>::infinity(), std::numeric_limits<double>::infinity(), 0);
+#endif
+                }
                 catch (const Stop&) { break; }
                 r.depth = depth; r.value = line.value; r.length = int(line.pv.size());
                 std::copy(line.pv.begin(), line.pv.end(), r.pv);
@@ -443,6 +492,9 @@ public:
 #ifdef JUNGLE_PVS
         if (research_level) throw std::runtime_error("PVS research scope not restored");
         last_pvs_stats=pvs_stats;
+#endif
+#ifdef JUNGLE_ASPIRATION
+        last_aspiration_stats=aspiration_stats;
 #endif
     }
 };
@@ -472,7 +524,9 @@ size_t jungle_search_tt_profile_size() { return sizeof(JungleTTProfile); }
 int jungle_search_tt_profile_last(JungleTTProfile* out) { if(!out) return 1; *out=tt_profile; return 0; }
 #endif
 const char* jungle_search_abi() {
-#ifdef JUNGLE_PVS
+#ifdef JUNGLE_ASPIRATION
+    return "jungle-search-native-acc-history-aspiration-f64-v1";
+#elif defined(JUNGLE_PVS)
     return "jungle-search-native-acc-history-pvs-f64-v1";
 #elif defined(JUNGLE_HISTORY)
     return "jungle-search-native-acc-history-f64-v1";
@@ -482,6 +536,11 @@ const char* jungle_search_abi() {
     return "jungle-search-native-f64-v1";
 #endif
 }
+#ifdef JUNGLE_ASPIRATION
+const char* jungle_search_aspiration_abi() { return "jungle-aspiration-root-f64-v1"; }
+size_t jungle_search_aspiration_stats_size() { return sizeof(JungleAspirationStats); }
+int jungle_search_aspiration_last_stats(JungleAspirationStats* out) { if(!out) return 1; *out=last_aspiration_stats; return 0; }
+#endif
 #ifdef JUNGLE_PVS
 const char* jungle_search_pvs_abi() { return "jungle-pvs-nextafter-f64-v1"; }
 size_t jungle_search_pvs_stats_size() { return sizeof(JunglePvsStats); }
@@ -530,7 +589,9 @@ int jungle_search_run(void* model, const Position* p, int depth, int64_t nodes, 
             || capacity < 0 || capacity > 500000 || (ordering != 0 && ordering != 1) || (forced_loss != 0 && forced_loss != 1))
             throw std::runtime_error("invalid native search request");
         validate(*p); Search search(model, *p, depth, nodes, limit, capacity, bool(ordering), bool(forced_loss), static_cast<Cancel*>(token), *out
-#ifdef JUNGLE_PVS
+#ifdef JUNGLE_ASPIRATION
+            , true, false, true
+#elif defined(JUNGLE_PVS)
             , true, true
 #elif defined(JUNGLE_HISTORY)
             , true
@@ -559,6 +620,18 @@ int jungle_search_pvs_plain_run(void* model, const Position* p, int depth, int64
             || capacity < 0 || capacity > 500000 || (ordering != 0 && ordering != 1) || (forced_loss != 0 && forced_loss != 1))
             throw std::runtime_error("invalid native search request");
         validate(*p); Search search(model,*p,depth,nodes,limit,capacity,bool(ordering),bool(forced_loss),static_cast<Cancel*>(token),*out,true,false);
+        search.run(); return 0;
+    } catch (const std::exception& e) { fail(err,size,e.what()); return 1; }
+}
+#endif
+#ifdef JUNGLE_ASPIRATION
+int jungle_search_aspiration_plain_run(void* model, const Position* p, int depth, int64_t nodes, double limit, int capacity,
+                      int ordering, int forced_loss, void* token, Result* out, char* err, size_t size) {
+    try {
+        if (!model || !p || !out || depth < 1 || depth > MAX_DEPTH || nodes < 1 || !std::isfinite(limit) || limit < 0
+            || capacity < 0 || capacity > 500000 || (ordering != 0 && ordering != 1) || (forced_loss != 0 && forced_loss != 1))
+            throw std::runtime_error("invalid native search request");
+        validate(*p); Search search(model,*p,depth,nodes,limit,capacity,bool(ordering),bool(forced_loss),static_cast<Cancel*>(token),*out,true,false,false);
         search.run(); return 0;
     } catch (const std::exception& e) { fail(err,size,e.what()); return 1; }
 }

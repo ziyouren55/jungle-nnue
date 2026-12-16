@@ -2,6 +2,14 @@
 
 更新日期：2026-12-16。
 
+## E3b TT剖析与E3d根部窗口
+
+E3b按[剖析协议](../docs/experiments/engine-search-v1/e3b-profile.md)完成1536次原版／计时版搜索，全部非时间结果一致；独立verify重算全部区域与嵌套统计，不重复搜索。脚本scripts/export_engine_e3b_profile.py只导出保存证据。计时有扰动，不能将区域占比写成原版真实耗时或提速结果。
+
+PYTHONPATH=src:tests artifacts/envs/wsl-cuda-train/bin/python -B -m unittest test_native_aspiration test_engine_aspiration_trial -v。五项原生检查覆盖保持历史的关闭对照、窗口两类失败与同深度精确重搜、零分和入穴全窗回退、重搜中断恢复／根间重置、身份及统计篡改。三项编排检查绑定原E3a／新库／关闭开关与工作进程、精确关闭比较、同深度速度门及重搜子集。
+
+真实1,954状态、128根三轮四档与条件性32盘按[E3d协议](../docs/experiments/engine-search-v1/e3d.md)从独立干净冻结工作树运行；入口bash scripts/engine_e3d.sh，verify复核保存结果与PV，不重打性能或对局。独立本地克隆及冻结历史bundle用于主仓库Git审批服务故障时续跑；原仓库.git和旧冻结工作树保留。
+
 ## E3c 浮点PVS
 
 PYTHONPATH=src:tests artifacts/envs/wsl-cuda-train/bin/python -B -m unittest test_native_pvs test_engine_pvs_trial -v。五项原生检查覆盖关闭时与原历史排序的全部非时间计数／PV／缓存／历史一致，开启时连续浮点评分、零分相邻窗口和终局距离，真实重搜、根间重置、节点／时间／取消回退，以及身份／节点统计篡改拒绝。三项编排检查覆盖父版／候选／关闭开关与历史保留、严格关闭比较及同深度门。相关原生规则／缓存／历史共21个不同快速用例通过。
