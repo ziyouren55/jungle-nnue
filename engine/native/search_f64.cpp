@@ -12,6 +12,9 @@
 #include <tuple>
 #include <unordered_map>
 #include <vector>
+#ifdef JUNGLE_TT_PROFILE
+#include "search_tt_profile_f64.h"
+#endif
 #ifdef JUNGLE_PVS
 #include "search_pvs_f64.h"
 #endif
@@ -132,19 +135,36 @@ void pop(Position& p, Move m, Undo u) {
     p.board[m.source] = p.board[m.target]; p.board[m.target] = u.captured;
     p.side = -p.side; --p.ply; p.nc = u.nc;
 }
+#ifdef JUNGLE_TT_PROFILE
+thread_local JungleTTProfile tt_profile{};
+class TTTimer {
+    int64_t& total; Clock::time_point begin;
+public:
+    TTTimer(int64_t& calls,int64_t& ns) : total(ns),begin(Clock::now()) { ++calls; }
+    ~TTTimer() { total+=std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now()-begin).count(); }
+};
+#endif
 struct Key {
     std::array<int,S> board; int side, depth; int64_t ply, nc;
     bool operator==(const Key& b) const { return board == b.board && side == b.side && depth == b.depth && ply == b.ply && nc == b.nc; }
 };
 struct Hash {
     size_t operator()(const Key& k) const {
+#ifdef JUNGLE_TT_PROFILE
+        TTTimer timer(tt_profile.hash_calls,tt_profile.hash_ns);
+#endif
         size_t h = 0;
         auto add = [&h](uint64_t v) { h ^= std::hash<uint64_t>{}(v) + 0x9e3779b97f4a7c15ULL + (h << 6) + (h >> 2); };
         for (int pc : k.board) add(uint64_t(pc + 8));
         add(uint64_t(k.side + 1)); add(uint64_t(k.depth)); add(uint64_t(k.ply)); add(uint64_t(k.nc)); return h;
     }
 };
-Key key(const Position& p, int depth) { return {p.board, p.side, depth, p.ply, p.nc}; }
+Key key(const Position& p, int depth) {
+#ifdef JUNGLE_TT_PROFILE
+    TTTimer timer(tt_profile.key_calls,tt_profile.key_ns);
+#endif
+    return {p.board, p.side, depth, p.ply, p.nc};
+}
 struct Line { double value; std::vector<Move> pv; };
 enum Bound { EXACT, LOWER, UPPER };
 struct Entry { Line line; Bound bound; };
@@ -207,6 +227,9 @@ class Search {
 #endif
     double seconds() const { return std::chrono::duration<double>(Clock::now() - start).count(); }
     void save(int depth, const Line& line, Bound bound) {
+#ifdef JUNGLE_TT_PROFILE
+        TTTimer timer(tt_profile.store_calls,tt_profile.store_ns);
+#endif
         if (ordering && !line.pv.empty()) {
             Key k = key(p, 0); auto it = hints.find(k);
             if (it != hints.end()) it->second = line.pv.front();
@@ -227,7 +250,12 @@ class Search {
     }
     void order(std::vector<Move>& ms, bool use_hint) {
         Move hint{-1,-1};
-        if (use_hint) { auto it = hints.find(key(p, 0)); if (it != hints.end()) hint = it->second; }
+        if (use_hint) {
+#ifdef JUNGLE_TT_PROFILE
+            TTTimer timer(tt_profile.hint_calls,tt_profile.hint_ns);
+#endif
+            auto it = hints.find(key(p, 0)); if (it != hints.end()) hint = it->second;
+        }
 #ifdef JUNGLE_HISTORY
         if (history_enabled && use_hint) {
             ++history_stats.ordered_nodes;
@@ -260,6 +288,9 @@ class Search {
         (void)scout_window;
 #endif
         if (capacity) {
+#ifdef JUNGLE_TT_PROFILE
+            TTTimer timer(tt_profile.probe_calls,tt_profile.probe_ns);
+#endif
             ++r.probes; auto it = table.find(key(p, depth));
             if (it != table.end()) {
                 ++r.hits; const Entry& e = it->second;
@@ -356,6 +387,9 @@ public:
     Search(void* m, const Position& position, int md, int64_t mnodes, double tl, int cap, bool ord, bool loss, Cancel* token, Result& out, bool history_mode=false, bool pvs_mode=false)
         : model(m), p(position), original(position), max_depth(md), capacity(cap), max_nodes(mnodes), limit(tl),
           ordering(ord), forced_loss(loss), cancel(token), start(Clock::now()), r(out) {
+#ifdef JUNGLE_TT_PROFILE
+        tt_profile={}; tt_profile.key_bytes=sizeof(Key);
+#endif
 #ifdef JUNGLE_PVS
         pvs_enabled=pvs_mode; last_pvs_stats={}; pvs_stats.enabled=pvs_enabled;
 #else
@@ -432,6 +466,11 @@ uint64_t paths(Position& p, int depth) {
 }
 } // namespace
 extern "C" {
+#ifdef JUNGLE_TT_PROFILE
+const char* jungle_search_tt_profile_abi() { return "jungle-tt-profile-ns-v1"; }
+size_t jungle_search_tt_profile_size() { return sizeof(JungleTTProfile); }
+int jungle_search_tt_profile_last(JungleTTProfile* out) { if(!out) return 1; *out=tt_profile; return 0; }
+#endif
 const char* jungle_search_abi() {
 #ifdef JUNGLE_PVS
     return "jungle-search-native-acc-history-pvs-f64-v1";
