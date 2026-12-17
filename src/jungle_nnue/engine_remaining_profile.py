@@ -71,18 +71,18 @@ def profile():
 _WORKER=None
 def initialize(name):
     global _WORKER
-    ident=mp.current_process()._identity[-1];os.sched_setaffinity(0,{22+(ident-1)%4})
+    ident=mp.current_process()._identity[-1];os.sched_setaffinity(0,{(16,18,20,22)[(ident-1)%4]})
     ev=assets.evaluator(ROOT,binding(),name);_WORKER=native_tt_hash.NativeTTHashSearcher(ev)
 def child(task):
     state,move,depth=task;pos=Position.from_dict(state);next_pos=play(pos,Move(*move));before=process_time();t=perf_counter()
     r=_WORKER.search(next_pos,max_depth=depth-1,max_nodes=2000000,tt_capacity=50000).to_dict()
     v=-r['value'];v=(1 if v>0 else -1)*(abs(v)-1) if abs(v)>1 else v
-    return dict(move=move,value=v,pv=[move,*r['pv']],nodes=r['nodes'],cpu=process_time()-before,wall=perf_counter()-t,child_state=next_pos.to_dict(),result=r)
+    return dict(move=move,value=v,pv=[move,*r['pv']],nodes=r['nodes'],affinity=sorted(os.sched_getaffinity(0)),cpu=process_time()-before,wall=perf_counter()-t,child_state=next_pos.to_dict(),result=r)
 
 def parallel():
     if subprocess.check_output(['git','status','--porcelain'],cwd=ROOT):raise ValueError('freeze parallel first')
-    os.sched_setaffinity(0,{22});out=ROOT/'artifacts/runs/engine-search/all-parallel-v1';out.mkdir(parents=True,exist_ok=False);start=perf_counter();p=binding();roots=assets.read(CASES)['roots'];rows=[]
-    write(out/'manifest.json',dict(revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),source=ref(Path(__file__)),cases=ref(CASES),models=p['models'],parent=p['library'],workers=4,cores=[22,23,24,25],depth=6,method='independent child roots, no shared alpha or TT; child mate distance adjusted by one'))
+    os.sched_setaffinity(0,{22});out=ROOT/'artifacts/runs/engine-search/all-parallel-v2';out.mkdir(parents=True,exist_ok=False);start=perf_counter();p=binding();roots=assets.read(CASES)['roots'];rows=[]
+    write(out/'manifest.json',dict(revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),source=ref(Path(__file__)),cases=ref(CASES),models=p['models'],parent=p['library'],workers=4,cores=[16,18,20,22],depth=6,method='independent child roots, no shared alpha or TT; child mate distance adjusted by one'))
     for name in ('H0','M1'):
         ev=assets.evaluator(ROOT,p,name);engine=native_tt_hash.NativeTTHashSearcher(ev);source=p['models'][name]['source'];portable=assets.portable_model(str(ROOT),source['path'],source['sha256'])
         try:
