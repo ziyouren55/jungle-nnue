@@ -4,6 +4,8 @@
 
 新增显式simd-v23通用增量哈希、simd-v23-window专项窗口，见[最终版本规范](engine-final.md)。三种用途均校验对应库及ABI，旧默认和历史实验仍保持原配置。
 
+[C15批次协议](../experiments/rl-c15/plan.md)以collect／simd-v23支持不同双方节点预算、按族换色、历史保护、完成盘复用与活动额度累计；scripts/rl_c15.sh支持run／resume／status／pause／verify／export。completed指采集完成，summary.json和records.json指完整保存核验完成。320盘实际验收已通过，不运行未来评测预留开局，不输出训练池。
+
 三种用途共用 SearchProfile，原生入口为 ModeSearch。默认固定 SIMD v2 Float64、根内历史、直接攻防穴、走法排序和 50000 项置换表。用途控制预算和实际落子，未改搜索算法。棋牌室默认 Python，显式simd-f64支持H0限时实战，simd-v21支持H0/M1限时实战。离线play／collect／eval可用--backend simd-v21选择已冻结V2-1库；不指定时仍为simd-f64。外部教师保持原协议。
 
 | 用途 | 主预算 | 实际落子 |

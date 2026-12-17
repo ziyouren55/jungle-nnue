@@ -1,0 +1,356 @@
+{
+  "accepted_families": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "excluded_families": [],
+  "raw_games": 320,
+  "valid_games": 320,
+  "results": {
+    "768-768": {
+      "budgets": {
+        "id": "768-768",
+        "M1": 768,
+        "H0": 768
+      },
+      "wdl": [
+        25,
+        21,
+        18
+      ],
+      "score": 0.5546875,
+      "games": 64,
+      "elapsed": 60.97141577701041,
+      "unique_families": 3149,
+      "unique_per_game": 49.203125,
+      "unique_per_core_hour": 185929.74848181973,
+      "counts": {
+        "turns": 5396,
+        "repeat": 2247,
+        "cycle4": 2182,
+        "nodes": 4091133,
+        "depth": 13819,
+        "captures": 84,
+        "capture_chance": 730,
+        "attack": 25,
+        "enter": 25,
+        "threat": 26,
+        "covered": 5396,
+        "changed": 0,
+        "label_win": 1522,
+        "label_draw": 2261,
+        "label_loss": 1613
+      },
+      "repeat_fraction": 0.4164195700518903,
+      "cycle4_fraction": 0.4043736100815419,
+      "mean_depth": 2.5609710896960713,
+      "high_repeat_games": 20,
+      "board_label_conflicts": 0,
+      "complete_state_label_conflicts": 0,
+      "reasons": {
+        "den": 43,
+        "no_capture": 20,
+        "max_plies": 1
+      }
+    },
+    "3072-3072": {
+      "budgets": {
+        "id": "3072-3072",
+        "M1": 3072,
+        "H0": 3072
+      },
+      "wdl": [
+        30,
+        15,
+        19
+      ],
+      "score": 0.5859375,
+      "games": 64,
+      "elapsed": 192.84379979601363,
+      "unique_families": 3512,
+      "unique_per_game": 54.875,
+      "unique_per_core_hour": 65561.86931274808,
+      "counts": {
+        "turns": 5240,
+        "repeat": 1728,
+        "cycle4": 1689,
+        "nodes": 15721531,
+        "depth": 19730,
+        "captures": 118,
+        "capture_chance": 828,
+        "attack": 30,
+        "enter": 30,
+        "threat": 26,
+        "covered": 5240,
+        "changed": 2873,
+        "label_win": 1800,
+        "label_draw": 2052,
+        "label_loss": 1388
+      },
+      "repeat_fraction": 0.3297709923664122,
+      "cycle4_fraction": 0.32232824427480916,
+      "mean_depth": 3.765267175572519,
+      "high_repeat_games": 14,
+      "board_label_conflicts": 0,
+      "complete_state_label_conflicts": 0,
+      "reasons": {
+        "den": 49,
+        "no_capture": 12,
+        "max_plies": 3
+      }
+    },
+    "8192-8192": {
+      "budgets": {
+        "id": "8192-8192",
+        "M1": 8192,
+        "H0": 8192
+      },
+      "wdl": [
+        19,
+        29,
+        16
+      ],
+      "score": 0.5234375,
+      "games": 64,
+      "elapsed": 574.9971151590216,
+      "unique_families": 3434,
+      "unique_per_game": 53.65625,
+      "unique_per_core_hour": 21499.933954592183,
+      "counts": {
+        "turns": 6634,
+        "repeat": 3200,
+        "cycle4": 3180,
+        "nodes": 53408889,
+        "depth": 29603,
+        "captures": 108,
+        "capture_chance": 852,
+        "attack": 19,
+        "enter": 19,
+        "threat": 24,
+        "covered": 6634,
+        "changed": 3673,
+        "label_win": 1690,
+        "label_draw": 3946,
+        "label_loss": 998
+      },
+      "repeat_fraction": 0.482363581549593,
+      "cycle4_fraction": 0.4793488091649081,
+      "mean_depth": 4.462315345191438,
+      "high_repeat_games": 28,
+      "board_label_conflicts": 0,
+      "complete_state_label_conflicts": 0,
+      "reasons": {
+        "den": 35,
+        "max_plies": 6,
+        "no_capture": 23
+      }
+    },
+    "768-3072": {
+      "budgets": {
+        "id": "768-3072",
+        "M1": 768,
+        "H0": 3072
+      },
+      "wdl": [
+        17,
+        15,
+        32
+      ],
+      "score": 0.3828125,
+      "games": 64,
+      "elapsed": 112.5535484889806,
+      "unique_families": 3249,
+      "unique_per_game": 50.765625,
+      "unique_per_core_hour": 103918.5361725412,
+      "counts": {
+        "turns": 4600,
+        "repeat": 1351,
+        "cycle4": 1322,
+        "nodes": 3476056,
+        "depth": 12134,
+        "captures": 99,
+        "capture_chance": 602,
+        "attack": 17,
+        "enter": 17,
+        "threat": 39,
+        "covered": 4600,
+        "changed": 0,
+        "label_win": 982,
+        "label_draw": 1591,
+        "label_loss": 2027
+      },
+      "repeat_fraction": 0.293695652173913,
+      "cycle4_fraction": 0.28739130434782606,
+      "mean_depth": 2.6378260869565215,
+      "high_repeat_games": 10,
+      "board_label_conflicts": 0,
+      "complete_state_label_conflicts": 0,
+      "reasons": {
+        "den": 49,
+        "no_capture": 15
+      }
+    },
+    "8192-3072": {
+      "budgets": {
+        "id": "8192-3072",
+        "M1": 8192,
+        "H0": 3072
+      },
+      "wdl": [
+        39,
+        17,
+        8
+      ],
+      "score": 0.7421875,
+      "games": 64,
+      "elapsed": 324.646781385989,
+      "unique_families": 3263,
+      "unique_per_game": 50.984375,
+      "unique_per_core_hour": 36183.32499663268,
+      "counts": {
+        "turns": 5209,
+        "repeat": 1946,
+        "cycle4": 1894,
+        "nodes": 41492795,
+        "depth": 22577,
+        "captures": 114,
+        "capture_chance": 990,
+        "attack": 39,
+        "enter": 39,
+        "threat": 16,
+        "covered": 5209,
+        "changed": 2913,
+        "label_win": 2669,
+        "label_draw": 2061,
+        "label_loss": 479
+      },
+      "repeat_fraction": 0.37358418122480325,
+      "cycle4_fraction": 0.3636014590132463,
+      "mean_depth": 4.3342292186600115,
+      "high_repeat_games": 13,
+      "board_label_conflicts": 0,
+      "complete_state_label_conflicts": 0,
+      "reasons": {
+        "den": 47,
+        "no_capture": 16,
+        "max_plies": 1
+      }
+    }
+  },
+  "comparisons": {
+    "768-768/3072-3072": {
+      "score_delta": -0.03125,
+      "ci95": [
+        -0.1640625,
+        0.1015625
+      ],
+      "identical_first_M1_states": 49,
+      "changed_outcome_at_identical_first_M1_state": 27
+    },
+    "8192-8192/3072-3072": {
+      "score_delta": -0.0625,
+      "ci95": [
+        -0.1953125,
+        0.0703125
+      ],
+      "identical_first_M1_states": 53,
+      "changed_outcome_at_identical_first_M1_state": 33
+    },
+    "768-3072/3072-3072": {
+      "score_delta": -0.203125,
+      "ci95": [
+        -0.328125,
+        -0.0859375
+      ],
+      "identical_first_M1_states": 64,
+      "changed_outcome_at_identical_first_M1_state": 43
+    },
+    "8192-3072/3072-3072": {
+      "score_delta": 0.15625,
+      "ci95": [
+        0.03125,
+        0.2734375
+      ],
+      "identical_first_M1_states": 64,
+      "changed_outcome_at_identical_first_M1_state": 38
+    },
+    "768-768/768-3072": {
+      "score_delta": 0.171875,
+      "ci95": [
+        0.0390625,
+        0.3046875
+      ],
+      "identical_first_M1_states": 49,
+      "changed_outcome_at_identical_first_M1_state": 36
+    },
+    "8192-8192/8192-3072": {
+      "score_delta": -0.21875,
+      "ci95": [
+        -0.3515625,
+        -0.0859375
+      ],
+      "identical_first_M1_states": 53,
+      "changed_outcome_at_identical_first_M1_state": 30
+    }
+  },
+  "schema": "jungle-c15-summary-v1",
+  "run": "fc89c217145ae75e96bff54a03ec91ecb1d4e66392789753b73cfe8e48bfcba9",
+  "record_date": "2026-12-17",
+  "activity_seconds": 138.2268175729987,
+  "training": false,
+  "external_matches": false,
+  "valid_M1_decisions": 27079,
+  "raw_audited_games": 320,
+  "evidence": [
+    {
+      "path": "artifacts/runs/rl-c15/collect-v1/protocol.json",
+      "sha256": "b61fa5c5addd3762257897a5f5cbf1a73f4b7910a22288695d76c2d193c5b2b0"
+    },
+    {
+      "path": "artifacts/runs/rl-c15/collect-v1/summary.json",
+      "sha256": "d69a19598515b0b27043a9ff2240905af4b2181650dc58e7b5cbf74bed3ea2a5"
+    },
+    {
+      "path": "artifacts/runs/rl-c15/collect-v1/records.json",
+      "sha256": "ee7beb5ad87f7f020b70ea3139c8f2d152dc5bfc965a53cc6b8e75f3fa23d0cd"
+    },
+    {
+      "path": "artifacts/runs/rl-c15/collect-v1/anchors.json",
+      "sha256": "6faa74f91b6ffc81b2374a2bdd209310ca36bb774f1e53ba3241a5fc072c6c17"
+    }
+  ],
+  "validation": {
+    "path": "artifacts/runs/rl-c15/collect-v1/validation.json",
+    "sha256": "a944128edbc72a7853776f80b8a6d17cd64b1a30ba776f8b19a622c043e5b632"
+  }
+}

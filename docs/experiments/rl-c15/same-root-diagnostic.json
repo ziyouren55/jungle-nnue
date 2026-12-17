@@ -1,0 +1,213 @@
+{
+  "record_date": "2026-12-17",
+  "kind": "posthoc_saved_policy_dependence",
+  "conditions": [
+    "768-3072",
+    "3072-3072",
+    "8192-3072"
+  ],
+  "exact_states": 64,
+  "consistent": 7,
+  "different": 57,
+  "patterns": [
+    {
+      "outcomes": [
+        -1,
+        -1,
+        -1
+      ],
+      "count": 1
+    },
+    {
+      "outcomes": [
+        -1,
+        -1,
+        0
+      ],
+      "count": 4
+    },
+    {
+      "outcomes": [
+        -1,
+        -1,
+        1
+      ],
+      "count": 6
+    },
+    {
+      "outcomes": [
+        -1,
+        0,
+        -1
+      ],
+      "count": 2
+    },
+    {
+      "outcomes": [
+        -1,
+        0,
+        0
+      ],
+      "count": 1
+    },
+    {
+      "outcomes": [
+        -1,
+        0,
+        1
+      ],
+      "count": 4
+    },
+    {
+      "outcomes": [
+        -1,
+        1,
+        -1
+      ],
+      "count": 2
+    },
+    {
+      "outcomes": [
+        -1,
+        1,
+        0
+      ],
+      "count": 1
+    },
+    {
+      "outcomes": [
+        -1,
+        1,
+        1
+      ],
+      "count": 11
+    },
+    {
+      "outcomes": [
+        0,
+        -1,
+        0
+      ],
+      "count": 4
+    },
+    {
+      "outcomes": [
+        0,
+        -1,
+        1
+      ],
+      "count": 1
+    },
+    {
+      "outcomes": [
+        0,
+        0,
+        0
+      ],
+      "count": 1
+    },
+    {
+      "outcomes": [
+        0,
+        0,
+        1
+      ],
+      "count": 1
+    },
+    {
+      "outcomes": [
+        0,
+        1,
+        -1
+      ],
+      "count": 1
+    },
+    {
+      "outcomes": [
+        0,
+        1,
+        0
+      ],
+      "count": 1
+    },
+    {
+      "outcomes": [
+        0,
+        1,
+        1
+      ],
+      "count": 6
+    },
+    {
+      "outcomes": [
+        1,
+        -1,
+        0
+      ],
+      "count": 1
+    },
+    {
+      "outcomes": [
+        1,
+        -1,
+        1
+      ],
+      "count": 2
+    },
+    {
+      "outcomes": [
+        1,
+        0,
+        -1
+      ],
+      "count": 2
+    },
+    {
+      "outcomes": [
+        1,
+        0,
+        0
+      ],
+      "count": 1
+    },
+    {
+      "outcomes": [
+        1,
+        0,
+        1
+      ],
+      "count": 3
+    },
+    {
+      "outcomes": [
+        1,
+        1,
+        0
+      ],
+      "count": 3
+    },
+    {
+      "outcomes": [
+        1,
+        1,
+        1
+      ],
+      "count": 5
+    }
+  ],
+  "source": {
+    "path": "scripts/summarize_c15.py",
+    "sha256": "92a8d2c8565bfadb3460a121cb3de32553a89ea1ba55dec959ead95485913254"
+  },
+  "evidence": [
+    {
+      "path": "artifacts/runs/rl-c15/collect-v1/anchors.json",
+      "sha256": "6faa74f91b6ffc81b2374a2bdd209310ca36bb774f1e53ba3241a5fc072c6c17"
+    },
+    {
+      "path": "artifacts/runs/rl-c15/collect-v1/same-root-diagnostic.json",
+      "sha256": "4f739c0143d23284fb355c66ef4958c860ad971decf84777b825cbbc34351ac8"
+    }
+  ],
+  "interpretation": "different continuation policies; not label error rate, no training targets exported"
+}
