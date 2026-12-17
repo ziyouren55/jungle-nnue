@@ -8,6 +8,8 @@
 
 短训准备的test_c17_short_train另有三项检查：384拟合根各一次、三分支共用根序与教师控制；缺根／留出混入／完整状态漂移／非有限标签拒绝；碰撞留出保留诊断并从后续模型评估清单排除、拟合批次不变。入口为PYTHONPATH=src:tests artifacts/envs/wsl-cuda-train/bin/python -B -m unittest test_c17_short_train -v。c17_short_train只核对真实M1检查点、池、教师并冻结采样与配置，不执行优化器；旧教师与M1的实际资产核对已通过。
 
+scripts/summarize_c17.py只重算保存的审核聚合与校准，不重跑对局。C17全部128来源盘与4096续局已核验，完整结果见[报告](../docs/experiments/rl-c17/results.md)。
+
 ## C16受控同根重复
 
 六项test_c16检查通过：近分同深度比较与零完成补搜拒绝、白方M1真实前缀及计数保留、前后重复组Brier与开局族配对、确定性重复无估计收益、完成轨迹复用与重复编号拒绝、真实C15两种执色前缀和主搜索复现。真实来源检查用CHECK_C16=1显式启用；修改零补搜处理后单项复核通过，不重复其余已通过检查。完整512条新续局由scripts/rl_c16.sh调度，旧C15确定性对照只读复用；所有前缀、主体与候选PV／预算、策略种子和实际落子已独立核验，详见[C16结果](../docs/experiments/rl-c16/results.md)。scripts/summarize_c16.py只读绑定结果、独立重算64根Brier及族配对区间，再生成报告，不重跑对局。

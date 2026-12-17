@@ -2,7 +2,7 @@
 
 更新日期：2026-12-17。
 
-[引擎三种运行模式](docs/specs/engine-modes.md)已接入棋牌室实战和离线采集、评估入口。后续安排见[引擎与 C15 排期](docs/experiments/engine-search-v1/roadmap.md)。
+[C17跨阶段标签与校准结果](docs/experiments/rl-c17/results.md)已完成，[匹配短训配置](docs/experiments/rl-c17/short-train.md)已准备，训练与外部赛未启动。[引擎三种运行模式](docs/specs/engine-modes.md)已接入棋牌室实战和离线入口，联合安排见[排期](docs/experiments/engine-search-v1/roadmap.md)。
 
 历史进度记录。当时按[引擎升级任务清单](docs/experiments/engine-search-v1/tasks.md)推进：[E1b 原生全量评价](docs/experiments/engine-search-v1/e1b-results.md)通过等价与速度验收，新开局同权重 350ms 开发赛得分 68.75%。下一轮为 E2a 整根原生搜索。固定 H0/M1，默认评价器保持原版，新训练待引擎冻结与基线复核。[C13 最终报告](docs/experiments/rl-c13/results.md)汇总三阶段 6,400 盘有效对局与统一精简包。下方分轮记录保留历史截点。
 
