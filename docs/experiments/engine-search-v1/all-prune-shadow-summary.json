@@ -1,0 +1,81 @@
+{
+  "stage": "prune-shadow",
+  "protocol_sha256": "fa49ef74bda97f64b46307428c84b5bb179a0f66eec24ea4af088124fcfbed0e",
+  "used_seconds": 10.573452936001559,
+  "records": 48,
+  "results": {
+    "candidate": {
+      "H0": {
+        "seconds": {
+          "base": 0.13694301299619838,
+          "candidate": 0.18870335700557916
+        },
+        "time_reduction": -0.3779699517113566,
+        "median_root_reduction": -0.3856235403261734,
+        "score_mismatches": 0,
+        "audit_errors": 0,
+        "full_roots": 8,
+        "nodes": {
+          "base": 39194,
+          "candidate": 39194
+        },
+        "timed": {
+          "100": {
+            "base": {
+              "nps": 312948.60639827966,
+              "depth": 6.0,
+              "errors": 0
+            },
+            "candidate": {
+              "nps": 234124.7960891437,
+              "depth": 5.0,
+              "errors": 0
+            }
+          }
+        },
+        "gate": false
+      },
+      "M1": {
+        "seconds": {
+          "base": 0.13672754800063558,
+          "candidate": 0.1957074339952669
+        },
+        "time_reduction": -0.43136797856096387,
+        "median_root_reduction": -0.37308988309342894,
+        "score_mismatches": 0,
+        "audit_errors": 0,
+        "full_roots": 8,
+        "nodes": {
+          "base": 38356,
+          "candidate": 38356
+        },
+        "timed": {
+          "100": {
+            "base": {
+              "nps": 335136.9530972572,
+              "depth": 5.5,
+              "errors": 0
+            },
+            "candidate": {
+              "nps": 224625.8341296946,
+              "depth": 5.0,
+              "errors": 0
+            }
+          }
+        },
+        "gate": false
+      }
+    }
+  },
+  "accepted": [],
+  "evidence": [
+    {
+      "path": "artifacts/runs/engine-search/all-prune-shadow-v1/protocol.json",
+      "sha256": "fa49ef74bda97f64b46307428c84b5bb179a0f66eec24ea4af088124fcfbed0e"
+    },
+    {
+      "path": "artifacts/runs/engine-search/all-prune-shadow-v1/summary.json",
+      "sha256": "bda18058b64d5c2170edb71faa576345bbc9a4b703a63360ab650743f687e3b1"
+    }
+  ]
+}
