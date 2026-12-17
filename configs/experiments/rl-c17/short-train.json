@@ -1,0 +1,191 @@
+{
+  "schema": "jungle-c17-matched-short-train-v1",
+  "record_date": "2026-12-17",
+  "status": "prepared_only",
+  "training_executed": false,
+  "seed": 1743,
+  "model": "PT-Terra-H512",
+  "spec": {
+    "mode": "terrain",
+    "mirror": true,
+    "hidden": 512
+  },
+  "checkpoint": {
+    "path": "artifacts/runs/rl-c11/20261214-v1/training/fit-1730/G8-L/step-000512.pt",
+    "sha256": "936fa6419fb6f75a96719da81ec0e5d10bdf0d64f7abd0813dd12da91e148123"
+  },
+  "start_model": {
+    "path": "artifacts/runs/rl-c11/20261214-v1/training/fit-1730/G8-L/model-512.json",
+    "sha256": "2a3c2e6e6387824ce39a36e45327384cd6edd74b8ec234a5c87194d9917209ec"
+  },
+  "start_weights_sha256": "75165c395f30397841ae6ba1a7e5ccf0e96f168eba5ee74af1000bbc60beab72",
+  "optimizer": {
+    "name": "Adam",
+    "learning_rate": 5e-05,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0
+  },
+  "steps": 24,
+  "checkpoint_selection": "fixed final step 24, no held-out selection",
+  "loss": {
+    "kind": "cross_entropy_WLD",
+    "new_or_control_mass": 0.85,
+    "teacher_anchor_mass": 0.15
+  },
+  "batch": {
+    "new_roots_or_control": 16,
+    "teacher_anchor": 4,
+    "teacher_anchor_domains": {
+      "brainking": 3,
+      "npz_restart": 1
+    },
+    "teacher_control_domains": {
+      "brainking": 12,
+      "npz_restart": 4
+    }
+  },
+  "arms": {
+    "deterministic-hard": {
+      "ref": {
+        "path": "artifacts/runs/rl-c17/coverage-v1/deterministic-hard.json",
+        "sha256": "13361ac90ceadd39164d46373e0f089108377ccbcccd78ab978869e468bb92da"
+      },
+      "roots": 384
+    },
+    "controlled-hard": {
+      "ref": {
+        "path": "artifacts/runs/rl-c17/coverage-v1/controlled-hard.json",
+        "sha256": "d9031a51e488e9240aef1b00cc8bf53deed41289499bcf9d59c72b8cc9a7c383"
+      },
+      "roots": 384
+    },
+    "controlled-soft4": {
+      "ref": {
+        "path": "artifacts/runs/rl-c17/coverage-v1/controlled-soft4.json",
+        "sha256": "aa52cefe9fc52e6ab124e24eb7fbfa8d84302bd11585d4b2bda9efdf4eac3631"
+      },
+      "roots": 384
+    },
+    "teacher-control": {
+      "kind": "old_teacher_WLD",
+      "use": "teacher_control_ids"
+    }
+  },
+  "sampler": {
+    "path": "artifacts/runs/rl-c17/short-train-preparation-v1/sampler.json",
+    "sha256": "393e70aba6e9bae78af8a7cd375fc14bc967df2f413168a48b523596d8398fd7"
+  },
+  "teacher_rows": {
+    "path": "artifacts/runs/rl-c17/short-train-preparation-v1/teacher-rows.json",
+    "sha256": "f1dfe898fcd331d184f5d210d567760c34d32e4503d96aa6de24bb8ecfeb93b7"
+  },
+  "teacher_manifest": {
+    "path": "artifacts/data/brainking-npz-mixed/2026-12-07-v1/manifest.json",
+    "sha256": "f96898c9e9fe3adafea1f0f4f474b52bc24fbc235f3d7197a2447103766531a9"
+  },
+  "teacher_training_rows": {
+    "path": "artifacts/data/brainking-npz-mixed/2026-12-07-v1/train.jsonl",
+    "sha256": "2d864411831417614703203f4f0b720d4b54540c196c09804d02951e9d198404"
+  },
+  "teacher_selection": {
+    "parent_seed": 1729,
+    "rows_per_domain": 4096
+  },
+  "heldout": {
+    "ref": {
+      "path": "artifacts/runs/rl-c17/coverage-v1/heldout.json",
+      "sha256": "8a51d21bbb3963b51bf9cb9f0e3f0899bcb7c270e35ac44a45bc3a3ed3e7b849"
+    },
+    "roots": 128
+  },
+  "heldout_unprotected": {
+    "ref": {
+      "path": "artifacts/runs/rl-c17/short-train-preparation-v1/heldout-unprotected.json",
+      "sha256": "148feb0753acadd4fca432b0c2eccf6348c42dc5231e1c6d6538cd80c9591fe4"
+    },
+    "roots": 127,
+    "purpose": "future model diagnostics use only unprotected held-out roots",
+    "excluded_roots": [
+      381
+    ]
+  },
+  "coverage_receipt": {
+    "path": "docs/experiments/rl-c17/summary.json",
+    "sha256": "3b77ace58ccea9c187a701daa555036ea7197d14d7e8a58280101fe1480f5293"
+  },
+  "evaluation": {
+    "backend": "simd-v23",
+    "nodes": 3072,
+    "opening_plies": 16,
+    "openings": {
+      "path": "artifacts/runs/rl-c17/coverage-v1/future-eval.json",
+      "sha256": "2d370d804ac8c83a0f1ea403d6c3efd8c13c274a258fac41bfe45af2b226e49d"
+    },
+    "families": 32,
+    "reserve_families": 16,
+    "swap_colors": true,
+    "comparisons": [
+      [
+        "controlled-soft4",
+        "controlled-hard"
+      ],
+      [
+        "controlled-soft4",
+        "deterministic-hard"
+      ],
+      [
+        "deterministic-hard",
+        "M1"
+      ],
+      [
+        "controlled-hard",
+        "M1"
+      ],
+      [
+        "controlled-soft4",
+        "M1"
+      ],
+      [
+        "teacher-control",
+        "M1"
+      ]
+    ],
+    "games": 384,
+    "primary": [
+      "controlled-soft4",
+      "controlled-hard"
+    ],
+    "metrics": "W/D/L, score, paired 20000-bootstrap CI by opening family",
+    "bootstrap_seed": 74719,
+    "isolation": "exclude every actual C17 source and controlled trajectory after public ply 8; reject whole family on collision; no outcome filtering",
+    "collection_records": {
+      "path": "artifacts/runs/rl-c17/coverage-v1/records.json",
+      "sha256": "f71f275e28699c2a6e945109e0c1c49e1e3302f00b774bc1ecdf25f910ef5705"
+    },
+    "external_matches": false
+  },
+  "prospective_budget": {
+    "training_activity_seconds": 600,
+    "internal_evaluation_activity_seconds": 2400,
+    "cores": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22
+    ],
+    "stop": "input drift, nonfinite weights, zero-complete main search, budget expiry"
+  },
+  "requires": "separate frozen training/evaluation runners and applicable validation before execution"
+}
