@@ -44,3 +44,5 @@
 准备入口为PYTHONPATH=src artifacts/envs/wsl-cuda-train/bin/python -B -m jungle_nnue.c17_short_train。它核对真实池、留出、教师和M1，保存sampler／teacher-rows并生成配置，不调用优化器；重复执行只接受字节对应的相同内容。原始准备数据在artifacts/runs/rl-c17/short-train-preparation-v1。
 
 下一轮先实现冻结、可恢复的训练和内部评测入口，验证四分支初值／采样／损失与留出隔离，再按已授权范围执行。当前只有准备配置，训练与评测执行入口尚未交付；本报告不将计划中的384盘写成已完成。外部赛与正式默认仍保持用户指定的范围。
+
+后续更新见[短训与内部赛结果](short-train-results.md)，以上保留准备阶段原始约定。

@@ -1,0 +1,333 @@
+{
+  "train_revision": "940ac12a67840f1ea2bc7b1cba7d77fa7f3ec8f5",
+  "heldout_families": 16,
+  "bootstrap_seed": 74719,
+  "diagnostics": {
+    "M1": {
+      "n": 127,
+      "brier": 0.6000891094552573,
+      "mean_target_brier": 0.3235143063056511,
+      "ce": 1.01907924309222
+    },
+    "deterministic-hard": {
+      "n": 127,
+      "brier": 0.5898927654568211,
+      "mean_target_brier": 0.31331796230721476,
+      "ce": 0.9973231041571547
+    },
+    "controlled-hard": {
+      "n": 127,
+      "brier": 0.5888300535875439,
+      "mean_target_brier": 0.3122552504379374,
+      "ce": 0.9969301410198088
+    },
+    "controlled-soft4": {
+      "n": 127,
+      "brier": 0.5866118814143505,
+      "mean_target_brier": 0.310037078264744,
+      "ce": 0.993344714152948
+    },
+    "teacher-control": {
+      "n": 127,
+      "brier": 0.6231081348370366,
+      "mean_target_brier": 0.34653333168743033,
+      "ce": 1.0507955286075334
+    }
+  },
+  "training": {
+    "deterministic-hard": {
+      "source": {
+        "path": "artifacts/runs/rl-c17/fit-v1/deterministic-hard/portable.json",
+        "sha256": "2ea395fd398efce52e3e97c891e7d1ce72472b84b57de4bb0157e82e297fa0f4"
+      },
+      "artifact": {
+        "path": "artifacts/runs/rl-c17/fit-v1/deterministic-hard/native/model.json",
+        "sha256": "c3134c1fb12a8d46e0803912d1fc9a6ac9619b4467eba9b7c514d314cefa6ba8"
+      },
+      "unsafe": [
+        25,
+        228,
+        411,
+        437
+      ],
+      "provenance": {
+        "weights_sha256": "3c394e60a64c9484c67ea622364d3be99423a4a68d62175a22c32ded5c289012",
+        "start": "75165c395f30397841ae6ba1a7e5ccf0e96f168eba5ee74af1000bbc60beab72",
+        "seed": 1743,
+        "step": 24,
+        "arm": "deterministic-hard",
+        "binding": "4af1469bc09736df8dd480ec110fa7346017374ddccb92f5b2dca22c302ba69c"
+      },
+      "fp32": 1.1961499729595815e-07,
+      "native_error": 7.216449660063518e-16
+    },
+    "controlled-hard": {
+      "source": {
+        "path": "artifacts/runs/rl-c17/fit-v1/controlled-hard/portable.json",
+        "sha256": "8141037b0dfe40e4144a1fd5c125c1b28207ebfe393ea174bcbe6b93f4cf1a7c"
+      },
+      "artifact": {
+        "path": "artifacts/runs/rl-c17/fit-v1/controlled-hard/native/model.json",
+        "sha256": "f187006244a850ce2f7f0558bd4dc0d1f149e9abaa05241dc6e4ceab32e38af8"
+      },
+      "unsafe": [
+        25,
+        228,
+        411,
+        437
+      ],
+      "provenance": {
+        "weights_sha256": "be652b30dc0cf182e46db224fc83ce5341ebb57a47c4a090026eafe65b57b79c",
+        "start": "75165c395f30397841ae6ba1a7e5ccf0e96f168eba5ee74af1000bbc60beab72",
+        "seed": 1743,
+        "step": 24,
+        "arm": "controlled-hard",
+        "binding": "6083681b42bdf02326d8a9e16971ddf20e37fd796f577928fb1a206cb489a461"
+      },
+      "fp32": 1.3671639531587232e-07,
+      "native_error": 5.273559366969494e-16
+    },
+    "controlled-soft4": {
+      "source": {
+        "path": "artifacts/runs/rl-c17/fit-v1/controlled-soft4/portable.json",
+        "sha256": "139baa8d45a58a5382ceb4dcfb95488ebea9391b14e8c4e8b281a25430d8fe42"
+      },
+      "artifact": {
+        "path": "artifacts/runs/rl-c17/fit-v1/controlled-soft4/native/model.json",
+        "sha256": "3064d5a39a816572ca6e0ca913f6010ccea0e75244c9894e46effb1614f30b42"
+      },
+      "unsafe": [
+        25,
+        228,
+        411,
+        437
+      ],
+      "provenance": {
+        "weights_sha256": "2e381d684da3e9f4c81bdb4d50faaa5c6e00e117d2dc87b5fde0674c9d734223",
+        "start": "75165c395f30397841ae6ba1a7e5ccf0e96f168eba5ee74af1000bbc60beab72",
+        "seed": 1743,
+        "step": 24,
+        "arm": "controlled-soft4",
+        "binding": "5d60d6d6e8300088bec678db55e2e4cd7c22257a488bc903601ded2ceb311100"
+      },
+      "fp32": 1.0563840602273444e-07,
+      "native_error": 1.1102230246251565e-15
+    },
+    "teacher-control": {
+      "source": {
+        "path": "artifacts/runs/rl-c17/fit-v1/teacher-control/portable.json",
+        "sha256": "6957820802a2ec637dc724541795d3a060b173510665b794a344e8ffdaa26958"
+      },
+      "artifact": {
+        "path": "artifacts/runs/rl-c17/fit-v1/teacher-control/native/model.json",
+        "sha256": "12e8e1bfc8bc060471c2679565cb2160fbeef11ccd94bad406aef77e5a511f43"
+      },
+      "unsafe": [
+        25,
+        228,
+        411,
+        437
+      ],
+      "provenance": {
+        "weights_sha256": "62dc572560ba5845189bbdcaa21b54a3aa35bd9129946dd9fa567f20b96a5a99",
+        "start": "75165c395f30397841ae6ba1a7e5ccf0e96f168eba5ee74af1000bbc60beab72",
+        "seed": 1743,
+        "step": 24,
+        "arm": "teacher-control",
+        "binding": "1057cee2169c33b89113f766b918e75dd50830b3102a35cf1ad496bb04441609"
+      },
+      "fp32": 1.3078608807060021e-07,
+      "native_error": 7.216449660063518e-16
+    }
+  },
+  "exploratory_delta": {
+    "deterministic-hard minus M1": {
+      "delta": -0.010196343998436263,
+      "ci95": [
+        -0.015253493654433172,
+        -0.005581288388269952
+      ],
+      "families_better": 13
+    },
+    "controlled-hard minus M1": {
+      "delta": -0.011259055867713528,
+      "ci95": [
+        -0.016038903116475576,
+        -0.006877389674635852
+      ],
+      "families_better": 14
+    },
+    "controlled-soft4 minus M1": {
+      "delta": -0.013477228040906954,
+      "ci95": [
+        -0.018421427102596036,
+        -0.009060211221372405
+      ],
+      "families_better": 15
+    },
+    "teacher-control minus M1": {
+      "delta": 0.023019025381779294,
+      "ci95": [
+        0.015366298371502317,
+        0.03166396892760483
+      ],
+      "families_better": 0
+    },
+    "soft4 minus controlled-hard": {
+      "delta": -0.002218172173193419,
+      "ci95": [
+        -0.003232495123029361,
+        -0.0010995291766384095
+      ],
+      "families_better": 13
+    }
+  },
+  "internal": {
+    "identity": "d6d6d23e4050f1a0ae926224b1a498a2f657bf1feb82bb117209781f6b09f8b6",
+    "accepted": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      28,
+      29,
+      31,
+      32,
+      33
+    ],
+    "raw": 408,
+    "valid": 384,
+    "decisions": 70896,
+    "comparisons": [
+      {
+        "pair": [
+          "controlled-soft4",
+          "controlled-hard"
+        ],
+        "wdl": [
+          28,
+          12,
+          24
+        ],
+        "score": 0.53125,
+        "ci95": [
+          0.4375,
+          0.625
+        ]
+      },
+      {
+        "pair": [
+          "controlled-soft4",
+          "deterministic-hard"
+        ],
+        "wdl": [
+          22,
+          22,
+          20
+        ],
+        "score": 0.515625,
+        "ci95": [
+          0.421875,
+          0.6171875
+        ]
+      },
+      {
+        "pair": [
+          "deterministic-hard",
+          "M1"
+        ],
+        "wdl": [
+          22,
+          15,
+          27
+        ],
+        "score": 0.4609375,
+        "ci95": [
+          0.359375,
+          0.5625
+        ]
+      },
+      {
+        "pair": [
+          "controlled-hard",
+          "M1"
+        ],
+        "wdl": [
+          27,
+          14,
+          23
+        ],
+        "score": 0.53125,
+        "ci95": [
+          0.4375,
+          0.625
+        ]
+      },
+      {
+        "pair": [
+          "controlled-soft4",
+          "M1"
+        ],
+        "wdl": [
+          24,
+          20,
+          20
+        ],
+        "score": 0.53125,
+        "ci95": [
+          0.4296875,
+          0.6328125
+        ]
+      },
+      {
+        "pair": [
+          "teacher-control",
+          "M1"
+        ],
+        "wdl": [
+          27,
+          21,
+          16
+        ],
+        "score": 0.5859375,
+        "ci95": [
+          0.4921875,
+          0.6796875
+        ]
+      }
+    ],
+    "records": {
+      "path": "artifacts/runs/rl-c17/internal-v2/records.json",
+      "sha256": "e3f115b3e54a92f652f812d3bb3d17986bf3619920d519f967c4952ac537f9ef"
+    }
+  },
+  "eval_revision": "5d5d15918282a82bbd0117c59f4be5448f3b3bbc",
+  "activity_seconds": {
+    "fit-v1": 19.633265576005215,
+    "internal-v1": 136.88826120200247,
+    "internal-v2": 159.01206878100493
+  }
+}
