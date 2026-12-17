@@ -30,6 +30,7 @@ if VECTOR:
     PAIRS = [('new','old'), ('new','misty'), ('old','misty'), ('new','D10'), ('old','D10')]
 WIDTH = 2*len(PAIRS)
 teacher = None
+schedule = None
 
 
 def setup():
@@ -99,7 +100,13 @@ def openings():
     return games, history
 
 
+def limits(i):
+    return LIMIT if schedule is None else dict(time_limit=schedule[i]['ms']/1000)
+
+
 def sides(i):
+    if schedule is not None:
+        return tuple(schedule[i]['seats'])
     pair = PAIRS[i%WIDTH//2]
     return pair if (i+i//WIDTH)%2==0 else pair[::-1]
 
@@ -139,7 +146,7 @@ def play(i):
                 if d['result']['response']['action']['kind']=='surrender':
                     resign = dict(side=p.side)
             else:
-                d = TRIAL.measure(p,None,searchers[actor],'simd-native',LIMIT)
+                d = TRIAL.measure(p,None,searchers[actor],'simd-native',limits(i))
                 d['arm'] = 'simd-native'
             turns.append(dict(actor=actor,**d))
             if resign:
@@ -189,7 +196,7 @@ def check(item,i,full):
             require(d['arm']=='simd-native' and r['completed_depth']>0 and
                     d['native_identity']==searchers[actor].identity,'bad SIMD identity or depth')
             if full:
-                TRIAL.audit_decision(state,d,LIMIT,portable[actor],protocols[actor],name=actor)
+                TRIAL.audit_decision(state,d,limits(i),portable[actor],protocols[actor],name=actor)
     return any(_family(Position.from_dict(s)) in blocked for s in states[9:])
 
 
