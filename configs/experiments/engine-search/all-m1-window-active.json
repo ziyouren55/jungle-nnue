@@ -1,0 +1,33 @@
+{
+  "stage": "m1-window-active",
+  "acceptance": "M1_primary_H0_protection",
+  "indices": [
+    12,
+    21,
+    26,
+    35,
+    44,
+    53,
+    58,
+    67
+  ],
+  "depth": 6,
+  "seconds": 240,
+  "times": [
+    100,
+    350
+  ],
+  "variants": [
+    {
+      "id": "base",
+      "flags": 0,
+      "capacity": 50000
+    },
+    {
+      "id": "window",
+      "flags": 32,
+      "capacity": 50000
+    }
+  ],
+  "minimum_full_roots": 4
+}

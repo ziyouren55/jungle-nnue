@@ -41,7 +41,7 @@ def summarize(rows,c):
    for ms in c.get('times',[100,350]):
     batch=[r for r in rows if r['kind']=='timed' and r['model']==m and r['ms']==ms]
     timed[str(ms)]={a:dict(nps=sum(r['decisions'][a]['result']['nodes'] for r in batch)/sum(r['decisions'][a]['elapsed'] for r in batch),depth=median(r['decisions'][a]['result']['completed_depth'] for r in batch),errors=sum(bool(r['decisions'][a].get('audit_error')) for r in batch)) for a in ('base',name)}
-   out[name][m]=dict(seconds=times,time_reduction=gain,median_root_reduction=mid,score_mismatches=mismatch,audit_errors=errors,full_roots=len(full),nodes={a:sum(r['decisions'][a]['result']['nodes'] for r in g) for a in ('base',name)},timed=timed,gate=mismatch==0 and errors==0 and all(t[name]['errors']==0 for t in timed.values()) and gain>=.05 and mid>0)
+   out[name][m]=dict(seconds=times,time_reduction=gain,median_root_reduction=mid,score_mismatches=mismatch,audit_errors=errors,full_roots=len(full),nodes={a:sum(r['decisions'][a]['result']['nodes'] for r in g) for a in ('base',name)},timed=timed,gate=len(full)>=c.get('minimum_full_roots',1) and mismatch==0 and errors==0 and all(t[name]['errors']==0 for t in timed.values()) and gain>=.05 and mid>0)
  return out
 def run(stage):
  cp=ROOT/f'configs/experiments/engine-search/all-{stage}.json';c=assets.read(cp)
