@@ -316,6 +316,7 @@ class Search {
         score=int(std::clamp(int64_t(score)+bonus-int64_t(score)*std::abs(bonus)/16384,int64_t(-16384),int64_t(16384)));
     }
     int capture_score(Move m) const {
+        if(m.source<0 || m.source>=S || m.target<0 || m.target>=S) throw std::runtime_error("invalid ranked move");
         int score=1024*std::abs(p.board[m.target]);
 #if JUNGLE_ENGINE_ALL & 1
         if(p.board[m.target]) score+=capture_history[p.side>0?0:1][std::abs(p.board[m.source])-1][std::abs(p.board[m.target])-1][m.target];
