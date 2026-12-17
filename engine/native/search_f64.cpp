@@ -15,6 +15,9 @@
 #if defined(JUNGLE_TT_COMPACT) && !defined(JUNGLE_TT_HASH)
 #error JUNGLE_TT_COMPACT requires JUNGLE_TT_HASH
 #endif
+#if defined(JUNGLE_TT_SAVE) && !defined(JUNGLE_TT_HASH)
+#error JUNGLE_TT_SAVE requires JUNGLE_TT_HASH
+#endif
 #ifdef JUNGLE_LMR_PROFILE
 #include "search_lmr_profile_f64.h"
 #endif
@@ -232,7 +235,12 @@ Key key(const Position& p, int depth
 }
 struct Line { double value; std::vector<Move> pv; };
 enum Bound { EXACT, LOWER, UPPER };
-struct Entry { Line line; Bound bound; };
+struct Entry {
+    Line line; Bound bound;
+#ifdef JUNGLE_TT_SAVE
+    Entry(const Line& value, Bound kind) : line(value), bound(kind) {}
+#endif
+};
 struct Stop {};
 #ifdef JUNGLE_DIRECT_DEN
 thread_local JungleDenStats last_den_stats{};
@@ -395,6 +403,15 @@ class Search {
         TTTimer timer(tt_profile.store_calls,tt_profile.store_ns);
 #endif
         if (ordering && !line.pv.empty()) {
+#ifdef JUNGLE_TT_SAVE
+            Key k=lookup_key(0); auto [it,inserted]=hints.try_emplace(k,line.pv.front());
+            if (!inserted) it->second=line.pv.front();
+            else {
+                size_t cap=capacity ? size_t(capacity) : 50000;
+                if (hints.size()>cap) { hints.erase(hint_fifo.front()); hint_fifo.pop_front(); }
+                hint_fifo.push_back(k);
+            }
+#else
             Key k = lookup_key(0); auto it = hints.find(k);
             if (it != hints.end()) it->second = line.pv.front();
             else {
@@ -402,8 +419,18 @@ class Search {
                 if (hints.size() >= cap) { hints.erase(hint_fifo.front()); hint_fifo.pop_front(); }
                 hints.emplace(k, line.pv.front()); hint_fifo.push_back(k);
             }
+#endif
         }
         if (!capacity) return;
+#ifdef JUNGLE_TT_SAVE
+        Key k=lookup_key(depth); auto [it,inserted]=table.try_emplace(k,line,bound);
+        if (!inserted) {
+            if (it->second.bound!=EXACT || bound==EXACT) it->second={line,bound};
+        } else {
+            if (table.size()>size_t(capacity)) { table.erase(fifo.front()); fifo.pop_front(); }
+            fifo.push_back(k);
+        }
+#else
         Key k = lookup_key(depth); auto it = table.find(k);
         if (it != table.end()) {
             if (it->second.bound != EXACT || bound == EXACT) it->second = {line, bound};
@@ -411,6 +438,7 @@ class Search {
             if (table.size() >= size_t(capacity)) { table.erase(fifo.front()); fifo.pop_front(); }
             table.emplace(k, Entry{line, bound}); fifo.push_back(k);
         }
+#endif
     }
     void order(std::vector<Move>& ms, bool use_hint) {
         Move hint{-1,-1};
@@ -726,6 +754,9 @@ uint64_t paths(Position& p, int depth) {
 extern "C" {
 #ifdef JUNGLE_TT_HASH
 const char* jungle_search_tt_hash_abi() { return "jungle-tt-hash-zobrist-full-key-f64-v1"; }
+#endif
+#ifdef JUNGLE_TT_SAVE
+const char* jungle_search_tt_save_abi() { return "jungle-tt-save-try-emplace-fifo-f64-v1"; }
 #endif
 #ifdef JUNGLE_TT_COMPACT
 const char* jungle_search_tt_compact_abi() { return "jungle-tt-full-key-i8-board-f64-v1"; }

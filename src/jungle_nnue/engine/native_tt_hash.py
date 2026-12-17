@@ -9,11 +9,15 @@ from .native_terra import FLAGS, digest
 HASH_ABI = 'jungle-tt-hash-zobrist-full-key-f64-v1'
 
 
-def build(root, output, *, debug=False, collisions=False, ubsan=False, compact=False):
+def build(root, output, *, debug=False, collisions=False, ubsan=False, compact=False, save=False):
     root, output = Path(root), Path(output)
     output.mkdir(parents=True, exist_ok=True)
     library = output / 'libjungle_simd_tt_hash_f64.so'
     flags = [*FLAGS, '-DJUNGLE_SIMD_FRONT', '-DJUNGLE_SIMD_BLOCK', '-DJUNGLE_TT_HASH']
+    if save:
+        if compact:
+            raise ValueError('TT save and compact keys are independent experiments')
+        flags.append('-DJUNGLE_TT_SAVE')
     if compact:
         flags.append('-DJUNGLE_TT_COMPACT')
     if debug:
