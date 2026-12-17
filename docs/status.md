@@ -2,7 +2,7 @@
 
 更新日期：2026-12-17。
 
-[V2-0 性能剖析](experiments/engine-search-v1/v2-profile-results.md)和 [V2-1 等价向量化](experiments/engine-search-v1/v2-vector-results.md)已完成。组合版 350ms 对冻结库吞吐提升约 69%～75%，保留候选，尚未验证棋力或更换默认库。
+[V2-1 同权重实战](experiments/engine-search-v1/v2-vector-field-results.md)已完成。M1 新版对旧版得分 65.63%，对 Misty-T100 得分 50%，对 D10 无胜。建议推进实战接入验证，默认库和训练路径未变。
 
 [引擎三种模式](specs/engine-modes.md)已完成首版接线与 C14 固定根核对。棋牌室默认不变，离线支持单步和单局。后续按[排期](experiments/engine-search-v1/roadmap.md)准备批次调度与 C15 对称预算对照，尚未启动新训练。
 
