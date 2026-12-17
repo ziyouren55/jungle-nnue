@@ -614,6 +614,9 @@ class Search {
             ++r.probes; auto it = table.find(lookup_key(table_depth));
             if (it != table.end()) {
                 ++r.hits; const Entry& e = it->second;
+#if defined(JUNGLE_ENGINE_ALL) && (JUNGLE_ENGINE_ALL & 128)
+                explore.singular_candidates+=depth>=4 && e.bound==LOWER && !e.line.pv.empty() && std::abs(e.line.value)<=1. && e.line.value<beta;
+#endif
                 if (e.bound == EXACT || (e.bound == LOWER && e.line.value >= beta) || (e.bound == UPPER && e.line.value <= alpha)) {
                     ++r.cutoffs; return e.line;
                 }
@@ -648,6 +651,19 @@ class Search {
             if (!std::isfinite(value) || value < -1. || value > 1.) throw std::runtime_error("invalid native utility");
             Line line{value, {}}; save(table_depth, line, EXACT); return line;
         }
+#if defined(JUNGLE_ENGINE_ALL) && (JUNGLE_ENGINE_ALL & 128)
+        bool pretend_futility=false,pretend_razor=false,pretend_prob=false;
+        if(distance && !immediate_den(p,1) && !immediate_den(p,-1) && (!p.mp || p.mp-p.ply>8) && (!p.mn || p.mn-p.nc>8)) {
+            double values[3];char error[256]{};
+            if(jungle_terra_evaluate(model,p.board.data(),S,p.side,p.ply,p.nc,p.mp,p.mn,values,nullptr,error,sizeof(error))) throw std::runtime_error(error);
+            ++explore.shadow_evals;double value=values[0]-values[1];
+            pretend_futility=depth<=2 && std::isfinite(alpha) && value+.1*depth<=alpha;
+            pretend_razor=depth<=2 && std::isfinite(alpha) && value+.25*depth<=alpha;
+            pretend_prob=depth>=3 && std::isfinite(beta) && value>=beta+.15;
+            explore.futility_candidates+=pretend_futility;explore.razor_candidates+=pretend_razor;explore.prob_candidates+=pretend_prob;
+            explore.null_candidates+=depth>=3 && std::isfinite(beta) && value>=beta && ms.size()>1;
+        }
+#endif
         double alpha_in = alpha; Line best{-std::numeric_limits<double>::infinity(), {}};
 #if defined(JUNGLE_ENGINE_ALL) && JUNGLE_ENGINE_ALL
         order(ms,ordering,distance);
@@ -679,6 +695,9 @@ class Search {
 #ifdef JUNGLE_LMR_PROFILE
             eligible=eligible && !immediate_den(p,1) && !immediate_den(p,-1);
             LmrScope lmr_scope(lmr,r.nodes,lmr_nesting,eligible);
+#if defined(JUNGLE_ENGINE_ALL) && JUNGLE_ENGINE_ALL
+            explore.lmr_candidates+=eligible;
+#endif
 #endif
             try {
 #ifdef JUNGLE_ACCUMULATOR
@@ -712,6 +731,12 @@ class Search {
                     child=pvs_child(-beta,-alpha,scout_window);
                 }
 #elif defined(JUNGLE_DIRECT_DEN)
+#if defined(JUNGLE_ENGINE_ALL) && (JUNGLE_ENGINE_ALL & 256)
+                if(eligible) {
+                    child=visit(depth-2,-beta,-alpha,distance+1,false,extra);
+                    if(-child.value>alpha) { ++explore.lmr_researches;child=visit(depth-1,-beta,-alpha,distance+1,false,extra); }
+                } else
+#endif
                 child = visit(std::max(0,depth-1),-beta,-alpha,distance+1,false,depth ? extra : extra-1);
 #else
                 child = visit(depth - 1, -beta, -alpha, distance + 1);
@@ -765,6 +790,11 @@ class Search {
 #endif
         }
         Bound bound = best.value <= alpha_in ? UPPER : best.value >= beta ? LOWER : EXACT;
+#if defined(JUNGLE_ENGINE_ALL) && (JUNGLE_ENGINE_ALL & 128)
+        explore.futility_unsafe+=pretend_futility && best.value>alpha_in;
+        explore.razor_unsafe+=pretend_razor && best.value>alpha_in;
+        explore.prob_unsafe+=pretend_prob && best.value<beta;
+#endif
         save(table_depth, best, bound); return best;
     }
 public:
@@ -857,8 +887,12 @@ public:
                 den_stats.iterations[depth-1]=difference(den_stats.totals,before_den);
                 proof_depth+=iteration_extra;
 #endif
+#if !defined(JUNGLE_ENGINE_ALL) || !(JUNGLE_ENGINE_ALL & 256)
                 if (line.value >= MATE - proof_depth) { r.reason = PROVEN_WIN; break; }
                 if (forced_loss && line.value <= -MATE + proof_depth) { r.reason = PROVEN_LOSS; break; }
+#else
+                (void)proof_depth;
+#endif
             }
         }
         r.restored = p == original; if (!r.restored) throw std::runtime_error("native root not restored");
@@ -924,6 +958,10 @@ const char* jungle_engine_explore_abi() { return "jungle-engine-independent-expl
 int jungle_engine_explore_flags() { return JUNGLE_ENGINE_ALL; }
 size_t jungle_engine_explore_stats_size() { return sizeof(ExploreStats); }
 int jungle_engine_explore_stats(ExploreStats* out) { if(!out) return 1;*out=last_explore_stats;return 0; }
+#ifdef JUNGLE_LMR_PROFILE
+size_t jungle_engine_explore_lmr_size() { return sizeof(JungleLmrProfile); }
+int jungle_engine_explore_lmr_last(JungleLmrProfile* out) { if(!out) return 1;*out=last_lmr_profile;return 0; }
+#endif
 int jungle_engine_explore_see(const Position* pos,const Move* move,int* out) {
     try { if(!pos || !move || !out) return 1;validate(*pos);auto legal=moves(*pos);if(std::find(legal.begin(),legal.end(),*move)==legal.end()) return 1;*out=exchange_score(*pos,*move);return 0; } catch(...) { return 1; }
 }

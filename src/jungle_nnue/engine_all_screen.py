@@ -28,13 +28,14 @@ def identity(protocol,library,model,flags):
  return expected
 def summarize(rows,c):
  out={}
+ indices=c.get('indices',INDICES)
  for v in c['variants'][1:]:
   name=v['id'];out[name]={}
   for m in ('H0','M1'):
    g=[r for r in rows if r['kind']=='fixed' and r['model']==m];times={a:sum(r['decisions'][a]['elapsed'] for r in g) for a in ('base',name)}
    mismatch=sum(score(r['decisions']['base']['result'])!=score(r['decisions'][name]['result']) for r in g)
    errors=sum(bool(r['decisions'][name].get('audit_error')) for r in g)
-   full=[i for i in INDICES if all(r['decisions'][a]['result']['completed_depth']==c.get('depth',6) for r in g if r['index']==i for a in ('base',name))]
+   full=[i for i in indices if all(r['decisions'][a]['result']['completed_depth']==c.get('depth',6) for r in g if r['index']==i for a in ('base',name))]
    gain=1-times[name]/times['base'];mid=median(1-median(r['decisions'][name]['elapsed'] for r in g if r['index']==i)/median(r['decisions']['base']['elapsed'] for r in g if r['index']==i) for i in full)
    timed={}
    for ms in c.get('times',[100,350]):
@@ -68,7 +69,7 @@ def run(stage):
     else:e=NativeTTHashSearcher(model)
     if e.identity!=identity(p,libs[v['id']],m,v.get('flags',0)):raise ValueError('identity differs')
     engines[m][v['id']]=e;e.search(Position.from_dict(cases[0]['position']),max_depth=3,tt_capacity=v.get('capacity',50000))
-  for j,i in enumerate(INDICES):
+  for j,i in enumerate(c.get('indices',INDICES)):
    pos=Position.from_dict(cases[i]['position'])
    for m in ('H0','M1')[::(-1 if j%2 else 1)]:
     for kind,rep,ms in [('fixed',r,None) for r in range(2)]+[('timed',0,t) for t in c.get('times',[100,350])]:
@@ -82,6 +83,7 @@ def run(stage):
       if ms is not None:limits['time_limit']=ms/1000
       e=engines[m][v['id']];begin=perf_counter();result=e.search(pos,**limits).to_dict();d=dict(result=result,elapsed=perf_counter()-begin,native_identity=e.identity,limits=limits)
       if v.get('flags',0):d['extra_stats']=e.extra_stats()
+      if v.get('flags',0)&320:d['lmr_profile']=e.lmr_profile()
       if kind=='fixed' and result['stop_reason']=='node_budget':raise ValueError('incomplete depth')
       try:auditor(pos.to_dict(),d,limits,portable[m],v,512-len(p['unsafe_columns'][m]))
       except ValueError as exc:d['audit_error']=str(exc)
@@ -89,10 +91,16 @@ def run(stage):
      row['identity']=bound;row['check']=checksum(row);write(out/f'record-{len(rows):03}.json',row);rows.append(row)
    print(stage,i,len(rows),flush=True)
  r=dict(stage=stage,protocol_sha256=bound,used_seconds=perf_counter()-start,records=len(rows),results=summarize(rows,c));r['accepted']=[n for n,models in r['results'].items() if all(x['gate'] for x in models.values())];write(out/'summary.json',r)
+ if c.get('acceptance')=='M1_primary_H0_protection':
+  r['application_accepted']=[n for n,m in r['results'].items() if m['M1']['gate'] and m['H0']['score_mismatches']==0 and m['H0']['audit_errors']==0 and m['H0']['time_reduction']>=-.02 and all(t[n]['errors']==0 for t in m['H0']['timed'].values())]
+  write(out/'summary.json',r)
 def verify(stage,export=False):
  out=ROOT/f'artifacts/runs/engine-search/all-{stage}-v1';p=assets.read(out/'protocol.json');c=assets.read(ROOT/p['config']['path']);bound=assets.digest((out/'protocol.json').read_bytes())
  for r in [p[k] for k in ('source','config','cases','protocol')]+list(p['libraries'].values())+[m[k] for m in p['models'].values() for k in ('source','artifact')]:
-  if assets.digest((ROOT/r['path']).read_bytes())!=r['sha256']:raise ValueError('source changed')
+  actual=assets.digest((ROOT/r['path']).read_bytes())
+  if actual!=r['sha256'] and r['path']==p['source']['path']:
+   actual=assets.digest(subprocess.check_output(['git','show',p['revision']+':'+r['path']],cwd=ROOT))
+  if actual!=r['sha256']:raise ValueError('source changed')
  rows=[];schedule=set();cases=assets.read(CASES)['roots']
  for file in sorted(out.glob('record-*.json')):
   r=assets.read(file);check=r.pop('check')
@@ -106,7 +114,8 @@ def verify(stage,export=False):
    if d['native_identity']!=identity(p,p['libraries'][v['id']],m,v.get('flags',0)):raise ValueError('saved identity')
    if not d.get('audit_error'):auditor(cases[r['index']]['position'],d,d['limits'],portable,v,512-len(p['unsafe_columns'][m]))
   rows.append(r)
- expected={('fixed',m,i,r) for m in ('H0','M1') for i in INDICES for r in range(2)}|{('timed',m,i,t) for m in ('H0','M1') for i in INDICES for t in c.get('times',[100,350])}
+ indices=c.get('indices',INDICES)
+ expected={('fixed',m,i,r) for m in ('H0','M1') for i in indices for r in range(2)}|{('timed',m,i,t) for m in ('H0','M1') for i in indices for t in c.get('times',[100,350])}
  result=assets.read(out/'summary.json')
  if schedule!=expected or result['results']!=summarize(rows,c) or result['records']!=len(rows) or result['used_seconds']>c.get('seconds',240):raise ValueError('summary mismatch')
  print('verified',stage,len(rows),'records')

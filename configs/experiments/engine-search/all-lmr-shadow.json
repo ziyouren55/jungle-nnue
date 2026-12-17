@@ -1,0 +1,1 @@
+{"stage": "lmr-shadow", "depth": 7, "seconds": 360, "times": [100, 350], "variants": [{"id": "base", "flags": 0, "capacity": 50000}, {"id": "candidate", "flags": 64, "capacity": 50000}]}

@@ -15,7 +15,8 @@ def build(root,out,flags,ubsan=False):
  headers=['engine/native/search_explore.h']
  if flags&16:f.append('-DJUNGLE_PVS');headers.append('engine/native/search_pvs_f64.h')
  if flags&32:f.append('-DJUNGLE_ASPIRATION');headers.append('engine/native/search_aspiration_f64.h')
- if flags&64:f.append('-DJUNGLE_LMR_PROFILE');headers.append('engine/native/search_lmr_profile_f64.h')
+ if flags&256 and flags&48:raise ValueError('LMR remains independent of PVS/windows')
+ if flags&320:f.append('-DJUNGLE_LMR_PROFILE');headers.append('engine/native/search_lmr_profile_f64.h')
  if ubsan:f.remove('-O3');f+=['-O1','-g','-fsanitize=undefined','-fno-sanitize-recover=all']
  lib=out/'libjungle_remaining_engine.so'
  try:subprocess.run(['c++',*f,str(root/'engine/native/terra_simd_acc_f64.cpp'),str(root/'engine/native/search_simd_direct_den_acc_f64.cpp'),'-o',str(lib)],check=True,capture_output=True,timeout=60)
@@ -32,6 +33,15 @@ class NativeAllSearcher(NativeTTHashSearcher):
   stats=Stats()
   if self.lib.jungle_engine_explore_stats(ct.byref(stats)):raise ValueError('engine stats missing')
   return {k:getattr(stats,k) for k in KEYS}
+ def lmr_profile(self):
+  names=('examined','eligible','completed','subtree_nodes','outermost_nodes','alpha_improvements','beta_cutoffs','best_changes')
+  class Counts(ct.Structure):_fields_=[(k,ct.c_int64) for k in names]
+  class Profile(ct.Structure):_fields_=[('by_depth',Counts*65)]
+  self.lib.jungle_engine_explore_lmr_size.restype=ct.c_size_t
+  if self.lib.jungle_engine_explore_lmr_size()!=ct.sizeof(Profile):raise ValueError('LMR profile layout')
+  data=Profile();self.lib.jungle_engine_explore_lmr_last.argtypes=[ct.POINTER(Profile)]
+  if self.lib.jungle_engine_explore_lmr_last(ct.byref(data)):raise ValueError('LMR profile missing')
+  return {k:sum(getattr(row,k) for row in data.by_depth) for k in names}
 def audit_all(state,d,limits,portable,identity,safe):
  if identity.get('explore_abi')!=EXPLORE_ABI or d.get('native_identity')!=identity:raise ValueError('exploration identity changed')
  stats=d.get('extra_stats')
@@ -45,8 +55,15 @@ def audit_selective(state,d,limits,portable):
  from .rules import Position
  r=d['result'];depth=r['completed_depth']
  if not 0<depth<=limits['max_depth'] or len(r['iterations'])!=depth or not 0<r['nodes']<=limits['max_nodes']:raise ValueError('selective budget or iterations')
+ if not r.get('root_restored') or not 0<=r['seconds']<=d['elapsed']<30:raise ValueError('selective root or watchdog')
  if r['stop_reason'] not in ('node_budget','time_budget','max_depth'):raise ValueError('selective proof rejected')
+ if r['stop_reason']=='node_budget' and r['nodes']!=limits['max_nodes']:raise ValueError('selective early node stop')
+ if r['stop_reason']=='time_budget' and r['seconds']<limits['time_limit']:raise ValueError('selective early time stop')
+ if r['stop_reason']=='max_depth' and depth!=limits['max_depth']:raise ValueError('selective early depth stop')
+ count=0
  for it in r['iterations']:
+  count+=it['nodes']
+  if it['cumulative_nodes']!=count or count>r['nodes']:raise ValueError('selective iteration accounting')
   pos=state;pv=it['pv']
   if not pv or len(pv)>it['depth']+2:raise ValueError('selective PV length')
   for move in pv:

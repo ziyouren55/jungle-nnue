@@ -1,0 +1,1 @@
+{"stage": "prune-shadow", "depth": 4, "seconds": 360, "times": [100], "variants": [{"id": "base", "flags": 0, "capacity": 50000}, {"id": "candidate", "flags": 128, "capacity": 50000}]}

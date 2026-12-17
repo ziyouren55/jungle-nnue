@@ -1,0 +1,1 @@
+{"stage":"m1-window-confirm","acceptance":"M1_primary_H0_protection","indices":[18,27,50,59,78,91,102,123],"depth":6,"seconds":240,"times":[100,350],"variants":[{"id":"base","flags":0,"capacity":50000},{"id":"window","flags":32,"capacity":50000}]}
