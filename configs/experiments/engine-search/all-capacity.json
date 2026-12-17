@@ -1,0 +1,1 @@
+{"stage":"capacity","depth":6,"seconds":240,"times":[100,350],"variants":[{"id":"base","flags":0,"capacity":50000},{"id":"small","flags":0,"capacity":8192},{"id":"large","flags":0,"capacity":200000}]}
