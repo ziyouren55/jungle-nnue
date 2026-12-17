@@ -150,8 +150,15 @@ void evaluate(const Model& m,const int* board,int side,int64_t ply,int64_t nc,in
             for(int j=0;j<H;++j) front[j]+=w[id*H+j];
 #endif
         }
-        for(int j=0;j<H;++j) front[j]=std::clamp(front[j]+bias[j],0.,FRONT);
-        for(int j=0;j<H/2;++j) input[view*(H/2)+j]=front[j]*front[H/2+j]/4.;
+        #if defined(JUNGLE_HAS_X86_SIMD) && defined(JUNGLE_SIMD_FRONT)
+        if(m.simd_enabled) {
+            jungle_simd_front<H>(front.data(),bias,FRONT,front.data(),input.data()+view*(H/2));
+        } else
+        #endif
+        {
+            for(int j=0;j<H;++j) front[j]=std::clamp(front[j]+bias[j],0.,FRONT);
+            for(int j=0;j<H/2;++j) input[view*(H/2)+j]=front[j]*front[H/2+j]/4.;
+        }
         if(trace) {
             trace->count[view]=int(ids.size()); trace->mirrored[view]=mirror;
             std::copy(ids.begin(),ids.end(),trace->ids[view]); std::copy(front.begin(),front.end(),trace->front[view]);

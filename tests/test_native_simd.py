@@ -16,7 +16,8 @@ class SimdTests(unittest.TestCase):
     def setUpClass(cls):
         cls.temp=TemporaryDirectory(); folder=Path(cls.temp.name); cls.root=Path(__file__).resolve().parents[1]
         cls.libs=[scalar_build(cls.root,folder/'scalar')[0],build(cls.root,folder/'simd')[0],
-                  build(cls.root,folder/'fallback',force_scalar=True)[0]]
+                  build(cls.root,folder/'fallback',force_scalar=True,front=True,block=True)[0],
+                  build(cls.root,folder/'both',front=True,block=True)[0]]
         artifact,sha=write_artifact(folder,safe_inputs=True)
         cls.models=[NativeEvaluator(artifact,lib,sha) for lib in cls.libs]
         cls.searchers=[NativeDenSearcher(cls.models[0]),*[NativeSimdSearcher(m) for m in cls.models[1:]]]
@@ -44,7 +45,7 @@ class SimdTests(unittest.TestCase):
         self.assertEqual(self.searchers[2].identity['simd_backend'],'scalar')
 
     def test_affine_tails_keep_cancellation_order(self):
-        for rows in (1,3,4,5,7,32):
+        for rows in (1,3,4,5,7,16,21,32,63):
             for cols in (1,7,17,529):
                 x=[(-1.)**j*(1.+j%3/8) for j in range(cols)]
                 w=[[((i+j)%11-5)/8 for j in range(cols)] for i in range(rows)]

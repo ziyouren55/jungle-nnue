@@ -14,10 +14,14 @@ SOURCES=(*den.SOURCES,'engine/native/terra_simd_kernels.h','engine/native/terra_
          'engine/native/search_simd_direct_den_acc_f64.cpp')
 
 
-def build(root,output,compiler='c++',force_scalar=False):
+def build(root,output,compiler='c++',force_scalar=False, *, front=False, block=False):
     root,output=Path(root),Path(output); output.mkdir(parents=True,exist_ok=True)
     library=output/'libjungle_simd_direct_den_history_acc_f64.so'
     flags=[*FLAGS,*(['-DJUNGLE_SIMD_FORCE_SCALAR'] if force_scalar else [])]
+    if front:
+        flags.append('-DJUNGLE_SIMD_FRONT')
+    if block:
+        flags.append('-DJUNGLE_SIMD_BLOCK')
     subprocess.run([compiler,*flags,str(root/'engine/native/terra_simd_acc_f64.cpp'),
                     str(root/'engine/native/search_simd_direct_den_acc_f64.cpp'),'-o',str(library)],
                    check=True,capture_output=True,timeout=60)

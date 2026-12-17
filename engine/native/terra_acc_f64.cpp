@@ -141,8 +141,15 @@ public:
         for(int view=0;view<2;++view) {
             int fixed_view=p.side==1 ? view : 1-view; const auto& cache=frame.views[fixed_view];
             std::array<double,H> front{};
-            for(int j=0;j<H;++j) front[j]=std::clamp(cache.raw[j]+bias[j],0.,FRONT);
-            for(int j=0;j<H/2;++j) input[view*(H/2)+j]=front[j]*front[H/2+j]/4.;
+            #if defined(JUNGLE_HAS_X86_SIMD) && defined(JUNGLE_SIMD_FRONT)
+            if(model.simd_enabled) {
+                jungle_simd_front<H>(cache.raw.data(),bias,FRONT,front.data(),input.data()+view*(H/2));
+            } else
+            #endif
+            {
+                for(int j=0;j<H;++j) front[j]=std::clamp(cache.raw[j]+bias[j],0.,FRONT);
+                for(int j=0;j<H/2;++j) input[view*(H/2)+j]=front[j]*front[H/2+j]/4.;
+            }
             if(trace) {
                 trace->count[view]=int(cache.ids.size()); trace->mirrored[view]=cache.mirrored;
                 std::copy(cache.ids.begin(),cache.ids.end(),trace->ids[view]); std::copy(front.begin(),front.end(),trace->front[view]);
