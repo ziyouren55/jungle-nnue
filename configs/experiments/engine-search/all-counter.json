@@ -1,0 +1,1 @@
+{"stage": "counter", "depth": 6, "seconds": 240, "times": [100, 350], "variants": [{"id": "base", "flags": 0, "capacity": 50000}, {"id": "counter", "flags": 4, "capacity": 50000}]}

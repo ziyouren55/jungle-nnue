@@ -1,0 +1,1 @@
+{"stage": "pvs", "depth": 6, "seconds": 240, "times": [100, 350], "variants": [{"id": "base", "flags": 0, "capacity": 50000}, {"id": "pvs", "flags": 16, "capacity": 50000}]}
