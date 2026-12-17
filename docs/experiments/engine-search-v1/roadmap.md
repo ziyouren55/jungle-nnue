@@ -2,6 +2,8 @@
 
 更新日期：2026-12-17。[三种运行模式首版](../../specs/engine-modes.md)已接入，批次调度和 C15 待实施。
 
+[V2-0 性能剖析](v2-profile-results.md)已完成。优先验证 V2-1 的 Float64 向量化，E2c 暂缓。
+
 ## 现状和边界
 
 承接[引擎待办](v2.md)、[C14 方案](../rl-c14/plan.md)和[结果](../rl-c14/results.md)。棋牌室 playground.py 默认 Python，混合 PT-Terra-H512 限时模式可显式选择 simd-f64。C14 的 c14_budget、c14_explore、c14_eval 分别控制行为。原生 direct-den 开关和预算参数已存在，统一用途配置已接入棋牌室和离线入口。保留旧入口和旧实验提交，首版只整理调用与校验，不同时修改搜索。

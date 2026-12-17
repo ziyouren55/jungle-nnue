@@ -2,6 +2,8 @@
 
 更新日期：2026-12-17。
 
+[V2-0 性能剖析](experiments/engine-search-v1/v2-profile-results.md)已完成，128 次重放一致。下一项建议验证 Float64 等价向量化，未更换搜索后端。
+
 [引擎三种模式](specs/engine-modes.md)已完成首版接线与 C14 固定根核对。棋牌室默认不变，离线支持单步和单局。后续按[排期](experiments/engine-search-v1/roadmap.md)准备批次调度与 C15 对称预算对照，尚未启动新训练。
 
 ## 2026-12-17 C14 采集与续训筛查完成
