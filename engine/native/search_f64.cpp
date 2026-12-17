@@ -18,6 +18,9 @@
 #if defined(JUNGLE_TT_SAVE) && !defined(JUNGLE_TT_HASH)
 #error JUNGLE_TT_SAVE requires JUNGLE_TT_HASH
 #endif
+#if defined(JUNGLE_TT_PRIORITY) && !defined(JUNGLE_TT_HASH)
+#error JUNGLE_TT_PRIORITY requires JUNGLE_TT_HASH
+#endif
 #ifdef JUNGLE_LMR_PROFILE
 #include "search_lmr_profile_f64.h"
 #endif
@@ -242,6 +245,11 @@ struct Entry {
 #endif
 };
 struct Stop {};
+#ifdef JUNGLE_TT_PRIORITY
+constexpr int MAX_TT_DEPTH=3*MAX_DEPTH+2;
+struct PriorityStats { int64_t admitted, rejected, evicted, queued, max_admitted_depth; };
+thread_local PriorityStats last_priority_stats{};
+#endif
 #ifdef JUNGLE_DIRECT_DEN
 thread_local JungleDenStats last_den_stats{};
 bool immediate_den(const Position& p,int side) {
@@ -288,6 +296,11 @@ class Search {
     std::unordered_map<Key, Entry, Hash> table; std::list<Key> fifo;
     std::unordered_map<Key, Move, Hash> hints; std::list<Key> hint_fifo;
     Result& r;
+#ifdef JUNGLE_TT_PRIORITY
+    std::array<std::list<Key>,MAX_TT_DEPTH+1> depth_fifo;
+    int shallowest=MAX_TT_DEPTH+1;
+    PriorityStats priority_stats{};
+#endif
 #ifdef JUNGLE_TT_HASH
     uint64_t position_hash;
 #endif
@@ -435,8 +448,22 @@ class Search {
         if (it != table.end()) {
             if (it->second.bound != EXACT || bound == EXACT) it->second = {line, bound};
         } else {
+#ifdef JUNGLE_TT_PRIORITY
+            if (depth<0 || depth>MAX_TT_DEPTH) throw std::runtime_error("invalid TT priority depth");
+            if (table.size()>=size_t(capacity)) {
+                while (shallowest<=MAX_TT_DEPTH && depth_fifo[shallowest].empty()) ++shallowest;
+                if (shallowest>MAX_TT_DEPTH) throw std::runtime_error("empty TT priority queue");
+                if (depth<shallowest) { ++priority_stats.rejected; return; }
+                table.erase(depth_fifo[shallowest].front()); depth_fifo[shallowest].pop_front();
+                ++priority_stats.evicted;
+            }
+            table.emplace(k,Entry{line,bound}); depth_fifo[depth].push_back(k);
+            shallowest=std::min(shallowest,depth); ++priority_stats.admitted;
+            priority_stats.max_admitted_depth=std::max(priority_stats.max_admitted_depth,int64_t(depth));
+#else
             if (table.size() >= size_t(capacity)) { table.erase(fifo.front()); fifo.pop_front(); }
             table.emplace(k, Entry{line, bound}); fifo.push_back(k);
+#endif
         }
 #endif
     }
@@ -621,6 +648,9 @@ public:
     Search(void* m, const Position& position, int md, int64_t mnodes, double tl, int cap, bool ord, bool loss, Cancel* token, Result& out, bool history_mode=false, bool pvs_mode=false, bool aspiration_mode=false, int den_mode=0)
         : model(m), p(position), original(position), max_depth(md), capacity(cap), max_nodes(mnodes), limit(tl),
           ordering(ord), forced_loss(loss), cancel(token), start(Clock::now()), r(out) {
+#ifdef JUNGLE_TT_PRIORITY
+        last_priority_stats={};
+#endif
 #ifdef JUNGLE_TT_HASH
         position_hash=board_hash(p);
 #endif
@@ -720,6 +750,12 @@ public:
         last_den_stats=den_stats;
 #endif
         r.entries = int64_t(table.size()); r.hints = int64_t(hints.size()); r.seconds = seconds();
+#ifdef JUNGLE_TT_PRIORITY
+        for (const auto& queue : depth_fifo) priority_stats.queued+=int64_t(queue.size());
+        if (priority_stats.queued!=r.entries || priority_stats.admitted-priority_stats.evicted!=r.entries)
+            throw std::runtime_error("TT priority queues differ");
+        last_priority_stats=priority_stats;
+#endif
 #ifdef JUNGLE_HISTORY
         last_history_stats = history_stats;
 #endif
@@ -757,6 +793,11 @@ const char* jungle_search_tt_hash_abi() { return "jungle-tt-hash-zobrist-full-ke
 #endif
 #ifdef JUNGLE_TT_SAVE
 const char* jungle_search_tt_save_abi() { return "jungle-tt-save-try-emplace-fifo-f64-v1"; }
+#endif
+#ifdef JUNGLE_TT_PRIORITY
+const char* jungle_search_tt_priority_abi() { return "jungle-tt-priority-depth-fifo-f64-v1"; }
+size_t jungle_search_tt_priority_stats_size() { return sizeof(PriorityStats); }
+int jungle_search_tt_priority_last(PriorityStats* out) { if(!out) return 1; *out=last_priority_stats; return 0; }
 #endif
 #ifdef JUNGLE_TT_COMPACT
 const char* jungle_search_tt_compact_abi() { return "jungle-tt-full-key-i8-board-f64-v1"; }
