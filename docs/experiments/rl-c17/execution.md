@@ -12,3 +12,7 @@ py=artifacts/envs/wsl-cuda-train/bin/python
 $py -Bu -m jungle_nnue.c17_fit smoke
 $py -Bu -m jungle_nnue.c17_fit run
 ```
+
+## 2026-12-17 内部赛修订
+
+1d43f96 的 internal-v1 沿用采集防泄漏名单，预留开局命中自身，384 盘全部无效。原件保留，不看胜负选方案。internal-v2 从旧历史与逐盘记录重建，加入 C15、C16 后与 48 族预留键取并集，要求精确还原采集名单。实际评测只保留真实历史，再加入 C17 全部轨迹，真实重叠仍整族排除。扣除首次 137 秒，剩余活动上限 2263 秒。保持原六组配对、换色、节点、顺序和补位规则，重新运行，完成后独立复核。

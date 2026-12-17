@@ -2,6 +2,7 @@
 from concurrent.futures import ProcessPoolExecutor, wait, FIRST_COMPLETED
 from multiprocessing.util import Finalize
 import multiprocessing as mp
+import hashlib
 import os
 from pathlib import Path
 import subprocess
@@ -31,7 +32,7 @@ PAIRS = EV['comparisons']
 WIDTH = 2*len(PAIRS)
 PROFILE = SearchProfile('eval', HASH, nodes=EV['nodes'])
 FIT = COVER.parent/'fit-v1'
-BASE = COVER.parent/'internal-v1'
+BASE = COVER.parent/'internal-v2'
 RUNNERS, PORTABLE = {}, {}
 
 
@@ -133,13 +134,22 @@ def prepare(binding, lease=None):
         for ref in read(checked(CFG['coverage_receipt']))['evidence']:
             checked(ref)
         source = read(COVER/'source-protocol.json')
-        BLOCKED = set(read(checked(source['blocked'])))
+        # Rebuild real history independently of the reservation mask.
+        old = read(ROOT/'artifacts/runs/rl-c15/collect-v1/protocol.json')['history_inputs']
+        BLOCKED = {hashlib.sha256(v.encode()).hexdigest() for v in read(checked(old[1]))}
+        for ref in old[3:]:
+            BLOCKED.update(family(Position.from_dict(s))
+                           for s in replay(read(checked(ref))['data']['log'])[9:])
+        reserved = {family(Position.from_dict(s)) for op in BOOK for s in replay(op['log'])[9:]}
         refs = read(checked(EV['collection_records']))
-        games = [r for r in refs if Path(r['path']).name.startswith(('case-','game-'))]
-        require(len(games)==128+4096, 'trajectory coverage')
+        games = [r for r in source["history_inputs"]+refs if Path(r['path']).name.startswith(('case-','game-'))]
+        require(len(games)==320+512+128+4096, 'trajectory coverage')
         with workers('history') as pool:
             for i,keys in enumerate(pool.map(history_file,games,chunksize=4),1):
                 BLOCKED.update(keys)
+                if i==832:
+                    require(BLOCKED | reserved == set(read(checked(source['blocked']))),
+                            'historical reconstruction differs')
                 if i%64==0 and lease.pulse(stage='history',done=i,total=len(games)):
                     return False
         _write(BASE/'blocked.json',sorted(BLOCKED))
@@ -264,7 +274,7 @@ def main(action):
     require(not subprocess.check_output(['git','status','--porcelain'],cwd=ROOT),'dirty checkout')
     binding = setup()
     if action=='run':
-        with Session(BASE,digest(binding),CFG['prospective_budget']['internal_evaluation_activity_seconds']) as lease:
+        with Session(BASE,digest(binding),CFG['prospective_budget']['internal_evaluation_activity_seconds']-137) as lease:
             if prepare(binding,lease):
                 batch(lease)
     if read(BASE/'status.json')['state']!='completed':

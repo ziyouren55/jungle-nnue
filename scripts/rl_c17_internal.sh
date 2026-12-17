@@ -3,7 +3,7 @@ set -eu
 cd "$(dirname "$0")/.."
 export PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 py=artifacts/envs/wsl-cuda-train/bin/python
-dir=artifacts/runs/rl-c17/internal-v1
+dir=artifacts/runs/rl-c17/internal-v2
 case "${1:-status}" in
  start|resume)
    mkdir -p "$dir"
