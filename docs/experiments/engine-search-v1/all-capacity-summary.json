@@ -1,0 +1,191 @@
+{
+  "stage": "capacity",
+  "protocol_sha256": "96da1aad2247b5c9d28b2b74ce42207a7efb619c21790b16de82a4251b75ff97",
+  "used_seconds": 38.88763294599994,
+  "records": 64,
+  "results": {
+    "small": {
+      "H0": {
+        "seconds": {
+          "base": 1.814618211996276,
+          "small": 1.7507273030023498
+        },
+        "time_reduction": 0.03520900901994106,
+        "median_root_reduction": -0.0015071631898982418,
+        "score_mismatches": 0,
+        "audit_errors": 0,
+        "full_roots": 8,
+        "nodes": {
+          "base": 550162,
+          "small": 546980
+        },
+        "timed": {
+          "100": {
+            "base": {
+              "nps": 317680.9067647364,
+              "depth": 6.0,
+              "errors": 0
+            },
+            "small": {
+              "nps": 327824.95339522586,
+              "depth": 6.0,
+              "errors": 0
+            }
+          },
+          "350": {
+            "base": {
+              "nps": 318612.1896066955,
+              "depth": 6.5,
+              "errors": 0
+            },
+            "small": {
+              "nps": 337208.72200512205,
+              "depth": 6.0,
+              "errors": 0
+            }
+          }
+        },
+        "gate": false
+      },
+      "M1": {
+        "seconds": {
+          "base": 1.5080104300068342,
+          "small": 1.6973775219885283
+        },
+        "time_reduction": -0.12557412615563668,
+        "median_root_reduction": -0.09056748759541855,
+        "score_mismatches": 0,
+        "audit_errors": 0,
+        "full_roots": 8,
+        "nodes": {
+          "base": 521174,
+          "small": 534122
+        },
+        "timed": {
+          "100": {
+            "base": {
+              "nps": 345840.8426432516,
+              "depth": 6.0,
+              "errors": 0
+            },
+            "small": {
+              "nps": 326771.8995878879,
+              "depth": 5.5,
+              "errors": 0
+            }
+          },
+          "350": {
+            "base": {
+              "nps": 352904.35651466233,
+              "depth": 7.0,
+              "errors": 0
+            },
+            "small": {
+              "nps": 336502.3377987033,
+              "depth": 6.5,
+              "errors": 0
+            }
+          }
+        },
+        "gate": false
+      }
+    },
+    "large": {
+      "H0": {
+        "seconds": {
+          "base": 1.814618211996276,
+          "large": 1.8375818850108772
+        },
+        "time_reduction": -0.012654823401854198,
+        "median_root_reduction": -0.010337667399824002,
+        "score_mismatches": 0,
+        "audit_errors": 0,
+        "full_roots": 8,
+        "nodes": {
+          "base": 550162,
+          "large": 550162
+        },
+        "timed": {
+          "100": {
+            "base": {
+              "nps": 317680.9067647364,
+              "depth": 6.0,
+              "errors": 0
+            },
+            "large": {
+              "nps": 324010.27871681645,
+              "depth": 6.0,
+              "errors": 0
+            }
+          },
+          "350": {
+            "base": {
+              "nps": 318612.1896066955,
+              "depth": 6.5,
+              "errors": 0
+            },
+            "large": {
+              "nps": 321998.8030090048,
+              "depth": 6.5,
+              "errors": 0
+            }
+          }
+        },
+        "gate": false
+      },
+      "M1": {
+        "seconds": {
+          "base": 1.5080104300068342,
+          "large": 1.6720302020075906
+        },
+        "time_reduction": -0.10876567478383614,
+        "median_root_reduction": -0.10257817863506313,
+        "score_mismatches": 0,
+        "audit_errors": 0,
+        "full_roots": 8,
+        "nodes": {
+          "base": 521174,
+          "large": 521174
+        },
+        "timed": {
+          "100": {
+            "base": {
+              "nps": 345840.8426432516,
+              "depth": 6.0,
+              "errors": 0
+            },
+            "large": {
+              "nps": 319916.68412847584,
+              "depth": 5.5,
+              "errors": 0
+            }
+          },
+          "350": {
+            "base": {
+              "nps": 352904.35651466233,
+              "depth": 7.0,
+              "errors": 0
+            },
+            "large": {
+              "nps": 320169.6889857012,
+              "depth": 7.0,
+              "errors": 0
+            }
+          }
+        },
+        "gate": false
+      }
+    }
+  },
+  "accepted": [],
+  "evidence": [
+    {
+      "path": "artifacts/runs/engine-search/all-capacity-v1/protocol.json",
+      "sha256": "96da1aad2247b5c9d28b2b74ce42207a7efb619c21790b16de82a4251b75ff97"
+    },
+    {
+      "path": "artifacts/runs/engine-search/all-capacity-v1/summary.json",
+      "sha256": "04a49a4de244f485f5e5ced272b1c63452fb48fa288339a865b6b4721a33fe12"
+    }
+  ]
+}
