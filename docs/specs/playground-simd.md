@@ -1,14 +1,16 @@
-# 棋牌室H0限时SIMD实验接口
+# 棋牌室限时SIMD实验接口
 
-更新日期：2026-12-16。
+更新日期：2026-12-17。
 
 ## 显式选择与身份
 
-新局参数search_backend可为python（默认）或simd-f64。SIMD只接受mixed-terra-h512模型及time模式，思考时间100／500／1000／3000毫秒；其他模型或固定深度请求会在建立会话前拒绝。原版模型菜单、原生外部对手和固定深度入口保持各自行为。
+新局参数search_backend可为python（默认）、simd-f64（旧SIMD）或simd-v21（V2-1）。旧SIMD只接受mixed-terra-h512，V2-1接受mixed-terra-h512和m1-terra-h512；两种SIMD只接受time模式，思考时间100／500／1000／3000毫秒。M1仅支持V2-1限时实战；其他模型或固定深度请求会在建立会话前拒绝。原版模型菜单、原生外部对手和固定深度入口保持各自行为。
 
 SIMD绑定原simd-v2冻结470922ebb2b231c9fda9ebfa8013c136113faaee的协议SHA256 6c2aa67eaae24c46d26dfaa8d58d080ed3f658b061790774537327cd9f0c3409。H0源权重SHA256为aa351f251150557940430b02985008196c25fb3817772a05a779dd813ff4ea4d，模型二进制导出、库及ABI按该协议逐项核验，不使用其他模型或重新选择权重。运行时身份公开simd_backend=avx2或scalar，机器不支持AVX2时明确保留标量回退身份。
 
 新局先核验冻结文件与实际NativeSimdSearcher身份；会话保存search_backend和native_identity。完整状态、精简状态和导出都保留该身份，AI决策包含原始完整搜索统计及response_seconds。读取状态不启动搜索。
+
+V2-1绑定原v2-vector-v1/both冻结库，SHA256为8970e0dd89b5056c85620cf56f9ce57dec92359f1c5f8022296247349188b243；源权重及二进制模型继续来自原simd-v2协议。M1源SHA256为2a3c2e6e6387824ce39a36e45327384cd6edd74b8ec234a5c87194d9917209ec。V2-1要求AVX2，不回退到另一份库。工作进程池按根目录、后端和模型隔离，哈希及逐步身份审核保持。M1状态评分复用RelationFastEvaluator的probabilities接口，与便携模型核对；读取评分不调用搜索。
 
 ## 子进程和落子边界
 
@@ -28,8 +30,10 @@ SIMD绑定原simd-v2冻结470922ebb2b231c9fda9ebfa8013c136113faaee的协议SHA25
 
     python scripts/play_jungle_agent.py --url http://127.0.0.1:8767 new --model mixed-terra-h512 --backend simd-f64 --time-ms 1000
 
-返回的view_url仍打开同一个会话，页面AI按钮读取会话内所选后端；页面刷新只读状态，不自动落子。本项没有新增页面选择器，默认网页新局仍沿用原后端。CLI／JSON选择后端后再打开页面可用于人机复查。
+返回的view_url仍打开同一个会话，页面AI按钮读取会话内所选后端；页面刷新只读状态，不自动落子。页面提供搜索引擎选择器，随模型和时间／深度模式筛选；H0默认原版，M1仅提供V2-1。回放接手也显示适用后端，恢复会话URL时保留原后端。CLI／JSON仍可创建同一页面会话。
 
 ## 针对性验收
 
 十项针对性测试覆盖严格选择与模型／库／协议／ABI拒绝，真实子进程崩溃、截断JSON、挂起超时和取消回收，零完成及身份／PV分数篡改，四个限时档位真实SIMD搜索、独立落子、精简与完整导出、旧revision拒绝及悔棋；另验证实际复用同一PID、崩溃后重新建立、超时／取消回收后显式恢复、便携模型只加载一次、帧大小／身份／sequence／额外响应拒绝。原棋牌室与Agent接口17项回归一并通过。工程检查在CPU18运行，没有执行长对局、部署或启动服务；页面视觉与真实HTTP服务验收另由E6主流程安排。
+
+2026-12-17的[V2-1接入收尾](../experiments/engine-search-v1/v2-interface-results.md)完成H0/M1交错HTTP、失败不落子、固定节点采集／评估兼容和旧入口回归；网页选择器做Node语义检查，未做浏览器视觉验收。

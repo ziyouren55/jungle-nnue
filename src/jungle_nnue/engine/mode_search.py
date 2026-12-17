@@ -4,19 +4,21 @@ from time import perf_counter
 
 from .exploration import near_move
 from .native_simd import ABI, ALGORITHM
-from .profiles import SIMD, SearchProfile
+from .profiles import SIMD_BACKENDS, VECTOR, VECTOR_SHA, SearchProfile
 from .rules import adjudicate, legal_moves, Move
 
 
 class ModeSearch:
     def __init__(self, profile: SearchProfile, searcher, expected_identity):
-        if not isinstance(profile, SearchProfile) or profile.backend != SIMD:
+        if not isinstance(profile, SearchProfile) or profile.backend not in SIMD_BACKENDS:
             raise ValueError('native search requires a SIMD profile')
         if (searcher.identity != expected_identity or expected_identity.get('search_abi') != ABI
                 or expected_identity.get('history_enabled') is not True
                 or expected_identity.get('den_enabled') is not True):
             raise ValueError('incompatible search identity')
-        if profile.purpose != 'play' and expected_identity.get('simd_backend') != 'avx2':
+        if (profile.backend == VECTOR) != (expected_identity.get('library_sha256') == VECTOR_SHA):
+            raise ValueError('library does not match search profile')
+        if (profile.backend == VECTOR or profile.purpose != 'play') and expected_identity.get('simd_backend') != 'avx2':
             raise ValueError('experiment requires AVX2')
         self._profile = profile
         self._identity = deepcopy(expected_identity)

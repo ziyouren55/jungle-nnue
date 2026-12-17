@@ -24,6 +24,8 @@ for architecture, label in (('P-H128', 'P · H128'), ('PT-H128', 'PT · H128'),
     for pool, size in (('C10', '一万'), ('C100', '十万')):
         LABELS[f'{architecture}-{pool}-L-seed1729'] = f'{label} · CUDA{size}'
 LABELS[MIXED_TERRA_H512] = 'PT-Terra-H512 · BrainKing＋NPZ 混合版'
+M1_TERRA = 'm1-terra-h512'
+LABELS[M1_TERRA] = 'PT-Terra-H512 · M1 G8-L（研究版）'
 LABELS.update({'Dandelion-V201-root64': 'Dandelion · V201 · root64',
                'Misty-D1': 'Misty · 1 层', 'Misty-D2': 'Misty · 2 层',
                'Misty-D4': 'Misty · 4 层', 'Misty-T100': 'Misty · 100 毫秒'})
@@ -137,6 +139,15 @@ class CandidateModels:
             self.cfg['players'][name] = opponent.source
             self.cache[name] = opponent
             return opponent
+        if name == M1_TERRA:
+            from .playground_simd import frozen_binding, portable_model, VECTOR
+            ref = frozen_binding(self.root, VECTOR, 'M1')['models']['M1']['source']
+            portable = portable_model(str(self.root.resolve()), ref['path'], ref['sha256'])
+            self.cache[name] = RelationFastEvaluator(
+                portable.document, {'kind': 'relation-v3', **portable.spec},
+                portable.document['provenance'])
+            self.cfg['players'][name] = ref
+            return self.cache[name]
         if name == MIXED_TERRA_H512:
             item = mixed_terra_h512_player(self.root)
         elif name in self.old['players']:

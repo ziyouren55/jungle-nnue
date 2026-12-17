@@ -16,7 +16,7 @@ from .engine.rules import Move, Position, adjudicate, initial_position, legal_mo
 from .engine.search import search
 from .engine.optimized_search import ALGORITHM as OPTIMIZED_ALGORITHM, search as optimized_search
 from .engine.verification import replay, independent_play
-from .playground_opponents import CandidateModels, LABELS, MIXED_TERRA_H512, NATIVE
+from .playground_opponents import CandidateModels, LABELS, MIXED_TERRA_H512, M1_TERRA, NATIVE
 from .restart_matches import _binding, _write
 from .data.development import sha256_file
 from .playground_agent import ANIMALS, compact_position, compact_state, move_text
@@ -62,12 +62,15 @@ class Playground:
                             'description': ('完整两阶段推荐，root64；每手最多等待60秒。' if k.startswith('Dandelion-')
                                             else '原生手工引擎；档位由对手名称固定。' if k.startswith('Misty-')
                                             else '混合训练选点 18,432 步；94,970 条 BrainKing＋100,000 条 NPZ。' if k == MIXED_TERRA_H512
+                                            else 'M1 G8-L 研究权重，使用 V2-1 限时搜索。' if k == M1_TERRA
                                             else '冻结种子1729；数据量指补充重启局面，另含6134自然局面。')}
                            for k, v in LABELS.items()],
                 'search_depths': [2, 4], 'think_times_ms': list(THINK_TIMES_MS),
                 'search_backends': [{'id':'python', 'label':'原版'},
                                     {'id':playground_simd.BACKEND, 'label':'SIMD实验版',
-                                     'model':MIXED_TERRA_H512, 'search_mode':'time'}],
+                                     'model':MIXED_TERRA_H512, 'search_mode':'time'},
+                                    {'id':playground_simd.VECTOR, 'label':'V2-1 · AVX2',
+                                     'models':[MIXED_TERRA_H512,M1_TERRA], 'search_mode':'time'}],
                 'rules': {'max_plies': 400, 'max_no_capture': 200}}
 
     @staticmethod
@@ -81,7 +84,7 @@ class Playground:
         settings = dict(search_mode=session.search_mode, think_time_ms=session.think_time_ms,
                         search_profile=profile.as_dict(), limits=profile.limits,
                         search_algorithm=OPTIMIZED_ALGORITHM if timed else 'legacy_iterative_alpha_beta_v1')
-        if profile.backend == playground_simd.BACKEND:
+        if profile.backend in playground_simd.SIMD_BACKENDS:
             settings.update(search_backend=profile.backend, search_algorithm=playground_simd.ALGORITHM,
                             native_identity=copy.deepcopy(session.simd_identity))
         return settings
@@ -125,9 +128,11 @@ class Playground:
         name = payload.get('model'); side = payload.get('human_side', 1); depth = payload.get('depth', 2)
         mode = payload.get('search_mode', 'depth'); think_time = payload.get('think_time_ms')
         backend = payload.get('search_backend', 'python')
-        if backend not in ('python', playground_simd.BACKEND):
+        if backend not in ('python', *playground_simd.SIMD_BACKENDS):
             raise ValueError('请选择有效搜索后端')
-        if backend == playground_simd.BACKEND and (name != MIXED_TERRA_H512 or mode != 'time'):
+        if name == M1_TERRA and (backend != playground_simd.VECTOR or mode != 'time'):
+            raise ValueError('M1 仅支持 V2-1 限时搜索')
+        if backend in playground_simd.SIMD_BACKENDS and name != M1_TERRA and (name != MIXED_TERRA_H512 or mode != 'time'):
             raise ValueError('SIMD实验版仅支持混合H0模型按时思考')
         if name not in LABELS or type(side) is not int or side not in (1, -1):
             raise ValueError('模型或执子方无效')
@@ -148,7 +153,9 @@ class Playground:
         opponent = self.loader(name)  # Validate frozen assets before creating a session.
         native_settings = ({'search_mode': 'native', 'think_time_ms': None,
                             'search_algorithm': opponent.kind, 'limits': opponent.limits} if native else None)
-        simd_identity = playground_simd.validate_backend(self.root) if backend == playground_simd.BACKEND else None
+        simd_identity = None
+        if backend in playground_simd.SIMD_BACKENDS:
+            simd_identity = playground_simd.validate_backend(self.root, backend, 'M1' if name == M1_TERRA else 'H0')
         game = Game(initial_position()); origin = None
         if payload.get('replay_id') is not None:
             source = self.replay(payload['replay_id']); index = payload.get('replay_index')
@@ -225,7 +232,7 @@ class Playground:
         settings = self.search_settings(session)
         if session.native_settings is not None:
             return self.native_ai(session, settings)
-        if session.search_backend == playground_simd.BACKEND:
+        if session.search_backend in playground_simd.SIMD_BACKENDS:
             return self.simd_ai(session, settings)
         search_fn = optimized_search if session.search_mode == 'time' else search
         result = search_fn(p, self.loader(session.model), **settings['limits'])
@@ -249,7 +256,8 @@ class Playground:
         p = session.game.position
         try:
             result, decision, response_seconds = playground_simd.choose(
-                self.root, p, session.think_time_ms, session.simd_identity)
+                self.root, p, session.think_time_ms, session.simd_identity,
+                backend=session.search_backend, name='M1' if session.model==M1_TERRA else 'H0')
         except (TimeoutError, InterruptedError, RuntimeError, OSError) as exc:
             raise ValueError('SIMD工作进程未完成，棋盘未落子；可以重试') from exc
         move = Move(*result['move'])

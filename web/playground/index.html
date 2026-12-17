@@ -43,6 +43,7 @@
             <h2>和模型下一局</h2>
             <label class="field"><span class="field-label">选择对手</span><select id="model" class="select" disabled><option>正在读取模型…</option></select></label>
             <p id="opponent-info" class="estimate"></p>
+            <label class="field" id="backend-field" hidden><span class="field-label">搜索引擎</span><select id="backend" class="select"></select></label>
             <div class="split-fields"><label class="field"><span class="field-label">先后手</span><select id="human-side" class="select"><option value="1">我先手 · 黑方</option><option value="-1">AI 先手 · 黑方</option></select></label><label class="field"><span class="field-label">思考档位</span><select id="depth" class="select"><option value="time100">按时 · 0.1 秒</option><option value="time500">按时 · 0.5 秒</option><option value="time1000" selected>按时 · 1 秒</option><option value="time3000">按时 · 3 秒</option><option value="2">原搜索 · 2 层</option><option value="4">原搜索 · 最多 4 层</option></select></label></div>
             <button id="new-game" class="primary full" disabled>新开一局</button>
             <div class="button-row"><button id="undo" class="secondary" disabled>↶ 悔棋</button><button id="export" class="secondary" disabled>导出棋谱</button></div>
@@ -78,7 +79,8 @@
     const modelName = id => app.options?.models.find(model => model.id === id)?.label || id || 'AI';
     function searchSettings() {
       const choice=$('depth').value;
-      return choice.startsWith('time') ? {search_mode:'time',think_time_ms:Number(choice.slice(4))} : {search_mode:'depth',depth:Number(choice)};
+      const search_backend=$('backend').value || 'python';
+      return choice.startsWith('time') ? {search_backend,search_mode:'time',think_time_ms:Number(choice.slice(4))} : {search_mode:'depth',depth:Number(choice)};
     }
     const selectedOpponent = () => app.options?.models.find(model => model.id === (app.mode==='replay'?$('branch-model').value:$('model').value));
     const el = (tag, className, text) => {const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;};
@@ -215,6 +217,18 @@
       $('play-tab').disabled=busy;$('replay-tab').disabled=busy;$('flip').disabled=busy;
       for(const id of ['model','human-side','depth','branch-model'])$(id).disabled=busy || !hasModels;
       const opponent=selectedOpponent();$('depth').disabled=busy || !hasModels || opponent?.kind==='native';
+      const m1=opponent?.id==='m1-terra-h512';
+      if(m1 && !$('depth').value.startsWith('time'))$('depth').value='time1000';
+      for(const o of $('depth').options)o.disabled=m1 && !o.value.startsWith('time');
+      const previous=$('backend').value;
+      const engines=(app.options?.search_backends || []).filter(b=>b.id==='python' ? !m1 :
+        $('depth').value.startsWith('time') && (b.model===opponent?.id || b.models?.includes(opponent?.id)));
+      populateSelect($('backend'),engines,'原版');
+      if(engines.some(b=>b.id===previous))$('backend').value=previous;
+      const backendAnchor=app.mode==='replay' ? $('branch-model').closest('label') : $('opponent-info');
+      backendAnchor.after($('backend-field'));
+      $('backend-field').hidden=engines.length<2 && !m1;
+      $('backend').disabled=busy || engines.length<2;
       $('opponent-info').textContent=opponent?.description || '';
       $('new-game').disabled=busy || !hasModels;$('undo').disabled=busy || !app.session?.can_undo;$('export').disabled=busy || !app.session;
       $('replay-select').disabled=busy || !app.games.length;
@@ -276,12 +290,13 @@
           const state=await api('/api/state?id='+encodeURIComponent(identifier));
           if(!acceptState(state,serial))return;
           app.flipped=state.human_side===-1;$('model').value=state.model;$('human-side').value=String(state.human_side);
-          $('depth').value=state.search_mode==='native'?'time1000':state.search_mode==='time'?'time'+state.think_time_ms:String(state.depth);
+          $('depth').value=state.search_mode==='native'?'time1000':state.search_mode==='time'?'time'+state.think_time_ms:String(state.depth);renderControls();$('backend').value=state.search_backend || 'python';
           if(state.needs_ai)app.error='当前轮到 AI，可以点击下方按钮继续落子。';
           render();
         });
       }
     }
+    $('depth').addEventListener('change',renderControls);
     $('new-game').addEventListener('click',()=>void newGame());$('branch').addEventListener('click',()=>void newGame(true));
     $('undo').addEventListener('click',()=>void sessionAction('/api/undo'));
     $('play-tab').addEventListener('click',()=>void switchMode('play'));$('replay-tab').addEventListener('click',()=>void switchMode('replay'));

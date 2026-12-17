@@ -4,6 +4,9 @@ import hashlib
 import json
 
 SIMD = 'simd-f64'
+VECTOR = 'simd-v21'
+SIMD_BACKENDS = (SIMD, VECTOR)
+VECTOR_SHA = '8970e0dd89b5056c85620cf56f9ce57dec92359f1c5f8022296247349188b243'
 SCHEMA = 'jungle-search-profile-v1'
 
 
@@ -25,7 +28,7 @@ class SearchProfile:
     def __post_init__(self):
         if self.purpose not in ('play', 'collect', 'eval'):
             raise ValueError('unknown search purpose')
-        if self.backend not in ('python', SIMD):
+        if self.backend not in ('python', *SIMD_BACKENDS):
             raise ValueError('unknown search backend')
         if self.backend == 'python' and self.purpose != 'play':
             raise ValueError('experiment profiles require the SIMD backend')

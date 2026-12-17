@@ -9,14 +9,14 @@ from . import playground_simd as assets
 from .engine.game import Game, position_hash
 from .engine.mode_search import ModeSearch
 from .engine.native_simd import NativeSimdSearcher, audit_simd_native
-from .engine.profiles import SearchProfile, digest, match_binding
+from .engine.profiles import SIMD, SIMD_BACKENDS, SearchProfile, digest, match_binding
 from .engine.rules import Move, adjudicate, initial_position, play
 from .engine.verification import replay
 
 
 @contextmanager
 def frozen_runner(root, profile, name):
-    protocol = assets.frozen_binding(root)
+    protocol = assets.frozen_binding(root, profile.backend, name)
     ref = protocol['models'][name]['source']
     portable = assets.portable_model(str(root.resolve()), ref['path'], ref['sha256'])
     model = assets.evaluator(root, protocol, name)
@@ -45,7 +45,7 @@ def frozen_runner(root, profile, name):
 
 def run(args):
     root = Path.cwd()
-    profile = SearchProfile(args.purpose, nodes=args.nodes, time_ms=args.time_ms,
+    profile = SearchProfile(args.purpose, args.backend, nodes=args.nodes, time_ms=args.time_ms,
                             policy=args.policy, seed=args.seed)
     if args.white and args.purpose == 'play':
         raise ValueError('paired games require collect or eval')
@@ -83,6 +83,7 @@ def run(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('purpose', choices=['play', 'collect', 'eval'])
+    parser.add_argument('--backend', choices=SIMD_BACKENDS, default=SIMD)
     parser.add_argument('--model', choices=['H0', 'M1'], default='H0')
     parser.add_argument('--white', choices=['H0', 'M1'], help='play full game with --model as black')
     parser.add_argument('--opening', type=Path, help='replayable jungle-game-v1 prefix')

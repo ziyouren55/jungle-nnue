@@ -2,6 +2,14 @@
 
 更新日期：2026-12-17。
 
+## V2-1显式接入
+
+[接入报告](../docs/experiments/engine-search-v1/v2-interface-results.md)记录H0/M1、旧SIMD/V2-1交错HTTP、状态概率、资产拒绝和失败不落子。已有本机冻结资产时运行：
+
+    CHECK_V21=1 PYTHONPATH=src:tests OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 artifacts/envs/wsl-cuda-train/bin/python -B -m unittest test_vector_integration -v
+
+HTTP只监听127.0.0.1随机端口，使用临时存档并回收工作进程。原有test_engine_modes、test_playground_simd、test_playground及test_playground_agent继续覆盖默认路径和故障回退；本机C14记录重放仍由CHECK_C14单独启用。
+
 ## E6独立确认与显式SIMD接入
 
 [E6协议](../docs/experiments/engine-search-v1/e6.md)固定M1／H0各192盘及外部384盘；不重编原SIMD／E4a库，不混入32盘开发赛。[故障及常驻接入](../docs/experiments/engine-search-v1/e6-interface-results.md)通过：主确认编排五项、外部编排五项、常驻接入十项及原棋牌室／Agent回归17项，共37个不同用例，实际HTTP另13项。原默认与固定深度兼容；H0仅在显式simd-f64限时模式使用冻结库。

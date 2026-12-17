@@ -2,6 +2,8 @@
 
 更新日期：2026-12-17。
 
+[V2-1显式接入](experiments/engine-search-v1/v2-interface-results.md)已完成：修复M1棋牌室概率接口，H0可选原版／旧SIMD／V2-1，M1可选V2-1；采集和评估显式选择新版且保留旧库默认。4项新接入检查及31项相关回归通过，真实HTTP使用临时存档，服务已回收。下一步重新剖析向量化后的TT成本，不启动外部赛或训练。
+
 [D10 自对弈小测](experiments/engine-search-v1/v2-d10-self.md)8 盘全和，四半步往返频繁，未证明模型达到最优。
 
 [Misty 500 万节点小测](experiments/engine-search-v1/v2-misty5-results.md)已完成，配时 M1 对 Misty 为 1 胜 5 和 2 负。D10 对满额 Misty 为 7 胜 1 和，配时组 8 胜。

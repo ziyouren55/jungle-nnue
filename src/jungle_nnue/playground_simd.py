@@ -20,8 +20,9 @@ from .engine.native_terra import NativeEvaluator, digest
 from .engine.rules import Position
 from .pikafish_transfer.relation_inference import RelationCPU
 
-from .engine.profiles import SIMD as BACKEND, SearchProfile
+from .engine.profiles import SIMD as BACKEND, SIMD_BACKENDS, VECTOR, VECTOR_SHA, SearchProfile
 from .engine.mode_search import ModeSearch
+VECTOR_PATH = 'artifacts/runs/engine-search/v2-vector-v1/both/libjungle_simd_direct_den_history_acc_f64.so'
 PROTOCOL_PATH = 'artifacts/runs/engine-search/simd-v2/protocol.json'
 PROTOCOL_SHA256 = '6c2aa67eaae24c46d26dfaa8d58d080ed3f658b061790774537327cd9f0c3409'
 REVISION = '470922ebb2b231c9fda9ebfa8013c136113faaee'
@@ -155,7 +156,9 @@ def read(path):
     return json.loads(path.read_text())
 
 
-def _frozen_binding(root):
+def _frozen_binding(root, backend, name):
+    if backend not in SIMD_BACKENDS or name not in ('H0', 'M1'):
+        raise ValueError('unsupported SIMD configuration')
     root = Path(root)
     path = root / PROTOCOL_PATH
     if digest(path.read_bytes()) != PROTOCOL_SHA256:
@@ -163,16 +166,18 @@ def _frozen_binding(root):
     protocol = read(path)
     if protocol['revision'] != REVISION or protocol['models']['H0']['source']['sha256'] != H0_SHA256:
         raise ValueError('SIMD冻结版本或H0权重不一致')
-    model = protocol['models']['H0']
+    if backend == VECTOR:
+        protocol = dict(protocol, library=dict(path=VECTOR_PATH, sha256=VECTOR_SHA))
+    model = protocol['models'][name]
     for ref in (protocol['library'], model['source'], model['artifact']):
         if digest((root / ref['path']).read_bytes()) != ref['sha256']:
             raise ValueError('SIMD模型或库文件已改变：' + ref['path'])
     return protocol
 
 
-def frozen_binding(root):
+def frozen_binding(root, backend=BACKEND, name='H0'):
     try:
-        return _frozen_binding(root)
+        return _frozen_binding(root, backend, name)
     except OSError as exc:
         raise ValueError('SIMD冻结资产不可读取') from exc
 
@@ -193,64 +198,68 @@ def expected_identity(protocol, backend, name='H0'):
                 direct_den_abi=DEN_ABI, den_enabled=True, simd_abi=SIMD_ABI, simd_backend=backend)
 
 
-def validate_backend(root):
-    protocol = frozen_binding(root)
-    model = evaluator(root, protocol)
+def validate_backend(root, backend=BACKEND, name='H0'):
+    protocol = frozen_binding(root, backend, name)
+    model = evaluator(root, protocol, name)
     try:
         searcher = NativeSimdSearcher(model)
         identity = searcher.identity
-        if identity != expected_identity(protocol, identity['simd_backend']):
+        if backend == VECTOR and identity['simd_backend'] != 'avx2':
+            raise ValueError('V2-1 需要 AVX2')
+        if identity != expected_identity(protocol, identity['simd_backend'], name):
             raise ValueError('SIMD实际后端身份不一致')
-        ref = protocol['models']['H0']['source']
+        ref = protocol['models'][name]['source']
         portable_model(str(Path(root).resolve()), ref['path'], ref['sha256'])
         return identity
     finally:
         model.close()
 
 
-def profile_for(time_ms):
+def profile_for(time_ms, backend=BACKEND):
     if type(time_ms) is not int or time_ms not in TIMES_MS:
         raise ValueError('SIMD思考时间请选择100、500、1000或3000毫秒')
-    return SearchProfile('play', time_ms=time_ms)
+    return SearchProfile('play', backend, time_ms=time_ms)
 
 
 def limits_for(time_ms):
     return profile_for(time_ms).limits
 
 
-def validate_decision(root, protocol, position, decision, limits, identity):
+def validate_decision(root, protocol, position, decision, limits, identity, name='H0'):
     if not isinstance(decision, dict) or set(decision) != {'result', 'elapsed', 'native_identity'}:
         raise ValueError('SIMD工作进程响应不完整')
     result = decision['result']
     if not isinstance(result, dict) or result.get('completed_depth', 0) <= 0 or result.get('move') is None:
         raise ValueError('本次SIMD思考未完成一层搜索，请重试')
-    ref = protocol['models']['H0']['source']
+    ref = protocol['models'][name]['source']
     portable = portable_model(str(Path(root).resolve()), ref['path'], ref['sha256'])
     audit_simd_native(position.to_dict(), decision, limits, portable, identity,
-                      512 - len(protocol['unsafe_columns']['H0']))
+                      512 - len(protocol['unsafe_columns'][name]))
     return result
 
 
-def choose(root, position, time_ms, identity, cancel=None):
+def choose(root, position, time_ms, identity, cancel=None, *, backend=BACKEND, name='H0'):
     command = [sys.executable, '-B', '-m', 'jungle_nnue.playground_simd', 'worker', str(Path(root).resolve())]
+    if backend != BACKEND or name != 'H0':
+        command.extend([backend, name])
     started = time.perf_counter()
     try:
-        protocol = frozen_binding(root)
+        protocol = frozen_binding(root, backend, name)
         if (not isinstance(identity, dict) or identity.get('simd_backend') not in ('avx2', 'scalar')
-                or identity != expected_identity(protocol, identity.get('simd_backend'))):
+                or identity != expected_identity(protocol, identity.get('simd_backend'), name)):
             raise ValueError('SIMD会话身份已改变')
         limits = limits_for(time_ms)
         payload = dict(position=position.to_dict(), time_ms=time_ms, native_identity=identity)
         decision = request(command, payload, PROTOCOL_SHA256, time_ms / 1000 + 2, cancel)
-        protocol = frozen_binding(root)
-        result = validate_decision(root, protocol, position, decision, limits, identity)
+        protocol = frozen_binding(root, backend, name)
+        result = validate_decision(root, protocol, position, decision, limits, identity, name)
         return result, decision, time.perf_counter() - started
     except BaseException:
         discard_worker(command)
         raise
 
 
-def worker(root):
+def worker(root, backend=BACKEND, name='H0'):
     model = None; searcher = None; sequence = 0
     try:
         while True:
@@ -266,13 +275,13 @@ def worker(root):
             sequence = envelope['sequence']; message = envelope['data']
             if not isinstance(message, dict) or set(message) != {'position', 'time_ms', 'native_identity'}:
                 raise ValueError('SIMD请求格式无效')
-            protocol = frozen_binding(root)
-            profile = profile_for(message['time_ms'])
+            protocol = frozen_binding(root, backend, name)
+            profile = profile_for(message['time_ms'], backend)
             position = Position.from_dict(message['position'])
             if model is None:
-                model = evaluator(root, protocol);searcher = NativeSimdSearcher(model)
+                model = evaluator(root, protocol, name);searcher = NativeSimdSearcher(model)
             identity = searcher.identity
-            if identity != message['native_identity'] or identity != expected_identity(protocol, identity['simd_backend']):
+            if identity != message['native_identity'] or identity != expected_identity(protocol, identity['simd_backend'], name):
                 raise ValueError('SIMD工作进程身份不一致')
             runner = ModeSearch(profile, searcher, message['native_identity'])
             decision = runner.decide(position)['main']
@@ -283,6 +292,6 @@ def worker(root):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 3 or sys.argv[1] != 'worker':
+    if len(sys.argv) not in (3, 5) or sys.argv[1] != 'worker':
         raise SystemExit('worker ROOT')
-    worker(Path(sys.argv[2]))
+    worker(Path(sys.argv[2]), *sys.argv[3:])
