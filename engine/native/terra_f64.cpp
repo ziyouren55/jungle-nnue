@@ -39,6 +39,10 @@ struct Model {
     Model(const double* w, size_t nw, const uint32_t* table, size_t nt) {
         if (!w || !table || nw!=WEIGHTS || nt!=TABLE_SIZE) throw std::runtime_error("buffer shape differs");
         weights.assign(w,w+nw);
+#ifdef JUNGLE_PRECISION
+        // Reject nonfinite source values before any floating-to-integer conversion.
+        for(double value:weights) if(!std::isfinite(value)) throw std::runtime_error("nonfinite weight");
+#endif
 #ifdef JUNGLE_SIMD
         auto pack=[](const double* src,int rows,int cols,std::vector<double>& dst) {
             dst.resize(rows*cols);

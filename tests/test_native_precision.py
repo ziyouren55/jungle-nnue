@@ -9,6 +9,16 @@ from jungle_nnue.engine.native_tt_hash import NativeTTHashSearcher
 from jungle_nnue.engine.native_accumulator import NativeAccumulator
 from jungle_nnue.engine.rules import initial_position,legal_moves,play
 class PrecisionTests(unittest.TestCase):
+    def test_nonfinite_dense_weights_rejected_before_integer_conversion(self):
+        from array import array
+        import json
+        from jungle_nnue.engine.native_terra import digest
+        with TemporaryDirectory() as folder:
+            out=Path(folder);artifact,sha=write_artifact(out);root=Path(__file__).resolve().parents[1]
+            lib,_=build(root,out/'bad',16,ubsan=True);weights=array('d');weights.frombytes((out/'weights.f64').read_bytes());meta=json.loads(artifact.read_text())
+            for value in (float('nan'),float('inf'),-float('inf')):
+                weights[3684*512+512]=value;data=weights.tobytes();(out/'weights.f64').write_bytes(data);meta['weights.f64']['sha256']=digest(data);artifact.write_text(json.dumps(meta))
+                with self.assertRaisesRegex(ValueError,'nonfinite weight'):NativeEvaluator(artifact,lib,sha)
     def test_typed_dense_with_reversible_cache(self):
         with TemporaryDirectory() as folder:
             out=Path(folder);artifact,sha=write_artifact(out,safe_inputs=True);root=Path(__file__).resolve().parents[1];pos=initial_position()
