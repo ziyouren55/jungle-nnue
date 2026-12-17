@@ -1,0 +1,2820 @@
+{
+  "roots": 64,
+  "opening_families": 32,
+  "new_rollouts": 512,
+  "reused_deterministic_rollouts": 64,
+  "wdl": [
+    232,
+    119,
+    161
+  ],
+  "score": 0.5693359375,
+  "mean_soft_brier": 0.7890625,
+  "mean_single_brier": 1.203125,
+  "mean_deterministic_brier": 1.1640625,
+  "soft_minus_single": -0.4140625,
+  "soft_minus_single_ci95": [
+    -0.51171875,
+    -0.3125
+  ],
+  "mean_half_total_variation": 0.3828125,
+  "unanimous_roots": 0,
+  "roots_with_multiple_trajectories": 64,
+  "protected_overlap_roots": 0,
+  "interventions": 1709,
+  "probe_calls": 20524,
+  "main_nodes": 243397701,
+  "probe_nodes": 10023859,
+  "probe_node_fraction": 0.03955408924165726,
+  "main_decisions": 81094,
+  "root_metrics": [
+    {
+      "fit_mean": [
+        0.25,
+        0.75,
+        0.0
+      ],
+      "heldout_mean": [
+        0.75,
+        0.0,
+        0.25
+      ],
+      "all_mean": [
+        0.5,
+        0.375,
+        0.125
+      ],
+      "soft_brier": 1.25,
+      "single_brier": 0.5,
+      "deterministic_brier": 0.5,
+      "half_total_variation": 0.75,
+      "entropy_bits": 1.4056390622295665,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 0,
+      "family": 0,
+      "producer_side": 1,
+      "state_sha256": "613619ce19ad4866de178e8e6ad9ab0245e4db2fb4a4da18e9e1295d8ceacb89",
+      "outcomes": [
+        1,
+        -1,
+        -1,
+        -1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 1,
+      "protected_overlap": false,
+      "interventions": 21,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "heldout_mean": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "all_mean": [
+        0.75,
+        0.25,
+        0.0
+      ],
+      "soft_brier": 0.5,
+      "single_brier": 2.0,
+      "deterministic_brier": 0.0,
+      "half_total_variation": 0.5,
+      "entropy_bits": 0.8112781244591328,
+      "distinct_outcomes": 2,
+      "unanimous": false,
+      "root": 1,
+      "family": 0,
+      "producer_side": -1,
+      "state_sha256": "dce0061eecb9bdbcecafd4d26ef47e43146e76c7ca51c3bafa8759badd162e61",
+      "outcomes": [
+        -1,
+        1,
+        1,
+        -1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 30,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.25,
+        0.25,
+        0.5
+      ],
+      "heldout_mean": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "all_mean": [
+        0.125,
+        0.625,
+        0.25
+      ],
+      "soft_brier": 0.875,
+      "single_brier": 2.0,
+      "deterministic_brier": 0.0,
+      "half_total_variation": 0.75,
+      "entropy_bits": 1.2987949406953985,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 2,
+      "family": 1,
+      "producer_side": -1,
+      "state_sha256": "a32f0ca0f58ca3e8067c4f77054893c8b8832780f602eb7871ab4139d959e619",
+      "outcomes": [
+        1,
+        -1,
+        0,
+        0,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 17,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "heldout_mean": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "all_mean": [
+        0.5,
+        0.125,
+        0.375
+      ],
+      "soft_brier": 0.75,
+      "single_brier": 1.5,
+      "deterministic_brier": 1.5,
+      "half_total_variation": 0.25,
+      "entropy_bits": 1.4056390622295665,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 3,
+      "family": 1,
+      "producer_side": 1,
+      "state_sha256": "18dcd440fc0c26277b8ba007f2cb5d7992b5347eeba098ea587edb153ea9095d",
+      "outcomes": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        -1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 22,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.75,
+        0.0,
+        0.25
+      ],
+      "heldout_mean": [
+        0.75,
+        0.0,
+        0.25
+      ],
+      "all_mean": [
+        0.75,
+        0.0,
+        0.25
+      ],
+      "soft_brier": 0.375,
+      "single_brier": 0.5,
+      "deterministic_brier": 2.0,
+      "half_total_variation": 0.0,
+      "entropy_bits": 0.8112781244591328,
+      "distinct_outcomes": 2,
+      "unanimous": false,
+      "root": 4,
+      "family": 2,
+      "producer_side": 1,
+      "state_sha256": "8654a06b6b56829c63a41be0b31d69a6d54b30ffd3358ca05bc76c17ce5b91cb",
+      "outcomes": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 32,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "heldout_mean": [
+        0.25,
+        0.5,
+        0.25
+      ],
+      "all_mean": [
+        0.375,
+        0.375,
+        0.25
+      ],
+      "soft_brier": 0.75,
+      "single_brier": 1.5,
+      "deterministic_brier": 1.5,
+      "half_total_variation": 0.25,
+      "entropy_bits": 1.561278124459133,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 5,
+      "family": 2,
+      "producer_side": -1,
+      "state_sha256": "30a23580c9e4b2a406c3d6290ed3bd8978fe763e60d2c79b1960e85272ee5a83",
+      "outcomes": [
+        1,
+        1,
+        0,
+        -1,
+        0,
+        -1,
+        -1,
+        1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 29,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "heldout_mean": [
+        0.75,
+        0.25,
+        0.0
+      ],
+      "all_mean": [
+        0.625,
+        0.25,
+        0.125
+      ],
+      "soft_brier": 0.5,
+      "single_brier": 0.5,
+      "deterministic_brier": 1.5,
+      "half_total_variation": 0.25,
+      "entropy_bits": 1.2987949406953985,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 6,
+      "family": 3,
+      "producer_side": -1,
+      "state_sha256": "53c289ea9369eaffbba0d7926932fb664a611f33a3af173d21228bc17549d43f",
+      "outcomes": [
+        1,
+        1,
+        0,
+        -1,
+        1,
+        1,
+        -1,
+        1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 34,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.0,
+        0.5,
+        0.5
+      ],
+      "heldout_mean": [
+        0.75,
+        0.0,
+        0.25
+      ],
+      "all_mean": [
+        0.375,
+        0.25,
+        0.375
+      ],
+      "soft_brier": 1.25,
+      "single_brier": 2.0,
+      "deterministic_brier": 0.5,
+      "half_total_variation": 0.75,
+      "entropy_bits": 1.561278124459133,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 7,
+      "family": 3,
+      "producer_side": 1,
+      "state_sha256": "921fbb0e7a9eb8b6fb8eb1855b3553e2a10b0fd436182f81ab210b4b1e39247c",
+      "outcomes": [
+        -1,
+        -1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 36,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.75,
+        0.0,
+        0.25
+      ],
+      "heldout_mean": [
+        0.0,
+        0.25,
+        0.75
+      ],
+      "all_mean": [
+        0.375,
+        0.125,
+        0.5
+      ],
+      "soft_brier": 1.25,
+      "single_brier": 2.0,
+      "deterministic_brier": 1.5,
+      "half_total_variation": 0.75,
+      "entropy_bits": 1.4056390622295665,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 8,
+      "family": 4,
+      "producer_side": 1,
+      "state_sha256": "9e7df632d21df6064b00953e83bcc9cae5b66fe6319dc1903613ca2e07a09185",
+      "outcomes": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        -1,
+        0,
+        0
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 21,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.75,
+        0.0,
+        0.25
+      ],
+      "heldout_mean": [
+        0.25,
+        0.75,
+        0.0
+      ],
+      "all_mean": [
+        0.5,
+        0.375,
+        0.125
+      ],
+      "soft_brier": 1.25,
+      "single_brier": 1.5,
+      "deterministic_brier": 2.0,
+      "half_total_variation": 0.75,
+      "entropy_bits": 1.4056390622295665,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 9,
+      "family": 4,
+      "producer_side": -1,
+      "state_sha256": "6b7bf5c6dcb3b6aaa7e77d7d31fd5a07be819ece7a969172e02c1a52d107cbf6",
+      "outcomes": [
+        1,
+        0,
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        -1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 31,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "heldout_mean": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "all_mean": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "soft_brier": 0.5,
+      "single_brier": 1.0,
+      "deterministic_brier": 1.0,
+      "half_total_variation": 0.0,
+      "entropy_bits": 1.0,
+      "distinct_outcomes": 2,
+      "unanimous": false,
+      "root": 10,
+      "family": 5,
+      "producer_side": -1,
+      "state_sha256": "e5434325f3954693244c6d3ddfa869deb6384bcc82ddb43169a6d018e822d481",
+      "outcomes": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 36,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.25,
+        0.5,
+        0.25
+      ],
+      "heldout_mean": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "all_mean": [
+        0.375,
+        0.375,
+        0.25
+      ],
+      "soft_brier": 0.75,
+      "single_brier": 1.5,
+      "deterministic_brier": 1.5,
+      "half_total_variation": 0.25,
+      "entropy_bits": 1.561278124459133,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 11,
+      "family": 5,
+      "producer_side": 1,
+      "state_sha256": "c982c0ee2ebf2ec72b1177d430fb8296a70bf7c3d5199ffec5b8bd40f3c1da7d",
+      "outcomes": [
+        -1,
+        1,
+        0,
+        -1,
+        1,
+        -1,
+        0,
+        1
+      ],
+      "distinct_trajectories": 7,
+      "baseline_trajectory_repeats": 2,
+      "protected_overlap": false,
+      "interventions": 14,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "heldout_mean": [
+        0.25,
+        0.25,
+        0.5
+      ],
+      "all_mean": [
+        0.375,
+        0.25,
+        0.375
+      ],
+      "soft_brier": 0.75,
+      "single_brier": 1.5,
+      "deterministic_brier": 1.0,
+      "half_total_variation": 0.25,
+      "entropy_bits": 1.561278124459133,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 12,
+      "family": 6,
+      "producer_side": 1,
+      "state_sha256": "ac6c11f4d265476d6ff8888c67c408f5496f29446b557cc601199a5fb4f4b871",
+      "outcomes": [
+        1,
+        0,
+        1,
+        -1,
+        -1,
+        0,
+        0,
+        1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 31,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.25,
+        0.25,
+        0.5
+      ],
+      "heldout_mean": [
+        0.25,
+        0.5,
+        0.25
+      ],
+      "all_mean": [
+        0.25,
+        0.375,
+        0.375
+      ],
+      "soft_brier": 0.75,
+      "single_brier": 1.5,
+      "deterministic_brier": 1.0,
+      "half_total_variation": 0.25,
+      "entropy_bits": 1.561278124459133,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 13,
+      "family": 6,
+      "producer_side": -1,
+      "state_sha256": "af799a7fde0f199475fab9291bb2b2ceafb1c829532094678041b6d743ba86ff",
+      "outcomes": [
+        0,
+        1,
+        -1,
+        0,
+        0,
+        -1,
+        1,
+        -1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 31,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "heldout_mean": [
+        0.25,
+        0.25,
+        0.5
+      ],
+      "all_mean": [
+        0.375,
+        0.375,
+        0.25
+      ],
+      "soft_brier": 1.0,
+      "single_brier": 1.5,
+      "deterministic_brier": 1.0,
+      "half_total_variation": 0.5,
+      "entropy_bits": 1.561278124459133,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 14,
+      "family": 7,
+      "producer_side": -1,
+      "state_sha256": "6507455076df6975c73e7ca69954f56d911595629e60b2abcc53c685a59777e3",
+      "outcomes": [
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        0,
+        1,
+        0
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 33,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.25,
+        0.75,
+        0.0
+      ],
+      "heldout_mean": [
+        0.75,
+        0.25,
+        0.0
+      ],
+      "all_mean": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "soft_brier": 0.875,
+      "single_brier": 1.5,
+      "deterministic_brier": 1.5,
+      "half_total_variation": 0.5,
+      "entropy_bits": 1.0,
+      "distinct_outcomes": 2,
+      "unanimous": false,
+      "root": 15,
+      "family": 7,
+      "producer_side": 1,
+      "state_sha256": "88f318271bd78918724113152ae0ad4475174d47c71f0a77f7308ed2a9e6fb24",
+      "outcomes": [
+        -1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 1,
+      "protected_overlap": false,
+      "interventions": 28,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "heldout_mean": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "all_mean": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "soft_brier": 1.0,
+      "single_brier": 2.0,
+      "deterministic_brier": 2.0,
+      "half_total_variation": 0.5,
+      "entropy_bits": 1.5,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 16,
+      "family": 8,
+      "producer_side": 1,
+      "state_sha256": "4b616d26700e0cb6b14239689f4826fa77aa8708b1f72ae37587ac7241a874a0",
+      "outcomes": [
+        -1,
+        1,
+        -1,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 22,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.75,
+        0.25,
+        0.0
+      ],
+      "heldout_mean": [
+        0.75,
+        0.0,
+        0.25
+      ],
+      "all_mean": [
+        0.75,
+        0.125,
+        0.125
+      ],
+      "soft_brier": 0.5,
+      "single_brier": 0.5,
+      "deterministic_brier": 0.5,
+      "half_total_variation": 0.25,
+      "entropy_bits": 1.061278124459133,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 17,
+      "family": 8,
+      "producer_side": -1,
+      "state_sha256": "c429afd0edbaeabf87e070a8dd440df3259fddfb6dad86c7c3a15c7ecd1b22aa",
+      "outcomes": [
+        1,
+        1,
+        -1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 35,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "heldout_mean": [
+        0.75,
+        0.25,
+        0.0
+      ],
+      "all_mean": [
+        0.625,
+        0.125,
+        0.25
+      ],
+      "soft_brier": 0.75,
+      "single_brier": 2.0,
+      "deterministic_brier": 0.5,
+      "half_total_variation": 0.5,
+      "entropy_bits": 1.2987949406953985,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 18,
+      "family": 9,
+      "producer_side": -1,
+      "state_sha256": "318c5357d584d9cf20ec434db3afccf556b3a3d5e4af846649b2a1be212a5fee",
+      "outcomes": [
+        0,
+        0,
+        1,
+        1,
+        -1,
+        1,
+        1,
+        1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 1,
+      "protected_overlap": false,
+      "interventions": 28,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.0,
+        0.25,
+        0.75
+      ],
+      "heldout_mean": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "all_mean": [
+        0.25,
+        0.375,
+        0.375
+      ],
+      "soft_brier": 1.375,
+      "single_brier": 1.0,
+      "deterministic_brier": 2.0,
+      "half_total_variation": 0.75,
+      "entropy_bits": 1.561278124459133,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 19,
+      "family": 9,
+      "producer_side": 1,
+      "state_sha256": "790653b3290f27c25db013cec40baf5dd558b21761f4481690b18829ed2ba8b9",
+      "outcomes": [
+        -1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        -1,
+        -1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 34,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.25,
+        0.25,
+        0.5
+      ],
+      "heldout_mean": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "all_mean": [
+        0.375,
+        0.25,
+        0.375
+      ],
+      "soft_brier": 0.75,
+      "single_brier": 1.5,
+      "deterministic_brier": 1.5,
+      "half_total_variation": 0.25,
+      "entropy_bits": 1.561278124459133,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 20,
+      "family": 10,
+      "producer_side": 1,
+      "state_sha256": "331450bcd7f381c5aaf720e7314273a2897e34cfe247a3ba97c891eed33d7e68",
+      "outcomes": [
+        -1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        -1
+      ],
+      "distinct_trajectories": 7,
+      "baseline_trajectory_repeats": 1,
+      "protected_overlap": false,
+      "interventions": 13,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.0,
+        0.75,
+        0.25
+      ],
+      "heldout_mean": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "all_mean": [
+        0.25,
+        0.375,
+        0.375
+      ],
+      "soft_brier": 1.375,
+      "single_brier": 2.0,
+      "deterministic_brier": 1.0,
+      "half_total_variation": 0.75,
+      "entropy_bits": 1.561278124459133,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 21,
+      "family": 10,
+      "producer_side": -1,
+      "state_sha256": "2e42f7fcf73fa657b519c1c4df4b15ed21e45819d7a470c96a217f40c3b7a8e1",
+      "outcomes": [
+        -1,
+        -1,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 32,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.75,
+        0.0,
+        0.25
+      ],
+      "heldout_mean": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "all_mean": [
+        0.625,
+        0.125,
+        0.25
+      ],
+      "soft_brier": 0.75,
+      "single_brier": 1.0,
+      "deterministic_brier": 1.5,
+      "half_total_variation": 0.25,
+      "entropy_bits": 1.2987949406953985,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 22,
+      "family": 11,
+      "producer_side": -1,
+      "state_sha256": "c397292e42743bb318df7ba4cc9f427d41ee3e93bb0bd4110658046305af1040",
+      "outcomes": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        -1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 29,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.25,
+        0.5,
+        0.25
+      ],
+      "heldout_mean": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "all_mean": [
+        0.125,
+        0.25,
+        0.625
+      ],
+      "soft_brier": 0.875,
+      "single_brier": 0.0,
+      "deterministic_brier": 2.0,
+      "half_total_variation": 0.75,
+      "entropy_bits": 1.2987949406953985,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 23,
+      "family": 11,
+      "producer_side": 1,
+      "state_sha256": "62141793327c94bf2648aacc54a7593f5f60cf951105b136dbb9232f09bf9659",
+      "outcomes": [
+        0,
+        1,
+        -1,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 29,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.25,
+        0.5,
+        0.25
+      ],
+      "heldout_mean": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "all_mean": [
+        0.375,
+        0.375,
+        0.25
+      ],
+      "soft_brier": 0.75,
+      "single_brier": 1.5,
+      "deterministic_brier": 1.5,
+      "half_total_variation": 0.25,
+      "entropy_bits": 1.561278124459133,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 24,
+      "family": 12,
+      "producer_side": 1,
+      "state_sha256": "3cfdb9b96331b987f5d8d6b0b5c6adf0ff921da01d2f611dd1b95e1fe48b9afb",
+      "outcomes": [
+        -1,
+        1,
+        0,
+        -1,
+        1,
+        1,
+        -1,
+        0
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 25,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.0,
+        0.5,
+        0.5
+      ],
+      "heldout_mean": [
+        0.0,
+        0.75,
+        0.25
+      ],
+      "all_mean": [
+        0.0,
+        0.625,
+        0.375
+      ],
+      "soft_brier": 0.5,
+      "single_brier": 1.5,
+      "deterministic_brier": 0.5,
+      "half_total_variation": 0.25,
+      "entropy_bits": 0.954434002924965,
+      "distinct_outcomes": 2,
+      "unanimous": false,
+      "root": 25,
+      "family": 12,
+      "producer_side": -1,
+      "state_sha256": "be0621276c32e1aa3584f57a0fe707a38576e0d2e3dbb13f88dddfe7334c548e",
+      "outcomes": [
+        0,
+        -1,
+        0,
+        -1,
+        -1,
+        -1,
+        0,
+        -1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 1,
+      "protected_overlap": false,
+      "interventions": 22,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.25,
+        0.5,
+        0.25
+      ],
+      "heldout_mean": [
+        0.25,
+        0.5,
+        0.25
+      ],
+      "all_mean": [
+        0.25,
+        0.5,
+        0.25
+      ],
+      "soft_brier": 0.625,
+      "single_brier": 1.0,
+      "deterministic_brier": 1.0,
+      "half_total_variation": 0.0,
+      "entropy_bits": 1.5,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 26,
+      "family": 13,
+      "producer_side": -1,
+      "state_sha256": "723b4675be08744fec3bd346db850c79f87a687a01196881d8a247e64b48bdb7",
+      "outcomes": [
+        -1,
+        1,
+        -1,
+        0,
+        -1,
+        0,
+        1,
+        -1
+      ],
+      "distinct_trajectories": 6,
+      "baseline_trajectory_repeats": 2,
+      "protected_overlap": false,
+      "interventions": 23,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "heldout_mean": [
+        0.75,
+        0.25,
+        0.0
+      ],
+      "all_mean": [
+        0.625,
+        0.25,
+        0.125
+      ],
+      "soft_brier": 0.5,
+      "single_brier": 0.5,
+      "deterministic_brier": 0.5,
+      "half_total_variation": 0.25,
+      "entropy_bits": 1.2987949406953985,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 27,
+      "family": 13,
+      "producer_side": 1,
+      "state_sha256": "a7d0f9c6880c94212cf833cfa011fa7911031082319c05c10b00797de1aa3c63",
+      "outcomes": [
+        1,
+        -1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        -1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 22,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "heldout_mean": [
+        0.25,
+        0.25,
+        0.5
+      ],
+      "all_mean": [
+        0.625,
+        0.125,
+        0.25
+      ],
+      "soft_brier": 1.5,
+      "single_brier": 1.5,
+      "deterministic_brier": 1.5,
+      "half_total_variation": 0.75,
+      "entropy_bits": 1.2987949406953985,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 28,
+      "family": 14,
+      "producer_side": 1,
+      "state_sha256": "b4fa44d37c3b07fc4cde995a0e427c95b1437cbbcdba811c63e280a927d666df",
+      "outcomes": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        -1,
+        0
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 29,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.75,
+        0.0,
+        0.25
+      ],
+      "heldout_mean": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "all_mean": [
+        0.625,
+        0.0,
+        0.375
+      ],
+      "soft_brier": 0.625,
+      "single_brier": 1.0,
+      "deterministic_brier": 2.0,
+      "half_total_variation": 0.25,
+      "entropy_bits": 0.954434002924965,
+      "distinct_outcomes": 2,
+      "unanimous": false,
+      "root": 29,
+      "family": 14,
+      "producer_side": -1,
+      "state_sha256": "7cb7ac12d8b8c47f6bcff2a0d3dcf5066abdbd5272a9ec09b190584d03282b69",
+      "outcomes": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 24,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.75,
+        0.25,
+        0.0
+      ],
+      "heldout_mean": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "all_mean": [
+        0.625,
+        0.125,
+        0.25
+      ],
+      "soft_brier": 0.875,
+      "single_brier": 1.0,
+      "deterministic_brier": 1.0,
+      "half_total_variation": 0.5,
+      "entropy_bits": 1.2987949406953985,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 30,
+      "family": 15,
+      "producer_side": -1,
+      "state_sha256": "247bbe2f9ab6ec154d81bde51dd00b502dbd59fa908e189c420792815f94954d",
+      "outcomes": [
+        1,
+        1,
+        -1,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 28,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.25,
+        0.5,
+        0.25
+      ],
+      "heldout_mean": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "all_mean": [
+        0.375,
+        0.25,
+        0.375
+      ],
+      "soft_brier": 0.875,
+      "single_brier": 1.0,
+      "deterministic_brier": 1.0,
+      "half_total_variation": 0.5,
+      "entropy_bits": 1.561278124459133,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 31,
+      "family": 15,
+      "producer_side": 1,
+      "state_sha256": "ee9f2c93a9abca78876752b50c5e8a579d5df10c95120eb93ce604979a939dd3",
+      "outcomes": [
+        1,
+        -1,
+        -1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 30,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "heldout_mean": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "all_mean": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "soft_brier": 0.5,
+      "single_brier": 1.0,
+      "deterministic_brier": 1.0,
+      "half_total_variation": 0.0,
+      "entropy_bits": 1.0,
+      "distinct_outcomes": 2,
+      "unanimous": false,
+      "root": 32,
+      "family": 16,
+      "producer_side": 1,
+      "state_sha256": "70f26b42bf23aed3046d8fa7a4be10366852144d2ef023286970ad48cd5c5623",
+      "outcomes": [
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 1,
+      "protected_overlap": false,
+      "interventions": 16,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.25,
+        0.75,
+        0.0
+      ],
+      "heldout_mean": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "all_mean": [
+        0.375,
+        0.625,
+        0.0
+      ],
+      "soft_brier": 0.625,
+      "single_brier": 1.0,
+      "deterministic_brier": 1.0,
+      "half_total_variation": 0.25,
+      "entropy_bits": 0.954434002924965,
+      "distinct_outcomes": 2,
+      "unanimous": false,
+      "root": 33,
+      "family": 16,
+      "producer_side": -1,
+      "state_sha256": "d2fb1dd2f0fdf83faf0d329e6c205d34e9084715a7a3041d0bb330c7a821913a",
+      "outcomes": [
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        1,
+        1,
+        -1
+      ],
+      "distinct_trajectories": 4,
+      "baseline_trajectory_repeats": 3,
+      "protected_overlap": false,
+      "interventions": 6,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.25,
+        0.5,
+        0.25
+      ],
+      "heldout_mean": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "all_mean": [
+        0.375,
+        0.375,
+        0.25
+      ],
+      "soft_brier": 0.75,
+      "single_brier": 1.5,
+      "deterministic_brier": 1.0,
+      "half_total_variation": 0.25,
+      "entropy_bits": 1.561278124459133,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 34,
+      "family": 17,
+      "producer_side": -1,
+      "state_sha256": "5113e06467a1f2425bef859f76a189373907d019619bfd008ab7a8d99db2f7be",
+      "outcomes": [
+        -1,
+        0,
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        0
+      ],
+      "distinct_trajectories": 7,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 24,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.75,
+        0.25,
+        0.0
+      ],
+      "heldout_mean": [
+        0.25,
+        0.75,
+        0.0
+      ],
+      "all_mean": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "soft_brier": 0.875,
+      "single_brier": 1.5,
+      "deterministic_brier": 1.5,
+      "half_total_variation": 0.5,
+      "entropy_bits": 1.0,
+      "distinct_outcomes": 2,
+      "unanimous": false,
+      "root": 35,
+      "family": 17,
+      "producer_side": 1,
+      "state_sha256": "8d0c58ec983d298ee1d56ec630b123f1f0c3fcd91c253026b78320a1e0662a66",
+      "outcomes": [
+        1,
+        1,
+        -1,
+        1,
+        -1,
+        -1,
+        1,
+        -1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 22,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.75,
+        0.0,
+        0.25
+      ],
+      "heldout_mean": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "all_mean": [
+        0.625,
+        0.0,
+        0.375
+      ],
+      "soft_brier": 0.625,
+      "single_brier": 1.0,
+      "deterministic_brier": 1.0,
+      "half_total_variation": 0.25,
+      "entropy_bits": 0.954434002924965,
+      "distinct_outcomes": 2,
+      "unanimous": false,
+      "root": 36,
+      "family": 18,
+      "producer_side": 1,
+      "state_sha256": "0b59b1131204e05d11005f8d4bbea18cd649927a635a5f919484b7ad59330927",
+      "outcomes": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 31,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "heldout_mean": [
+        0.0,
+        0.25,
+        0.75
+      ],
+      "all_mean": [
+        0.25,
+        0.375,
+        0.375
+      ],
+      "soft_brier": 1.25,
+      "single_brier": 2.0,
+      "deterministic_brier": 1.5,
+      "half_total_variation": 0.75,
+      "entropy_bits": 1.561278124459133,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 37,
+      "family": 18,
+      "producer_side": -1,
+      "state_sha256": "a60669ef32bdb3e8249962c2cf116b6bd82be2526dfb1b5adc6b605056facca5",
+      "outcomes": [
+        1,
+        -1,
+        -1,
+        1,
+        0,
+        -1,
+        0,
+        0
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 32,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.25,
+        0.25,
+        0.5
+      ],
+      "heldout_mean": [
+        0.25,
+        0.75,
+        0.0
+      ],
+      "all_mean": [
+        0.25,
+        0.5,
+        0.25
+      ],
+      "soft_brier": 0.875,
+      "single_brier": 0.5,
+      "deterministic_brier": 1.5,
+      "half_total_variation": 0.5,
+      "entropy_bits": 1.5,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 38,
+      "family": 19,
+      "producer_side": -1,
+      "state_sha256": "f68d4a4e063b6d165da5acf730adb67d63fee1abbfd205aee0cd8b9633da62cf",
+      "outcomes": [
+        -1,
+        0,
+        1,
+        0,
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 42,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "heldout_mean": [
+        0.25,
+        0.75,
+        0.0
+      ],
+      "all_mean": [
+        0.375,
+        0.375,
+        0.25
+      ],
+      "soft_brier": 1.25,
+      "single_brier": 1.5,
+      "deterministic_brier": 1.5,
+      "half_total_variation": 0.75,
+      "entropy_bits": 1.561278124459133,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 39,
+      "family": 19,
+      "producer_side": 1,
+      "state_sha256": "7f2b7becbfd43041bc7e6d3b5f05e539e6d29f67b67db11596fd995580cc3760",
+      "outcomes": [
+        1,
+        0,
+        0,
+        1,
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 40,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "heldout_mean": [
+        0.75,
+        0.25,
+        0.0
+      ],
+      "all_mean": [
+        0.625,
+        0.25,
+        0.125
+      ],
+      "soft_brier": 0.5,
+      "single_brier": 0.5,
+      "deterministic_brier": 0.5,
+      "half_total_variation": 0.25,
+      "entropy_bits": 1.2987949406953985,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 40,
+      "family": 20,
+      "producer_side": 1,
+      "state_sha256": "2f5118ff2e7fe4de3dee93f0447081343d6268ee3c9db94f4ffe207147e9f7d6",
+      "outcomes": [
+        1,
+        0,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 34,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.25,
+        0.25,
+        0.5
+      ],
+      "heldout_mean": [
+        0.25,
+        0.5,
+        0.25
+      ],
+      "all_mean": [
+        0.25,
+        0.375,
+        0.375
+      ],
+      "soft_brier": 0.75,
+      "single_brier": 1.5,
+      "deterministic_brier": 1.5,
+      "half_total_variation": 0.25,
+      "entropy_bits": 1.561278124459133,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 41,
+      "family": 20,
+      "producer_side": -1,
+      "state_sha256": "78cf17dbd4583247d06c195d5920e1cd06003bd46b028c529d71d404485e094f",
+      "outcomes": [
+        1,
+        0,
+        -1,
+        0,
+        -1,
+        -1,
+        1,
+        0
+      ],
+      "distinct_trajectories": 7,
+      "baseline_trajectory_repeats": 2,
+      "protected_overlap": false,
+      "interventions": 27,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.25,
+        0.25,
+        0.5
+      ],
+      "heldout_mean": [
+        0.75,
+        0.25,
+        0.0
+      ],
+      "all_mean": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "soft_brier": 0.875,
+      "single_brier": 2.0,
+      "deterministic_brier": 0.5,
+      "half_total_variation": 0.5,
+      "entropy_bits": 1.5,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 42,
+      "family": 21,
+      "producer_side": -1,
+      "state_sha256": "6a48af4b4b2eb8535012a2c2b1026f30ec3b1cd7583257663884400c2e227a10",
+      "outcomes": [
+        0,
+        -1,
+        0,
+        1,
+        1,
+        -1,
+        1,
+        1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 27,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.25,
+        0.25,
+        0.5
+      ],
+      "heldout_mean": [
+        0.75,
+        0.25,
+        0.0
+      ],
+      "all_mean": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "soft_brier": 0.875,
+      "single_brier": 0.5,
+      "deterministic_brier": 2.0,
+      "half_total_variation": 0.5,
+      "entropy_bits": 1.5,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 43,
+      "family": 21,
+      "producer_side": 1,
+      "state_sha256": "e573dc04eb9dae6d551c39af0b6112d53ff1400109e4ae53434a60ca0f0cf85a",
+      "outcomes": [
+        1,
+        0,
+        -1,
+        0,
+        1,
+        1,
+        1,
+        -1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 37,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "heldout_mean": [
+        0.25,
+        0.0,
+        0.75
+      ],
+      "all_mean": [
+        0.375,
+        0.0,
+        0.625
+      ],
+      "soft_brier": 0.5,
+      "single_brier": 1.5,
+      "deterministic_brier": 1.5,
+      "half_total_variation": 0.25,
+      "entropy_bits": 0.954434002924965,
+      "distinct_outcomes": 2,
+      "unanimous": false,
+      "root": 44,
+      "family": 22,
+      "producer_side": 1,
+      "state_sha256": "cd9feb3dd3192bc1df96e8e9b06cbfe475c1be43c935b531405109d7293d7216",
+      "outcomes": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 29,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "heldout_mean": [
+        0.25,
+        0.25,
+        0.5
+      ],
+      "all_mean": [
+        0.375,
+        0.375,
+        0.25
+      ],
+      "soft_brier": 1.0,
+      "single_brier": 1.5,
+      "deterministic_brier": 1.5,
+      "half_total_variation": 0.5,
+      "entropy_bits": 1.561278124459133,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 45,
+      "family": 22,
+      "producer_side": -1,
+      "state_sha256": "db60a7f8cce03572953ec77beabed22766f21955a53ed369f3fdfd6c406a2cb3",
+      "outcomes": [
+        -1,
+        1,
+        1,
+        -1,
+        0,
+        1,
+        -1,
+        0
+      ],
+      "distinct_trajectories": 7,
+      "baseline_trajectory_repeats": 2,
+      "protected_overlap": false,
+      "interventions": 18,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.25,
+        0.5,
+        0.25
+      ],
+      "heldout_mean": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "all_mean": [
+        0.375,
+        0.375,
+        0.25
+      ],
+      "soft_brier": 0.75,
+      "single_brier": 1.5,
+      "deterministic_brier": 1.5,
+      "half_total_variation": 0.25,
+      "entropy_bits": 1.561278124459133,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 46,
+      "family": 23,
+      "producer_side": -1,
+      "state_sha256": "1d137dc4a2395f381350db945668955c45c31b9f14216c8127e1a87f9f904b92",
+      "outcomes": [
+        -1,
+        -1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        -1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 33,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.75,
+        0.25,
+        0.0
+      ],
+      "heldout_mean": [
+        0.0,
+        0.25,
+        0.75
+      ],
+      "all_mean": [
+        0.375,
+        0.25,
+        0.375
+      ],
+      "soft_brier": 1.5,
+      "single_brier": 2.0,
+      "deterministic_brier": 1.5,
+      "half_total_variation": 0.75,
+      "entropy_bits": 1.561278124459133,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 47,
+      "family": 23,
+      "producer_side": 1,
+      "state_sha256": "377c7bb1d1500a94d58c4340ff59e8a950f3fce59b73a1fb219ea4164bbb3fbe",
+      "outcomes": [
+        1,
+        -1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        -1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 22,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.75,
+        0.25,
+        0.0
+      ],
+      "heldout_mean": [
+        0.75,
+        0.0,
+        0.25
+      ],
+      "all_mean": [
+        0.75,
+        0.125,
+        0.125
+      ],
+      "soft_brier": 0.5,
+      "single_brier": 0.5,
+      "deterministic_brier": 1.5,
+      "half_total_variation": 0.25,
+      "entropy_bits": 1.061278124459133,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 48,
+      "family": 24,
+      "producer_side": 1,
+      "state_sha256": "d96c90f1c330a1983e1c2b4a8df8d7babccc45737c13d5878fa33da89d48fac4",
+      "outcomes": [
+        1,
+        1,
+        1,
+        -1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 25,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.25,
+        0.75,
+        0.0
+      ],
+      "heldout_mean": [
+        0.75,
+        0.25,
+        0.0
+      ],
+      "all_mean": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "soft_brier": 0.875,
+      "single_brier": 0.5,
+      "deterministic_brier": 2.0,
+      "half_total_variation": 0.5,
+      "entropy_bits": 1.0,
+      "distinct_outcomes": 2,
+      "unanimous": false,
+      "root": 49,
+      "family": 24,
+      "producer_side": -1,
+      "state_sha256": "c753ee163a8c7165bcc13227cff22d2d496f879c725c704c419282eceba6eb2c",
+      "outcomes": [
+        1,
+        -1,
+        -1,
+        -1,
+        1,
+        -1,
+        1,
+        1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 17,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "heldout_mean": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "all_mean": [
+        0.5,
+        0.375,
+        0.125
+      ],
+      "soft_brier": 0.625,
+      "single_brier": 1.0,
+      "deterministic_brier": 1.0,
+      "half_total_variation": 0.25,
+      "entropy_bits": 1.4056390622295665,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 50,
+      "family": 25,
+      "producer_side": -1,
+      "state_sha256": "de3daf6ad6a49d4fe2ca653b3a893f68d0f9d019f5a78c80ec340eaf36095b91",
+      "outcomes": [
+        1,
+        0,
+        -1,
+        1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 39,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.25,
+        0.5,
+        0.25
+      ],
+      "heldout_mean": [
+        0.25,
+        0.5,
+        0.25
+      ],
+      "all_mean": [
+        0.25,
+        0.5,
+        0.25
+      ],
+      "soft_brier": 0.625,
+      "single_brier": 1.0,
+      "deterministic_brier": 1.5,
+      "half_total_variation": 0.0,
+      "entropy_bits": 1.5,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 51,
+      "family": 25,
+      "producer_side": 1,
+      "state_sha256": "f4f589fe70a967b16e2b617718d05c0806fd8a71f81985ed6e6f9c03e48f7c96",
+      "outcomes": [
+        -1,
+        0,
+        -1,
+        1,
+        1,
+        -1,
+        0,
+        -1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 34,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.25,
+        0.25,
+        0.5
+      ],
+      "heldout_mean": [
+        0.75,
+        0.25,
+        0.0
+      ],
+      "all_mean": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "soft_brier": 0.875,
+      "single_brier": 0.5,
+      "deterministic_brier": 0.5,
+      "half_total_variation": 0.5,
+      "entropy_bits": 1.5,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 52,
+      "family": 26,
+      "producer_side": 1,
+      "state_sha256": "8d90cde2e5b381c757e34429f9752015079c6e86fb0e341bdc1af9c8f1f0138a",
+      "outcomes": [
+        1,
+        0,
+        0,
+        -1,
+        1,
+        -1,
+        1,
+        1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 32,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.25,
+        0.75,
+        0.0
+      ],
+      "heldout_mean": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "all_mean": [
+        0.125,
+        0.875,
+        0.0
+      ],
+      "soft_brier": 0.125,
+      "single_brier": 2.0,
+      "deterministic_brier": 0.0,
+      "half_total_variation": 0.25,
+      "entropy_bits": 0.5435644431995964,
+      "distinct_outcomes": 2,
+      "unanimous": false,
+      "root": 53,
+      "family": 26,
+      "producer_side": -1,
+      "state_sha256": "8ebcf0911a3256b8bf828e215d7024f57b51524acafd7f98467e6615a6bebbd1",
+      "outcomes": [
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "distinct_trajectories": 7,
+      "baseline_trajectory_repeats": 1,
+      "protected_overlap": false,
+      "interventions": 13,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "heldout_mean": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "all_mean": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "soft_brier": 0.5,
+      "single_brier": 1.0,
+      "deterministic_brier": 2.0,
+      "half_total_variation": 0.0,
+      "entropy_bits": 1.0,
+      "distinct_outcomes": 2,
+      "unanimous": false,
+      "root": 54,
+      "family": 27,
+      "producer_side": -1,
+      "state_sha256": "2fa8e7319248066ecc5cde3beb66244a7209912f5185232a31c68cd4f52170f8",
+      "outcomes": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        -1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 28,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.75,
+        0.25,
+        0.0
+      ],
+      "heldout_mean": [
+        0.25,
+        0.5,
+        0.25
+      ],
+      "all_mean": [
+        0.5,
+        0.375,
+        0.125
+      ],
+      "soft_brier": 1.0,
+      "single_brier": 1.5,
+      "deterministic_brier": 1.0,
+      "half_total_variation": 0.5,
+      "entropy_bits": 1.4056390622295665,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 55,
+      "family": 27,
+      "producer_side": 1,
+      "state_sha256": "72ae26eae84321919621f37ec386edb41c22f0abfcb26ff498b4cfaf5d1c1ffa",
+      "outcomes": [
+        1,
+        1,
+        -1,
+        1,
+        -1,
+        -1,
+        1,
+        0
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 26,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "heldout_mean": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "all_mean": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "soft_brier": 0.5,
+      "single_brier": 1.0,
+      "deterministic_brier": 1.0,
+      "half_total_variation": 0.0,
+      "entropy_bits": 1.0,
+      "distinct_outcomes": 2,
+      "unanimous": false,
+      "root": 56,
+      "family": 28,
+      "producer_side": 1,
+      "state_sha256": "98ca27f244ee1f6e435252b5854b44c90be663ad92e7ddcc279072a501a4c4aa",
+      "outcomes": [
+        -1,
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "distinct_trajectories": 7,
+      "baseline_trajectory_repeats": 2,
+      "protected_overlap": false,
+      "interventions": 13,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.25,
+        0.5,
+        0.25
+      ],
+      "heldout_mean": [
+        0.25,
+        0.75,
+        0.0
+      ],
+      "all_mean": [
+        0.25,
+        0.625,
+        0.125
+      ],
+      "soft_brier": 0.5,
+      "single_brier": 0.5,
+      "deterministic_brier": 0.5,
+      "half_total_variation": 0.25,
+      "entropy_bits": 1.2987949406953985,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 57,
+      "family": 28,
+      "producer_side": -1,
+      "state_sha256": "15ee6e8f092158332af22754b0760680a8ffb73410d9a54823b405e45a8383a5",
+      "outcomes": [
+        -1,
+        -1,
+        0,
+        1,
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 19,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "heldout_mean": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "all_mean": [
+        0.5,
+        0.375,
+        0.125
+      ],
+      "soft_brier": 0.625,
+      "single_brier": 1.0,
+      "deterministic_brier": 1.0,
+      "half_total_variation": 0.25,
+      "entropy_bits": 1.4056390622295665,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 58,
+      "family": 29,
+      "producer_side": -1,
+      "state_sha256": "bb33722783ca78ee3213069e554f1adac3a547ce45aaae58d24640e9672d5d6e",
+      "outcomes": [
+        1,
+        1,
+        -1,
+        0,
+        -1,
+        -1,
+        1,
+        1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 36,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "heldout_mean": [
+        0.75,
+        0.0,
+        0.25
+      ],
+      "all_mean": [
+        0.625,
+        0.25,
+        0.125
+      ],
+      "soft_brier": 0.75,
+      "single_brier": 0.5,
+      "deterministic_brier": 1.5,
+      "half_total_variation": 0.5,
+      "entropy_bits": 1.2987949406953985,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 59,
+      "family": 29,
+      "producer_side": 1,
+      "state_sha256": "aa92a847912c47e2e75f8b456c02abb18dec3770a411f8e81147214cbe7da8bd",
+      "outcomes": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 19,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.25,
+        0.75,
+        0.0
+      ],
+      "heldout_mean": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "all_mean": [
+        0.375,
+        0.375,
+        0.25
+      ],
+      "soft_brier": 1.375,
+      "single_brier": 2.0,
+      "deterministic_brier": 1.0,
+      "half_total_variation": 0.75,
+      "entropy_bits": 1.561278124459133,
+      "distinct_outcomes": 3,
+      "unanimous": false,
+      "root": 60,
+      "family": 30,
+      "producer_side": 1,
+      "state_sha256": "85bd17a059d286635562ca27568ad510483ec160d3dc2c61b93ba6c2a058da05",
+      "outcomes": [
+        -1,
+        1,
+        -1,
+        -1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 26,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.75,
+        0.25,
+        0.0
+      ],
+      "heldout_mean": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "all_mean": [
+        0.875,
+        0.125,
+        0.0
+      ],
+      "soft_brier": 0.125,
+      "single_brier": 0.0,
+      "deterministic_brier": 0.0,
+      "half_total_variation": 0.25,
+      "entropy_bits": 0.5435644431995964,
+      "distinct_outcomes": 2,
+      "unanimous": false,
+      "root": 61,
+      "family": 30,
+      "producer_side": -1,
+      "state_sha256": "1f7fed0b02f32d726b65a470a338be2de3c6da9fe1d653a048e3824e230669dd",
+      "outcomes": [
+        1,
+        1,
+        1,
+        -1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "distinct_trajectories": 7,
+      "baseline_trajectory_repeats": 1,
+      "protected_overlap": false,
+      "interventions": 10,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.75,
+        0.25,
+        0.0
+      ],
+      "heldout_mean": [
+        0.75,
+        0.25,
+        0.0
+      ],
+      "all_mean": [
+        0.75,
+        0.25,
+        0.0
+      ],
+      "soft_brier": 0.375,
+      "single_brier": 0.5,
+      "deterministic_brier": 0.5,
+      "half_total_variation": 0.0,
+      "entropy_bits": 0.8112781244591328,
+      "distinct_outcomes": 2,
+      "unanimous": false,
+      "root": 62,
+      "family": 31,
+      "producer_side": -1,
+      "state_sha256": "9741a64ae2d0cc875db7c3b9f3326d260ee830cdcd37cfe99f256a512e8314e8",
+      "outcomes": [
+        1,
+        1,
+        -1,
+        1,
+        1,
+        1,
+        1,
+        -1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 23,
+      "eligible_for_training": false
+    },
+    {
+      "fit_mean": [
+        0.75,
+        0.0,
+        0.25
+      ],
+      "heldout_mean": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "all_mean": [
+        0.625,
+        0.0,
+        0.375
+      ],
+      "soft_brier": 0.625,
+      "single_brier": 1.0,
+      "deterministic_brier": 1.0,
+      "half_total_variation": 0.25,
+      "entropy_bits": 0.954434002924965,
+      "distinct_outcomes": 2,
+      "unanimous": false,
+      "root": 63,
+      "family": 31,
+      "producer_side": 1,
+      "state_sha256": "103cfd9f0c4ec9010a82a2ddb43f46fcc4c8c445ffe24993cb518f8402a7b23a",
+      "outcomes": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "distinct_trajectories": 8,
+      "baseline_trajectory_repeats": 0,
+      "protected_overlap": false,
+      "interventions": 38,
+      "eligible_for_training": false
+    }
+  ],
+  "training": false,
+  "external_matches": false,
+  "schema": "jungle-c16-summary-v1",
+  "run": "4a7bac45fc7e5e916ab5f8723b711faee03355e7f2c790d34a936f5d5829d25b",
+  "record_date": "2026-12-17",
+  "activity_seconds": 151.38970715500182,
+  "zero_probes": 0,
+  "eligible_decisions": 6985,
+  "evidence": [
+    {
+      "path": "artifacts/runs/rl-c16/continuations-v1/protocol.json",
+      "sha256": "34238afc071e9cc4e61df425ea80711a7df96ec5046e49ef0041d5775f974976"
+    },
+    {
+      "path": "artifacts/runs/rl-c16/continuations-v1/roots.json",
+      "sha256": "98c2ba65d1ab11a8cfbaef7415759f6b5d79440fe85777228e5f7b4954a7f0b6"
+    },
+    {
+      "path": "artifacts/runs/rl-c16/continuations-v1/records.json",
+      "sha256": "c252b091e370cf5a19ef81ddf65b1ee697114e382a6aba44cd574a56e8b109e2"
+    },
+    {
+      "path": "artifacts/runs/rl-c16/continuations-v1/summary.json",
+      "sha256": "704df3190a7cfe5a0e876a48c6db94935154ae1b6a6f546bbebe24c2aef63845"
+    }
+  ],
+  "supplementary": [
+    {
+      "path": "artifacts/runs/rl-c16/continuations-v1/validation.json",
+      "sha256": "688d9879389d8b25e015ba05e8fe75e1354cbcad52114c350e80d19e2628a5b1"
+    },
+    {
+      "path": "artifacts/runs/rl-c16/continuations-v1/estimator-check.json",
+      "sha256": "9f21a81b3d5dc9dffb12f5140b31d13fb076c930fd19359323170c146efa00e9"
+    }
+  ]
+}
