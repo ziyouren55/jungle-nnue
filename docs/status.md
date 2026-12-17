@@ -2,6 +2,8 @@
 
 更新日期：2026-12-17。
 
+[M1 时间预算小测](experiments/engine-search-v1/v2-time-results.md)已完成。D10 四档各 8 盘，两版均无胜。Misty 历史开局子集得分旧版 41.67%、新版 66.67%。
+
 [V2-1 同权重实战](experiments/engine-search-v1/v2-vector-field-results.md)已完成。M1 新版对旧版得分 65.63%，对 Misty-T100 得分 50%，对 D10 无胜。建议推进实战接入验证，默认库和训练路径未变。
 
 [引擎三种模式](specs/engine-modes.md)已完成首版接线与 C14 固定根核对。棋牌室默认不变，离线支持单步和单局。后续按[排期](experiments/engine-search-v1/roadmap.md)准备批次调度与 C15 对称预算对照，尚未启动新训练。

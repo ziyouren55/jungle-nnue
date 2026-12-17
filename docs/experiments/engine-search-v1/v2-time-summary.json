@@ -1,0 +1,1194 @@
+{
+  "identity": "50069d2aed3c607fcfe29c6fb123d6afced5c7fa8dbf594926602d9e13a2807f",
+  "decisions": 19791,
+  "groups": [
+    {
+      "source": "v2-baseline-v1",
+      "opponent": "misty",
+      "ms": 100,
+      "arm": "new",
+      "wdl": [
+        2,
+        2,
+        2
+      ],
+      "score": 0.5,
+      "ours_ms": 105.14570355826929,
+      "other_ms": 91.91677247496717,
+      "ours_median": 106.6343589995995,
+      "other_median": 98.32019400073477,
+      "nodes": 27444.91327913279,
+      "depth": 5.8075880758807585,
+      "games": [
+        {
+          "id": 64,
+          "opening": 0,
+          "side": 1,
+          "value": 1,
+          "reason": "den",
+          "nodes": 1241591,
+          "depth": 293
+        },
+        {
+          "id": 66,
+          "opening": 0,
+          "side": -1,
+          "value": 0,
+          "reason": "no_capture",
+          "nodes": 3776911,
+          "depth": 709
+        },
+        {
+          "id": 68,
+          "opening": 1,
+          "side": 1,
+          "value": 0,
+          "reason": "max_plies",
+          "nodes": 5314976,
+          "depth": 1218
+        },
+        {
+          "id": 70,
+          "opening": 1,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 4195672,
+          "depth": 979
+        },
+        {
+          "id": 72,
+          "opening": 2,
+          "side": 1,
+          "value": 1,
+          "reason": "den",
+          "nodes": 4638240,
+          "depth": 844
+        },
+        {
+          "id": 74,
+          "opening": 2,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 1086956,
+          "depth": 243
+        }
+      ]
+    },
+    {
+      "source": "v2-baseline-v1",
+      "opponent": "misty",
+      "ms": 100,
+      "arm": "old",
+      "wdl": [
+        4,
+        1,
+        1
+      ],
+      "score": 0.75,
+      "ours_ms": 99.21923441275563,
+      "other_ms": 96.16299904904821,
+      "ours_median": 102.5657394998234,
+      "other_median": 100.60686100041494,
+      "nodes": 12728.08510638298,
+      "depth": 4.64468085106383,
+      "games": [
+        {
+          "id": 65,
+          "opening": 0,
+          "side": 1,
+          "value": 1,
+          "reason": "den",
+          "nodes": 292462,
+          "depth": 106
+        },
+        {
+          "id": 67,
+          "opening": 0,
+          "side": -1,
+          "value": 1,
+          "reason": "den",
+          "nodes": 1072809,
+          "depth": 433
+        },
+        {
+          "id": 69,
+          "opening": 1,
+          "side": 1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 2342283,
+          "depth": 835
+        },
+        {
+          "id": 71,
+          "opening": 1,
+          "side": -1,
+          "value": 1,
+          "reason": "den",
+          "nodes": 739266,
+          "depth": 282
+        },
+        {
+          "id": 73,
+          "opening": 2,
+          "side": 1,
+          "value": 0,
+          "reason": "no_capture",
+          "nodes": 1270320,
+          "depth": 430
+        },
+        {
+          "id": 75,
+          "opening": 2,
+          "side": -1,
+          "value": 1,
+          "reason": "den",
+          "nodes": 265060,
+          "depth": 97
+        }
+      ]
+    },
+    {
+      "source": "v2-field-v1",
+      "opponent": "misty",
+      "ms": 100,
+      "arm": "new",
+      "wdl": [
+        5,
+        1,
+        0
+      ],
+      "score": 0.9166666666666666,
+      "ours_ms": 104.21058970368904,
+      "other_ms": 95.55308280237972,
+      "ours_median": 106.11592100030975,
+      "other_median": 100.5740259997765,
+      "nodes": 26388.69777777778,
+      "depth": 5.645925925925926,
+      "games": [
+        {
+          "id": 76,
+          "opening": 0,
+          "side": 1,
+          "value": 0,
+          "reason": "max_plies",
+          "nodes": 6164359,
+          "depth": 1323
+        },
+        {
+          "id": 78,
+          "opening": 0,
+          "side": -1,
+          "value": 1,
+          "reason": "den",
+          "nodes": 620222,
+          "depth": 157
+        },
+        {
+          "id": 80,
+          "opening": 1,
+          "side": 1,
+          "value": 1,
+          "reason": "den",
+          "nodes": 4856223,
+          "depth": 949
+        },
+        {
+          "id": 82,
+          "opening": 1,
+          "side": -1,
+          "value": 1,
+          "reason": "den",
+          "nodes": 759758,
+          "depth": 172
+        },
+        {
+          "id": 84,
+          "opening": 2,
+          "side": 1,
+          "value": 1,
+          "reason": "den",
+          "nodes": 4485487,
+          "depth": 996
+        },
+        {
+          "id": 86,
+          "opening": 2,
+          "side": -1,
+          "value": 1,
+          "reason": "den",
+          "nodes": 926322,
+          "depth": 214
+        }
+      ]
+    },
+    {
+      "source": "v2-field-v1",
+      "opponent": "misty",
+      "ms": 100,
+      "arm": "old",
+      "wdl": [
+        1,
+        1,
+        4
+      ],
+      "score": 0.25,
+      "ours_ms": 101.10506517736286,
+      "other_ms": 94.98558761953042,
+      "ours_median": 103.80265999992844,
+      "other_median": 100.6221185002687,
+      "nodes": 15090.83277027027,
+      "depth": 5.234797297297297,
+      "games": [
+        {
+          "id": 77,
+          "opening": 0,
+          "side": 1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 2396473,
+          "depth": 979
+        },
+        {
+          "id": 79,
+          "opening": 0,
+          "side": -1,
+          "value": 0,
+          "reason": "no_capture",
+          "nodes": 2072561,
+          "depth": 673
+        },
+        {
+          "id": 81,
+          "opening": 1,
+          "side": 1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 333276,
+          "depth": 121
+        },
+        {
+          "id": 83,
+          "opening": 1,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 2427507,
+          "depth": 683
+        },
+        {
+          "id": 85,
+          "opening": 2,
+          "side": 1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 553941,
+          "depth": 204
+        },
+        {
+          "id": 87,
+          "opening": 2,
+          "side": -1,
+          "value": 1,
+          "reason": "den",
+          "nodes": 1150015,
+          "depth": 439
+        }
+      ]
+    },
+    {
+      "source": "v2-vector-field-v1",
+      "opponent": "D10",
+      "ms": 100,
+      "arm": "new",
+      "wdl": [
+        0,
+        0,
+        8
+      ],
+      "score": 0.0,
+      "ours_ms": 100.5952899032938,
+      "other_ms": 172.4990033258191,
+      "ours_median": 104.58320049974645,
+      "other_median": 133.16217900000993,
+      "nodes": 27077.030211480364,
+      "depth": 5.061933534743202,
+      "games": [
+        {
+          "id": 0,
+          "opening": 0,
+          "side": 1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 972691,
+          "depth": 220
+        },
+        {
+          "id": 2,
+          "opening": 0,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 2971750,
+          "depth": 652
+        },
+        {
+          "id": 28,
+          "opening": 3,
+          "side": 1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 3049775,
+          "depth": 544
+        },
+        {
+          "id": 30,
+          "opening": 3,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 1896595,
+          "depth": 331
+        },
+        {
+          "id": 40,
+          "opening": 2,
+          "side": 1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 2310676,
+          "depth": 405
+        },
+        {
+          "id": 42,
+          "opening": 2,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 1647751,
+          "depth": 284
+        },
+        {
+          "id": 52,
+          "opening": 1,
+          "side": 1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 1808725,
+          "depth": 293
+        },
+        {
+          "id": 54,
+          "opening": 1,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 3267031,
+          "depth": 622
+        }
+      ],
+      "d10_p95_ms": 338.75102389993117
+    },
+    {
+      "source": "v2-vector-field-v1",
+      "opponent": "D10",
+      "ms": 100,
+      "arm": "old",
+      "wdl": [
+        0,
+        2,
+        6
+      ],
+      "score": 0.125,
+      "ours_ms": 99.94916907848835,
+      "other_ms": 156.53657584539096,
+      "ours_median": 102.47583749969635,
+      "other_median": 121.3144039998042,
+      "nodes": 16197.38226744186,
+      "depth": 5.069767441860465,
+      "games": [
+        {
+          "id": 1,
+          "opening": 0,
+          "side": 1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 1041315,
+          "depth": 384
+        },
+        {
+          "id": 3,
+          "opening": 0,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 819154,
+          "depth": 286
+        },
+        {
+          "id": 29,
+          "opening": 3,
+          "side": 1,
+          "value": 0,
+          "reason": "no_capture",
+          "nodes": 1494354,
+          "depth": 567
+        },
+        {
+          "id": 31,
+          "opening": 3,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 1714017,
+          "depth": 431
+        },
+        {
+          "id": 41,
+          "opening": 2,
+          "side": 1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 1668840,
+          "depth": 468
+        },
+        {
+          "id": 43,
+          "opening": 2,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 1116280,
+          "depth": 317
+        },
+        {
+          "id": 53,
+          "opening": 1,
+          "side": 1,
+          "value": 0,
+          "reason": "no_capture",
+          "nodes": 1547879,
+          "depth": 511
+        },
+        {
+          "id": 55,
+          "opening": 1,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 1741960,
+          "depth": 524
+        }
+      ],
+      "d10_p95_ms": 349.25421584975993
+    },
+    {
+      "source": "v2-vector-field-v1",
+      "opponent": "D10",
+      "ms": 350,
+      "arm": "new",
+      "wdl": [
+        0,
+        2,
+        6
+      ],
+      "score": 0.125,
+      "ours_ms": 347.9597434574085,
+      "other_ms": 361.9628948109803,
+      "ours_median": 365.83896499996627,
+      "other_median": 150.55018349994498,
+      "nodes": 93211.5906362545,
+      "depth": 6.536614645858343,
+      "games": [
+        {
+          "id": 4,
+          "opening": 1,
+          "side": 1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 9041270,
+          "depth": 690
+        },
+        {
+          "id": 6,
+          "opening": 1,
+          "side": -1,
+          "value": 0,
+          "reason": "no_capture",
+          "nodes": 7003744,
+          "depth": 623
+        },
+        {
+          "id": 16,
+          "opening": 0,
+          "side": 1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 14060428,
+          "depth": 1171
+        },
+        {
+          "id": 18,
+          "opening": 0,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 10857269,
+          "depth": 612
+        },
+        {
+          "id": 44,
+          "opening": 3,
+          "side": 1,
+          "value": 0,
+          "reason": "no_capture",
+          "nodes": 9577412,
+          "depth": 649
+        },
+        {
+          "id": 46,
+          "opening": 3,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 10086033,
+          "depth": 618
+        },
+        {
+          "id": 56,
+          "opening": 2,
+          "side": 1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 7026483,
+          "depth": 449
+        },
+        {
+          "id": 58,
+          "opening": 2,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 9992616,
+          "depth": 633
+        }
+      ],
+      "d10_p95_ms": 1427.3747128492232
+    },
+    {
+      "source": "v2-vector-field-v1",
+      "opponent": "D10",
+      "ms": 350,
+      "arm": "old",
+      "wdl": [
+        0,
+        0,
+        8
+      ],
+      "score": 0.0,
+      "ours_ms": 346.63808701118234,
+      "other_ms": 465.38978535743314,
+      "ours_median": 362.08325600000535,
+      "other_median": 159.6887860005154,
+      "nodes": 56096.316083916085,
+      "depth": 5.967832167832168,
+      "games": [
+        {
+          "id": 5,
+          "opening": 1,
+          "side": 1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 4347204,
+          "depth": 480
+        },
+        {
+          "id": 7,
+          "opening": 1,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 6216566,
+          "depth": 822
+        },
+        {
+          "id": 17,
+          "opening": 0,
+          "side": 1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 6182767,
+          "depth": 760
+        },
+        {
+          "id": 19,
+          "opening": 0,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 5744808,
+          "depth": 512
+        },
+        {
+          "id": 45,
+          "opening": 3,
+          "side": 1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 8821212,
+          "depth": 838
+        },
+        {
+          "id": 47,
+          "opening": 3,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 3058512,
+          "depth": 293
+        },
+        {
+          "id": 57,
+          "opening": 2,
+          "side": 1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 2275975,
+          "depth": 221
+        },
+        {
+          "id": 59,
+          "opening": 2,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 3461822,
+          "depth": 341
+        }
+      ],
+      "d10_p95_ms": 1909.8950480001804
+    },
+    {
+      "source": "v2-vector-field-v1",
+      "opponent": "D10",
+      "ms": 500,
+      "arm": "new",
+      "wdl": [
+        0,
+        4,
+        4
+      ],
+      "score": 0.25,
+      "ours_ms": 506.13075196078074,
+      "other_ms": 443.66215705550877,
+      "ours_median": 516.4279919999899,
+      "other_median": 131.1446829995475,
+      "nodes": 151447.8082788671,
+      "depth": 7.025054466230936,
+      "games": [
+        {
+          "id": 8,
+          "opening": 2,
+          "side": 1,
+          "value": 0,
+          "reason": "no_capture",
+          "nodes": 19125120,
+          "depth": 1093
+        },
+        {
+          "id": 10,
+          "opening": 2,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 12538008,
+          "depth": 668
+        },
+        {
+          "id": 20,
+          "opening": 1,
+          "side": 1,
+          "value": 0,
+          "reason": "no_capture",
+          "nodes": 33266360,
+          "depth": 1261
+        },
+        {
+          "id": 22,
+          "opening": 1,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 9900741,
+          "depth": 434
+        },
+        {
+          "id": 32,
+          "opening": 0,
+          "side": 1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 14133567,
+          "depth": 602
+        },
+        {
+          "id": 34,
+          "opening": 0,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 23921044,
+          "depth": 1052
+        },
+        {
+          "id": 60,
+          "opening": 3,
+          "side": 1,
+          "value": 0,
+          "reason": "no_capture",
+          "nodes": 13675799,
+          "depth": 676
+        },
+        {
+          "id": 62,
+          "opening": 3,
+          "side": -1,
+          "value": 0,
+          "reason": "no_capture",
+          "nodes": 12468449,
+          "depth": 663
+        }
+      ],
+      "d10_p95_ms": 1120.08967499969
+    },
+    {
+      "source": "v2-vector-field-v1",
+      "opponent": "D10",
+      "ms": 500,
+      "arm": "old",
+      "wdl": [
+        0,
+        2,
+        6
+      ],
+      "score": 0.125,
+      "ours_ms": 490.0337711512016,
+      "other_ms": 368.2095085791241,
+      "ours_median": 514.5875690004686,
+      "other_median": 130.73149800038664,
+      "nodes": 90690.11123110152,
+      "depth": 6.652267818574514,
+      "games": [
+        {
+          "id": 9,
+          "opening": 2,
+          "side": 1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 7437633,
+          "depth": 705
+        },
+        {
+          "id": 11,
+          "opening": 2,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 7426604,
+          "depth": 605
+        },
+        {
+          "id": 21,
+          "opening": 1,
+          "side": 1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 19987458,
+          "depth": 1311
+        },
+        {
+          "id": 23,
+          "opening": 1,
+          "side": -1,
+          "value": 0,
+          "reason": "no_capture",
+          "nodes": 8573515,
+          "depth": 631
+        },
+        {
+          "id": 33,
+          "opening": 0,
+          "side": 1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 12474119,
+          "depth": 801
+        },
+        {
+          "id": 35,
+          "opening": 0,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 9578275,
+          "depth": 602
+        },
+        {
+          "id": 61,
+          "opening": 3,
+          "side": 1,
+          "value": 0,
+          "reason": "no_capture",
+          "nodes": 7273691,
+          "depth": 625
+        },
+        {
+          "id": 63,
+          "opening": 3,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 11227748,
+          "depth": 880
+        }
+      ],
+      "d10_p95_ms": 903.3587770004488
+    },
+    {
+      "source": "v2-vector-field-v1",
+      "opponent": "D10",
+      "ms": 1000,
+      "arm": "new",
+      "wdl": [
+        0,
+        2,
+        6
+      ],
+      "score": 0.125,
+      "ours_ms": 983.8055213459043,
+      "other_ms": 441.76762650815493,
+      "ours_median": 1019.39535099973,
+      "other_median": 127.15822600057436,
+      "nodes": 297715.6075471698,
+      "depth": 7.39496855345912,
+      "games": [
+        {
+          "id": 12,
+          "opening": 3,
+          "side": 1,
+          "value": 0,
+          "reason": "no_capture",
+          "nodes": 24872474,
+          "depth": 834
+        },
+        {
+          "id": 14,
+          "opening": 3,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 11976529,
+          "depth": 385
+        },
+        {
+          "id": 24,
+          "opening": 2,
+          "side": 1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 18499802,
+          "depth": 437
+        },
+        {
+          "id": 26,
+          "opening": 2,
+          "side": -1,
+          "value": 0,
+          "reason": "no_capture",
+          "nodes": 36644961,
+          "depth": 888
+        },
+        {
+          "id": 36,
+          "opening": 1,
+          "side": 1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 46411568,
+          "depth": 1144
+        },
+        {
+          "id": 38,
+          "opening": 1,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 30795834,
+          "depth": 694
+        },
+        {
+          "id": 48,
+          "opening": 0,
+          "side": 1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 49771033,
+          "depth": 1104
+        },
+        {
+          "id": 50,
+          "opening": 0,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 17711707,
+          "depth": 393
+        }
+      ],
+      "d10_p95_ms": 2385.516861799715
+    },
+    {
+      "source": "v2-vector-field-v1",
+      "opponent": "D10",
+      "ms": 1000,
+      "arm": "old",
+      "wdl": [
+        0,
+        4,
+        4
+      ],
+      "score": 0.25,
+      "ours_ms": 995.8088549819548,
+      "other_ms": 445.5177823665084,
+      "ours_median": 1018.195259499862,
+      "other_median": 138.55499149985917,
+      "nodes": 187452.56050955414,
+      "depth": 7.263269639065817,
+      "games": [
+        {
+          "id": 13,
+          "opening": 3,
+          "side": 1,
+          "value": 0,
+          "reason": "no_capture",
+          "nodes": 13355674,
+          "depth": 669
+        },
+        {
+          "id": 15,
+          "opening": 3,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 18752925,
+          "depth": 857
+        },
+        {
+          "id": 25,
+          "opening": 2,
+          "side": 1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 20529119,
+          "depth": 782
+        },
+        {
+          "id": 27,
+          "opening": 2,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 8441115,
+          "depth": 312
+        },
+        {
+          "id": 37,
+          "opening": 1,
+          "side": 1,
+          "value": 0,
+          "reason": "no_capture",
+          "nodes": 38618943,
+          "depth": 1296
+        },
+        {
+          "id": 39,
+          "opening": 1,
+          "side": -1,
+          "value": 0,
+          "reason": "no_capture",
+          "nodes": 33366164,
+          "depth": 1335
+        },
+        {
+          "id": 49,
+          "opening": 0,
+          "side": 1,
+          "value": 0,
+          "reason": "no_capture",
+          "nodes": 18126002,
+          "depth": 622
+        },
+        {
+          "id": 51,
+          "opening": 0,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 25390370,
+          "depth": 969
+        }
+      ],
+      "d10_p95_ms": 2512.461195500009
+    },
+    {
+      "source": "v2-vector-field-v1",
+      "opponent": "misty",
+      "ms": 100,
+      "arm": "new",
+      "wdl": [
+        2,
+        3,
+        1
+      ],
+      "score": 0.5833333333333334,
+      "ours_ms": 103.96301258198972,
+      "other_ms": 96.67713278131535,
+      "ours_median": 105.14069400051085,
+      "other_median": 100.67892100050813,
+      "nodes": 24349.379188712523,
+      "depth": 5.439153439153439,
+      "games": [
+        {
+          "id": 88,
+          "opening": 0,
+          "side": 1,
+          "value": 0,
+          "reason": "no_capture",
+          "nodes": 1899141,
+          "depth": 468
+        },
+        {
+          "id": 90,
+          "opening": 0,
+          "side": -1,
+          "value": 0,
+          "reason": "no_capture",
+          "nodes": 2058253,
+          "depth": 508
+        },
+        {
+          "id": 92,
+          "opening": 1,
+          "side": 1,
+          "value": 0,
+          "reason": "no_capture",
+          "nodes": 1800886,
+          "depth": 471
+        },
+        {
+          "id": 94,
+          "opening": 1,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 4628613,
+          "depth": 934
+        },
+        {
+          "id": 96,
+          "opening": 2,
+          "side": 1,
+          "value": 1,
+          "reason": "den",
+          "nodes": 3035377,
+          "depth": 614
+        },
+        {
+          "id": 98,
+          "opening": 2,
+          "side": -1,
+          "value": 1,
+          "reason": "den",
+          "nodes": 383828,
+          "depth": 89
+        }
+      ]
+    },
+    {
+      "source": "v2-vector-field-v1",
+      "opponent": "misty",
+      "ms": 100,
+      "arm": "old",
+      "wdl": [
+        1,
+        1,
+        4
+      ],
+      "score": 0.25,
+      "ours_ms": 99.27671818784611,
+      "other_ms": 89.86488410438731,
+      "ours_median": 102.98248100025376,
+      "other_median": 100.51962699981232,
+      "nodes": 13331.013812154697,
+      "depth": 4.593922651933702,
+      "games": [
+        {
+          "id": 89,
+          "opening": 0,
+          "side": 1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 1002374,
+          "depth": 399
+        },
+        {
+          "id": 91,
+          "opening": 0,
+          "side": -1,
+          "value": 1,
+          "reason": "den",
+          "nodes": 324619,
+          "depth": 129
+        },
+        {
+          "id": 93,
+          "opening": 1,
+          "side": 1,
+          "value": 0,
+          "reason": "no_capture",
+          "nodes": 1243027,
+          "depth": 378
+        },
+        {
+          "id": 95,
+          "opening": 1,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 393569,
+          "depth": 137
+        },
+        {
+          "id": 97,
+          "opening": 2,
+          "side": 1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 1577053,
+          "depth": 506
+        },
+        {
+          "id": 99,
+          "opening": 2,
+          "side": -1,
+          "value": -1,
+          "reason": "den",
+          "nodes": 285185,
+          "depth": 114
+        }
+      ]
+    }
+  ]
+}
