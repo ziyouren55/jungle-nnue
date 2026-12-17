@@ -53,6 +53,26 @@ struct Position {
         return board == b.board && side == b.side && ply == b.ply && nc == b.nc && mp == b.mp && mn == b.mn;
     }
 };
+#ifdef JUNGLE_TT_HASH
+constexpr uint64_t hash_salt(uint64_t x) {
+    x += 0x9e3779b97f4a7c15ULL;
+    x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;
+    x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL;
+    return x ^ (x >> 31);
+}
+constexpr auto hash_salts() {
+    std::array<std::array<uint64_t,17>,S> out{};
+    for (int sq=0;sq<S;++sq) for (int pc=0;pc<17;++pc)
+        out[sq][pc] = pc==8 ? 0 : hash_salt(uint64_t(17*sq+pc));
+    return out;
+}
+constexpr auto HASH_SALTS = hash_salts();
+uint64_t board_hash(const Position& p) {
+    uint64_t h=0;
+    for (int sq=0;sq<S;++sq) h ^= HASH_SALTS[sq][p.board[sq]+8];
+    return h;
+}
+#endif
 enum Reason { MAXIMUM, NODE_BUDGET, TIME_BUDGET, CANCELLED, TERMINAL, PROVEN_WIN, PROVEN_LOSS };
 enum Verdict { NONE, DEN, MAX_PLIES, NO_CAPTURE, NO_MOVES };
 struct StateResult { Position position; int count; Move moves[MAX_MOVES]; int winner, verdict; };
@@ -155,6 +175,9 @@ public:
 #endif
 struct Key {
     std::array<int,S> board; int side, depth; int64_t ply, nc;
+#ifdef JUNGLE_TT_HASH
+    uint64_t hash;
+#endif
     bool operator==(const Key& b) const { return board == b.board && side == b.side && depth == b.depth && ply == b.ply && nc == b.nc; }
 };
 struct Hash {
@@ -162,17 +185,35 @@ struct Hash {
 #ifdef JUNGLE_TT_PROFILE
         TTTimer timer(tt_profile.hash_calls,tt_profile.hash_ns);
 #endif
+#ifdef JUNGLE_TT_HASH
+#ifdef JUNGLE_TT_HASH_COLLISIONS
+        (void)k; return 0;
+#else
+        return size_t(k.hash);
+#endif
+#else
         size_t h = 0;
         auto add = [&h](uint64_t v) { h ^= std::hash<uint64_t>{}(v) + 0x9e3779b97f4a7c15ULL + (h << 6) + (h >> 2); };
         for (int pc : k.board) add(uint64_t(pc + 8));
         add(uint64_t(k.side + 1)); add(uint64_t(k.depth)); add(uint64_t(k.ply)); add(uint64_t(k.nc)); return h;
+#endif
     }
 };
-Key key(const Position& p, int depth) {
+Key key(const Position& p, int depth
+#ifdef JUNGLE_TT_HASH
+        , uint64_t hash
+#endif
+        ) {
 #ifdef JUNGLE_TT_PROFILE
     TTTimer timer(tt_profile.key_calls,tt_profile.key_ns);
 #endif
+#ifdef JUNGLE_TT_HASH
+    auto add = [&hash](uint64_t v) { hash ^= v + 0x9e3779b97f4a7c15ULL + (hash << 6) + (hash >> 2); };
+    add(uint64_t(p.side+1)); add(uint64_t(depth)); add(uint64_t(p.ply)); add(uint64_t(p.nc));
+    return {p.board, p.side, depth, p.ply, p.nc, hash};
+#else
     return {p.board, p.side, depth, p.ply, p.nc};
+#endif
 }
 struct Line { double value; std::vector<Move> pv; };
 enum Bound { EXACT, LOWER, UPPER };
@@ -224,6 +265,32 @@ class Search {
     std::unordered_map<Key, Entry, Hash> table; std::list<Key> fifo;
     std::unordered_map<Key, Move, Hash> hints; std::list<Key> hint_fifo;
     Result& r;
+#ifdef JUNGLE_TT_HASH
+    uint64_t position_hash;
+#endif
+    Key lookup_key(int depth) const {
+#ifdef JUNGLE_TT_HASH
+#ifdef JUNGLE_TT_HASH_DEBUG
+        if (position_hash != board_hash(p)) throw std::runtime_error("incremental TT hash differs");
+#endif
+        return key(p,depth,position_hash);
+#else
+        return key(p,depth);
+#endif
+    }
+    void update_hash(Move m, int pc, int captured) {
+#ifdef JUNGLE_TT_HASH
+        position_hash ^= HASH_SALTS[m.source][pc+8] ^ HASH_SALTS[m.target][captured+8] ^ HASH_SALTS[m.target][pc+8];
+#else
+        (void)m; (void)pc; (void)captured;
+#endif
+    }
+    Undo advance(Move m) {
+        Undo u=push(p,m); update_hash(m,p.board[m.target],u.captured); return u;
+    }
+    void restore(Move m, Undo u) {
+        pop(p,m,u); update_hash(m,p.board[m.source],u.captured);
+    }
 #ifdef JUNGLE_DIRECT_DEN
     int den_extra, iteration_extra=0;
     JungleDenStats den_stats{};
@@ -282,7 +349,7 @@ class Search {
     bool lmr_candidate(Move m,int depth,int distance,int index,double alpha,double beta) const {
         if (depth<3 || !distance || index<4 || !quiet(m) || history_score(m)>0
             || !std::isfinite(alpha) || !std::isfinite(beta)) return false;
-        auto hint=hints.find(key(p,0)); if(hint!=hints.end() && hint->second==m) return false;
+        auto hint=hints.find(lookup_key(0)); if(hint!=hints.end() && hint->second==m) return false;
         for(int sq:{m.source,m.target}) if(sq/7<=1 || sq/7>=7 || water(sq) || trap(sq,1) || trap(sq,-1)) return false;
         if(std::abs(m.target-m.source)!=1 && std::abs(m.target-m.source)!=7) return false;
         if((p.mp && p.mp-p.ply<=8) || (p.mn && p.mn-p.nc<=8)) return false;
@@ -295,7 +362,7 @@ class Search {
         TTTimer timer(tt_profile.store_calls,tt_profile.store_ns);
 #endif
         if (ordering && !line.pv.empty()) {
-            Key k = key(p, 0); auto it = hints.find(k);
+            Key k = lookup_key(0); auto it = hints.find(k);
             if (it != hints.end()) it->second = line.pv.front();
             else {
                 size_t cap = capacity ? size_t(capacity) : 50000;
@@ -304,7 +371,7 @@ class Search {
             }
         }
         if (!capacity) return;
-        Key k = key(p, depth); auto it = table.find(k);
+        Key k = lookup_key(depth); auto it = table.find(k);
         if (it != table.end()) {
             if (it->second.bound != EXACT || bound == EXACT) it->second = {line, bound};
         } else {
@@ -318,7 +385,7 @@ class Search {
 #ifdef JUNGLE_TT_PROFILE
             TTTimer timer(tt_profile.hint_calls,tt_profile.hint_ns);
 #endif
-            auto it = hints.find(key(p, 0)); if (it != hints.end()) hint = it->second;
+            auto it = hints.find(lookup_key(0)); if (it != hints.end()) hint = it->second;
         }
 #ifdef JUNGLE_HISTORY
         if (history_enabled && use_hint) {
@@ -366,7 +433,7 @@ class Search {
 #ifdef JUNGLE_TT_PROFILE
             TTTimer timer(tt_profile.probe_calls,tt_profile.probe_ns);
 #endif
-            ++r.probes; auto it = table.find(key(p, table_depth));
+            ++r.probes; auto it = table.find(lookup_key(table_depth));
             if (it != table.end()) {
                 ++r.hits; const Entry& e = it->second;
                 if (e.bound == EXACT || (e.bound == LOWER && e.line.value >= beta) || (e.bound == UPPER && e.line.value <= alpha)) {
@@ -419,7 +486,7 @@ class Search {
             auto& lmr=last_lmr_profile.by_depth[depth]; ++lmr.examined;
             bool eligible=lmr_candidate(m,depth,distance,move_index,alpha,beta);
 #endif
-            Undo u = push(p, m); Line child;
+            Undo u = advance(m); Line child;
 #ifdef JUNGLE_LMR_PROFILE
             eligible=eligible && !immediate_den(p,1) && !immediate_den(p,-1);
             LmrScope lmr_scope(lmr,r.nodes,lmr_nesting,eligible);
@@ -454,11 +521,11 @@ class Search {
                 child = visit(depth - 1, -beta, -alpha, distance + 1);
 #endif
             }
-            catch (...) { pop(p, m, u); throw; }
+            catch (...) { restore(m, u); throw; }
 #ifdef JUNGLE_PVS
             first_move=false;
 #endif
-            pop(p, m, u); double value = -child.value;
+            restore(m, u); double value = -child.value;
 #ifdef JUNGLE_LMR_PROFILE
             if(eligible) {
                 ++lmr.completed;
@@ -493,6 +560,9 @@ public:
     Search(void* m, const Position& position, int md, int64_t mnodes, double tl, int cap, bool ord, bool loss, Cancel* token, Result& out, bool history_mode=false, bool pvs_mode=false, bool aspiration_mode=false, int den_mode=0)
         : model(m), p(position), original(position), max_depth(md), capacity(cap), max_nodes(mnodes), limit(tl),
           ordering(ord), forced_loss(loss), cancel(token), start(Clock::now()), r(out) {
+#ifdef JUNGLE_TT_HASH
+        position_hash=board_hash(p);
+#endif
 #ifdef JUNGLE_DIRECT_DEN
         den_extra=den_mode; last_den_stats={}; den_stats.enabled=den_mode!=0; den_stats.extra=den_mode;
 #ifdef JUNGLE_LMR_PROFILE
@@ -570,6 +640,9 @@ public:
             }
         }
         r.restored = p == original; if (!r.restored) throw std::runtime_error("native root not restored");
+#ifdef JUNGLE_TT_HASH_DEBUG
+        if (position_hash != board_hash(original)) throw std::runtime_error("TT root hash not restored");
+#endif
 #ifdef JUNGLE_ACCUMULATOR
         char err[256]{};
         if(jungle_terra_acc_stats(accumulator.get(),&last_acc_stats,err,sizeof(err))) throw std::runtime_error(err);
@@ -611,6 +684,9 @@ uint64_t paths(Position& p, int depth) {
 }
 } // namespace
 extern "C" {
+#ifdef JUNGLE_TT_HASH
+const char* jungle_search_tt_hash_abi() { return "jungle-tt-hash-zobrist-full-key-f64-v1"; }
+#endif
 #ifdef JUNGLE_TT_PROFILE
 const char* jungle_search_tt_profile_abi() { return "jungle-tt-profile-ns-v1"; }
 size_t jungle_search_tt_profile_size() { return sizeof(JungleTTProfile); }
