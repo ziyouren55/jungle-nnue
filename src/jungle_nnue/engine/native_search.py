@@ -117,6 +117,7 @@ class NativeResult(OptimizedResult):
 class NativeSearcher:
     """One model, one C ABI call per root, no Python callbacks inside the tree."""
     abi = ABI
+    reasons = REASONS
     result_class = NativeResult
     run_symbol = 'jungle_search_run'
     def __init__(self, evaluator):
@@ -192,7 +193,7 @@ class NativeSearcher:
             raise ValueError(error.value.decode())
         if out.restored != 1 or not 0 <= out.depth <= max_depth or not 0 <= out.length <= 64 or out.iterations != out.depth:
             raise ValueError('native result or root rollback differs')
-        if not 0 <= out.reason < len(REASONS):
+        if not 0 <= out.reason < len(self.reasons):
             raise ValueError('unknown native stopping reason')
         iterations = []
         for it in out.iteration[:out.iterations]:
@@ -208,7 +209,7 @@ class NativeSearcher:
         if value is not None and not math.isfinite(value):
             raise ValueError('nonfinite native result')
         return self.result_class(pv[0] if pv else None, value, out.depth, out.nodes, out.evaluations, out.seconds,
-                            REASONS[out.reason], pv, tuple(iterations), out.beta_cutoffs, out.probes, out.hits, out.cutoffs,
+                            self.reasons[out.reason], pv, tuple(iterations), out.beta_cutoffs, out.probes, out.hits, out.cutoffs,
                             out.entries, out.hints, out.reached, use_ordering, tt_capacity, 0, 0, 0, 0)
 
 

@@ -893,6 +893,13 @@ public:
 #else
                 (void)proof_depth;
 #endif
+#ifdef JUNGLE_TIME_PREDICT
+                // Frozen offline calibration. Only complete and stable iterations can stop early.
+                if(limit>0 && depth>=3 && depth<max_depth && it.pv[0]==r.iteration[depth-2].pv[0]
+                   && it.seconds*3.1626194702490724>.75*std::max(0.,limit-it.cumulative_seconds)) {
+                    r.reason=static_cast<Reason>(7);break;
+                }
+#endif
             }
         }
         r.restored = p == original; if (!r.restored) throw std::runtime_error("native root not restored");
@@ -968,6 +975,9 @@ int jungle_engine_explore_see(const Position* pos,const Move* move,int* out) {
 #endif
 #ifdef JUNGLE_TT_HASH
 const char* jungle_search_tt_hash_abi() { return "jungle-tt-hash-zobrist-full-key-f64-v1"; }
+#ifdef JUNGLE_TIME_PREDICT
+const char* jungle_time_predict_abi() { return "jungle-stable-complete-time-predict-v1"; }
+#endif
 #endif
 #ifdef JUNGLE_TT_SAVE
 const char* jungle_search_tt_save_abi() { return "jungle-tt-save-try-emplace-fifo-f64-v1"; }

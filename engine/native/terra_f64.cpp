@@ -6,11 +6,15 @@
 #include <cstdint>
 #include <cstdio>
 #include <memory>
+#include <limits>
 #include <stdexcept>
 #include <vector>
 
 #ifdef JUNGLE_SIMD
 #include "terra_simd_kernels.h"
+#endif
+#ifdef JUNGLE_PRECISION
+#include "terra_precision.h"
 #endif
 
 namespace {
@@ -24,6 +28,9 @@ int den(int pc) { return pc>0 ? 59 : 3; }
 struct Edge { int target; uint64_t blockers; std::array<uint32_t,17> ids; };
 struct Model {
     std::vector<double> weights;
+#ifdef JUNGLE_PRECISION
+    std::vector<JunglePrecisionLayer> precision;
+#endif
 #ifdef JUNGLE_SIMD
     bool simd_enabled=jungle_simd_available();
     std::vector<double> packed0,packed1,packed2;
@@ -40,6 +47,11 @@ struct Model {
         const double* fc0=w+N*H+H; const double* fc1=fc0+32*(H+17)+32;
         const double* fc2=fc1+32*64+32;
         pack(fc0,32,H+17,packed0); pack(fc1,32,64,packed1); pack(fc2,3,128,packed2);
+#ifdef JUNGLE_PRECISION
+        precision.emplace_back(fc0,fc0+32*(H+17),32,H+17);
+        precision.emplace_back(fc1,fc1+32*64,32,64);
+        precision.emplace_back(fc2,fc2+3*128,3,128);
+#endif
 #endif
         for (double v:weights) if (!std::isfinite(v)) throw std::runtime_error("nonfinite weight");
         for(int pc=0;pc<17;++pc) for(int src=0;src<S;++src) for(int dst=0;dst<S;++dst) {
@@ -122,6 +134,10 @@ void affine(const double* w,const double* bias,const double* x,int rows,int cols
     for(int i=0;i<rows;++i) { double sum=0.; for(int j=0;j<cols;++j) sum+=w[i*cols+j]*x[j]; out[i]=sum+bias[i]; }
 }
 void affine_layer(const Model& m,const double* w,const double* bias,const double* x,int rows,int cols,double* out) {
+#ifdef JUNGLE_PRECISION
+    (void)w;(void)bias;(void)rows;
+    m.precision[cols==H+17?0:(cols==64?1:2)].evaluate(x,out,m.simd_enabled);return;
+#endif
 #if defined(JUNGLE_SIMD) && defined(JUNGLE_HAS_X86_SIMD)
     if(m.simd_enabled) {
         const double* packed=cols==H+17?m.packed0.data():(cols==64?m.packed1.data():m.packed2.data());
@@ -184,6 +200,10 @@ void evaluate(const Model& m,const int* board,int side,int64_t ply,int64_t nc,in
 } // namespace
 
 extern "C" {
+#ifdef JUNGLE_PRECISION
+int jungle_precision_mode() { return JUNGLE_PRECISION; }
+const char* jungle_precision_abi() { return "jungle-f64-acc-typed-dense-v1"; }
+#endif
 const char* jungle_terra_abi() { return "jungle-terra-native-f64-v1"; }
 size_t jungle_terra_trace_size() { return sizeof(Trace); }
 void* jungle_terra_create(const double* weights,size_t nw,const uint32_t* table,size_t nt,char* err,size_t ne) {
