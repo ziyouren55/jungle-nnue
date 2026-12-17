@@ -1,0 +1,105 @@
+{
+  "stage": "counter",
+  "protocol_sha256": "90e68af219c5cf7fe8dedbe78e5642f5d8fc51a04a38fdf270f640f67465444c",
+  "used_seconds": 28.920270552000147,
+  "records": 64,
+  "results": {
+    "counter": {
+      "H0": {
+        "seconds": {
+          "base": 1.671224331988924,
+          "counter": 1.7129893239980447
+        },
+        "time_reduction": -0.0249906557783397,
+        "median_root_reduction": -0.03753398440855349,
+        "score_mismatches": 0,
+        "audit_errors": 0,
+        "full_roots": 8,
+        "nodes": {
+          "base": 550162,
+          "counter": 534626
+        },
+        "timed": {
+          "100": {
+            "base": {
+              "nps": 340852.9589747966,
+              "depth": 6.0,
+              "errors": 0
+            },
+            "counter": {
+              "nps": 317536.9730445151,
+              "depth": 6.0,
+              "errors": 0
+            }
+          },
+          "350": {
+            "base": {
+              "nps": 346972.4727244417,
+              "depth": 7.0,
+              "errors": 0
+            },
+            "counter": {
+              "nps": 328940.8316100151,
+              "depth": 7.0,
+              "errors": 0
+            }
+          }
+        },
+        "gate": false
+      },
+      "M1": {
+        "seconds": {
+          "base": 1.5317961689943331,
+          "counter": 1.6474183270001959
+        },
+        "time_reduction": -0.07548142523542922,
+        "median_root_reduction": -0.0722423969753665,
+        "score_mismatches": 0,
+        "audit_errors": 0,
+        "full_roots": 8,
+        "nodes": {
+          "base": 521174,
+          "counter": 529838
+        },
+        "timed": {
+          "100": {
+            "base": {
+              "nps": 336245.20675868704,
+              "depth": 5.5,
+              "errors": 0
+            },
+            "counter": {
+              "nps": 313573.32607255236,
+              "depth": 5.5,
+              "errors": 0
+            }
+          },
+          "350": {
+            "base": {
+              "nps": 348137.17079344497,
+              "depth": 7.0,
+              "errors": 0
+            },
+            "counter": {
+              "nps": 331741.1112040085,
+              "depth": 7.0,
+              "errors": 0
+            }
+          }
+        },
+        "gate": false
+      }
+    }
+  },
+  "accepted": [],
+  "evidence": [
+    {
+      "path": "artifacts/runs/engine-search/all-counter-v1/protocol.json",
+      "sha256": "90e68af219c5cf7fe8dedbe78e5642f5d8fc51a04a38fdf270f640f67465444c"
+    },
+    {
+      "path": "artifacts/runs/engine-search/all-counter-v1/summary.json",
+      "sha256": "23794bdb1a275c67723aa3d4cecd6600eac38bd55fa1834a5b8b4020b4fa070e"
+    }
+  ]
+}
