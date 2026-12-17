@@ -1,0 +1,56 @@
+{
+  "results": {
+    "H0": {
+      "parts_fraction": {
+        "features": 0.13071783735734377,
+        "refresh": 0.20559998468930402,
+        "network": 0.07050042266346719,
+        "affine": 0.2129670548805971,
+        "moves": 0.04579721619251182,
+        "den": 0.004394958558659882,
+        "probe": 0.08256317357072819,
+        "store": 0.07894926616930674,
+        "order": 0.05042367593484309
+      },
+      "feature_gate": false,
+      "instrumentation_ratio": 1.1579259139319111,
+      "equal_trees": 24
+    },
+    "M1": {
+      "parts_fraction": {
+        "features": 0.1303587782971426,
+        "refresh": 0.2070645412843862,
+        "network": 0.0718445342746963,
+        "affine": 0.20940259952198606,
+        "moves": 0.04509427607428202,
+        "den": 0.004396252920933017,
+        "probe": 0.08302950051542461,
+        "store": 0.08071082817147676,
+        "order": 0.05030636205205008
+      },
+      "feature_gate": false,
+      "instrumentation_ratio": 1.1260493343715998,
+      "equal_trees": 24
+    }
+  },
+  "records": 48,
+  "used_seconds": 23.447779183999955,
+  "evidence": [
+    {
+      "path": "artifacts/runs/engine-search/all-profile-v1/manifest.json",
+      "sha256": "be1c37be348e4ed814f0e55f0cf258765e0966a80cbf5c5608050aaab2e0de0b"
+    },
+    {
+      "path": "artifacts/runs/engine-search/all-profile-v1/summary.json",
+      "sha256": "213208dc0c85d1090a0edb0a5bbd0b0718be84cec686238e3d633b8c1a78113b"
+    }
+  ],
+  "verification": {
+    "records": 48,
+    "records_manifest": {
+      "path": "artifacts/runs/engine-search/all-profile-v1/records-manifest.json",
+      "sha256": "59e7a122dfcad462608d892af1376da0d430be24123cfceff4373f25c9a89642"
+    },
+    "source_revision": "4e92c8f8b09c8b7a6f1b4130a336a506d1eb5a92"
+  }
+}

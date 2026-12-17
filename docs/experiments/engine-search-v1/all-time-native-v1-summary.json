@@ -1,0 +1,39 @@
+{
+  "results": {
+    "H0": {
+      "lost_completed_searches": 2,
+      "time_reduction": 0.2887585757041695,
+      "managed": 10,
+      "records": 32,
+      "gate": false
+    },
+    "M1": {
+      "lost_completed_searches": 2,
+      "time_reduction": 0.18005370974264978,
+      "managed": 8,
+      "records": 32,
+      "gate": false
+    }
+  },
+  "accepted": false,
+  "used_seconds": 23.55473447300028,
+  "records": 64,
+  "evidence": [
+    {
+      "path": "artifacts/runs/engine-search/all-time-native-v1/manifest.json",
+      "sha256": "5437396182e00ef76c838a66c1c19cafa91eb5ffdc6ef959901c22117f69ffb5"
+    },
+    {
+      "path": "artifacts/runs/engine-search/all-time-native-v1/summary.json",
+      "sha256": "7f283c07a3b137610d5be45af7816a9ad05a03db1cd91d049da989b75236f485"
+    }
+  ],
+  "verification": {
+    "records": 64,
+    "records_manifest": {
+      "path": "artifacts/runs/engine-search/all-time-native-v1/records-manifest.json",
+      "sha256": "a819c6feb33728ae748761c51c2c7975f1aba5de02789626ef60a8013cf25d7d"
+    },
+    "source_revision": "4e92c8f8b09c8b7a6f1b4130a336a506d1eb5a92"
+  }
+}

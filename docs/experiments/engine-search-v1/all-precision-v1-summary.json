@@ -1,0 +1,99 @@
+{
+  "source_hashes": {
+    "H0": "aa351f251150557940430b02985008196c25fb3817772a05a779dd813ff4ea4d",
+    "M1": "2a3c2e6e6387824ce39a36e45327384cd6edd74b8ec234a5c87194d9917209ec"
+  },
+  "results": {
+    "H0": {
+      "f64": {
+        "max_probability_error": 0.0,
+        "mean_probability_error": 0.0,
+        "seconds": 0.12585901499915053,
+        "active_weight_bytes": 15249176,
+        "speedup": 1.0,
+        "error_gate": true
+      },
+      "f32": {
+        "max_probability_error": 2.9513038846129547e-07,
+        "mean_probability_error": 4.637536536112952e-08,
+        "seconds": 0.1165633969976625,
+        "active_weight_bytes": 7624588,
+        "speedup": 1.0797473155460153,
+        "error_gate": true
+      },
+      "q8": {
+        "max_probability_error": 0.01429076063367668,
+        "mean_probability_error": 0.0023308328309579766,
+        "seconds": 0.1420652679989871,
+        "active_weight_bytes": 3801040,
+        "speedup": 0.8859238909826143,
+        "error_gate": false
+      },
+      "q16": {
+        "max_probability_error": 0.000219039136261312,
+        "mean_probability_error": 1.4266015579690114e-05,
+        "seconds": 0.13871574799122754,
+        "active_weight_bytes": 3820400,
+        "speedup": 0.9073159812187288,
+        "error_gate": true
+      }
+    },
+    "M1": {
+      "f64": {
+        "max_probability_error": 0.0,
+        "mean_probability_error": 0.0,
+        "seconds": 0.1238702490045398,
+        "active_weight_bytes": 15249176,
+        "speedup": 1.0,
+        "error_gate": true
+      },
+      "f32": {
+        "max_probability_error": 2.337278183217606e-07,
+        "mean_probability_error": 4.6882052475824185e-08,
+        "seconds": 0.11826159200063557,
+        "active_weight_bytes": 7624588,
+        "speedup": 1.0474258540665855,
+        "error_gate": true
+      },
+      "q8": {
+        "max_probability_error": 0.051642141886530435,
+        "mean_probability_error": 0.003961333421447509,
+        "seconds": 0.14174948299842072,
+        "active_weight_bytes": 3801040,
+        "speedup": 0.873867377745003,
+        "error_gate": false
+      },
+      "q16": {
+        "max_probability_error": 0.00017173196462771934,
+        "mean_probability_error": 1.2613678989627423e-05,
+        "seconds": 0.14053102000252693,
+        "active_weight_bytes": 3820400,
+        "speedup": 0.8814441751174399,
+        "error_gate": true
+      }
+    }
+  },
+  "backend": "NumPy typed reference; not native search",
+  "limits": {
+    "max_probability_error": 0.001
+  },
+  "states": 256,
+  "verification": {
+    "records": 0,
+    "records_manifest": {
+      "path": "artifacts/runs/engine-search/all-precision-v1/records-manifest.json",
+      "sha256": "3ba04ab119e27668213c12a817d670c387f68b2f4db3acd35a4b31e079597f25"
+    },
+    "source_revision": "0205237c6b9fb4e21dd06397710dbefdb73230e2"
+  },
+  "evidence": [
+    {
+      "path": "artifacts/runs/engine-search/all-precision-v1/manifest.json",
+      "sha256": "837eeb5a33140eb009f4dccae4d2438e9c52ee4bb27ac584c576da98ba708bbe"
+    },
+    {
+      "path": "artifacts/runs/engine-search/all-precision-v1/summary.json",
+      "sha256": "39ae203efbd96d253b52a4bcb9779d3f2594fe09815a7ecec145bbc9f9d0e301"
+    }
+  ]
+}

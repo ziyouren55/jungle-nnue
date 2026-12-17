@@ -1,0 +1,54 @@
+{
+  "growth": 3.1626194702490724,
+  "train_indices": [
+    0,
+    32,
+    64,
+    96
+  ],
+  "test_indices": [
+    9,
+    41,
+    73,
+    105
+  ],
+  "results": {
+    "0.5": {
+      "lost_completed_searches": 5,
+      "stop_at_last_complete": 19,
+      "estimated_saved_fraction": 0.3826802409522248,
+      "gate": false
+    },
+    "0.75": {
+      "lost_completed_searches": 0,
+      "stop_at_last_complete": 22,
+      "estimated_saved_fraction": 0.32489944180617863,
+      "gate": true
+    },
+    "1.0": {
+      "lost_completed_searches": 0,
+      "stop_at_last_complete": 22,
+      "estimated_saved_fraction": 0.32489944180617863,
+      "gate": true
+    }
+  },
+  "method": "offline complete-iteration replay; saved time is estimated, no real speedup claim",
+  "verification": {
+    "records": 0,
+    "records_manifest": {
+      "path": "artifacts/runs/engine-search/all-time-v1/records-manifest.json",
+      "sha256": "6d0e0fb34f1435622d5cdcdff9a05b2cf950e2a49234f4786b340237300cbf8c"
+    },
+    "source_revision": "0205237c6b9fb4e21dd06397710dbefdb73230e2"
+  },
+  "evidence": [
+    {
+      "path": "artifacts/runs/engine-search/all-time-v1/manifest.json",
+      "sha256": "5e06c7fb3e31475292f4b5d501fe7d2958f54ed43b4084df16beb53b3398a7ed"
+    },
+    {
+      "path": "artifacts/runs/engine-search/all-time-v1/summary.json",
+      "sha256": "1ea99eea105cff5f16745b8ff95aec47b5854a5f51b2c362fb40d65b03a1b054"
+    }
+  ]
+}

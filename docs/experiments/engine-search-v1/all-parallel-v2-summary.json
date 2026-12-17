@@ -1,0 +1,46 @@
+{
+  "results": {
+    "H0": {
+      "warm_time_reduction": -0.9848192169585841,
+      "worker_cpu_seconds": 12.174022401999999,
+      "serial_wall_seconds": 1.69440067400501,
+      "parallel_wall_seconds": 3.363079018992721,
+      "cold_seconds": 1.2120359829968947,
+      "node_multiplier": 5.700669984477299,
+      "score_mismatches": 0,
+      "gate": false
+    },
+    "M1": {
+      "warm_time_reduction": -0.9875374243712163,
+      "worker_cpu_seconds": 12.043600386999994,
+      "serial_wall_seconds": 1.687213831988629,
+      "parallel_wall_seconds": 3.3534006339941698,
+      "cold_seconds": 1.026610344000801,
+      "node_multiplier": 6.288249221948908,
+      "score_mismatches": 0,
+      "gate": false
+    }
+  },
+  "accepted": false,
+  "records": 32,
+  "used_seconds": 23.68896443700214,
+  "evidence": [
+    {
+      "path": "artifacts/runs/engine-search/all-parallel-v2/manifest.json",
+      "sha256": "f0336d3ccc2868b39d3359187a37d33c6c8405d145e32abc286756484b8c1d93"
+    },
+    {
+      "path": "artifacts/runs/engine-search/all-parallel-v2/summary.json",
+      "sha256": "326dcd07298ebe8dd485184ca872164075b4cbe7d8c6d23a0569a160e8e3a27b"
+    }
+  ],
+  "scope": "four-core diagnostic; not a production timed/cancellable engine",
+  "verification": {
+    "records": 32,
+    "records_manifest": {
+      "path": "artifacts/runs/engine-search/all-parallel-v2/records-manifest.json",
+      "sha256": "02f04f08ff3eec2a680647cf74623d5efd9b51f51e23c6a2d756f7f75c02ae73"
+    },
+    "source_revision": "b906ae6af0555700920ba3e9eab41829865c5b8d"
+  }
+}
