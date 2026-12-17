@@ -23,6 +23,8 @@ CPU22单核预热，240秒共同额度覆盖本轮编译、真实模型搜索和
 ## 冻结入口
 
     PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 artifacts/envs/wsl-cuda-train/bin/python -B -m jungle_nnue.engine_v2_tt_hash start
-    PYTHONPATH=src artifacts/envs/wsl-cuda-train/bin/python -B -m jungle_nnue.engine_v2_tt_hash export
+    PYTHONPATH=src artifacts/envs/wsl-cuda-train/bin/python -B scripts/verify_engine_v2_tt_hash.py export
 
 start要求干净提交；逐记录绑定协议、完整结果、身份和摘要。export只核对保存证据、完整条件集合、全部非时间树及限时PV，再导出轻量摘要，不重新搜索。即使通过也只保留独立实验库，原接口／SIMD默认、E6暂缓外部和训练不变。
+
+首次原模块verify读取simd-v2原协议时未重绑已保存的V2-1库，身份检查因此失败。scripts/verify_engine_v2_tt_hash.py适配器仅将读取协议的library字段绑定至本次已保存的frozen引用，全部文件哈希、源代码、记录摘要和原审核器保留。冻结运行源码不修改，不重跑搜索；最终完整复核与轻量导出使用上方适配器入口。
