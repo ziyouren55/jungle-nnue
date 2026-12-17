@@ -1,0 +1,19 @@
+{
+  "schema": "jungle-c17-source-v1",
+  "record_date": "2026-12-17",
+  "output": "artifacts/runs/rl-c17/coverage-v1/source",
+  "backend": "simd-v23",
+  "families": 64,
+  "reserve": 16,
+  "opening_plies": 16,
+  "seed": 74650000,
+  "holdout_seed": 74770000,
+  "holdout_families": 16,
+  "conditions": [{"id":"3072-3072","M1":3072,"H0":3072}],
+  "seconds": 4800,
+  "game_watchdog_seconds": 120,
+  "public_prefix_plies": 8,
+  "cores": [0,2,4,6,8,10,12,14,16,18,20,22],
+  "training": false,
+  "external_matches": false
+}
