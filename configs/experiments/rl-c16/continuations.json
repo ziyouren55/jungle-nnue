@@ -1,0 +1,23 @@
+{
+  "schema": "jungle-c16-continuations-v1",
+  "record_date": "2026-12-17",
+  "output": "artifacts/runs/rl-c16/continuations-v1",
+  "source": "artifacts/runs/rl-c15/collect-v1",
+  "source_receipt": "docs/experiments/rl-c15/summary.json",
+  "backend": "simd-v23",
+  "roots": 64,
+  "replicates": 8,
+  "fit_replicates": 4,
+  "nodes": 3072,
+  "probe_nodes": 8192,
+  "active_halfmoves": 24,
+  "probability": 0.25,
+  "gap": 0.05,
+  "seed": 74516000,
+  "bootstrap_seed": 74516,
+  "seconds": 2400,
+  "game_watchdog_seconds": 120,
+  "cores": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22],
+  "training": false,
+  "external_matches": false
+}
