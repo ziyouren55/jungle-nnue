@@ -2,6 +2,8 @@
 
 更新日期：2026-12-17。
 
+[最终显式引擎版本与回退](engine-final.md)记录通用增量哈希、M1专项窗口和失败拒绝；[剩余路线完整结果](../experiments/engine-search-v1/all-engine-results.md)逐项记录已试未采用及有证据暂缓，外部保护未执行、正式默认不变。
+
 [深度优先TT替换](native-tt-priority.md)独立记录深度队列、准入／拒绝和原边界更新。[V2-3C2结果](../experiments/engine-search-v1/v2-tt-priority-results.md)固定七层评分／PV及策略统计通过，但未过共同提速门，不采用；哈希父版保持。
 
 [保存合并查表](native-tt-save.md)有独立身份，try_emplace保留完整键、FIFO和原EXACT更新。[V2-3C1结果](../experiments/engine-search-v1/v2-tt-save-results.md)同树／PV与16项检查通过，但未达到共同提速门，不采用。

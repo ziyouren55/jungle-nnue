@@ -1,0 +1,53 @@
+{
+  "valid_games": 32,
+  "raw_games": 38,
+  "accepted_families": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    15,
+    16,
+    17,
+    18
+  ],
+  "excluded_families": [
+    5,
+    9,
+    14
+  ],
+  "wdl": [
+    9,
+    16,
+    7
+  ],
+  "score": 0.53125,
+  "family_ci95": [
+    0.421875,
+    0.640625
+  ],
+  "decisions": 6998,
+  "search_seconds": 685.94179222,
+  "used_seconds": 252.57454720500027,
+  "evidence": [
+    {
+      "path": "artifacts/runs/engine-search/all-final-internal-v1/manifest.json",
+      "sha256": "cff96fc9ee3182d4d10a989d953f1654cc9ffa4069c4a244c9554e3b2ba27ff3"
+    },
+    {
+      "path": "artifacts/runs/engine-search/all-final-internal-v1/summary.json",
+      "sha256": "926bebb1ac78e0886ea10c480417b594f3cec1d4ce988a1f6e7b20613c6ce24e"
+    }
+  ],
+  "status": "internal small sample only; no formal strength or external protection claim",
+  "record_date": "2026-12-17",
+  "verification": "all raw games replayed and all saved decisions audited"
+}

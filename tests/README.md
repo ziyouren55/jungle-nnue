@@ -2,6 +2,12 @@
 
 更新日期：2026-12-17。
 
+## 剩余引擎路线与最终接入
+
+[完整结果](../docs/experiments/engine-search-v1/all-engine-results.md)记录51项不同相关检查通过。新入口为test_native_all、test_native_selective、test_native_precision和test_engine_final_integration。精度检查含可逆F64缓存、三种真实typed层、非有限权重拒绝和INT16 UBSan；HTTP测试以CHECK_ENGINE_HTTP=1显式运行，需允许127.0.0.1临时socket，使用临时存档并回收服务；普通发现默认跳过。纯快速相关入口包含test_engine_modes、test_playground、test_playground_agent和test_playground_simd。3个CHECK_C14历史专用检查本轮跳过。
+
+完整试验由engine_all_screen、engine_precision_native、engine_time_native、engine_remaining_profile与engine_final_internal独立调度；engine_remaining_verify --export、engine_final_internal verify只审核已保存结果，不重复搜索／比赛。最终库清单为configs/engine/engine-v23.json。
+
 ## V2-3C2 深度优先替换
 
 [结果](../docs/experiments/engine-search-v1/v2-tt-priority-results.md)记录新策略四项与哈希／SIMD／直接穴检查，共16项通过：

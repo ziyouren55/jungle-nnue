@@ -1,0 +1,147 @@
+{
+  "record_date": "2026-12-17",
+  "status": "engineering_route_closed_external_deferred",
+  "common_candidate": "simd-v23",
+  "m1_candidate": "simd-v23-window",
+  "default": "python",
+  "external_protection": "deferred_by_user",
+  "new_training": false,
+  "stage_records": 944,
+  "recorded_stage_wall_seconds": 701.0137517250005,
+  "internal": {
+    "valid_games": 32,
+    "raw_games": 38,
+    "accepted_families": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      10,
+      11,
+      12,
+      13,
+      15,
+      16,
+      17,
+      18
+    ],
+    "excluded_families": [
+      5,
+      9,
+      14
+    ],
+    "wdl": [
+      9,
+      16,
+      7
+    ],
+    "score": 0.53125,
+    "family_ci95": [
+      0.421875,
+      0.640625
+    ],
+    "decisions": 6998,
+    "search_seconds": 685.94179222,
+    "used_seconds": 252.57454720500027,
+    "evidence": [
+      {
+        "path": "artifacts/runs/engine-search/all-final-internal-v1/manifest.json",
+        "sha256": "cff96fc9ee3182d4d10a989d953f1654cc9ffa4069c4a244c9554e3b2ba27ff3"
+      },
+      {
+        "path": "artifacts/runs/engine-search/all-final-internal-v1/summary.json",
+        "sha256": "926bebb1ac78e0886ea10c480417b594f3cec1d4ce988a1f6e7b20613c6ce24e"
+      }
+    ],
+    "status": "internal small sample only; no formal strength or external protection claim",
+    "record_date": "2026-12-17",
+    "verification": "all raw games replayed and all saved decisions audited"
+  },
+  "stages": {
+    "capacity": {
+      "path": "docs/experiments/engine-search-v1/all-capacity-summary.json",
+      "sha256": "f699abb966690e8811f53b63355693ebc7921ff10b40fbdb1ddd711a9ac9ec9e"
+    },
+    "capture": {
+      "path": "docs/experiments/engine-search-v1/all-capture-summary.json",
+      "sha256": "361590625ce5b402c537990a66b87a294c531f3c47d17d691cce51efc8dce926"
+    },
+    "continuation": {
+      "path": "docs/experiments/engine-search-v1/all-continuation-summary.json",
+      "sha256": "454887aa03f8bbb8792575a2b09d096dc471458e6761269db4899fb932cbe890"
+    },
+    "counter": {
+      "path": "docs/experiments/engine-search-v1/all-counter-summary.json",
+      "sha256": "450c9fcb58e557eca25427ca897ceef6659e60536d656caab3e5d6578fe10b0c"
+    },
+    "see2": {
+      "path": "docs/experiments/engine-search-v1/all-see2-summary.json",
+      "sha256": "5951938a8e9763eb503197b1c3cdb64cd3fc07cae9de7a0588d369d4b9358e6a"
+    },
+    "pvs": {
+      "path": "docs/experiments/engine-search-v1/all-pvs-summary.json",
+      "sha256": "3302b9f1f2be510cadd2400b16bdb8df601e68021114c316a88465e0583d70cf"
+    },
+    "window": {
+      "path": "docs/experiments/engine-search-v1/all-window-summary.json",
+      "sha256": "b77bf0979e4fc4b72ace1f4167c9c287c8aabc46c0a4b6b03b3b853e1abc51e6"
+    },
+    "lmr-shadow": {
+      "path": "docs/experiments/engine-search-v1/all-lmr-shadow-summary.json",
+      "sha256": "837433550208e7cbdb611fb4cf698ab760703f6713589cf2987bc644275f0aaa"
+    },
+    "lmr": {
+      "path": "docs/experiments/engine-search-v1/all-lmr-summary.json",
+      "sha256": "56d446c23164f1f09e9136fab3d2f7789729bc3ee9370a4026717db2439f3edb"
+    },
+    "prune-shadow": {
+      "path": "docs/experiments/engine-search-v1/all-prune-shadow-summary.json",
+      "sha256": "db817a9f99a9d7e8a015e47a33254659afb80d9012070c8c9ff6f9aec1a33960"
+    },
+    "m1-window-confirm": {
+      "path": "docs/experiments/engine-search-v1/all-m1-window-confirm-summary.json",
+      "sha256": "62b3b282cb23dea9127d2afe25759d6c8456d97eadff0d62c04aa475707eec69"
+    },
+    "m1-window-active": {
+      "path": "docs/experiments/engine-search-v1/all-m1-window-active-summary.json",
+      "sha256": "8add0f7e8ff24a35ac3c0376381cca068a17b521d3b950ebe94233272ce676e6"
+    },
+    "precision-native-v1": {
+      "path": "docs/experiments/engine-search-v1/all-precision-native-v1-summary.json",
+      "sha256": "81715666e65e0db3b908497a65f6b09752827863e6a349f8a123d7169a07e417"
+    },
+    "time-native-v1": {
+      "path": "docs/experiments/engine-search-v1/all-time-native-v1-summary.json",
+      "sha256": "d3ce77c7377dea1df4636fa0b86fd548c60af788d9aac70540f9221768faaa1b"
+    },
+    "profile-v1": {
+      "path": "docs/experiments/engine-search-v1/all-profile-v1-summary.json",
+      "sha256": "08c4244b3ad96f92584799293a67b72843cdaeb06d70b709cdd07ba8bc34fa83"
+    },
+    "parallel-v2": {
+      "path": "docs/experiments/engine-search-v1/all-parallel-v2-summary.json",
+      "sha256": "8555e31e7c7d16bc5e6a823762fb5c6392e550a2c1b067dfdc1af24a3de3877b"
+    }
+  },
+  "final_versions": {
+    "path": "configs/engine/engine-v23.json",
+    "sha256": "c10af70b213f7a6bb1ae759d23aa1e33dda57c985670277c5bf88ed94f2af145"
+  },
+  "tests": {
+    "passed": 51,
+    "conditional_skipped": 3
+  },
+  "notes": [
+    "different parent/budget effects must not be added",
+    "first window confirmation superseded for acceptance by active-root confirmation",
+    "no common 5% adoption for window; M1 primary/H0 protection only"
+  ],
+  "validation": {
+    "path": "artifacts/runs/engine-search/all-closeout-v1/validation.json",
+    "sha256": "8d288c8e5d60eb0c5c34b291d7cb4259d2c36a38001db35b69ef1f9a3050da2c"
+  }
+}

@@ -2,7 +2,9 @@
 
 更新日期：2026-12-17。[三种运行模式首版](../../specs/engine-modes.md)已接入，批次调度和 C15 待实施。
 
-[V2-0 性能剖析](v2-profile-results.md)、[V2-1 Float64 向量化](v2-vector-results.md)和 [M1 同权重实战](v2-vector-field-results.md)已完成。组合版通过M1直接对局筛查；[H0/M1显式接入](v2-interface-results.md)已完成HTTP及采集／评估固定节点检查，保持原默认。[V2-3A](v2-tt-profile-results.md)64对同树剖析及独立复核已完成，[V2-3B增量哈希](v2-tt-hash-results.md)完成，H0/M1固定节点耗时下降6.82%／6.69%，全部同树及限时PV复核通过；保留独立工程候选，[V2-3B2紧凑键](v2-tt-compact-results.md)完成，内存约降17.7%，M1提速9.10%而H0未过共同门，哈希父版保持。[V2-3C1保存合并查表](v2-tt-save-results.md)完成，H0仅降0.77%、M1增加5.62%，不采用。[V2-3C2深度优先替换](v2-tt-priority-results.md)完成但未过共同5%门，固定七层评分／最终PV与父版相同；不采用，下一项从哈希父版单测容量。
+[剩余引擎路线完整结果](all-engine-results.md)已归档：原计划所有引擎行均已完成本轮试验／诊断及取舍，显式版本和32盘内部小测已收尾。共同哈希保留，窗口仅按M1专项门保留；外部保护继续暂缓，新训练不启动。下面保留原排期，实际状态以完整结果的逐行表为准。
+
+[V2-0 性能剖析](v2-profile-results.md)、[V2-1 Float64 向量化](v2-vector-results.md)和 [M1 同权重实战](v2-vector-field-results.md)已完成。组合版通过M1直接对局筛查；[H0/M1显式接入](v2-interface-results.md)已完成HTTP及采集／评估固定节点检查，保持原默认。[V2-3A](v2-tt-profile-results.md)64对同树剖析及独立复核已完成，[V2-3B增量哈希](v2-tt-hash-results.md)完成，H0/M1固定节点耗时下降6.82%／6.69%，全部同树及限时PV复核通过；保留独立工程候选，[V2-3B2紧凑键](v2-tt-compact-results.md)完成，内存约降17.7%，M1提速9.10%而H0未过共同门，哈希父版保持。[V2-3C1保存合并查表](v2-tt-save-results.md)完成，H0仅降0.77%、M1增加5.62%，不采用。[V2-3C2深度优先替换](v2-tt-priority-results.md)完成但未过共同5%门，固定七层评分／最终PV与父版相同；不采用；容量筛查也已完成，仍保留50000。
 
 ## 现状和边界
 
