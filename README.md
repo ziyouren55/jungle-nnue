@@ -1,8 +1,10 @@
 # 基于 NNUE 的斗兽棋局面评估方法研究与实现
 
-更新日期：2026-12-16。
+更新日期：2026-12-17。
 
-当前按[引擎升级任务清单](docs/experiments/engine-search-v1/tasks.md)推进：[E1b 原生全量评价](docs/experiments/engine-search-v1/e1b-results.md)通过等价与速度验收，新开局同权重 350ms 开发赛得分 68.75%。下一轮为 E2a 整根原生搜索。固定 H0/M1，默认评价器保持原版，新训练待引擎冻结与基线复核。[C13 最终报告](docs/experiments/rl-c13/results.md)汇总三阶段 6,400 盘有效对局与统一精简包。下方分轮记录保留历史截点。
+[引擎三种运行模式](docs/specs/engine-modes.md)已接入棋牌室实战和离线采集、评估入口。后续安排见[引擎与 C15 排期](docs/experiments/engine-search-v1/roadmap.md)。
+
+历史进度记录。当时按[引擎升级任务清单](docs/experiments/engine-search-v1/tasks.md)推进：[E1b 原生全量评价](docs/experiments/engine-search-v1/e1b-results.md)通过等价与速度验收，新开局同权重 350ms 开发赛得分 68.75%。下一轮为 E2a 整根原生搜索。固定 H0/M1，默认评价器保持原版，新训练待引擎冻结与基线复核。[C13 最终报告](docs/experiments/rl-c13/results.md)汇总三阶段 6,400 盘有效对局与统一精简包。下方分轮记录保留历史截点。
 
 WSL 的 `train_value.py` 支持 F1 与 PT 关系 v3。BrainKing 三模型的配置、训练恢复和对弈准备见 [WSL 价值训练说明](docs/specs/wsl-cuda-value-training.md)。
 

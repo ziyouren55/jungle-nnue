@@ -10,6 +10,7 @@ from urllib.parse import parse_qs, urlsplit
 import uuid
 
 from .engine.game import Game
+from .engine.profiles import SearchProfile
 from .engine.depth_match import deep_accepted
 from .engine.rules import Move, Position, adjudicate, initial_position, legal_moves
 from .engine.search import search
@@ -73,21 +74,17 @@ class Playground:
     def search_settings(session):
         if session.native_settings is not None:
             return session.native_settings
-        if session.search_backend == playground_simd.BACKEND:
-            return {'search_mode':'time', 'think_time_ms':session.think_time_ms,
-                    'search_backend':session.search_backend, 'search_algorithm':playground_simd.ALGORITHM,
-                    'native_identity':copy.deepcopy(session.simd_identity),
-                    'limits':playground_simd.limits_for(session.think_time_ms)}
-        if session.search_mode == 'time':
-            limits = {'max_depth': 64, 'max_nodes': 2000000,
-                      'time_limit': session.think_time_ms / 1000}
-            algorithm = OPTIMIZED_ALGORITHM
-        else:
-            limits = {'max_depth': session.depth, 'max_nodes': 250000,
-                      'time_limit': 10 if session.depth == 2 else 1}
-            algorithm = 'legacy_iterative_alpha_beta_v1'
-        return {'search_mode': session.search_mode, 'think_time_ms': session.think_time_ms,
-                'search_algorithm': algorithm, 'limits': limits}
+        timed = session.search_mode == 'time'
+        profile = SearchProfile('play', session.search_backend,
+                                time_ms=session.think_time_ms if timed else None,
+                                depth=None if timed else session.depth)
+        settings = dict(search_mode=session.search_mode, think_time_ms=session.think_time_ms,
+                        search_profile=profile.as_dict(), limits=profile.limits,
+                        search_algorithm=OPTIMIZED_ALGORITHM if timed else 'legacy_iterative_alpha_beta_v1')
+        if profile.backend == playground_simd.BACKEND:
+            settings.update(search_backend=profile.backend, search_algorithm=playground_simd.ALGORITHM,
+                            native_identity=copy.deepcopy(session.simd_identity))
+        return settings
 
     def replay_index(self):
         base = self.root / 'artifacts/runs/dandelion-matches/v1'
@@ -122,6 +119,9 @@ class Playground:
                 'players': {'black': record['black'], 'white': record['white']}}
 
     def new(self, payload):
+        if (payload.get('purpose', 'play') != 'play' or payload.get('policy', 'best') != 'best'
+                or any(key in payload for key in ('seed','nodes','search_profile'))):
+            raise ValueError('棋牌室仅支持实战模式，不能传入实验配置')
         name = payload.get('model'); side = payload.get('human_side', 1); depth = payload.get('depth', 2)
         mode = payload.get('search_mode', 'depth'); think_time = payload.get('think_time_ms')
         backend = payload.get('search_backend', 'python')

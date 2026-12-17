@@ -20,7 +20,8 @@ from .engine.native_terra import NativeEvaluator, digest
 from .engine.rules import Position
 from .pikafish_transfer.relation_inference import RelationCPU
 
-BACKEND = 'simd-f64'
+from .engine.profiles import SIMD as BACKEND, SearchProfile
+from .engine.mode_search import ModeSearch
 PROTOCOL_PATH = 'artifacts/runs/engine-search/simd-v2/protocol.json'
 PROTOCOL_SHA256 = '6c2aa67eaae24c46d26dfaa8d58d080ed3f658b061790774537327cd9f0c3409'
 REVISION = '470922ebb2b231c9fda9ebfa8013c136113faaee'
@@ -176,15 +177,15 @@ def frozen_binding(root):
         raise ValueError('SIMD冻结资产不可读取') from exc
 
 
-def evaluator(root, protocol):
-    ref = protocol['models']['H0']
+def evaluator(root, protocol, name='H0'):
+    ref = protocol['models'][name]
     return NativeEvaluator(Path(root) / ref['artifact']['path'], Path(root) / protocol['library']['path'],
                            ref['source']['sha256'], ref['artifact']['sha256'])
 
 
-def expected_identity(protocol, backend):
-    ref = protocol['models']['H0']
-    mask = bytes(int(j not in protocol['unsafe_columns']['H0']) for j in range(512))
+def expected_identity(protocol, backend, name='H0'):
+    ref = protocol['models'][name]
+    mask = bytes(int(j not in protocol['unsafe_columns'][name]) for j in range(512))
     return dict(abi='jungle-terra-native-f64-v1', source_sha256=ref['source']['sha256'],
                 artifact_sha256=ref['artifact']['sha256'], accumulator_abi=ACC_ABI,
                 column_mask_sha256=digest(mask), search_abi=ABI, history_abi=HISTORY_ABI,
@@ -207,10 +208,14 @@ def validate_backend(root):
         model.close()
 
 
-def limits_for(time_ms):
+def profile_for(time_ms):
     if type(time_ms) is not int or time_ms not in TIMES_MS:
         raise ValueError('SIMD思考时间请选择100、500、1000或3000毫秒')
-    return dict(max_depth=64, max_nodes=2000000, time_limit=time_ms / 1000)
+    return SearchProfile('play', time_ms=time_ms)
+
+
+def limits_for(time_ms):
+    return profile_for(time_ms).limits
 
 
 def validate_decision(root, protocol, position, decision, limits, identity):
@@ -262,16 +267,15 @@ def worker(root):
             if not isinstance(message, dict) or set(message) != {'position', 'time_ms', 'native_identity'}:
                 raise ValueError('SIMD请求格式无效')
             protocol = frozen_binding(root)
-            limits = limits_for(message['time_ms'])
+            profile = profile_for(message['time_ms'])
             position = Position.from_dict(message['position'])
             if model is None:
                 model = evaluator(root, protocol);searcher = NativeSimdSearcher(model)
             identity = searcher.identity
             if identity != message['native_identity'] or identity != expected_identity(protocol, identity['simd_backend']):
                 raise ValueError('SIMD工作进程身份不一致')
-            started = time.perf_counter()
-            result = searcher.search(position, **limits).to_dict()
-            decision = dict(result=result, elapsed=time.perf_counter() - started, native_identity=identity)
+            runner = ModeSearch(profile, searcher, message['native_identity'])
+            decision = runner.decide(position)['main']
             # Full portable PV/identity audit remains mandatory in the parent before mutation.
             print(json.dumps(dict(schema=SESSION_SCHEMA, identity=PROTOCOL_SHA256, sequence=sequence, data=decision), allow_nan=False),flush=True)
     finally:

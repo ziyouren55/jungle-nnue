@@ -2,15 +2,13 @@
 from collections import Counter
 from concurrent.futures import wait, FIRST_COMPLETED
 import multiprocessing as mp
-import random
 import subprocess
 import sys
 import time
 import numpy as np
 from . import c14_budget as base
 from .engine_v2_field import pool
-from .engine.native_direct_den import direct_threat
-from .engine.rules import play as child, legal_moves
+from .engine.exploration import near_move
 from .engine.verification import independent_moves
 from .c14_budget import (ROOT, read, require, TRIAL, fingerprint, _write, Session,
     Game, Move, Position, replay, _family, make_openings, adjudicate, sha256_file)
@@ -39,28 +37,9 @@ def decide(p,name,limits,stored=None):
 
 
 def select(p,i,j,r,stored=None):
-    best = r['move']
-    if (j>=24 or r['completed_depth']<3 or abs(r['value'])>=1 or direct_threat(p.to_dict())):
-        return best,{}
-    alt = next((it['move'] for it in reversed(r['iterations'][:-1]) if it['move']!=best),None)
-    if alt is None or p.board[alt[1]]:
-        return best,{}
-    a,b = (child(p,Move(*m)) for m in (best,alt))
-    if (adjudicate(a) or adjudicate(b) or direct_threat(b.to_dict())
-            or any(m.target==alt[1] for m in legal_moves(b))):
-        return best,{}
-    depth = r['completed_depth']-1
-    limits = dict(max_depth=depth,max_nodes=8192)
-    probes = [decide(pos,'M1',limits,None if stored is None else stored['probes'][k])
-              for k,pos in enumerate((a,b))]
-    eligible = all(x['result']['completed_depth']==depth and abs(x['result']['value'])<1
-                   for x in probes)
-    gap = abs(probes[0]['result']['value']-probes[1]['result']['value'])
-    probability = .25 if eligible and gap<=.05 else 0.
-    seed = CFG['rng']+1000*i+j
-    take = random.Random(seed).random()<probability
-    return (alt if take else best),dict(alt=alt,probes=probes,probability=probability,
-                                       seed=seed,gap=gap,take=take)
+    def probe(pos,limits,k):
+        return decide(pos,'M1',limits,None if stored is None else stored['probes'][k])
+    return near_move(p,r,CFG['rng'],i,j,probe)
 
 
 def run_game(i):
