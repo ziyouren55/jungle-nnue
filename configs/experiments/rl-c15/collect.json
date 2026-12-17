@@ -1,0 +1,29 @@
+{
+  "schema": "jungle-c15-collect-v1",
+  "record_date": "2026-12-17",
+  "output": "artifacts/runs/rl-c15/collect-v1",
+  "backend": "simd-v23",
+  "families": 32,
+  "reserve": 16,
+  "opening_plies": 16,
+  "seed": 74450000,
+  "holdout_seed": 74460000,
+  "holdout_families": 32,
+  "bootstrap_seed": 74450,
+  "conditions": [
+    {"id": "768-768", "M1": 768, "H0": 768},
+    {"id": "3072-3072", "M1": 3072, "H0": 3072},
+    {"id": "8192-8192", "M1": 8192, "H0": 8192},
+    {"id": "768-3072", "M1": 768, "H0": 3072},
+    {"id": "8192-3072", "M1": 8192, "H0": 3072}
+  ],
+  "seconds": 2400,
+  "game_watchdog_seconds": 120,
+  "cores": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22],
+  "history": "artifacts/runs/engine-search/all-final-internal-v1/blocked.json",
+  "history_protocol": "artifacts/runs/engine-search/all-final-internal-v1/manifest.json",
+  "additional_history": "artifacts/runs/engine-search/all-final-internal-v1",
+  "public_prefix_plies": 8,
+  "training": false,
+  "external_matches": false
+}

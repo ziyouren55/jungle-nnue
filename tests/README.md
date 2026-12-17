@@ -2,6 +2,10 @@
 
 更新日期：2026-12-17。
 
+## C15固定节点批次
+
+五项test_c15检查覆盖五条件换色／整族排除、完整状态与棋盘族区分、完成盘复用／配置篡改拒绝、暂停保存且不搜索，以及真实C14双方根复现；连同原Profiles四项，共9项通过。真实根用CHECK_C15=1显式启用；普通发现跳过该资产依赖项。完整320盘由scripts/rl_c15.sh调度，verify审核保存数据、export只核对摘要，不重跑比赛。
+
 ## 剩余引擎路线与最终接入
 
 [完整结果](../docs/experiments/engine-search-v1/all-engine-results.md)记录51项不同相关检查通过。新入口为test_native_all、test_native_selective、test_native_precision和test_engine_final_integration。精度检查含可逆F64缓存、三种真实typed层、非有限权重拒绝和INT16 UBSan；HTTP测试以CHECK_ENGINE_HTTP=1显式运行，需允许127.0.0.1临时socket，使用临时存档并回收服务；普通发现默认跳过。纯快速相关入口包含test_engine_modes、test_playground、test_playground_agent和test_playground_simd。3个CHECK_C14历史专用检查本轮跳过。
