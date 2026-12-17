@@ -23,12 +23,17 @@ DROOT = ROOT/'artifacts/worktrees/wsl-dandelion-t100'
 TEACHER = read(DROOT/'configs/experiments/teacher-cuda-dev-v1.json')
 BUILD = DROOT/TEACHER['output']/'build.json'
 PAIRS = [('M1','H0'), ('M1','misty'), ('H0','misty'), ('M1','D10'), ('H0','D10')]
+VECTOR = __name__ == '__main__' and sys.argv[2:] == ['--vector']
+if VECTOR:
+    BASE = RUNS/'v2-vector-field-v1'
+    CFG = dict(CFG, seed=74180000, reserve=12)
+    PAIRS = [('new','old'), ('new','misty'), ('old','misty'), ('new','D10'), ('old','D10')]
 WIDTH = 2*len(PAIRS)
 teacher = None
 
 
 def setup():
-    global protocol, searchers, portable, binary
+    global protocol, searchers, portable, binary, protocols
     protocol = read(RUNS/'simd-v2/protocol.json')
     for name, ref in protocol['models'].items():
         require(ref['source']==read(RUNS/'e0-v1/cases.json')['players'][name], 'model')
@@ -37,7 +42,23 @@ def setup():
     for key in ('library','baseline_library'):
         _binding(ROOT,protocol[key])
     binary = _binding(ROOT,BINARY)
-    _,searchers,portable,_ = TRIAL.load(protocol)
+    if VECTOR:
+        summary = read(ROOT/'docs/experiments/engine-search-v1/v2-vector-summary.json')
+        require(sha256_file(RUNS/'simd-v2/protocol.json')==summary['protocol'], 'old protocol')
+        candidate = dict(path='artifacts/runs/engine-search/v2-vector-v1/both/libjungle_simd_direct_den_history_acc_f64.so',
+                         sha256=summary['libraries']['both'])
+        _binding(ROOT,candidate)
+        protocols, searchers, portable = {}, {}, {}
+        for name, library in [('old',protocol['library']), ('new',candidate)]:
+            spec = dict(protocol, library=library, models={name:protocol['models']['M1']},
+                        unsafe_columns={name:protocol['unsafe_columns']['M1']})
+            protocols[name] = spec
+            _, engines, refs, _ = TRIAL.load(spec)
+            searchers.update(engines)
+            portable.update(refs)
+    else:
+        _,searchers,portable,_ = TRIAL.load(protocol)
+        protocols = {name:protocol for name in searchers}
     require(all(s.identity['simd_backend']=='avx2' for s in searchers.values()),'AVX2')
     require(subprocess.check_output(['git','rev-parse','HEAD'],cwd=DROOT,text=True).strip()
             ==CFG['teacher_revision'],'teacher checkout')
@@ -46,6 +67,23 @@ def setup():
 
 
 def openings():
+    if VECTOR:
+        prior = RUNS.parent/'rl-c14/eval-v1'
+        dest = BASE/'blocked.json'
+        if dest.exists():
+            history = set(read(dest))
+        else:
+            require(sha256_file(prior/'blocked.json')==read(prior/'protocol.json')['history'],'C14 history')
+            history = set(read(prior/'blocked.json'))
+            for folder in (prior,RUNS/'v2-field-v1'):
+                for file in sorted(folder.glob('game-*.json')):
+                    log = read(file)['data']['log']
+                    history.update(_family(Position.from_dict(s)) for s in replay(log)[9:])
+            BASE.mkdir(exist_ok=True)
+            _write(dest,sorted(history))
+        games = make_openings(dict(opening_seed=CFG['seed'], opening_plies=16,
+                                   opening_count=CFG['families']+CFG['reserve']),history)['games']
+        return games, history
     prior = RUNS/'e6-h0-v1'
     history = set(read(prior/'blocked.json'))
     for folder in (prior,RUNS/'e6-m1-v1',RUNS/'v2-baseline-v1'):
@@ -151,7 +189,7 @@ def check(item,i,full):
             require(d['arm']=='simd-native' and r['completed_depth']>0 and
                     d['native_identity']==searchers[actor].identity,'bad SIMD identity or depth')
             if full:
-                TRIAL.audit_decision(state,d,LIMIT,portable[actor],protocol,name=actor)
+                TRIAL.audit_decision(state,d,LIMIT,portable[actor],protocols[actor],name=actor)
     return any(_family(Position.from_dict(s)) in blocked for s in states[9:])
 
 
@@ -218,7 +256,7 @@ def main(action):
         for name,s in searchers.items():
             d = TRIAL.measure(g.position,None,s,'simd-native',LIMIT)
             TRIAL.audit_decision(g.position.to_dict(),dict(arm='simd-native',**d),LIMIT,
-                                 portable[name],protocol,name=name)
+                                 portable[name],protocols[name],name=name)
             print(name,d['result']['completed_depth'])
         print(ask(g,-1,0)['move'])
         return
@@ -228,6 +266,10 @@ def main(action):
     binding = dict(revision=revision,config=CFG,openings=book,misty=BINARY,tier=TIER,
                    teacher=TEACHER,build=sha256_file(BUILD),pairs=PAIRS,
                    models=protocol['models'],library=protocol['library'],python=sys.version)
+    if VECTOR:
+        binding.update(models={name:p['models'][name] for name,p in protocols.items()},
+                       libraries={name:p['library'] for name,p in protocols.items()},
+                       history=sha256_file(BASE/'blocked.json'))
     identity = fingerprint(binding)
     dest = BASE/'protocol.json'
     if dest.exists():
@@ -248,4 +290,5 @@ def main(action):
 
 
 if __name__=='__main__':
+    require(len(sys.argv)==2 or VECTOR, 'unexpected field option')
     main(sys.argv[1])

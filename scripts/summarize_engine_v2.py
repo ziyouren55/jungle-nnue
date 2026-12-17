@@ -7,8 +7,11 @@ from statistics import mean
 import sys
 import numpy as np
 
-field = '--field' in sys.argv
+vector = '--vector' in sys.argv
+field = vector or '--field' in sys.argv
 base = Path('artifacts/runs/engine-search')/('v2-field-v1' if field else 'v2-baseline-v1')
+if vector:
+    base = base.parent/'v2-vector-field-v1'
 read = lambda path: json.loads((base/path).read_text())
 protocol = read('protocol.json')
 identity = sha256(json.dumps(protocol,sort_keys=True).encode()).hexdigest()
@@ -60,7 +63,9 @@ def summarize():
         delta=np.array(samples[a])-np.array(samples[b])
         return dict(delta=estimate(delta),family_sign=[int((np.sign(delta.sum(axis=1))==i).sum())
                     for i in (1,0,-1)])
-    if field:
+    if vector:
+        extra={k:compare('new-'+k,'old-'+k) for k in ('misty','D10')}
+    elif field:
         extra={k:compare('M1-'+k,'H0-'+k) for k in ('misty','D10')}
     else:
         extra=compare('simd-misty','e0-misty')
