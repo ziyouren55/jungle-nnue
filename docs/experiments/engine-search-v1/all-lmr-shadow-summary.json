@@ -1,0 +1,105 @@
+{
+  "stage": "lmr-shadow",
+  "protocol_sha256": "36c0c65816e5c3ab5812cc590d144c96bb010928576ef7104e4b480fa51ca0a5",
+  "used_seconds": 48.873238575997675,
+  "records": 64,
+  "results": {
+    "candidate": {
+      "H0": {
+        "seconds": {
+          "base": 6.925428851001925,
+          "candidate": 7.243574881988025
+        },
+        "time_reduction": -0.045938820227728216,
+        "median_root_reduction": -0.025061931522054715,
+        "score_mismatches": 0,
+        "audit_errors": 0,
+        "full_roots": 8,
+        "nodes": {
+          "base": 2180750,
+          "candidate": 2180750
+        },
+        "timed": {
+          "100": {
+            "base": {
+              "nps": 306558.07211261784,
+              "depth": 6.0,
+              "errors": 0
+            },
+            "candidate": {
+              "nps": 305254.795940254,
+              "depth": 6.0,
+              "errors": 0
+            }
+          },
+          "350": {
+            "base": {
+              "nps": 314118.3655284189,
+              "depth": 6.5,
+              "errors": 0
+            },
+            "candidate": {
+              "nps": 315384.7832126836,
+              "depth": 6.5,
+              "errors": 0
+            }
+          }
+        },
+        "gate": false
+      },
+      "M1": {
+        "seconds": {
+          "base": 5.406380345004436,
+          "candidate": 5.87813882001501
+        },
+        "time_reduction": -0.08725957940537521,
+        "median_root_reduction": -0.08672704361277439,
+        "score_mismatches": 0,
+        "audit_errors": 0,
+        "full_roots": 8,
+        "nodes": {
+          "base": 1902652,
+          "candidate": 1902652
+        },
+        "timed": {
+          "100": {
+            "base": {
+              "nps": 336671.511594634,
+              "depth": 5.5,
+              "errors": 0
+            },
+            "candidate": {
+              "nps": 309807.8921710019,
+              "depth": 5.5,
+              "errors": 0
+            }
+          },
+          "350": {
+            "base": {
+              "nps": 340076.2447608149,
+              "depth": 7.0,
+              "errors": 0
+            },
+            "candidate": {
+              "nps": 314117.48635202966,
+              "depth": 6.5,
+              "errors": 0
+            }
+          }
+        },
+        "gate": false
+      }
+    }
+  },
+  "accepted": [],
+  "evidence": [
+    {
+      "path": "artifacts/runs/engine-search/all-lmr-shadow-v1/protocol.json",
+      "sha256": "36c0c65816e5c3ab5812cc590d144c96bb010928576ef7104e4b480fa51ca0a5"
+    },
+    {
+      "path": "artifacts/runs/engine-search/all-lmr-shadow-v1/summary.json",
+      "sha256": "e35e6d9f0f2fd3076e10f1731d40dfbfedabc941c8b7cce470eb608194197cad"
+    }
+  ]
+}
