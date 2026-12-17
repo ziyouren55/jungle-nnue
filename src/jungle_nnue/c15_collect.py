@@ -93,7 +93,7 @@ def missing(first,last):
         if game_path(i).exists():load_record(i)
         else:result.append(i)
     return result
-def play_task(task):
+def play_task(task,annotate=None):
     index,attempt=task;k,c,side=assignment(index,CFG);book=assets.read(checked(PROTO['book']));g=Game.replay(book['games'][k]['log']);turns=[];start=time.perf_counter()
     def partial(kind,error=None):_write(BASE/f'{kind}-game-{index:04}-attempt-{attempt}.json',dict(id=index,run=digest(PROTO),complete=False,error=error,log=g.to_dict(),turns=turns))
     try:
@@ -101,7 +101,9 @@ def play_task(task):
             if (BASE/'STOP').exists():partial('paused');return None
             if time.perf_counter()-start>CFG['game_watchdog_seconds']:raise TimeoutError('C15 game watchdog')
             pos=g.position;name='M1' if pos.side==side else 'H0';runner=RUNNERS[name,c[name]];d=runner.decide(pos)['main'];turns.append(dict(actor=name,profile=runner.profile.as_dict(),**d));g.push(Move(*d['result']['move']))
-        log=g.to_dict();replay(log);overlap=any(family(p) in BLOCKED for p in g.positions[CFG['public_prefix_plies']+1:]);data=dict(id=index,run=digest(PROTO),complete=True,family=k,condition=c['id'],producer_side=side,opening_seed=book['games'][k]['seed'],log=log,turns=turns,overlap=overlap,elapsed=time.perf_counter()-start,cpu=sorted(os.sched_getaffinity(0)));_write(game_path(index),dict(data=data,sha256=digest(data)));return index
+        log=g.to_dict();replay(log);overlap=any(family(p) in BLOCKED for p in g.positions[CFG['public_prefix_plies']+1:]);data=dict(id=index,run=digest(PROTO),complete=True,family=k,condition=c['id'],producer_side=side,opening_seed=book['games'][k]['seed'],log=log,turns=turns,overlap=overlap,elapsed=time.perf_counter()-start,cpu=sorted(os.sched_getaffinity(0)))
+        if annotate is not None:data=annotate(data)
+        _write(game_path(index),dict(data=data,sha256=digest(data)));return index
     except BaseException as exc:partial('fault',str(exc));raise
 def run_batch(lease):
     ctx=mp.get_context('fork');queue=ctx.Queue()
