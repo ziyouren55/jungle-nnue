@@ -2,7 +2,9 @@
 
 更新日期：2026-12-17。
 
-[V2-1显式接入](experiments/engine-search-v1/v2-interface-results.md)已完成：修复M1棋牌室概率接口，H0可选原版／旧SIMD／V2-1，M1可选V2-1；采集和评估显式选择新版且保留旧库默认。4项新接入检查及31项相关回归通过，真实HTTP使用临时存档，服务已回收。下一步重新剖析向量化后的TT成本，不启动外部赛或训练。
+[V2-3A向量化后TT剖析](experiments/engine-search-v1/v2-tt-profile-results.md)已完成：64对／128次搜索及保存证据独立复核通过，耗时56.33秒。350ms副本TT区域占H0 29.55%／M1 29.21%，内部哈希约26%；插桩有扰动，不能当作可回收提速。下一项只试哈希／键访问，完整状态相等、FIFO、容量和PV语义保持，替换策略另验。
+
+[V2-1显式接入](experiments/engine-search-v1/v2-interface-results.md)已完成：修复M1棋牌室概率接口，H0可选原版／旧SIMD／V2-1，M1可选V2-1；采集和评估显式选择新版且保留旧库默认。4项新接入检查及31项相关回归通过，真实HTTP使用临时存档，服务已回收。TT剖析已完成，不启动外部赛或训练。
 
 [D10 自对弈小测](experiments/engine-search-v1/v2-d10-self.md)8 盘全和，四半步往返频繁，未证明模型达到最优。
 

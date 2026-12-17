@@ -2,7 +2,7 @@
 
 更新日期：2026-12-17。[三种运行模式首版](../../specs/engine-modes.md)已接入，批次调度和 C15 待实施。
 
-[V2-0 性能剖析](v2-profile-results.md)、[V2-1 Float64 向量化](v2-vector-results.md)和 [M1 同权重实战](v2-vector-field-results.md)已完成。组合版通过M1直接对局筛查；[H0/M1显式接入](v2-interface-results.md)已完成HTTP及采集／评估固定节点检查，保持原默认。下一步V2-3A重新拆分向量化后的TT成本，再独立决定访问／布局和替换策略。
+[V2-0 性能剖析](v2-profile-results.md)、[V2-1 Float64 向量化](v2-vector-results.md)和 [M1 同权重实战](v2-vector-field-results.md)已完成。组合版通过M1直接对局筛查；[H0/M1显式接入](v2-interface-results.md)已完成HTTP及采集／评估固定节点检查，保持原默认。[V2-3A](v2-tt-profile-results.md)64对同树剖析及独立复核已完成，下一步V2-3B只试哈希／键访问，访问／布局和替换策略分开验证。
 
 ## 现状和边界
 

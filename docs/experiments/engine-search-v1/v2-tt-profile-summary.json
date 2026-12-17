@@ -1,0 +1,263 @@
+{
+  "protocol_sha256": "b1113dc03bede253b59f8d4f4d5793e11d8cdd8304923c325b340aeaeb3e145b",
+  "revision": "69cde30d18502dfe062275f5391c29bb267deb78",
+  "count": 64,
+  "used_seconds": 56.3284304459994,
+  "statistics": {
+    "H0": {
+      "0": {
+        "count": 8,
+        "totals": {
+          "hash_calls": 62704,
+          "hash_ns": 5382256,
+          "key_calls": 44033,
+          "key_ns": 1114024,
+          "probe_calls": 19597,
+          "probe_ns": 4474121,
+          "store_calls": 14904,
+          "store_ns": 7541522,
+          "hint_calls": 4766,
+          "hint_ns": 1001342
+        },
+        "key_bytes": 280,
+        "baseline_seconds": 0.06850708500132896,
+        "shadow_seconds": 0.07466679999743064,
+        "shadow_to_baseline": 1.0899135468394574,
+        "tt_region_pct": 18.452832608757227,
+        "tt_parts_pct": {
+          "probe": 34.37140781832352,
+          "store": 57.93601206423761,
+          "hint": 7.69258011743887
+        },
+        "nested_hash_key_pct": {
+          "hash": 41.34794654829824,
+          "key": 8.558233723093327
+        },
+        "baseline_nps": 286058.0040680441
+      },
+      "100": {
+        "count": 8,
+        "totals": {
+          "hash_calls": 719253,
+          "hash_ns": 61199348,
+          "key_calls": 516380,
+          "key_ns": 11891212,
+          "probe_calls": 250205,
+          "probe_ns": 91123715,
+          "store_calls": 162801,
+          "store_ns": 101075994,
+          "hint_calls": 51709,
+          "hint_ns": 20801847
+        },
+        "key_bytes": 280,
+        "baseline_seconds": 0.844174801999543,
+        "shadow_seconds": 0.8931427070037898,
+        "shadow_to_baseline": 1.0580068309173167,
+        "tt_region_pct": 25.01288929430089,
+        "tt_parts_pct": {
+          "probe": 42.78077433387388,
+          "store": 47.45317165664273,
+          "hint": 9.766054009483387
+        },
+        "nested_hash_key_pct": {
+          "hash": 28.73187837181809,
+          "key": 5.5826878560455215
+        },
+        "baseline_nps": 296390.03605338064
+      },
+      "350": {
+        "count": 8,
+        "totals": {
+          "hash_calls": 2576343,
+          "hash_ns": 227289371,
+          "key_calls": 1779434,
+          "key_ns": 40475667,
+          "probe_calls": 884400,
+          "probe_ns": 365584110,
+          "store_calls": 531310,
+          "store_ns": 418849339,
+          "hint_calls": 181892,
+          "hint_ns": 87837208
+        },
+        "key_bytes": 280,
+        "baseline_seconds": 2.9289819120022003,
+        "shadow_seconds": 3.073697465000805,
+        "shadow_to_baseline": 1.0494081415817553,
+        "tt_region_pct": 29.554114512950918,
+        "tt_parts_pct": {
+          "probe": 41.91177440925885,
+          "store": 48.01827685463458,
+          "hint": 10.069948736106573
+        },
+        "nested_hash_key_pct": {
+          "hash": 26.057207034994875,
+          "key": 4.640264655836061
+        },
+        "baseline_nps": 301947.9213497224
+      },
+      "1000": {
+        "count": 8,
+        "totals": {
+          "hash_calls": 7951208,
+          "hash_ns": 743011026,
+          "key_calls": 5032218,
+          "key_ns": 114947385,
+          "probe_calls": 2528229,
+          "probe_ns": 1067532184,
+          "store_calls": 1462639,
+          "store_ns": 1482030182,
+          "hint_calls": 520707,
+          "hint_ns": 284581342
+        },
+        "key_bytes": 280,
+        "baseline_seconds": 8.17636987500373,
+        "shadow_seconds": 8.703361709000092,
+        "shadow_to_baseline": 1.0644530325869244,
+        "tt_region_pct": 33.24909936505251,
+        "tt_parts_pct": {
+          "probe": 37.666833230321146,
+          "store": 52.291991327632424,
+          "hint": 10.041175442046427
+        },
+        "nested_hash_key_pct": {
+          "hash": 26.216420286052763,
+          "key": 4.055806509582965
+        },
+        "baseline_nps": 309211.67200729734
+      }
+    },
+    "M1": {
+      "0": {
+        "count": 8,
+        "totals": {
+          "hash_calls": 60950,
+          "hash_ns": 5077175,
+          "key_calls": 42591,
+          "key_ns": 1064217,
+          "probe_calls": 19178,
+          "probe_ns": 4552513,
+          "store_calls": 14829,
+          "store_ns": 7479714,
+          "hint_calls": 4292,
+          "hint_ns": 959826
+        },
+        "key_bytes": 280,
+        "baseline_seconds": 0.07214761300019745,
+        "shadow_seconds": 0.07948102100090182,
+        "shadow_to_baseline": 1.1016444993223033,
+        "tt_region_pct": 17.296558185347095,
+        "tt_parts_pct": {
+          "probe": 35.04075145013648,
+          "store": 57.57145541201225,
+          "hint": 7.387793137851269
+        },
+        "nested_hash_key_pct": {
+          "hash": 39.079081650913835,
+          "key": 8.191292015203448
+        },
+        "baseline_nps": 265816.1400287424
+      },
+      "100": {
+        "count": 8,
+        "totals": {
+          "hash_calls": 718789,
+          "hash_ns": 61326020,
+          "key_calls": 517145,
+          "key_ns": 12012546,
+          "probe_calls": 249875,
+          "probe_ns": 89322486,
+          "store_calls": 160542,
+          "store_ns": 98411098,
+          "hint_calls": 53390,
+          "hint_ns": 20852175
+        },
+        "key_bytes": 280,
+        "baseline_seconds": 0.8415163849986129,
+        "shadow_seconds": 0.8923991510000633,
+        "shadow_to_baseline": 1.0604655677637629,
+        "tt_region_pct": 24.439321691517115,
+        "tt_parts_pct": {
+          "probe": 42.82290719569211,
+          "store": 47.180161518121665,
+          "hint": 9.996931286186225
+        },
+        "nested_hash_key_pct": {
+          "hash": 29.400866240345774,
+          "key": 5.759044173288935
+        },
+        "baseline_nps": 296934.20645684976
+      },
+      "350": {
+        "count": 8,
+        "totals": {
+          "hash_calls": 2590679,
+          "hash_ns": 230381444,
+          "key_calls": 1789895,
+          "key_ns": 41440006,
+          "probe_calls": 899009,
+          "probe_ns": 369982051,
+          "store_calls": 534108,
+          "store_ns": 427052149,
+          "hint_calls": 178418,
+          "hint_ns": 85835866
+        },
+        "key_bytes": 280,
+        "baseline_seconds": 2.9267774840009224,
+        "shadow_seconds": 3.1523743889993057,
+        "shadow_to_baseline": 1.0770803063203804,
+        "tt_region_pct": 29.214389545220815,
+        "tt_parts_pct": {
+          "probe": 41.90673862987218,
+          "store": 48.37089459096011,
+          "hint": 9.722366779167706
+        },
+        "nested_hash_key_pct": {
+          "hash": 26.09460359708243,
+          "key": 4.693783105338628
+        },
+        "baseline_nps": 307166.8430259513
+      },
+      "1000": {
+        "count": 8,
+        "totals": {
+          "hash_calls": 8151520,
+          "hash_ns": 765655485,
+          "key_calls": 5150865,
+          "key_ns": 117412669,
+          "probe_calls": 2566783,
+          "probe_ns": 1094435634,
+          "store_calls": 1487063,
+          "store_ns": 1535989868,
+          "hint_calls": 548541,
+          "hint_ns": 303798914
+        },
+        "key_bytes": 280,
+        "baseline_seconds": 8.174841058000311,
+        "shadow_seconds": 8.979624233001232,
+        "shadow_to_baseline": 1.0984463391142412,
+        "tt_region_pct": 33.33714798615497,
+        "tt_parts_pct": {
+          "probe": 37.29897508970902,
+          "store": 52.347388959904286,
+          "hint": 10.353635950386693
+        },
+        "nested_hash_key_pct": {
+          "hash": 26.093964756920624,
+          "key": 4.00148905992881
+        },
+        "baseline_nps": 313985.6765151436
+      }
+    }
+  },
+  "interpretation": "One pass per model/root/budget; nested timers perturb execution. No speedup or match claim.",
+  "evidence": [
+    {
+      "path": "artifacts/runs/engine-search/v2-tt-profile-v1/protocol.json",
+      "sha256": "b1113dc03bede253b59f8d4f4d5793e11d8cdd8304923c325b340aeaeb3e145b"
+    },
+    {
+      "path": "artifacts/runs/engine-search/v2-tt-profile-v1/summary.json",
+      "sha256": "0f45c77e8f18c29f84e306eb95f9c3943199fe5afff2c4df1ad1928232226a40"
+    }
+  ]
+}
