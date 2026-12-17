@@ -12,6 +12,9 @@
 #include <tuple>
 #include <unordered_map>
 #include <vector>
+#if defined(JUNGLE_TT_COMPACT) && !defined(JUNGLE_TT_HASH)
+#error JUNGLE_TT_COMPACT requires JUNGLE_TT_HASH
+#endif
 #ifdef JUNGLE_LMR_PROFILE
 #include "search_lmr_profile_f64.h"
 #endif
@@ -174,7 +177,12 @@ public:
 };
 #endif
 struct Key {
-    std::array<int,S> board; int side, depth; int64_t ply, nc;
+#ifdef JUNGLE_TT_COMPACT
+    std::array<int8_t,S> board;
+#else
+    std::array<int,S> board;
+#endif
+    int side, depth; int64_t ply, nc;
 #ifdef JUNGLE_TT_HASH
     uint64_t hash;
 #endif
@@ -203,6 +211,9 @@ Key key(const Position& p, int depth
 #ifdef JUNGLE_TT_HASH
         , uint64_t hash
 #endif
+#ifdef JUNGLE_TT_COMPACT
+        , const std::array<int8_t,S>& packed
+#endif
         ) {
 #ifdef JUNGLE_TT_PROFILE
     TTTimer timer(tt_profile.key_calls,tt_profile.key_ns);
@@ -210,7 +221,11 @@ Key key(const Position& p, int depth
 #ifdef JUNGLE_TT_HASH
     auto add = [&hash](uint64_t v) { hash ^= v + 0x9e3779b97f4a7c15ULL + (hash << 6) + (hash >> 2); };
     add(uint64_t(p.side+1)); add(uint64_t(depth)); add(uint64_t(p.ply)); add(uint64_t(p.nc));
+#ifdef JUNGLE_TT_COMPACT
+    return {packed, p.side, depth, p.ply, p.nc, hash};
+#else
     return {p.board, p.side, depth, p.ply, p.nc, hash};
+#endif
 #else
     return {p.board, p.side, depth, p.ply, p.nc};
 #endif
@@ -268,12 +283,23 @@ class Search {
 #ifdef JUNGLE_TT_HASH
     uint64_t position_hash;
 #endif
+#ifdef JUNGLE_TT_COMPACT
+    std::array<int8_t,S> packed_board;
+#endif
     Key lookup_key(int depth) const {
 #ifdef JUNGLE_TT_HASH
 #ifdef JUNGLE_TT_HASH_DEBUG
         if (position_hash != board_hash(p)) throw std::runtime_error("incremental TT hash differs");
+#ifdef JUNGLE_TT_COMPACT
+        for (int sq=0;sq<S;++sq) if (packed_board[sq]!=p.board[sq])
+            throw std::runtime_error("compact TT board differs");
 #endif
-        return key(p,depth,position_hash);
+#endif
+        return key(p,depth,position_hash
+#ifdef JUNGLE_TT_COMPACT
+                   , packed_board
+#endif
+                   );
 #else
         return key(p,depth);
 #endif
@@ -286,10 +312,17 @@ class Search {
 #endif
     }
     Undo advance(Move m) {
-        Undo u=push(p,m); update_hash(m,p.board[m.target],u.captured); return u;
+        Undo u=push(p,m); update_hash(m,p.board[m.target],u.captured);
+#ifdef JUNGLE_TT_COMPACT
+        packed_board[m.source]=0; packed_board[m.target]=int8_t(p.board[m.target]);
+#endif
+        return u;
     }
     void restore(Move m, Undo u) {
         pop(p,m,u); update_hash(m,p.board[m.source],u.captured);
+#ifdef JUNGLE_TT_COMPACT
+        packed_board[m.source]=int8_t(p.board[m.source]); packed_board[m.target]=int8_t(u.captured);
+#endif
     }
 #ifdef JUNGLE_DIRECT_DEN
     int den_extra, iteration_extra=0;
@@ -563,6 +596,9 @@ public:
 #ifdef JUNGLE_TT_HASH
         position_hash=board_hash(p);
 #endif
+#ifdef JUNGLE_TT_COMPACT
+        for (int sq=0;sq<S;++sq) packed_board[sq]=int8_t(p.board[sq]);
+#endif
 #ifdef JUNGLE_DIRECT_DEN
         den_extra=den_mode; last_den_stats={}; den_stats.enabled=den_mode!=0; den_stats.extra=den_mode;
 #ifdef JUNGLE_LMR_PROFILE
@@ -642,6 +678,10 @@ public:
         r.restored = p == original; if (!r.restored) throw std::runtime_error("native root not restored");
 #ifdef JUNGLE_TT_HASH_DEBUG
         if (position_hash != board_hash(original)) throw std::runtime_error("TT root hash not restored");
+#ifdef JUNGLE_TT_COMPACT
+        for (int sq=0;sq<S;++sq) if (packed_board[sq]!=original.board[sq])
+            throw std::runtime_error("compact TT root not restored");
+#endif
 #endif
 #ifdef JUNGLE_ACCUMULATOR
         char err[256]{};
@@ -686,6 +726,10 @@ uint64_t paths(Position& p, int depth) {
 extern "C" {
 #ifdef JUNGLE_TT_HASH
 const char* jungle_search_tt_hash_abi() { return "jungle-tt-hash-zobrist-full-key-f64-v1"; }
+#endif
+#ifdef JUNGLE_TT_COMPACT
+const char* jungle_search_tt_compact_abi() { return "jungle-tt-full-key-i8-board-f64-v1"; }
+size_t jungle_search_tt_compact_key_size() { return sizeof(Key); }
 #endif
 #ifdef JUNGLE_TT_PROFILE
 const char* jungle_search_tt_profile_abi() { return "jungle-tt-profile-ns-v1"; }
