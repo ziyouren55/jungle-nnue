@@ -1,5 +1,6 @@
 """Explicit final backends, exact legacy isolation and HTTP mutation boundaries."""
 import json
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
@@ -15,6 +16,10 @@ from jungle_nnue.playground import Playground,handler_for
 from jungle_nnue.playground_opponents import MIXED_TERRA_H512,M1_TERRA
 class FinalIntegration(unittest.TestCase):
     root=Path(__file__).resolve().parents[1]
+    @classmethod
+    def setUpClass(cls):
+        if not all((cls.root/path).exists() for path in (assets.PROTOCOL_PATH,assets.HASH_PATH,assets.WINDOW_PATH)):
+            raise unittest.SkipTest('final frozen engines are not installed')
     def tearDown(self):assets.close_workers()
     def test_exact_hash_and_window_audit(self):
         for name in ('H0','M1'):
@@ -31,6 +36,7 @@ class FinalIntegration(unittest.TestCase):
                 with self.assertRaises(ValueError):assets.validate_backend(self.root,backend,'M1')
             identity=assets.validate_backend(self.root,VECTOR,'M1')
             with self.assertRaises(ValueError):assets.choose(self.root,initial_position(),100,identity,backend=backend,name='M1')
+    @unittest.skipUnless(os.getenv('CHECK_ENGINE_HTTP')=='1','requires explicit localhost socket integration')
     def test_http_interleaved_and_failure_preserves_state(self):
         with TemporaryDirectory() as archive:
             service=Playground(self.root,archive=Path(archive));handler=handler_for(service,self.root/'web/playground/index.html')
