@@ -2,6 +2,8 @@
 
 更新日期：2026-12-17。
 
+[Misty 500 万节点小测](experiments/engine-search-v1/v2-misty5-results.md)已完成，配时 M1 对 Misty 为 1 胜 5 和 2 负。D10 对满额 Misty 为 7 胜 1 和，配时组 8 胜。
+
 [M1 时间预算小测](experiments/engine-search-v1/v2-time-results.md)已完成。D10 四档各 8 盘，两版均无胜。Misty 历史开局子集得分旧版 41.67%、新版 66.67%。
 
 [V2-1 同权重实战](experiments/engine-search-v1/v2-vector-field-results.md)已完成。M1 新版对旧版得分 65.63%，对 Misty-T100 得分 50%，对 D10 无胜。建议推进实战接入验证，默认库和训练路径未变。
