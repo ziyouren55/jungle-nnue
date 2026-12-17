@@ -1,0 +1,105 @@
+{
+  "stage": "capture",
+  "protocol_sha256": "cbb64e1e2f75fc2cb04f363f7f815a378ab3582ec0bd7a0494fd67e51f6ac5fe",
+  "used_seconds": 29.260739279998234,
+  "records": 64,
+  "results": {
+    "capture": {
+      "H0": {
+        "seconds": {
+          "base": 1.71623989499858,
+          "capture": 1.6832795970040024
+        },
+        "time_reduction": 0.019204948032398916,
+        "median_root_reduction": 0.002386018131127654,
+        "score_mismatches": 0,
+        "audit_errors": 0,
+        "full_roots": 8,
+        "nodes": {
+          "base": 550162,
+          "capture": 551340
+        },
+        "timed": {
+          "100": {
+            "base": {
+              "nps": 332471.59414746874,
+              "depth": 6.0,
+              "errors": 0
+            },
+            "capture": {
+              "nps": 317624.665255975,
+              "depth": 6.0,
+              "errors": 0
+            }
+          },
+          "350": {
+            "base": {
+              "nps": 331148.98377821845,
+              "depth": 7.0,
+              "errors": 0
+            },
+            "capture": {
+              "nps": 337615.274832858,
+              "depth": 7.0,
+              "errors": 0
+            }
+          }
+        },
+        "gate": false
+      },
+      "M1": {
+        "seconds": {
+          "base": 1.576465336002002,
+          "capture": 1.5161314679971838
+        },
+        "time_reduction": 0.03827161094314202,
+        "median_root_reduction": 0.030583091329638046,
+        "score_mismatches": 0,
+        "audit_errors": 0,
+        "full_roots": 8,
+        "nodes": {
+          "base": 521174,
+          "capture": 517984
+        },
+        "timed": {
+          "100": {
+            "base": {
+              "nps": 327259.447954083,
+              "depth": 5.5,
+              "errors": 0
+            },
+            "capture": {
+              "nps": 332316.8014702292,
+              "depth": 5.5,
+              "errors": 0
+            }
+          },
+          "350": {
+            "base": {
+              "nps": 342215.08947780123,
+              "depth": 7.0,
+              "errors": 0
+            },
+            "capture": {
+              "nps": 341269.4607343227,
+              "depth": 7.0,
+              "errors": 0
+            }
+          }
+        },
+        "gate": false
+      }
+    }
+  },
+  "accepted": [],
+  "evidence": [
+    {
+      "path": "artifacts/runs/engine-search/all-capture-v1/protocol.json",
+      "sha256": "cbb64e1e2f75fc2cb04f363f7f815a378ab3582ec0bd7a0494fd67e51f6ac5fe"
+    },
+    {
+      "path": "artifacts/runs/engine-search/all-capture-v1/summary.json",
+      "sha256": "34117e22aca45f1d0431733dabec9747f112be6d2f12854b2ed004f4e7a4e0be"
+    }
+  ]
+}
