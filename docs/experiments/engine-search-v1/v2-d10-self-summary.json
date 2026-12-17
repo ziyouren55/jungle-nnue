@@ -1,0 +1,114 @@
+{
+  "identity": "e7de4bf50d8ff71898096140804d3bcb55bb2718555070288152901d9fa2905c",
+  "decisions": 1498,
+  "groups": {
+    "black_draw_white": [
+      0,
+      8,
+      0
+    ],
+    "reasons": {
+      "no_capture": 8
+    },
+    "games": [
+      {
+        "id": 0,
+        "opening": 0,
+        "winner": 0,
+        "reason": "no_capture",
+        "final_ply": 200,
+        "no_capture": 200,
+        "after_opening": 184,
+        "repeated": 166,
+        "peak": 42,
+        "unique_last_50": 12
+      },
+      {
+        "id": 1,
+        "opening": 1,
+        "winner": 0,
+        "reason": "no_capture",
+        "final_ply": 200,
+        "no_capture": 200,
+        "after_opening": 184,
+        "repeated": 177,
+        "peak": 46,
+        "unique_last_50": 4
+      },
+      {
+        "id": 2,
+        "opening": 2,
+        "winner": 0,
+        "reason": "no_capture",
+        "final_ply": 200,
+        "no_capture": 200,
+        "after_opening": 184,
+        "repeated": 175,
+        "peak": 45,
+        "unique_last_50": 5
+      },
+      {
+        "id": 3,
+        "opening": 3,
+        "winner": 0,
+        "reason": "no_capture",
+        "final_ply": 200,
+        "no_capture": 200,
+        "after_opening": 184,
+        "repeated": 177,
+        "peak": 46,
+        "unique_last_50": 4
+      },
+      {
+        "id": 4,
+        "opening": 4,
+        "winner": 0,
+        "reason": "no_capture",
+        "final_ply": 200,
+        "no_capture": 200,
+        "after_opening": 184,
+        "repeated": 171,
+        "peak": 44,
+        "unique_last_50": 4
+      },
+      {
+        "id": 5,
+        "opening": 5,
+        "winner": 0,
+        "reason": "no_capture",
+        "final_ply": 226,
+        "no_capture": 200,
+        "after_opening": 210,
+        "repeated": 182,
+        "peak": 47,
+        "unique_last_50": 6
+      },
+      {
+        "id": 6,
+        "opening": 6,
+        "winner": 0,
+        "reason": "no_capture",
+        "final_ply": 200,
+        "no_capture": 200,
+        "after_opening": 184,
+        "repeated": 172,
+        "peak": 44,
+        "unique_last_50": 6
+      },
+      {
+        "id": 7,
+        "opening": 7,
+        "winner": 0,
+        "reason": "no_capture",
+        "final_ply": 200,
+        "no_capture": 200,
+        "after_opening": 184,
+        "repeated": 171,
+        "peak": 30,
+        "unique_last_50": 4
+      }
+    ],
+    "mean_ms": 175.14277532711776,
+    "median_ms": 156.29236799941282
+  }
+}

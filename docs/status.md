@@ -2,6 +2,8 @@
 
 更新日期：2026-12-17。
 
+[D10 自对弈小测](experiments/engine-search-v1/v2-d10-self.md)8 盘全和，四半步往返频繁，未证明模型达到最优。
+
 [Misty 500 万节点小测](experiments/engine-search-v1/v2-misty5-results.md)已完成，配时 M1 对 Misty 为 1 胜 5 和 2 负。D10 对满额 Misty 为 7 胜 1 和，配时组 8 胜。
 
 [M1 时间预算小测](experiments/engine-search-v1/v2-time-results.md)已完成。D10 四档各 8 盘，两版均无胜。Misty 历史开局子集得分旧版 41.67%、新版 66.67%。
