@@ -1,0 +1,115 @@
+{
+  "revision": "1a4d7b0da700303f28a198e61f5612b1ed3758cf",
+  "protocol_sha256": "2b50b11964bf509bf19aa0bdcee0044e3822dfc2c16c665daf36db2558329566",
+  "records": 672,
+  "used_seconds": 143.60151310699985,
+  "results": {
+    "H0": {
+      "performance_pairs": 48,
+      "seconds": {
+        "base": 6.118309197994677,
+        "hash": 5.701078419000623
+      },
+      "time_reduction": 0.06819380412006704,
+      "full_roots": 9,
+      "median_full_root_reduction": 0.062059139605177616,
+      "engineering_gate": true,
+      "timed": {
+        "350": {
+          "base": {
+            "count": 16,
+            "nps": 289429.50917050714,
+            "depth_median": 6.0,
+            "max_seconds": 0.3701966579992586,
+            "mean_seconds": 0.3670919745001129
+          },
+          "hash": {
+            "count": 16,
+            "nps": 311035.60048223595,
+            "depth_median": 6.5,
+            "max_seconds": 0.37292293600148696,
+            "mean_seconds": 0.3670243046873338
+          }
+        },
+        "1000": {
+          "base": {
+            "count": 16,
+            "nps": 300511.82139547303,
+            "depth_median": 7.5,
+            "max_seconds": 1.0265266250007699,
+            "mean_seconds": 1.022542552812297
+          },
+          "hash": {
+            "count": 16,
+            "nps": 317246.41108474275,
+            "depth_median": 7.5,
+            "max_seconds": 1.0279281840012118,
+            "mean_seconds": 1.0232605906873005
+          }
+        }
+      }
+    },
+    "M1": {
+      "performance_pairs": 48,
+      "seconds": {
+        "base": 5.982790216005014,
+        "hash": 5.582667483004116
+      },
+      "time_reduction": 0.06687895088323503,
+      "full_roots": 9,
+      "median_full_root_reduction": 0.06978182743186334,
+      "engineering_gate": true,
+      "timed": {
+        "350": {
+          "base": {
+            "count": 16,
+            "nps": 295608.4498301227,
+            "depth_median": 6.5,
+            "max_seconds": 0.37108463599906827,
+            "mean_seconds": 0.3673237353749528
+          },
+          "hash": {
+            "count": 16,
+            "nps": 311664.4909087121,
+            "depth_median": 6.0,
+            "max_seconds": 0.36894880999898305,
+            "mean_seconds": 0.3657133819373257
+          }
+        },
+        "1000": {
+          "base": {
+            "count": 16,
+            "nps": 300243.4167760099,
+            "depth_median": 7.0,
+            "max_seconds": 1.0254299080006604,
+            "mean_seconds": 1.022581122000247
+          },
+          "hash": {
+            "count": 16,
+            "nps": 324168.1783016506,
+            "depth_median": 8.0,
+            "max_seconds": 1.0265226390001772,
+            "mean_seconds": 1.0222888061875892
+          }
+        }
+      }
+    }
+  },
+  "decision": "retain_experimental",
+  "interpretation": "Exact hashing engineering screen; timed searches are independently audited, no strength claim.",
+  "evidence": [
+    {
+      "path": "artifacts/runs/engine-search/v2-tt-hash-v1/protocol.json",
+      "sha256": "2b50b11964bf509bf19aa0bdcee0044e3822dfc2c16c665daf36db2558329566"
+    },
+    {
+      "path": "artifacts/runs/engine-search/v2-tt-hash-v1/summary.json",
+      "sha256": "7970918ef4fb54d74b4a232d094bb06b7a0bf9475f1ad905b4687eb354ae536d"
+    },
+    {
+      "path": "scripts/verify_engine_v2_tt_hash.py",
+      "sha256": "5a34d5671459aa3a7501be0ec530c22bac65f7c3b8fdf6e5ebd3a4ea0911d78b"
+    }
+  ],
+  "verification_note": "Identity verification binds the saved V2-1 library; original run source retained."
+}

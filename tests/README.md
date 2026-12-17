@@ -2,6 +2,14 @@
 
 更新日期：2026-12-17。
 
+## V2-3B 完整状态TT哈希
+
+[原生四项检查](../docs/experiments/engine-search-v1/v2-tt-hash-results.md)包含每次键访问重算、全部哈希强制碰撞、UBSan、计步／FIFO、吃子／跳河、补搜、中断与根间恢复：
+
+    PYTHONPATH=src:tests OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 artifacts/envs/wsl-cuda-train/bin/python -B -m unittest test_native_tt_hash -v
+
+原SIMD、直接穴、累加器、历史、搜索、PVS和窗口31项相关回归通过。完整验收按[V2-3B协议](../docs/experiments/engine-search-v1/v2-tt-hash.md)独立运行；保存记录复核使用scripts/verify_engine_v2_tt_hash.py，不重复性能搜索。
+
 ## V2-1显式接入
 
 [接入报告](../docs/experiments/engine-search-v1/v2-interface-results.md)记录H0/M1、旧SIMD/V2-1交错HTTP、状态概率、资产拒绝和失败不落子。已有本机冻结资产时运行：

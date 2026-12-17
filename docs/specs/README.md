@@ -2,6 +2,8 @@
 
 更新日期：2026-12-17。
 
+[TT完整状态增量哈希](native-tt-hash.md)记录默认关闭的独立编译开关、根内指纹、完整键比较与新增身份。[V2-3B结果](../experiments/engine-search-v1/v2-tt-hash-results.md)通过同树／PV复核及性能门，保留独立实验库，原接口默认不变。
+
 [引擎运行模式](engine-modes.md)记录实战、采集和评估的预算、选着、离线命令与复核方法。
 
 [V2-1 H0/M1显式接入](../experiments/engine-search-v1/v2-interface-results.md)完成，原默认保持。[向量化后TT剖析](../experiments/engine-search-v1/v2-tt-profile-results.md)64对同树与独立复核通过，搜索修改待下一候选独立验收。
