@@ -31,6 +31,7 @@ if VECTOR:
 WIDTH = 2*len(PAIRS)
 teacher = None
 schedule = None
+clock_policy = None
 
 
 def setup():
@@ -104,6 +105,12 @@ def limits(i):
     return LIMIT if schedule is None else dict(time_limit=schedule[i]['ms']/1000)
 
 
+def budget(i, actor, turns):
+    if clock_policy:
+        return clock_policy(schedule[i], actor, turns)
+    return TIER if actor=='misty' else limits(i)
+
+
 def sides(i):
     if schedule is not None:
         return tuple(schedule[i]['seats'])
@@ -140,13 +147,13 @@ def play(i):
             p = game.position
             actor = players[int(p.side==-1)]
             if actor=='misty':
-                d = dict(result=m.choose(p,TIER))
+                d = dict(result=m.choose(p,budget(i,actor,turns)))
             elif actor=='D10':
                 d = dict(result=ask(game,i,len(turns)))
                 if d['result']['response']['action']['kind']=='surrender':
                     resign = dict(side=p.side)
             else:
-                d = TRIAL.measure(p,None,searchers[actor],'simd-native',limits(i))
+                d = TRIAL.measure(p,None,searchers[actor],'simd-native',budget(i,actor,turns))
                 d['arm'] = 'simd-native'
             turns.append(dict(actor=actor,**d))
             if resign:
@@ -188,15 +195,17 @@ def check(item,i,full):
                 req = request_for(dict(initial=log['initial'],moves=log['moves'][:j]),f'field-{i}-{j-off}',10)
                 audit(req,answer,independent=True)
         elif actor=='misty':
-            parsed = parse_reply(r['response_lines'],p,TIER)
+            tier = budget(i,actor,item['turns'][:j-off])
+            parsed = parse_reply(r['response_lines'],p,tier)
+            command = "go depth {depth} movetime {movetime} nodes {nodes} noise 0 seed 1729".format(**tier)
             require(all(r[k]==v for k,v in parsed.items()) and r['request_fen']==fen(p)
-                    and r['request_go']=='go depth 24 movetime 100 nodes 200000 noise 0 seed 1729'
+                    and r['request_go']==command
                     and r['reps_supplied'] is False, 'bad Misty reply')
         else:
             require(d['arm']=='simd-native' and r['completed_depth']>0 and
                     d['native_identity']==searchers[actor].identity,'bad SIMD identity or depth')
             if full:
-                TRIAL.audit_decision(state,d,limits(i),portable[actor],protocols[actor],name=actor)
+                TRIAL.audit_decision(state,d,budget(i,actor,item['turns'][:j-off]),portable[actor],protocols[actor],name=actor)
     return any(_family(Position.from_dict(s)) in blocked for s in states[9:])
 
 

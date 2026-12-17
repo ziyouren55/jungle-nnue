@@ -64,9 +64,9 @@ def summarize(plan):
     return results
 
 
-def run(plan, lease):
+def run(plan, lease, cpu_cores, gpu_cores):
     ctx = mp.get_context('fork')
-    with f.pool(ctx,[0,2,4,6]) as cpu, f.pool(ctx,[16,18,20]) as gpu:
+    with f.pool(ctx,cpu_cores) as cpu, f.pool(ctx,gpu_cores) as gpu:
         pending = {(gpu if r['opponent']=='D10' else cpu).submit(f.play, i)
                    for i,r in enumerate(plan) if not f.path(i).exists()}
         try:
@@ -75,15 +75,17 @@ def run(plan, lease):
                 for task in done:
                     task.result()
                 ids = [i for i in range(len(plan)) if f.path(i).exists()]
-                if lease.pulse(done=len(ids), total=len(plan), d10=sum(i<64 for i in ids)):
+                if lease.pulse(done=len(ids), total=len(plan), d10=sum(plan[i]['opponent']=='D10' for i in ids)):
                     return
         except BaseException:
             lease.stop.touch()
             raise
-    require(all(f.path(i).exists() for i in range(100)), 'missing games')
+    require(all(f.path(i).exists() for i in range(len(plan))), 'missing games')
 
 
-def main(action):
+def main(action, *, base=BASE, make_plan=schedule, report=summarize, clock=None,
+         cpu_cores=(0,2,4,6), gpu_cores=(16,18,20)):
+    BASE = base
     if action=='pause':
         (BASE/'STOP').touch()
         return
@@ -95,7 +97,8 @@ def main(action):
     f.VECTOR = True
     f.BASE = BASE
     f.setup()
-    plan = schedule()
+    plan = make_plan()
+    f.clock_policy = clock
     f.schedule = plan
     f.WIDTH = 1
     f.book = [r['opening'] for r in plan]
@@ -104,6 +107,9 @@ def main(action):
                    plan=plan, misty=f.BINARY, tier=f.TIER, teacher=f.TEACHER, build=f.sha256_file(f.BUILD),
                    models={k:p['models'][k] for k,p in f.protocols.items()},
                    libraries={k:p['library'] for k,p in f.protocols.items()}, python=sys.version)
+    if clock:
+        binding.update(tier=dict(depth=24,nodes=5000000,movetime=30000), clock=clock.__module__,
+                       cpu_cores=cpu_cores, gpu_cores=gpu_cores)
     f.identity = fingerprint(binding)
     dest = BASE/'protocol.json'
     if dest.exists():
@@ -112,14 +118,14 @@ def main(action):
         with Session(BASE,f.identity,10800) as lease:
             if not dest.exists():
                 _write(dest,binding)
-            run(plan,lease)
+            run(plan,lease,cpu_cores,gpu_cores)
         if read(BASE/'status.json')['state']!='completed':
             return
     require(dest.exists() and read(BASE/'status.json')['state']=='completed','incomplete')
-    require(len(list(BASE.glob('game-*.json')))==100, 'game count')
+    require(len(list(BASE.glob('game-*.json')))==len(plan), 'game count')
     with mp.get_context('fork').Pool(8) as workers:
-        checks = workers.map(f.verify,range(100),chunksize=1)
-    result = dict(identity=f.identity, decisions=sum(x[0] for x in checks), groups=summarize(plan))
+        checks = workers.map(f.verify,range(len(plan)),chunksize=1)
+    result = dict(identity=f.identity, decisions=sum(x[0] for x in checks), groups=report(plan))
     _write(BASE/'summary.json',result)
     print('verified', result['decisions'],flush=True)
 
