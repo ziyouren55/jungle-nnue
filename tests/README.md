@@ -2,6 +2,14 @@
 
 更新日期：2026-12-17。
 
+## V2-3B2 紧凑完整TT键
+
+[验收结果](../docs/experiments/engine-search-v1/v2-tt-compact-results.md)记录紧凑键四项及哈希／SIMD／直接穴相关检查，共16项通过。紧凑测试复用完整状态碰撞、计步、FIFO、捕获／跳河、补搜、中断／取消案例，并验证原C ABI和96字节键。全量碰撞库带UBSan。
+
+    PYTHONPATH=src:tests OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 artifacts/envs/wsl-cuda-train/bin/python -B -m unittest test_native_tt_compact test_native_tt_hash test_native_simd test_native_direct_den -v
+
+完整性能与内存按[V2-3B2协议](../docs/experiments/engine-search-v1/v2-tt-compact.md)独立运行。保存复核使用scripts/verify_engine_v2_tt_compact.py，原ru_maxrss与修正VmHWM分列；已有内存记录不重复搜索。
+
 ## V2-3B 完整状态TT哈希
 
 [原生四项检查](../docs/experiments/engine-search-v1/v2-tt-hash-results.md)包含每次键访问重算、全部哈希强制碰撞、UBSan、计步／FIFO、吃子／跳河、补搜、中断与根间恢复：

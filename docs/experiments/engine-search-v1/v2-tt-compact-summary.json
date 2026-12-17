@@ -1,0 +1,157 @@
+{
+  "memory": {
+    "H0": {
+      "parent_peak_kib": 119896,
+      "compact_peak_kib": 98716,
+      "reduction": 0.1766530993527724
+    },
+    "M1": {
+      "parent_peak_kib": 120044,
+      "compact_peak_kib": 98780,
+      "reduction": 0.17713505048149014
+    }
+  },
+  "key_bytes": {
+    "parent": 288,
+    "compact": 96
+  },
+  "revision": "1284dc61e9879a6ecf10ef9fc77a411354aac9fe",
+  "protocol_sha256": "7bb7252bb6771d77122e8ed73cece4f16749b30e3b9825f8c2fb104b1395895a",
+  "records": 672,
+  "used_seconds": 144.4592186179998,
+  "results": {
+    "H0": {
+      "performance_pairs": 48,
+      "seconds": {
+        "base": 5.271553498996582,
+        "hash": 5.267578957005753
+      },
+      "time_reduction": 0.000753960287339428,
+      "full_roots": 9,
+      "median_full_root_reduction": -0.006605160812050537,
+      "engineering_gate": false,
+      "timed": {
+        "350": {
+          "base": {
+            "count": 16,
+            "nps": 337989.67085912067,
+            "depth_median": 7.0,
+            "max_seconds": 0.3720924389999709,
+            "mean_seconds": 0.36688972531260333
+          },
+          "hash": {
+            "count": 16,
+            "nps": 356505.7887017715,
+            "depth_median": 7.0,
+            "max_seconds": 0.3753140889984934,
+            "mean_seconds": 0.3653901048124908
+          }
+        },
+        "1000": {
+          "base": {
+            "count": 16,
+            "nps": 339505.0881125595,
+            "depth_median": 8.0,
+            "max_seconds": 1.029772342000797,
+            "mean_seconds": 1.0235781794374361
+          },
+          "hash": {
+            "count": 16,
+            "nps": 357056.4559442698,
+            "depth_median": 8.0,
+            "max_seconds": 1.0279906539999502,
+            "mean_seconds": 1.0218884686878482
+          }
+        }
+      }
+    },
+    "M1": {
+      "performance_pairs": 48,
+      "seconds": {
+        "base": 5.597049448999314,
+        "hash": 5.087875456993061
+      },
+      "time_reduction": 0.09097185877056846,
+      "full_roots": 9,
+      "median_full_root_reduction": 0.08298982668244725,
+      "engineering_gate": true,
+      "timed": {
+        "350": {
+          "base": {
+            "count": 16,
+            "nps": 322237.2302539356,
+            "depth_median": 7.0,
+            "max_seconds": 0.3702847210006439,
+            "mean_seconds": 0.3660969355000816
+          },
+          "hash": {
+            "count": 16,
+            "nps": 352407.4801917174,
+            "depth_median": 7.0,
+            "max_seconds": 0.37499541400029557,
+            "mean_seconds": 0.36602550243776477
+          }
+        },
+        "1000": {
+          "base": {
+            "count": 16,
+            "nps": 325778.2220763885,
+            "depth_median": 7.5,
+            "max_seconds": 1.0262836490001064,
+            "mean_seconds": 1.022852864062429
+          },
+          "hash": {
+            "count": 16,
+            "nps": 354458.6950890769,
+            "depth_median": 8.0,
+            "max_seconds": 1.0277486909999425,
+            "mean_seconds": 1.0227533349376472
+          }
+        }
+      }
+    }
+  },
+  "decision": "do_not_adopt",
+  "interpretation": "Exact compact key engineering screen; timed searches are independently audited, no strength claim.",
+  "original_memory": {
+    "H0": {
+      "parent_peak_kib": 371480,
+      "compact_peak_kib": 371480,
+      "reduction": 0.0
+    },
+    "M1": {
+      "parent_peak_kib": 371480,
+      "compact_peak_kib": 371480,
+      "reduction": 0.0
+    }
+  },
+  "memory_metric": "Linux /proc/self/status VmHWM KiB after exec",
+  "used_compute_seconds_total": 149.39622554800007,
+  "memory_correction": {
+    "extra_searches": 4,
+    "used_seconds": 4.93700693000028,
+    "note": "ru_maxrss included the pre-exec parent peak; original records retained, four memory searches repeated."
+  },
+  "evidence": [
+    {
+      "path": "artifacts/runs/engine-search/v2-tt-compact-v1/protocol.json",
+      "sha256": "7bb7252bb6771d77122e8ed73cece4f16749b30e3b9825f8c2fb104b1395895a"
+    },
+    {
+      "path": "artifacts/runs/engine-search/v2-tt-compact-v1/summary.json",
+      "sha256": "3276f9efcd33fd8affe62f2c23384dcac0f2d15e34e2af97970b663f87f7f5c7"
+    },
+    {
+      "path": "artifacts/runs/engine-search/v2-tt-compact-v1/memory.json",
+      "sha256": "ca56eeccae5f0ca223a205c89d4380fcb899084bc4f8ab27e037d55aed10fab1"
+    },
+    {
+      "path": "artifacts/runs/engine-search/v2-tt-compact-v1/memory-v2.json",
+      "sha256": "52b78f564aab5046e4aecf73b89eb599e17ac790b5022f3bf6a28d2d8568350b"
+    },
+    {
+      "path": "scripts/verify_engine_v2_tt_compact.py",
+      "sha256": "c18b371959e9fa0820a2f25ba9045ffd967a64141748fbcb6600c475c4f44eb9"
+    }
+  ]
+}
