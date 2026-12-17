@@ -27,6 +27,10 @@ H0/M1各在独立新Python进程加载同一原生模型，关闭版和紧凑版
 输出artifacts/runs/engine-search/v2-tt-compact-v1，含独立库、protocol、672份完整记录、memory及summary。运行代码须先提交干净。
 
     PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 artifacts/envs/wsl-cuda-train/bin/python -B -m jungle_nnue.engine_v2_tt_compact start
-    PYTHONPATH=src artifacts/envs/wsl-cuda-train/bin/python -B -m jungle_nnue.engine_v2_tt_compact export
+    PYTHONPATH=src artifacts/envs/wsl-cuda-train/bin/python -B scripts/verify_engine_v2_tt_compact.py export
 
 verify／export只复核保存的源、模型、库、记录摘要、完整条件、同树签名、限时PV及内存记录；原冻结库从本次protocol绑定，不使用旧simd-v2的库字段。不会重跑搜索。通过也仅保留独立工程库，棋牌室和采集／评估默认不变，外部赛与训练继续暂缓。替换策略与容量V2-3C另立对照。
+
+2026-12-17内存测量修订：原ru_maxrss在fork／exec前已计入父进程高水位，四个值均为371480KiB，不能用于归因紧凑键。原memory与summary保留，scripts/verify_engine_v2_tt_compact.py仅补做四个同条件内存搜索，用新地址空间的/proc/self/status VmHWM记录峰值，保存memory-v2及源码摘要；每个完整搜索结果和身份须与原记录相同。额外耗时继续计入240秒，共同提速门不改。
+
+首次运行scripts/verify_engine_v2_tt_compact.py correct生成补充内存记录；已有记录仅用上方export／verify复核，不重复搜索。轻量导出分列原内存读数、修正读数、额外搜索及累计耗时。
