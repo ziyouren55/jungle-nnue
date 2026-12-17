@@ -21,13 +21,13 @@ def frozen_runner(root, profile, name):
     portable = assets.portable_model(str(root.resolve()), ref['path'], ref['sha256'])
     model = assets.evaluator(root, protocol, name)
     try:
-        runner = ModeSearch(profile, NativeSimdSearcher(model),
+        runner = ModeSearch(profile, assets.make_searcher(model,profile.backend),
                             assets.expected_identity(protocol, 'avx2', name))
         safe = 512 - len(protocol['unsafe_columns'][name])
 
         def decide(position, **kwargs):
             decision = runner.decide(position, **kwargs)
-            audit_simd_native(position.to_dict(), decision['main'], profile.limits,
+            assets.audit_bound(position.to_dict(), decision['main'], profile.limits,
                               portable, runner.identity, safe)
             extra = decision['exploration']
             if extra:
@@ -35,7 +35,7 @@ def frozen_runner(root, profile, name):
                 limits = dict(max_depth=result['completed_depth'] - 1, max_nodes=8192)
                 for move, probe in zip((result['move'], extra['alt']), extra['probes'], strict=True):
                     child = play(position, Move(*move))
-                    audit_simd_native(child.to_dict(), probe, limits, portable, runner.identity, safe)
+                    assets.audit_bound(child.to_dict(), probe, limits, portable, runner.identity, safe)
             return decision
 
         yield runner, decide

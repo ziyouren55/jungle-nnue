@@ -140,7 +140,7 @@ def main(argv=None):
     budget.add_argument('--depth', type=int, choices=(2,4))
     new.add_argument('--replay-id'); new.add_argument('--replay-ply', type=int)
     new.add_argument('--reply', action='store_true')
-    new.add_argument('--backend', choices=('python','simd-f64','simd-v21'), default='python')
+    new.add_argument('--backend', choices=('python','simd-f64','simd-v21','simd-v23','simd-v23-window'), default='python')
     status = sub.add_parser('status'); status.add_argument('--id', required=True)
     for command in ('move','ai','undo'):
         action = sub.add_parser(command); action.add_argument('--id', required=True)

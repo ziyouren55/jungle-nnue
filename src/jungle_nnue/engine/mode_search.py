@@ -4,7 +4,7 @@ from time import perf_counter
 
 from .exploration import near_move
 from .native_simd import ABI, ALGORITHM
-from .profiles import SIMD_BACKENDS, VECTOR, VECTOR_SHA, SearchProfile
+from .profiles import SIMD_BACKENDS, VECTOR, VECTOR_SHA, HASH, HASH_SHA, WINDOW, WINDOW_SHA, SearchProfile
 from .rules import adjudicate, legal_moves, Move
 
 
@@ -16,9 +16,11 @@ class ModeSearch:
                 or expected_identity.get('history_enabled') is not True
                 or expected_identity.get('den_enabled') is not True):
             raise ValueError('incompatible search identity')
-        if (profile.backend == VECTOR) != (expected_identity.get('library_sha256') == VECTOR_SHA):
+        versions={VECTOR:VECTOR_SHA,HASH:HASH_SHA,WINDOW:WINDOW_SHA}
+        sha=expected_identity.get('library_sha256')
+        if (profile.backend in versions and sha!=versions[profile.backend]) or (profile.backend not in versions and sha in versions.values()):
             raise ValueError('library does not match search profile')
-        if (profile.backend == VECTOR or profile.purpose != 'play') and expected_identity.get('simd_backend') != 'avx2':
+        if (profile.backend in versions or profile.purpose != 'play') and expected_identity.get('simd_backend') != 'avx2':
             raise ValueError('experiment requires AVX2')
         self._profile = profile
         self._identity = deepcopy(expected_identity)

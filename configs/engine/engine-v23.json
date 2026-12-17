@@ -1,0 +1,41 @@
+{
+  "record_date": "2026-12-17",
+  "default": "python",
+  "variants": {
+    "simd-v23": {
+      "path": "artifacts/engine/engine-v23/hash.so",
+      "sha256": "7fee5291ca3652b5181be839b795ea1b51b778aa1ae018dc6218961559b2de19",
+      "mechanisms": [
+        "simd-f64",
+        "front",
+        "block",
+        "tt-hash"
+      ],
+      "models": [
+        "H0",
+        "M1"
+      ],
+      "source_revision": "1a4d7b0da700303f28a198e61f5612b1ed3758cf"
+    },
+    "simd-v23-window": {
+      "path": "artifacts/engine/engine-v23/window.so",
+      "sha256": "f222e64cb709d720ef6689f4c90e247a957970af1a14bc2c44455f1237b2a996",
+      "mechanisms": [
+        "simd-f64",
+        "front",
+        "block",
+        "tt-hash",
+        "root-window"
+      ],
+      "primary_model": "M1",
+      "source_revision": "0205237c6b9fb4e21dd06397710dbefdb73230e2",
+      "acceptance": "M1_primary_H0_protection"
+    }
+  },
+  "rollback": [
+    "simd-v21",
+    "simd-f64",
+    "python"
+  ],
+  "external_protection": "not run"
+}

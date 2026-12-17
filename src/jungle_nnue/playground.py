@@ -62,7 +62,7 @@ class Playground:
                             'description': ('完整两阶段推荐，root64；每手最多等待60秒。' if k.startswith('Dandelion-')
                                             else '原生手工引擎；档位由对手名称固定。' if k.startswith('Misty-')
                                             else '混合训练选点 18,432 步；94,970 条 BrainKing＋100,000 条 NPZ。' if k == MIXED_TERRA_H512
-                                            else 'M1 G8-L 研究权重，使用 V2-1 限时搜索。' if k == M1_TERRA
+                                            else 'M1 G8-L 研究权重，可选 V2-1、增量哈希及专项窗口。' if k == M1_TERRA
                                             else '冻结种子1729；数据量指补充重启局面，另含6134自然局面。')}
                            for k, v in LABELS.items()],
                 'search_depths': [2, 4], 'think_times_ms': list(THINK_TIMES_MS),
@@ -70,7 +70,11 @@ class Playground:
                                     {'id':playground_simd.BACKEND, 'label':'SIMD实验版',
                                      'model':MIXED_TERRA_H512, 'search_mode':'time'},
                                     {'id':playground_simd.VECTOR, 'label':'V2-1 · AVX2',
-                                     'models':[MIXED_TERRA_H512,M1_TERRA], 'search_mode':'time'}],
+                                     'models':[MIXED_TERRA_H512,M1_TERRA], 'search_mode':'time'},
+                                    {'id':playground_simd.HASH,'label':'V2-3 · 增量哈希',
+                                     'models':[MIXED_TERRA_H512,M1_TERRA],'search_mode':'time'},
+                                    {'id':playground_simd.WINDOW,'label':'V2-3 · M1专项窗口',
+                                     'models':[M1_TERRA],'search_mode':'time'}],
                 'rules': {'max_plies': 400, 'max_no_capture': 200}}
 
     @staticmethod
@@ -130,8 +134,8 @@ class Playground:
         backend = payload.get('search_backend', 'python')
         if backend not in ('python', *playground_simd.SIMD_BACKENDS):
             raise ValueError('请选择有效搜索后端')
-        if name == M1_TERRA and (backend != playground_simd.VECTOR or mode != 'time'):
-            raise ValueError('M1 仅支持 V2-1 限时搜索')
+        if name == M1_TERRA and (backend not in (playground_simd.VECTOR,playground_simd.HASH,playground_simd.WINDOW) or mode != 'time'):
+            raise ValueError('M1 请选择新版限时搜索')
         if backend in playground_simd.SIMD_BACKENDS and name != M1_TERRA and (name != MIXED_TERRA_H512 or mode != 'time'):
             raise ValueError('SIMD实验版仅支持混合H0模型按时思考')
         if name not in LABELS or type(side) is not int or side not in (1, -1):

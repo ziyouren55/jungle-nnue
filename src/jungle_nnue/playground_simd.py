@@ -20,9 +20,11 @@ from .engine.native_terra import NativeEvaluator, digest
 from .engine.rules import Position
 from .pikafish_transfer.relation_inference import RelationCPU
 
-from .engine.profiles import SIMD as BACKEND, SIMD_BACKENDS, VECTOR, VECTOR_SHA, SearchProfile
+from .engine.profiles import SIMD as BACKEND, SIMD_BACKENDS, VECTOR, VECTOR_SHA, HASH, HASH_SHA, WINDOW, WINDOW_SHA, SearchProfile
 from .engine.mode_search import ModeSearch
 VECTOR_PATH = 'artifacts/runs/engine-search/v2-vector-v1/both/libjungle_simd_direct_den_history_acc_f64.so'
+HASH_PATH = 'artifacts/engine/engine-v23/hash.so'
+WINDOW_PATH = 'artifacts/engine/engine-v23/window.so'
 PROTOCOL_PATH = 'artifacts/runs/engine-search/simd-v2/protocol.json'
 PROTOCOL_SHA256 = '6c2aa67eaae24c46d26dfaa8d58d080ed3f658b061790774537327cd9f0c3409'
 REVISION = '470922ebb2b231c9fda9ebfa8013c136113faaee'
@@ -168,6 +170,8 @@ def _frozen_binding(root, backend, name):
         raise ValueError('SIMD冻结版本或H0权重不一致')
     if backend == VECTOR:
         protocol = dict(protocol, library=dict(path=VECTOR_PATH, sha256=VECTOR_SHA))
+    elif backend in (HASH,WINDOW):
+        protocol = dict(protocol, library=dict(path=HASH_PATH if backend==HASH else WINDOW_PATH, sha256=HASH_SHA if backend==HASH else WINDOW_SHA))
     model = protocol['models'][name]
     for ref in (protocol['library'], model['source'], model['artifact']):
         if digest((root / ref['path']).read_bytes()) != ref['sha256']:
@@ -191,20 +195,48 @@ def evaluator(root, protocol, name='H0'):
 def expected_identity(protocol, backend, name='H0'):
     ref = protocol['models'][name]
     mask = bytes(int(j not in protocol['unsafe_columns'][name]) for j in range(512))
-    return dict(abi='jungle-terra-native-f64-v1', source_sha256=ref['source']['sha256'],
+    result = dict(abi='jungle-terra-native-f64-v1', source_sha256=ref['source']['sha256'],
                 artifact_sha256=ref['artifact']['sha256'], accumulator_abi=ACC_ABI,
                 column_mask_sha256=digest(mask), search_abi=ABI, history_abi=HISTORY_ABI,
                 history_enabled=True, library_sha256=protocol['library']['sha256'],
                 direct_den_abi=DEN_ABI, den_enabled=True, simd_abi=SIMD_ABI, simd_backend=backend)
+    if protocol['library']['sha256'] in (HASH_SHA,WINDOW_SHA):
+        from .engine.native_tt_hash import HASH_ABI
+        result['tt_hash_abi']=HASH_ABI
+    if protocol['library']['sha256']==WINDOW_SHA:
+        from .engine.native_all import EXPLORE_ABI
+        result.update(explore_abi=EXPLORE_ABI,explore_flags=32)
+    return result
+
+
+def make_searcher(model, backend):
+    if backend==WINDOW:
+        from .engine.native_all import NativeAllSearcher
+        return NativeAllSearcher(model,32)
+    if backend==HASH:
+        from .engine.native_tt_hash import NativeTTHashSearcher
+        return NativeTTHashSearcher(model)
+    return NativeSimdSearcher(model)
+
+
+def audit_bound(state,decision,limits,portable,identity,safe):
+    if identity.get('explore_flags')==32:
+        from .engine.native_tt_hash import audit_tt_hash
+        normal={k:v for k,v in identity.items() if k not in ('explore_abi','explore_flags')}
+        return audit_tt_hash(state,dict(decision,native_identity=normal),limits,portable,normal,safe)
+    if 'tt_hash_abi' in identity:
+        from .engine.native_tt_hash import audit_tt_hash
+        return audit_tt_hash(state,decision,limits,portable,identity,safe)
+    return audit_simd_native(state,decision,limits,portable,identity,safe)
 
 
 def validate_backend(root, backend=BACKEND, name='H0'):
     protocol = frozen_binding(root, backend, name)
     model = evaluator(root, protocol, name)
     try:
-        searcher = NativeSimdSearcher(model)
+        searcher = make_searcher(model,backend)
         identity = searcher.identity
-        if backend == VECTOR and identity['simd_backend'] != 'avx2':
+        if backend in (VECTOR,HASH,WINDOW) and identity['simd_backend'] != 'avx2':
             raise ValueError('V2-1 需要 AVX2')
         if identity != expected_identity(protocol, identity['simd_backend'], name):
             raise ValueError('SIMD实际后端身份不一致')
@@ -233,7 +265,7 @@ def validate_decision(root, protocol, position, decision, limits, identity, name
         raise ValueError('本次SIMD思考未完成一层搜索，请重试')
     ref = protocol['models'][name]['source']
     portable = portable_model(str(Path(root).resolve()), ref['path'], ref['sha256'])
-    audit_simd_native(position.to_dict(), decision, limits, portable, identity,
+    audit_bound(position.to_dict(), decision, limits, portable, identity,
                       512 - len(protocol['unsafe_columns'][name]))
     return result
 
@@ -279,7 +311,7 @@ def worker(root, backend=BACKEND, name='H0'):
             profile = profile_for(message['time_ms'], backend)
             position = Position.from_dict(message['position'])
             if model is None:
-                model = evaluator(root, protocol, name);searcher = NativeSimdSearcher(model)
+                model = evaluator(root, protocol, name);searcher = make_searcher(model,backend)
             identity = searcher.identity
             if identity != message['native_identity'] or identity != expected_identity(protocol, identity['simd_backend'], name):
                 raise ValueError('SIMD工作进程身份不一致')
