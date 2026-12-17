@@ -1,0 +1,132 @@
+{
+  "revision": "94a8ee8ef9146051e74d83b9d3919c3f29606987",
+  "protocol_sha256": "eb52154166dbd49a420b6504cbd22a9ae57b7cd5a2b43580ef6204598497c564",
+  "records": 608,
+  "used_seconds": 145.83840443299778,
+  "results": {
+    "H0": {
+      "performance_pairs": 16,
+      "seconds": {
+        "base": 6.870010747999913,
+        "hash": 6.745335971008899
+      },
+      "nodes": {
+        "base": 2180750,
+        "hash": 2125978
+      },
+      "node_reduction": 0.0251161297718675,
+      "time_reduction": 0.01814768296065783,
+      "full_roots": 8,
+      "median_full_root_reduction": 0.006447988267892224,
+      "active_performance_pairs": 14,
+      "engineering_gate": false,
+      "timed": {
+        "350": {
+          "base": {
+            "count": 16,
+            "nps": 331841.002969804,
+            "depth_median": 7.0,
+            "max_seconds": 0.3665846949988918,
+            "active": 0
+          },
+          "hash": {
+            "count": 16,
+            "nps": 338968.05554948794,
+            "depth_median": 7.0,
+            "max_seconds": 0.36931261800054926,
+            "active": 16
+          }
+        },
+        "1000": {
+          "base": {
+            "count": 16,
+            "nps": 345223.9971278388,
+            "depth_median": 8.0,
+            "max_seconds": 1.0227272539996193,
+            "active": 0
+          },
+          "hash": {
+            "count": 16,
+            "nps": 321570.39646450384,
+            "depth_median": 8.0,
+            "max_seconds": 1.031679094001447,
+            "active": 16
+          }
+        }
+      },
+      "policy_totals": {
+        "admitted": 1274286,
+        "rejected": 0,
+        "evicted": 480758
+      }
+    },
+    "M1": {
+      "performance_pairs": 16,
+      "seconds": {
+        "base": 5.54326066500289,
+        "hash": 5.54277305800133
+      },
+      "nodes": {
+        "base": 1902652,
+        "hash": 1904580
+      },
+      "node_reduction": -0.0010133224572859145,
+      "time_reduction": 8.796393152465942e-05,
+      "full_roots": 8,
+      "median_full_root_reduction": 0.003292005515396601,
+      "active_performance_pairs": 10,
+      "engineering_gate": false,
+      "timed": {
+        "350": {
+          "base": {
+            "count": 16,
+            "nps": 340902.04469968734,
+            "depth_median": 7.0,
+            "max_seconds": 0.3745063520000258,
+            "active": 0
+          },
+          "hash": {
+            "count": 16,
+            "nps": 346261.2405888854,
+            "depth_median": 7.0,
+            "max_seconds": 0.3679995969978336,
+            "active": 16
+          }
+        },
+        "1000": {
+          "base": {
+            "count": 16,
+            "nps": 335612.01775323565,
+            "depth_median": 8.0,
+            "max_seconds": 1.0254194570006803,
+            "active": 0
+          },
+          "hash": {
+            "count": 16,
+            "nps": 325472.8399143255,
+            "depth_median": 8.0,
+            "max_seconds": 1.0318310859984194,
+            "active": 16
+          }
+        }
+      },
+      "policy_totals": {
+        "admitted": 1057378,
+        "rejected": 55406,
+        "evicted": 306322
+      }
+    }
+  },
+  "decision": "do_not_adopt",
+  "interpretation": "Depth-priority experiment; fixed-depth scores matched, nodes and PV may change; timed searches are independently audited, no strength claim.",
+  "evidence": [
+    {
+      "path": "artifacts/runs/engine-search/v2-tt-priority-v1/protocol.json",
+      "sha256": "eb52154166dbd49a420b6504cbd22a9ae57b7cd5a2b43580ef6204598497c564"
+    },
+    {
+      "path": "artifacts/runs/engine-search/v2-tt-priority-v1/summary.json",
+      "sha256": "5488fad606a2abb53de341966077a7af9773748950c93fdaaa98b9b34be9fcc3"
+    }
+  ]
+}

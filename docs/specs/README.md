@@ -2,6 +2,8 @@
 
 更新日期：2026-12-17。
 
+[深度优先TT替换](native-tt-priority.md)独立记录深度队列、准入／拒绝和原边界更新。[V2-3C2结果](../experiments/engine-search-v1/v2-tt-priority-results.md)固定七层评分／PV及策略统计通过，但未过共同提速门，不采用；哈希父版保持。
+
 [保存合并查表](native-tt-save.md)有独立身份，try_emplace保留完整键、FIFO和原EXACT更新。[V2-3C1结果](../experiments/engine-search-v1/v2-tt-save-results.md)同树／PV与16项检查通过，但未达到共同提速门，不采用。
 
 [紧凑完整TT键](native-tt-compact.md)有独立身份和96字节布局，根内维护无损int8棋盘。[V2-3B2结果](../experiments/engine-search-v1/v2-tt-compact-results.md)完成同树／PV与内存复核，峰值约降17.7%，但未过共同提速门，原哈希父版保持。

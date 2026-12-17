@@ -2,6 +2,14 @@
 
 更新日期：2026-12-17。
 
+## V2-3C2 深度优先替换
+
+[结果](../docs/experiments/engine-search-v1/v2-tt-priority-results.md)记录新策略四项与哈希／SIMD／直接穴检查，共16项通过：
+
+    PYTHONPATH=src:tests OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 artifacts/envs/wsl-cuda-train/bin/python -B -m unittest test_native_tt_priority test_native_tt_hash test_native_simd test_native_direct_den -v
+
+独立小树minimax核对评分／最优着，强制碰撞库带UBSan，覆盖计步、低容量、捕获／跳河／直接穴、预算／取消、根隔离和策略计数。替换生效后允许节点／缓存计数变化，固定深度根分及完整PV须独立审核；完整实验按[V2-3C2协议](../docs/experiments/engine-search-v1/v2-tt-priority.md)单独运行。
+
 ## V2-3C1 保存合并查表
 
 [结果](../docs/experiments/engine-search-v1/v2-tt-save-results.md)记录保存四项及哈希／SIMD／直接穴相关检查，共16项通过：
