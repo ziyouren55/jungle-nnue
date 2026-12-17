@@ -1,0 +1,110 @@
+{
+  "revision": "b9548748b5f7048b4bf9272a7e7b52160ac684a9",
+  "protocol_sha256": "ae1571400617e744adb1b87f37fc6476aa80551591db533f8768903d190b1bec",
+  "records": 672,
+  "used_seconds": 139.36590545099898,
+  "results": {
+    "H0": {
+      "performance_pairs": 48,
+      "seconds": {
+        "base": 5.204734882012417,
+        "hash": 5.1646091119910125
+      },
+      "time_reduction": 0.007709474340389488,
+      "full_roots": 9,
+      "median_full_root_reduction": 0.0029269734977229733,
+      "engineering_gate": false,
+      "timed": {
+        "350": {
+          "base": {
+            "count": 16,
+            "nps": 366147.09790067945,
+            "depth_median": 7.0,
+            "max_seconds": 0.3690305370000715,
+            "mean_seconds": 0.36521797050068017
+          },
+          "hash": {
+            "count": 16,
+            "nps": 365114.8191546681,
+            "depth_median": 7.0,
+            "max_seconds": 0.37294815000132076,
+            "mean_seconds": 0.36501308768720264
+          }
+        },
+        "1000": {
+          "base": {
+            "count": 16,
+            "nps": 378175.8441125467,
+            "depth_median": 8.0,
+            "max_seconds": 1.0231917389974114,
+            "mean_seconds": 1.0189548883120096
+          },
+          "hash": {
+            "count": 16,
+            "nps": 378406.45284674293,
+            "depth_median": 8.0,
+            "max_seconds": 1.0243764929982717,
+            "mean_seconds": 1.0194461460630464
+          }
+        }
+      }
+    },
+    "M1": {
+      "performance_pairs": 48,
+      "seconds": {
+        "base": 5.157104721987707,
+        "hash": 5.447022014002869
+      },
+      "time_reduction": -0.05621706512553004,
+      "full_roots": 9,
+      "median_full_root_reduction": -0.0942872624994473,
+      "engineering_gate": false,
+      "timed": {
+        "350": {
+          "base": {
+            "count": 16,
+            "nps": 371334.6355139291,
+            "depth_median": 7.0,
+            "max_seconds": 0.36844476199985365,
+            "mean_seconds": 0.3644775145003223
+          },
+          "hash": {
+            "count": 16,
+            "nps": 354202.3789159295,
+            "depth_median": 7.0,
+            "max_seconds": 0.36797221500091837,
+            "mean_seconds": 0.36391818681318
+          }
+        },
+        "1000": {
+          "base": {
+            "count": 16,
+            "nps": 379806.4703246187,
+            "depth_median": 8.0,
+            "max_seconds": 1.0229566660018463,
+            "mean_seconds": 1.0191509498749838
+          },
+          "hash": {
+            "count": 16,
+            "nps": 352677.10406622913,
+            "depth_median": 8.0,
+            "max_seconds": 1.0229705170022498,
+            "mean_seconds": 1.018919277312989
+          }
+        }
+      }
+    }
+  },
+  "decision": "do_not_adopt",
+  "interpretation": "Exact TT save engineering screen; timed searches are independently audited, no strength claim.",
+  "evidence": [
+    {
+      "path": "artifacts/runs/engine-search/v2-tt-save-v1/protocol.json",
+      "sha256": "ae1571400617e744adb1b87f37fc6476aa80551591db533f8768903d190b1bec"
+    },
+    {
+      "path": "artifacts/runs/engine-search/v2-tt-save-v1/summary.json",
+      "sha256": "6350082ffc733befdddb08096b77101436568f93f24f4384b6eb954c8c6729fc"
+    }
+  ]
+}

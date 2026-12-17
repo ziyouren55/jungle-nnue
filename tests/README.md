@@ -2,6 +2,14 @@
 
 更新日期：2026-12-17。
 
+## V2-3C1 保存合并查表
+
+[结果](../docs/experiments/engine-search-v1/v2-tt-save-results.md)记录保存四项及哈希／SIMD／直接穴相关检查，共16项通过：
+
+    PYTHONPATH=src:tests OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 artifacts/envs/wsl-cuda-train/bin/python -B -m unittest test_native_tt_save test_native_tt_hash test_native_simd test_native_direct_den -v
+
+覆盖完整键碰撞、小容量FIFO、计步、捕获／跳河、补搜、中断／取消、根间恢复及旧库拒绝；强制碰撞库带UBSan。完整性能按[V2-3C1协议](../docs/experiments/engine-search-v1/v2-tt-save.md)独立运行，verify仅审核保存记录。正确性通过不替代提速保留门。
+
 ## V2-3B2 紧凑完整TT键
 
 [验收结果](../docs/experiments/engine-search-v1/v2-tt-compact-results.md)记录紧凑键四项及哈希／SIMD／直接穴相关检查，共16项通过。紧凑测试复用完整状态碰撞、计步、FIFO、捕获／跳河、补搜、中断／取消案例，并验证原C ABI和96字节键。全量碰撞库带UBSan。

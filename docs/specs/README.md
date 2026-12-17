@@ -2,6 +2,8 @@
 
 更新日期：2026-12-17。
 
+[保存合并查表](native-tt-save.md)有独立身份，try_emplace保留完整键、FIFO和原EXACT更新。[V2-3C1结果](../experiments/engine-search-v1/v2-tt-save-results.md)同树／PV与16项检查通过，但未达到共同提速门，不采用。
+
 [紧凑完整TT键](native-tt-compact.md)有独立身份和96字节布局，根内维护无损int8棋盘。[V2-3B2结果](../experiments/engine-search-v1/v2-tt-compact-results.md)完成同树／PV与内存复核，峰值约降17.7%，但未过共同提速门，原哈希父版保持。
 
 [TT完整状态增量哈希](native-tt-hash.md)记录默认关闭的独立编译开关、根内指纹、完整键比较与新增身份。[V2-3B结果](../experiments/engine-search-v1/v2-tt-hash-results.md)通过同树／PV复核及性能门，保留独立实验库，原接口默认不变。
