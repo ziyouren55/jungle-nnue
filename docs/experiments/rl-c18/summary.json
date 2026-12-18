@@ -1,0 +1,405 @@
+{
+  "training": "dd45bb41f836c15cbd57a8b54b403f8018f09e1c",
+  "evaluation": "9dae507813f7e410e447a377b4e0993db1f48a5f",
+  "pool": {
+    "roots": 6498,
+    "games": 128,
+    "conditions": {
+      "8192-3072": 3175,
+      "8192-8192": 3323
+    },
+    "outcomes": {
+      "0.0": 1114,
+      "0.5": 2688,
+      "1.0": 2696
+    }
+  },
+  "pool_ref": {
+    "path": "artifacts/runs/rl-c18/v1/pool.json",
+    "sha256": "bb76beacac6b21ae1c34f1fc6aae146cdd278f1e76b0649b0d546438bdc6cd87"
+  },
+  "source_conditions": {
+    "8192-3072": {
+      "n": 3175,
+      "mean_search": 0.5485231558295072,
+      "mean_terminal": 0.7201574803149606
+    },
+    "8192-8192": {
+      "n": 3323,
+      "mean_search": 0.508954067791148,
+      "mean_terminal": 0.5276858260607884
+    }
+  },
+  "fit_seconds": 33.72183674599978,
+  "match_seconds": 409.8978030459998,
+  "training_models": {
+    "blend": {
+      "provenance": {
+        "weights_sha256": "ee87ebd677f9b5d25984a9aa6297880ec3f53b0f5e6dbf6964dec34fb02fdd58",
+        "start": "75165c395f30397841ae6ba1a7e5ccf0e96f168eba5ee74af1000bbc60beab72",
+        "seed": 1744,
+        "step": 512,
+        "arm": "blend",
+        "binding": "6d3fb182377bbf6a80a7f38e0ba5468dbee2c1fe3432a5f4e749f03dd03f8994"
+      },
+      "source": {
+        "path": "artifacts/runs/rl-c18/v1/fit/blend/portable.json",
+        "sha256": "5381c5b0630a3913a28edcec9990ec7f61268172f5d7f32bd3f0b65411e48e9c"
+      },
+      "fp32": 9.631314312752437e-08,
+      "native_error": 5.551115123125783e-16
+    },
+    "search": {
+      "provenance": {
+        "weights_sha256": "fd2a728fe6d5c9ec5a6f73bcb29cd90e9a4372ea2ae5344d32794697334c8baa",
+        "start": "75165c395f30397841ae6ba1a7e5ccf0e96f168eba5ee74af1000bbc60beab72",
+        "seed": 1744,
+        "step": 512,
+        "arm": "search",
+        "binding": "e8e3174e1e9f51bb2524b0fdd9c93aab8965b8b5d80f2e506150439604b5566c"
+      },
+      "source": {
+        "path": "artifacts/runs/rl-c18/v1/fit/search/portable.json",
+        "sha256": "eab52cb22d0759de66a7cbc8dc3e0127eab9f6e2f741806121be36dff9880b82"
+      },
+      "fp32": 1.336425347608916e-07,
+      "native_error": 5.273559366969494e-16
+    },
+    "terminal": {
+      "provenance": {
+        "weights_sha256": "4b87b0c5fc2fa97cf78204bfacfde05c00a75919f9ae74e95b1a2acc0fe424b1",
+        "start": "75165c395f30397841ae6ba1a7e5ccf0e96f168eba5ee74af1000bbc60beab72",
+        "seed": 1744,
+        "step": 512,
+        "arm": "terminal",
+        "binding": "0c18de8d5095ede214d4942ed5336f7238595f342455d59e51b5adf0a91808ef"
+      },
+      "source": {
+        "path": "artifacts/runs/rl-c18/v1/fit/terminal/portable.json",
+        "sha256": "2ab6a56011b521b95f64e91c48b3e2721298be3dc74e887e55bb9c59c35363fe"
+      },
+      "fp32": 1.7253990919341433e-07,
+      "native_error": 4.440892098500626e-16
+    }
+  },
+  "diagnostic": {
+    "M1": {
+      "score_mse": 0.05977972650203977,
+      "draw_mse": 0.1359699022010477,
+      "draw_mean": 0.44436944431709047,
+      "score_mean": 0.48979298391133513,
+      "brier": 0.6000891094552573,
+      "ce": 1.01907924309222
+    },
+    "blend": {
+      "score_mse": 0.05984974963883586,
+      "draw_mse": 0.183233400591422,
+      "draw_mean": 0.5223544538736111,
+      "score_mean": 0.5325246853140431,
+      "brier": 0.6711244033144109,
+      "ce": 1.1103876412964155
+    },
+    "search": {
+      "score_mse": 0.05906326510096541,
+      "draw_mse": 0.1633590689222058,
+      "draw_mean": 0.49444834133563853,
+      "score_mean": 0.4958068831208399,
+      "brier": 0.6397399367348459,
+      "ce": 1.0783182628093382
+    },
+    "terminal": {
+      "score_mse": 0.06274116047824718,
+      "draw_mse": 0.17495006819368475,
+      "draw_mean": 0.5038424750094092,
+      "score_mean": 0.5640247378049887,
+      "brier": 0.6644822263966278,
+      "ce": 1.1106526331919275
+    }
+  },
+  "exploratory_vs_M1": {
+    "blend": {
+      "score_mse": [
+        7.002313679607935e-05,
+        -0.006013692201510101,
+        0.006167307932112035
+      ],
+      "draw_mse": [
+        0.0472634983903743,
+        0.03379528169155223,
+        0.059379296236454444
+      ]
+    },
+    "search": {
+      "score_mse": [
+        -0.0007164614010743572,
+        -0.0024512444025530443,
+        0.001097138557277908
+      ],
+      "draw_mse": [
+        0.027389166721158164,
+        0.017874952119769506,
+        0.036690616626605485
+      ]
+    },
+    "terminal": {
+      "score_mse": [
+        0.0029614339762074012,
+        -0.00660807638221947,
+        0.012588617956960497
+      ],
+      "draw_mse": [
+        0.03898016599263709,
+        0.02723758377230512,
+        0.04979782880322962
+      ]
+    }
+  },
+  "match": {
+    "identity": "9c2dc275acf3438d1a8791a533bf4c3af4ca7e14d784bd42ab5061fda35373a1",
+    "accepted": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      33,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      97,
+      99,
+      100,
+      102,
+      103,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140
+    ],
+    "raw": 1128,
+    "valid": 1024,
+    "decisions": 196429,
+    "comparisons": [
+      {
+        "pair": [
+          "blend",
+          "terminal"
+        ],
+        "wdl": [
+          96,
+          79,
+          81
+        ],
+        "score": 0.529296875,
+        "ci95": [
+          0.4765625,
+          0.580078125
+        ],
+        "family_sd": 0.29533961125187635
+      },
+      {
+        "pair": [
+          "blend",
+          "M1"
+        ],
+        "wdl": [
+          110,
+          61,
+          85
+        ],
+        "score": 0.548828125,
+        "ci95": [
+          0.49609375,
+          0.6015625
+        ],
+        "family_sd": 0.3090794589723837
+      },
+      {
+        "pair": [
+          "search",
+          "M1"
+        ],
+        "wdl": [
+          98,
+          77,
+          81
+        ],
+        "score": 0.533203125,
+        "ci95": [
+          0.484375,
+          0.58203125
+        ],
+        "family_sd": 0.2795016194331404
+      },
+      {
+        "pair": [
+          "blend",
+          "search"
+        ],
+        "wdl": [
+          98,
+          68,
+          90
+        ],
+        "score": 0.515625,
+        "ci95": [
+          0.46875,
+          0.5625
+        ],
+        "family_sd": 0.2784058952674764
+      }
+    ],
+    "records": {
+      "path": "artifacts/runs/rl-c18/v1/internal/records.json",
+      "sha256": "9c5acef986d8fe9996d03c1896486a2f55264d7c7efe32d7c6dc6ff9774bade8"
+    }
+  },
+  "exploratory_game_stats": {
+    "blend 对 terminal": {
+      "families_for_3pp": 760,
+      "mde": 0.07309282465422018,
+      "reasons": {
+        "den": 177,
+        "max_plies": 24,
+        "no_capture": 55
+      }
+    },
+    "blend 对 M1": {
+      "families_for_3pp": 833,
+      "mde": 0.07649326347769463,
+      "reasons": {
+        "den": 195,
+        "max_plies": 14,
+        "no_capture": 47
+      }
+    },
+    "search 对 M1": {
+      "families_for_3pp": 681,
+      "mde": 0.06917312165882834,
+      "reasons": {
+        "den": 179,
+        "no_capture": 55,
+        "max_plies": 22
+      }
+    },
+    "blend 对 search": {
+      "families_for_3pp": 676,
+      "mde": 0.0689019437630805,
+      "reasons": {
+        "den": 188,
+        "no_capture": 52,
+        "max_plies": 16
+      }
+    }
+  }
+}
