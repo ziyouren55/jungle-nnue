@@ -1,0 +1,198 @@
+{
+  "comparisons": [
+    {
+      "pair": [
+        "blend",
+        "M1"
+      ],
+      "wdl": [
+        660,
+        470,
+        470
+      ],
+      "per_seed": [
+        0.555,
+        0.56375
+      ],
+      "score": 0.559375,
+      "ci95": [
+        0.5396875,
+        0.5790625
+      ],
+      "passed": true
+    },
+    {
+      "pair": [
+        "blend",
+        "terminal"
+      ],
+      "wdl": [
+        589,
+        474,
+        537
+      ],
+      "per_seed": [
+        0.510625,
+        0.521875
+      ],
+      "score": 0.51625,
+      "ci95": [
+        0.49687499999999996,
+        0.5359375
+      ],
+      "passed": false
+    }
+  ],
+  "confirmed": false,
+  "valid": 3200,
+  "raw": 3288,
+  "decisions": 596240,
+  "roots": {
+    "path": "artifacts/runs/rl-c19/roots.json",
+    "sha256": "292960e3db3ccbe2a25f4a2311a89a63153c3d213f4c060446e556c4031fdcd8"
+  },
+  "seeds": [
+    {
+      "path": "artifacts/runs/rl-c19/1745/internal/summary.json",
+      "sha256": "6fd07b17e18a43b71e59045912f77d0d5be06c7e1e2528ebf166c4c7411ae9d2"
+    },
+    {
+      "path": "artifacts/runs/rl-c19/1746/internal/summary.json",
+      "sha256": "699e5d475d0b0275c94832b0e6ff06d4d14b4dc84bbbbac8e6babfe52bfcd908"
+    }
+  ],
+  "revision": "5e6a97ec62fe002edd2a2a37276e3698f79a9a87",
+  "metrics": {
+    "M1": {
+      "score_mse": 0.05977972650203977,
+      "draw_mse": 0.1359699022010477,
+      "draw": 0.44436944431709047,
+      "brier": 0.6000891094552573
+    },
+    "1745 blend": {
+      "score_mse": 0.061138676054308054,
+      "draw_mse": 0.20272052797765322,
+      "draw": 0.5494310880484212,
+      "brier": 0.7029329472247021
+    },
+    "1745 terminal": {
+      "score_mse": 0.06357480295822444,
+      "draw_mse": 0.20045534860737566,
+      "draw": 0.545014868147198,
+      "brier": 0.7044074319771186
+    },
+    "1746 blend": {
+      "score_mse": 0.0608698752355689,
+      "draw_mse": 0.2031205388700754,
+      "draw": 0.5503748962368779,
+      "brier": 0.7029953619258572
+    },
+    "1746 terminal": {
+      "score_mse": 0.06324037411474842,
+      "draw_mse": 0.20035769040768672,
+      "draw": 0.5449254680602797,
+      "brier": 0.7035920869906332
+    }
+  },
+  "runs": {
+    "1745": {
+      "raw": 1648,
+      "comparisons": [
+        {
+          "pair": [
+            "blend",
+            "M1"
+          ],
+          "wdl": [
+            324,
+            240,
+            236
+          ],
+          "score": 0.555,
+          "ci95": [
+            0.525625,
+            0.58375
+          ]
+        },
+        {
+          "pair": [
+            "blend",
+            "terminal"
+          ],
+          "wdl": [
+            287,
+            243,
+            270
+          ],
+          "score": 0.510625,
+          "ci95": [
+            0.4825,
+            0.538125
+          ]
+        }
+      ],
+      "models": {
+        "blend": {
+          "path": "artifacts/runs/rl-c19/1745/fit/blend/portable.json",
+          "sha256": "677366796a9ba66abead493428a740878e7ec7be1988c8f34532b403a853019a"
+        },
+        "terminal": {
+          "path": "artifacts/runs/rl-c19/1745/fit/terminal/portable.json",
+          "sha256": "a1f5268bea8ca3393689eb46024cba0f75b48d2eecdf22afe9c641d3abbdb710"
+        }
+      }
+    },
+    "1746": {
+      "raw": 1640,
+      "comparisons": [
+        {
+          "pair": [
+            "blend",
+            "M1"
+          ],
+          "wdl": [
+            336,
+            230,
+            234
+          ],
+          "score": 0.56375,
+          "ci95": [
+            0.536875,
+            0.590625
+          ]
+        },
+        {
+          "pair": [
+            "blend",
+            "terminal"
+          ],
+          "wdl": [
+            302,
+            231,
+            267
+          ],
+          "score": 0.521875,
+          "ci95": [
+            0.495625,
+            0.54875
+          ]
+        }
+      ],
+      "models": {
+        "blend": {
+          "path": "artifacts/runs/rl-c19/1746/fit/blend/portable.json",
+          "sha256": "2b4bcecfaa327dc9248df60165491a455fd96e82ac3f9bc161db5230085153bf"
+        },
+        "terminal": {
+          "path": "artifacts/runs/rl-c19/1746/fit/terminal/portable.json",
+          "sha256": "adcd80d07a0f68009c0458fda581861eadfbccb573144724167df810f6b0897a"
+        }
+      }
+    }
+  },
+  "conditions": {
+    "8192-3072": 4223,
+    "8192-8192": 3969
+  },
+  "active_seconds": 3354.7944849120013
+}
