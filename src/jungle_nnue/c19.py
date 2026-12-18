@@ -189,10 +189,14 @@ def audit(i):
 
 def match(seed,smoke):
     binding = setup(seed,smoke)
+    run_match(binding,74991000 if smoke else 75100000+100000*SEEDS.index(seed),
+              8 if smoke else 560,lambda:previous(seed,smoke))
+
+
+def run_match(binding,start,count,history):
     folder = ev.BASE
     with Session(folder,old.digest(binding),4800) as lease:
-        proto = prepare(folder,lease,binding,74991000 if smoke else 75100000+100000*SEEDS.index(seed),
-                        8 if smoke else 560,lambda:previous(seed,smoke))
+        proto = prepare(folder,lease,binding,start,count,history)
         if not proto:
             return
         ev.ID = old.digest(proto)
@@ -217,19 +221,19 @@ def match(seed,smoke):
         print(summary['comparisons'],flush=True)
 
 
-def summarize():
+def summarize(base=BASE,pairs=PAIRS,rng_seed=75019):
     summaries = []
     games = []
     fit.protocol()
     for seed in SEEDS:
-        path = stage(seed)/'internal'
+        path = base/str(seed)/'internal'
         summary = read(path/'summary.json')
         require(summary['valid']==1600 and read(path/'status.json')['state']=='completed','incomplete')
         summaries.append(summary)
         games.append(read(checked(summary['records'])))
-    rng = np.random.default_rng(75019)
+    rng = np.random.default_rng(rng_seed)
     result = []
-    for j,pair in enumerate(PAIRS):
+    for j,pair in enumerate(pairs):
         counts = Counter()
         means,boot = [],np.zeros(20000)
         for rows,summary in zip(games,summaries):
@@ -242,9 +246,9 @@ def summarize():
         ci = np.quantile(boot,[.025,.975]).tolist()
         result.append(dict(pair=pair,wdl=[counts[k] for k in (1,0,-1)],per_seed=means,
                            score=float(np.mean(means)),ci95=ci,passed=ci[0]>.5 and min(means)>.5))
-    immutable(BASE/'summary.json',dict(comparisons=result,confirmed=all(r['passed'] for r in result),
+    immutable(base/'summary.json',dict(comparisons=result,confirmed=all(r['passed'] for r in result),
               valid=3200,raw=sum(s['raw'] for s in summaries),decisions=sum(s['decisions'] for s in summaries),
-              roots=ref(BASE/'roots.json'),seeds=[ref(stage(s)/'internal/summary.json') for s in SEEDS]))
+              roots=ref(BASE/'roots.json'),seeds=[ref(base/str(s)/'internal/summary.json') for s in SEEDS]))
     print(result,flush=True)
 
 
