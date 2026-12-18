@@ -1,0 +1,159 @@
+{
+  "comparisons": [
+    {
+      "pair": [
+        "terminal",
+        "M1"
+      ],
+      "wdl": [
+        621,
+        420,
+        559
+      ],
+      "per_seed": [
+        0.52,
+        0.51875
+      ],
+      "score": 0.519375,
+      "ci95": [
+        0.4990625,
+        0.54
+      ],
+      "passed": false,
+      "bonferroni": [
+        0.49593750000000003,
+        0.5428125
+      ]
+    },
+    {
+      "pair": [
+        "blend",
+        "H0"
+      ],
+      "wdl": [
+        809,
+        388,
+        403
+      ],
+      "per_seed": [
+        0.624375,
+        0.629375
+      ],
+      "score": 0.6268750000000001,
+      "ci95": [
+        0.6071875,
+        0.6465624999999999
+      ],
+      "passed": true,
+      "bonferroni": [
+        0.6040625,
+        0.6496875
+      ]
+    }
+  ],
+  "confirmed": false,
+  "valid": 3200,
+  "raw": 3324,
+  "decisions": 573750,
+  "roots": {
+    "path": "artifacts/runs/rl-c19/roots.json",
+    "sha256": "292960e3db3ccbe2a25f4a2311a89a63153c3d213f4c060446e556c4031fdcd8"
+  },
+  "seeds": [
+    {
+      "path": "artifacts/runs/rl-c19/p0/1745/internal/summary.json",
+      "sha256": "608feac3f316b3281519cb6bc39ebef8cfd02d868eb5925ab4c9dff276252e26"
+    },
+    {
+      "path": "artifacts/runs/rl-c19/p0/1746/internal/summary.json",
+      "sha256": "903eecf785f5d8c79a88974a1bc89076763cc733c37866c7f4ba36b14f278d92"
+    }
+  ],
+  "per_seed": {
+    "1745": {
+      "raw": 1644,
+      "comparisons": [
+        {
+          "pair": [
+            "terminal",
+            "M1"
+          ],
+          "wdl": [
+            309,
+            214,
+            277
+          ],
+          "score": 0.52,
+          "ci95": [
+            0.49125,
+            0.54875
+          ]
+        },
+        {
+          "pair": [
+            "blend",
+            "H0"
+          ],
+          "wdl": [
+            405,
+            189,
+            206
+          ],
+          "score": 0.624375,
+          "ci95": [
+            0.59625,
+            0.6525
+          ]
+        }
+      ],
+      "roster": {
+        "path": "artifacts/runs/rl-c19/1745/fit/models.json",
+        "sha256": "478f46a650f60538b8e51a03ecc510fc808085679e97857a9dc4bf888a46662b"
+      }
+    },
+    "1746": {
+      "raw": 1680,
+      "comparisons": [
+        {
+          "pair": [
+            "terminal",
+            "M1"
+          ],
+          "wdl": [
+            312,
+            206,
+            282
+          ],
+          "score": 0.51875,
+          "ci95": [
+            0.489375,
+            0.5475
+          ]
+        },
+        {
+          "pair": [
+            "blend",
+            "H0"
+          ],
+          "wdl": [
+            404,
+            199,
+            197
+          ],
+          "score": 0.629375,
+          "ci95": [
+            0.60125,
+            0.6575
+          ]
+        }
+      ],
+      "roster": {
+        "path": "artifacts/runs/rl-c19/1746/fit/models.json",
+        "sha256": "b7a0f2d32717fbfbadb51e8efb08dd872d08a67b8e3fa6ee5527c6c7a25cc423"
+      }
+    }
+  },
+  "seconds": 2467.167123989,
+  "revision": "89dd047",
+  "bootstrap_seed": 76019
+}
