@@ -1,7 +1,6 @@
 """Build a read-only snapshot of completed C20 branch records and verify the archive."""
 import hashlib
 import json
-import os
 import tempfile
 import zipfile
 from pathlib import Path
@@ -78,6 +77,21 @@ def summarize():
     for r in stats['changes']:
         if r['group'] in ('fixed','system'):
             transitions.append('|'+ '|'.join(map(str,r.values()))+'|')
+    risk=load(OUT,'risk')
+    singles=[x for x in risk if x['guards']=='1']
+    threat=[x for x in singles if x['unguarded']=='True']
+    require(len(singles)==253 and len(threat)==93 and all(
+        (x['forced4']=='1')==(x['unguarded']=='True') for x in singles),'risk totals')
+    attack_wld=[x for x in threat if float(x['win'])<.5]
+    pair_lines=[]
+    for label in ('fixed','system'):
+        ok=[r for r in records if r['arm']=='A' and r['result']==0 and
+            (r['label']=='fixed')==(label=='fixed')]
+        def paired(a):
+            vals=[r['result'] for r in records if r['arm']==a and r['result'] is not None and
+                  any(z['game_id']==r['game_id'] for z in ok)]
+            return outcomes(vals)
+        pair_lines.append(f"|{label}|{len(ok)}|{paired('B')}|{paired('C')}|{paired('D')}|")
     report=f"""# C20 兽穴攻防和同根续局
 
 2026-12-19 · 开发集 · 本次快照完成 {complete}/38 个完整四组，附加重跑不增加样本。正式模型 PT-Terra-H512 H0 保持不变。
@@ -106,6 +120,22 @@ def summarize():
 |对手|可接替|候选|实际走出|四手内入穴|
 |---|---:|---:|---:|---:|
 {chr(10).join(signal)}
+
+### 从能接替到能兑现
+
+共 617 次实际进入，15 次落子即终局不再取静态特征，余 602 次逐一按攻方为目标核查四手内能否强制入穴。双方合计 253 次单守卫进入中，93 次在唯一守卫吃子后能接替至无人能吃的入口，全部通过强制入穴验证。另 160 次未通过，包括有机会换入口但仍有新守卫的 3 次。这是短程战术结构与实战选样共同产生的结果，重复事件相关，不能把 93/93 外推到其他棋形。两名守卫时需分别看每个回复，不能把不同回复下的机会合并。
+
+- T100-193 第 77 手虎进 c1，狮吃虎后鼠转 d2，狼仍能吃鼠。T100-012 第 258 手狮吃进 c9 后被象吃，豹可换 d8 但那里仍有狗，实战先动猫，稍后进 d8 的豹也被吃。D10-031 第 132 手则是我方虎被吃，备用 c9 仍有人守。
+- 93 次已证强制入穴时，原学生静态网络给攻方胜概率低于 0.5 的有 {len(attack_wld)} 次，涉及 {len(set(x['family'] for x in load(OUT,'games') if any(y['game_id']==x['game_id'] for y in attack_wld)))} 个开局族。此时还轮到守方，W/L 已翻回攻方。不能把终局附近的错误等同于更早的败因。
+- C21 建议只改一个变量。冻结权重和总节点，在现有 simd-v23 对照中对近穴候选增加有界接替检查，所有检查消耗计入节点，对比新开局下的和转胜、和转负及原胜损失。入口为 engine/native/search_f64.cpp，参考 c20_pressure.py 与 c20_proof.py。如果相同预算下无收益或过度防守丢掉胜局，撤回该方向。暂不训练新特征。
+
+### A 重跑和棋子集
+
+下列为学生视角的胜/和/负，未完成的分支不计。固定案例与系统抽样分开读。
+
+|类别|A 和棋盘数|首着加深 B|教师一步 C|连续接管 D|
+|---|---:|---|---|---|
+{chr(10).join(pair_lines)}
 
 ## 局面配对
 
@@ -191,6 +221,7 @@ def pack():
     for name in ('engine/native/c20_bound.cpp','src/jungle_nnue/captures.py',
                  'src/jungle_nnue/pikafish_transfer/geometry.py','src/jungle_nnue/pikafish_transfer/relations_v3.py'):
         files['scripts/'+Path(name).name]=(f.ROOT/name).read_bytes()
+    files['scripts/test_c20.py']=(f.ROOT/'tests/test_c20.py').read_bytes()
     files['README.md']=(f.ROOT/'docs/experiments/rl-c20/README.md').read_bytes()
     files['probes.jsonl']=''.join(json.dumps(z,ensure_ascii=False)+'\n' for z in raw_probes().values()).encode()
     files['checksums.sha256']=''.join(hashlib.sha256(b).hexdigest()+'  '+k+'\n' for k,b in sorted(files.items())).encode()

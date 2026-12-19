@@ -26,7 +26,11 @@ $py -B -u -m jungle_nnue.c20_branches
 $py -B -m jungle_nnue.c20_proof
 $py -B -m jungle_nnue.c20_extra
 $py -B -m jungle_nnue.c20_pressure
+$py -B -m jungle_nnue.c20_risk
+$py -B -m unittest test_c20 test_relation_study -q
 $py -B -m jungle_nnue.c20_report
 ```
+
+本次测试 5 项通过，短程证明用 Python 独立极小极大枚举对照。主续局运行中可在同环境另行执行 `python -B -m jungle_nnue.c20_watch`（使用上述虚拟环境解释器）按组自动刷新快照，调度退出后再打包一次。核验会在临时目录完整解压，复算分组与配对表，并回放所有入包分支、D10 原谱与案例。
 
 本轮在主续局运行期间完成短程验证、压力表和追加检查点。单独的 probe 会话与主分支状态隔离。默认运行窗口 4 小时，含至少 20 分钟归档预留，时钟按累计使用记录，冷启动和开发工时另计。运行中快照仅针对已经落盘的分支，缺失组见 roots.csv 对照 branches.csv。无权重更新。
