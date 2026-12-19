@@ -1,0 +1,222 @@
+"""Build a read-only snapshot of completed C20 branch records and verify the archive."""
+import hashlib
+import json
+import os
+import tempfile
+import zipfile
+from pathlib import Path
+from .c20_history import (OUT, FIX, f, Game, Move, read, save, sheet, position_hash,
+                          act, require, segments, legal_moves, TRAPS)
+from .c20_metrics import calculate, load, outcomes
+
+
+def summarize():
+    records=[]
+    by={}
+    for file in sorted((OUT/'branches').glob('*.json')):
+        r=read(file)
+        row=r['row']
+        gid=row['game_id']
+        by[gid,r['arm']]=r
+        game=Game.replay(r['log'])
+        i=row['k']-1
+        require(position_hash(game.positions[i])==row['hash'],'wrong root')
+        actions=[t['move'] for t in r['turns'] if t['move']]
+        require([m.to_list() for m in game.moves[i:]]==actions,'move history')
+        result=r['log']['result']
+        records.append(dict(game_id=gid,tier=row['tier'],family=row['family'],label=row['label'],
+                            k=i+1,side=row['side'],arm=r['arm'],N=r['N'],first=act(game.positions[i],game.moves[i]),
+                            result=result['winner']*row['side'] if result else None,
+                            reason=result['reason'] if result else r['status'],steps=len(actions),seconds=r['elapsed'],
+                            loops=sum(a>=i for a,b in segments(game.positions))))
+    sheet('branches',records)
+    stats=calculate(OUT)
+    for k in ('attack','changes','signals'):
+        sheet(k,stats[k])
+    save('summary.json',stats)
+    lines=[]
+    diffs=[]
+    complete=0
+    for row in read(OUT/'roots.json'):
+        gid=row['game_id']
+        arms={a:by[gid,a] for a in 'ABCDORX' if (gid,a) in by}
+        if not arms:
+            continue
+        complete+=int(all(a in arms and arms[a]['status']=='terminal' for a in 'ABCD'))
+        def result(a):
+            if a not in arms:
+                return '待跑'
+            y=arms[a]['log']['result']
+            return '未完' if not y else {1:'胜',0:'和',-1:'负'}[y['winner']*row['side']]
+        diff=''
+        for x,y in [('A','R'),('C','D')]:
+            if x in arms and y in arms:
+                for j,(a,b) in enumerate(zip(arms[x]['turns'],arms[y]['turns']),row['k']):
+                    if a['move']!=b['move']:
+                        p=Game.replay(arms[x]['log']).positions[j-1]
+                        fmt=lambda t:act(p,Move(*t['move'])) if t['move'] else '认输'
+                        text=f"{j} {'我' if p.side==row['side'] else '对'} {fmt(a)} / {fmt(b)}"
+                        if y=='D':
+                            diff=text
+                        diffs.append(dict(game_id=gid,pair=x+y,first=text))
+                        break
+        lines.append('|'+ '|'.join([gid,str(row['k']),row['label'],*map(result,'ABCD'),diff])+'|')
+    if diffs:
+        sheet('differences',diffs)
+    table=[]
+    for x in stats['attack']:
+        if x['model']!='all' or x['families'] not in (8,16,32):
+            continue
+        table.append('|'+ '|'.join(map(str,[x['tier'],x['families'],'我' if x['attack']=='1' else '对',
+            x['games'],x['contact_games'],x['entries_games'],x['entries'],
+            *[str(x[tag+'_den4'])+'/'+str(x[tag]) for tag in ('g0','g1','g2','same','switch')]]))+'|')
+    signal=[]
+    for x in stats['signals']:
+        if x['side']=='-1':
+            signal.append(f"|{x['tier']}|{x['possible']}|{x['candidates']}|{x['played']}|{x['converted']}|")
+    transitions=[]
+    for r in stats['changes']:
+        if r['group'] in ('fixed','system'):
+            transitions.append('|'+ '|'.join(map(str,r.values()))+'|')
+    report=f"""# C20 兽穴攻防和同根续局
+
+2026-12-19 · 开发集 · 本次快照完成 {complete}/38 个完整四组，附加重跑不增加样本。正式模型 PT-Terra-H512 H0 保持不变。
+
+## 主要发现
+
+1. 同开局 16 族各 128 盘，D10 和 T100 各有 112、113 盘接近我穴，实际进入陷阱 111、80 盘。面对一名可吃守卫，进入后四手内同方入穴为 42/50 与 15/49。样本含同局多次事件，两个对手搜索协议与耗时不同。D10 选子和落点各 10 访问，T100 每手最多 100 毫秒与 20 万节点。不能仅凭比例给出同预算强弱归因。
+2. D10-010 第 110 手狮 c8 到 d8，我方第 111 手从 e8 吃入 d8，对虎 f9 吃进 e9，114 手入 d9。第 107 手我方根分已经降至 −9992。D10-097 第 67 手狮 c2 进入无人可吃的 c1，第 69 手入 d1。两例的主根即使教师接管也输。D10-075 原谱无吃子和，按节点重跑学生败，教师接管守和。旧配时原谱不可替代 A。末段证据见 cases 和 proof.csv。在实战着界内强制败而另有走法能排除同界威胁的检验中，检出窗口数为 {stats['totals']['windows']}。界内未胜不能证明能保和。
+3. 四组逐局和配对矩阵见下。T100-212 首着加深与教师同选狮 e7 到 d7，学生续走均和，接管胜。第 113 手学生调狗 f8 到 e8，教师调虎 b8 到 b7。指定首着等深 6 的学生根方分数为狗 +0.927、虎 +0.693。单条实战不能证明狗着必和，也不能证明虎着必胜。T100-055 学生加深与教师一步都未救回，教师接管胜。
+4. T100-120 第 333 手实战狮吃狗强制重走负，A/B 狼 a8 到 a7 和，C/D 狼 a8 到 b8 胜。上述非吃子线路在第 337 手出现吃子重置，胜和都不能归因于简单熬过六手。15 个候选中没有能保证六手内已终局且不败的走法，五个候选允许对手在界内强制胜。proof/333.json 列出反例线。未证明长期最优防守。
+5. 正式输入为 1008 位置、2676 关系及 17 上下文。鼠猫 A 两向互反在同视角合并，两个视角的偏移后 ID 为 1186、1371。B 和 C 仅保留猫吃鼠，分别为 2679/1363 和 2683/1361。D/E 无该对关系。20 个合成变体和 32 个实盘输入逐一比对四套网络，ID 和上下文一致，WLD 误差不超过 1e-12。未发现该路径实现错误，不代表估值正确。
+6. C21 优先假设为同一守卫数下对吃后接替的风险判断。先做固定网络等节点的指定走法对照，按新开局族配对有无接替，保留无接替却成功和有接替却失败的反例。若原模型对这些局面评分已能正确区分，或影响仅来自对手用时，则不增加特征。本轮没有独立验证新输入提升棋力。多步穷举先用于离线诊断。
+
+## 攻防表
+
+族数对应共同开局前缀，各行按攻方计。守卫列为进入后四半步内入穴事件数 / 该组进入事件数。统计同格和换入口时以防守方吃去第一子为前提。8 族三档可比，16 族 D10 和 T100 可比，32 族只有 T100。
+
+|档|族|攻方|盘|接触盘|进入盘|进入次|零守卫|一守卫|多守卫|同格接替|换入口|
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+{chr(10).join(table)}
+
+## 单守卫的后续风险
+
+按合法着枚举。若守卫吃掉进攻子后仍有同格回吃或切换入口的合法着，标记为 1。这里只列对方进攻，未要求守方必须吃。候选数含大量重复局面。D10、T100 的选择分布可能不同，不能以此直接判定神经网络缺陷。
+
+|对手|可接替|候选|实际走出|四手内入穴|
+|---|---:|---:|---:|---:|
+{chr(10).join(signal)}
+
+## 局面配对
+
+O 为历史，A 为节点基线，B 只把首着加到 4 倍，C 只用教师首着，D 用同一首着后持续接管。W/D/L 表示我方胜和负，第一字母为原组，第二字母为对照后。按实际成对完成计算，故各行分母可能不同。
+
+|样本|配对|盘|族|WW|WD|WL|DW|DD|DL|LW|LD|LL|
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+{chr(10).join(transitions)}
+
+|局号|起手|分层|A|B|C|D|C/D 首处分歧|
+|---|---:|---|---|---|---|---|---|
+{chr(10).join(lines)}
+
+## 边界
+
+每步保存首选和完成深度，部署 ABI 没有兄弟节点完整排序或全部上下界，不能据此声称某着被剪枝。等深表从实际走子后的子节点冷启动，深度标签含第一手，终局与普通 WLD 分开。分支按固定节点，旧谱按配时。一次分支只支持该次应答。T100 共用首着也可能因对方时钟产生分歧。附录复评使用另一个独立会话，部分与 T100 续局同时运行。因开局族和局面定向筛选，不把矩阵解释为整体棋力。未完成项与无分歧项均可在 branches.csv 和 roots.csv 核查。"""
+    (OUT/'results.md').write_text(report+'\n')
+    return stats,complete
+
+def cases():
+    for gid in [*FIX,'D10-010','D10-097','D10-075']:
+        data=read(OUT/'games'/(gid+'.json'))
+        game=Game.replay(data['log'])
+        rows=['# '+gid+' 原始局面复盘','','2026-12-19','',
+              '手号按原谱，计数取走前，根分只列学生，守卫数按攻方进入对方陷阱后合法吃子来源统计。','',
+              '|手|行棋|走法|已走|无吃子|守卫|学生根分|','|---:|---|---|---:|---:|---:|---:|']
+        for i,m in enumerate(game.moves[16:],16):
+            p,q=game.positions[i:i+2]
+            actor,value,*_=data['turns'][i-16]
+            guards=sum(r.target==m.target for r in legal_moves(q)) if m.target in TRAPS[-p.side] else ''
+            rows.append(f"|{i+1}|{actor}|{act(p,m)}|{p.ply}|{p.no_capture}|{guards}|{'' if value is None else round(value,4)}|")
+        folder=OUT/'cases'
+        folder.mkdir(exist_ok=True)
+        (folder/(gid+'.md')).write_text('\n'.join(rows)+'\n')
+
+
+def raw_probes():
+    evidence={}
+    for folder in sorted((OUT/'logs').glob('*')):
+        if not folder.is_dir() or folder.name.startswith('D10'):
+            continue
+        with (folder/'responses.jsonl').open() as responses,(folder/'requests.jsonl').open() as requests:
+            for req,ans in zip(requests,responses):
+                if not ans.endswith('\n'):
+                    continue
+                request=json.loads(req)
+                key=request['id']
+                if not key.startswith(('root-','extra-','role-')):
+                    continue
+                answer=json.loads(ans)
+                require(answer['id']==key,'raw response')
+                if key.startswith('root-'):
+                    gid=key[5:]
+                    path=OUT/'probes'/(gid+'.json')
+                    if not path.exists():
+                        continue
+                    probe=read(path)
+                    root=Game(f.Position.from_dict(request['initial']))
+                    for m in request['moves']:
+                        root.push(Move(*m))
+                    require(position_hash(root.position)==probe['row']['hash'] and
+                            probe['T']['move']==answer['chosen_move'],'teacher prefix')
+                evidence[key]=dict(request=request,answer=answer)
+    return evidence
+
+
+def pack():
+    stats,count=summarize()
+    cases()
+    files={}
+    for pat in ('*.csv','manifest.json','budget.json','freeze.json','summary.json','clock.json','results.md',
+                'features/*.json','cases/*.md','proof/*.json','extra/*.json','divergences/*.json','probes/*.json'):
+        for path in OUT.glob(pat):
+            files[str(path.relative_to(OUT))]=path.read_bytes()
+    for row in load(OUT,'branches'):
+        name=row['game_id']+'-'+row['arm']+'.json'
+        files['branches/'+name]=(OUT/'branches'/name).read_bytes()
+    for path in (OUT/'games').glob('*.json'):
+        folder='d10_games' if path.name.startswith('D10') else 'cases'
+        files[folder+'/'+path.name]=path.read_bytes()
+    for path in Path(__file__).parent.glob('c20_*.py'):
+        files['scripts/'+path.name]=path.read_bytes()
+    for name in ('engine/native/c20_bound.cpp','src/jungle_nnue/captures.py',
+                 'src/jungle_nnue/pikafish_transfer/geometry.py','src/jungle_nnue/pikafish_transfer/relations_v3.py'):
+        files['scripts/'+Path(name).name]=(f.ROOT/name).read_bytes()
+    files['README.md']=(f.ROOT/'docs/experiments/rl-c20/README.md').read_bytes()
+    files['probes.jsonl']=''.join(json.dumps(z,ensure_ascii=False)+'\n' for z in raw_probes().values()).encode()
+    files['checksums.sha256']=''.join(hashlib.sha256(b).hexdigest()+'  '+k+'\n' for k,b in sorted(files.items())).encode()
+    dest=OUT/('C20-AI-lite-'+OUT.name+'.zip')
+    temp=dest.with_suffix('.part')
+    with zipfile.ZipFile(temp,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as archive:
+        for name,b in files.items():
+            archive.writestr(name,b)
+    with tempfile.TemporaryDirectory(dir=OUT) as d,zipfile.ZipFile(temp) as archive:
+        require(archive.testzip() is None,'crc')
+        archive.extractall(d)
+        root=Path(d)
+        require(all((root/n).read_bytes()==b for n,b in files.items()),'archive content')
+        require(calculate(root)==stats,'metrics')
+        require(len(list((root/'d10_games').glob('*.json')))==128,'D10 evidence')
+        for path in [*(root/'branches').glob('*.json'),*(root/'d10_games').glob('*.json'),*(root/'cases').glob('*.json')]:
+            data=read(path)
+            game=Game.replay(data['log'])
+            if 'row' in data:
+                row=data['row']
+                require(position_hash(game.positions[row['k']-1])==row['hash'],'prefix')
+    temp.replace(dest)
+    save('archive.json',dict(zip=dest.name,sha256=f.sha256_file(dest),bytes=dest.stat().st_size,
+        verified=True,complete=count,branches=stats['totals']['branches'],files=len(files)))
+    print('verified',dest,count,stats['totals'])
+
+
+if __name__=='__main__':
+    pack()
