@@ -7,6 +7,7 @@ from pathlib import Path
 from .c20_history import (OUT, FIX, f, Game, Move, read, save, sheet, position_hash,
                           act, require, segments, legal_moves, TRAPS)
 from .c20_metrics import calculate, load, outcomes
+from .c20_final_metrics import analyze
 
 
 def summarize():
@@ -92,18 +93,25 @@ def summarize():
                   any(z['game_id']==r['game_id'] for z in ok)]
             return outcomes(vals)
         pair_lines.append(f"|{label}|{len(ok)}|{paired('B')}|{paired('C')}|{paired('D')}|")
+    overview=''
+    if complete==38:
+        for name,rows in analyze(OUT).items():
+            sheet(name,rows)
+        overview=(f.ROOT/'docs/experiments/rl-c20/overview.md').read_text().split('## 决策摘要')[-1]
     report=f"""# C20 兽穴攻防和同根续局
 
 2026-12-19 · 开发集 · 本次快照完成 {complete}/38 个完整四组，附加重跑不增加样本。正式模型 PT-Terra-H512 H0 保持不变。
 
-## 主要发现
+{'## 决策摘要' if overview else ''}{overview}
+
+## 逐项证据
 
 1. 同开局 16 族各 128 盘，D10 和 T100 各有 112、113 盘接近我穴，实际进入陷阱 111、80 盘。面对一名可吃守卫，进入后四手内同方入穴为 42/50 与 15/49。样本含同局多次事件，两个对手搜索协议与耗时不同。D10 选子和落点各 10 访问，T100 每手最多 100 毫秒与 20 万节点。不能仅凭比例给出同预算强弱归因。
 2. D10-010 第 110 手狮 c8 到 d8，我方第 111 手从 e8 吃入 d8，对虎 f9 吃进 e9，114 手入 d9。第 107 手我方根分已经降至 −9992。D10-097 第 67 手狮 c2 进入无人可吃的 c1，第 69 手入 d1。两例的主根即使教师接管也输。D10-075 原谱无吃子和，按节点重跑学生败，教师接管守和。旧配时原谱不可替代 A。末段证据见 cases 和 proof.csv。在实战着界内强制败而另有走法能排除同界威胁的检验中，检出窗口数为 {stats['totals']['windows']}。界内未胜不能证明能保和。
 3. 四组逐局和配对矩阵见下。T100-212 首着加深与教师同选狮 e7 到 d7，学生续走均和，接管胜。第 113 手学生调狗 f8 到 e8，教师调虎 b8 到 b7。指定首着等深 6 的学生根方分数为狗 +0.927、虎 +0.693。单条实战不能证明狗着必和，也不能证明虎着必胜。T100-055 学生加深与教师一步都未救回，教师接管胜。
 4. T100-120 第 333 手实战狮吃狗强制重走负，A/B 狼 a8 到 a7 和，C/D 狼 a8 到 b8 胜。上述非吃子线路在第 337 手出现吃子重置，胜和都不能归因于简单熬过六手。15 个候选中没有能保证六手内已终局且不败的走法，五个候选允许对手在界内强制胜。proof/333.json 列出反例线。未证明长期最优防守。
 5. 正式输入为 1008 位置、2676 关系及 17 上下文。鼠猫 A 两向互反在同视角合并，两个视角的偏移后 ID 为 1186、1371。B 和 C 仅保留猫吃鼠，分别为 2679/1363 和 2683/1361。D/E 无该对关系。20 个合成变体和 32 个实盘输入逐一比对四套网络，ID 和上下文一致，WLD 误差不超过 1e-12。未发现该路径实现错误，不代表估值正确。
-6. C21 优先假设为同一守卫数下对吃后接替的风险判断。先做固定网络等节点的指定走法对照，按新开局族配对有无接替，保留无接替却成功和有接替却失败的反例。若原模型对这些局面评分已能正确区分，或影响仅来自对手用时，则不增加特征。本轮没有独立验证新输入提升棋力。多步穷举先用于离线诊断。
+6. 单次决策和整条线路之间的差距支持在新的开发开局上检验多步采样。现有特征误差不直接证明应加新输入。
 
 ## 攻防表
 
@@ -127,7 +135,7 @@ def summarize():
 
 - T100-193 第 77 手虎进 c1，狮吃虎后鼠转 d2，狼仍能吃鼠。T100-012 第 258 手狮吃进 c9 后被象吃，豹可换 d8 但那里仍有狗，实战先动猫，稍后进 d8 的豹也被吃。D10-031 第 132 手则是我方虎被吃，备用 c9 仍有人守。
 - 93 次已证强制入穴时，原学生静态网络给攻方胜概率低于 0.5 的有 {len(attack_wld)} 次，涉及 {len(set(x['family'] for x in load(OUT,'games') if any(y['game_id']==x['game_id'] for y in attack_wld)))} 个开局族。此时还轮到守方，W/L 已翻回攻方。不能把终局附近的错误等同于更早的败因。
-- C21 建议只改一个变量。冻结权重和总节点，在现有 simd-v23 对照中对近穴候选增加有界接替检查，所有检查消耗计入节点，对比新开局下的和转胜、和转负及原胜损失。入口为 engine/native/search_f64.cpp，参考 c20_pressure.py 与 c20_proof.py。如果相同预算下无收益或过度防守丢掉胜局，撤回该方向。暂不训练新特征。
+- 位置统计可在当前状态离线提取。压力表枚举 83,807 个位置的候选花费约 5.02 秒，不包含网络与搜索，不能当作引擎每秒节点数。当前模型已有部分识别能力，暂不改特征表。
 
 ### A 重跑和棋子集
 
@@ -207,7 +215,7 @@ def pack():
     cases()
     files={}
     for pat in ('*.csv','manifest.json','budget.json','freeze.json','summary.json','clock.json','results.md',
-                'features/*.json','cases/*.md','proof/*.json','extra/*.json','divergences/*.json','probes/*.json'):
+                'features/*.json','cases/*.md','cases/*.json','proof/*.json','extra/*.json','divergences/*.json','probes/*.json'):
         for path in OUT.glob(pat):
             files[str(path.relative_to(OUT))]=path.read_bytes()
     for row in load(OUT,'branches'):
@@ -236,6 +244,22 @@ def pack():
         root=Path(d)
         require(all((root/n).read_bytes()==b for n,b in files.items()),'archive content')
         require(calculate(root)==stats,'metrics')
+        if count==38:
+            require(analyze(root)==analyze(OUT),'final metrics')
+            require(len(list((root/'cases').glob('second-*.json')))==64,'second coverage')
+            require(len(list((root/'cases').glob('follow-*.json')))==10,'supplement coverage')
+            for row in load(root,'second'):
+                name='second-{game_id}-{k}-{arm}-{rep}.json'.format(**row)
+                case=read(root/'cases'/name)
+                require(case['log']['result']['winner']*int(row['side'])==int(row['result']),'second score')
+                source=read(root/'branches'/('%s-%s.json'%(row['game_id'],row['arm'])))
+                k=int(row['k'])
+                require(source['log']['moves'][:k]==case['log']['moves'][:k],'second prefix')
+            for row in load(root,'branches'):
+                record=read(root/'branches'/('%s-%s.json'%(row['game_id'],row['arm'])))
+                end=record['log']['result']
+                require((end is None and not row['result']) or (end and
+                        end['winner']*int(row['side'])==int(row['result'])),'branch score')
         require(len(list((root/'d10_games').glob('*.json')))==128,'D10 evidence')
         for path in [*(root/'branches').glob('*.json'),*(root/'d10_games').glob('*.json'),*(root/'cases').glob('*.json')]:
             data=read(path)
@@ -246,6 +270,9 @@ def pack():
     temp.replace(dest)
     save('archive.json',dict(zip=dest.name,sha256=f.sha256_file(dest),bytes=dest.stat().st_size,
         verified=True,complete=count,branches=stats['totals']['branches'],files=len(files)))
+    if (OUT/'finished.json').exists():
+        save('finished.json',dict(complete=count,requested=38,status='complete' if count==38 else 'partial',
+                                  archive=read(OUT/'archive.json')))
     print('verified',dest,count,stats['totals'])
 
 

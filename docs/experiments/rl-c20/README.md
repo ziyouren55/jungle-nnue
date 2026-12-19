@@ -6,6 +6,8 @@
 
 补充双次复验见 cases/follow.md 与 supplement.csv，另行执行 `$py -B -m jungle_nnue.c20_follow`。补充棋谱中的 D 或 C 只标明首着来源，后续由原学生走。
 
+另用 `$py -B -m jungle_nnue.c20_second` 复验 T100 系统根的首次分歧。64 份棋谱位于 cases/second-*.json。C 和 D 只表示分歧处的动作来源，后续一律由学生续走。最终核验包括逐条比对分歧着前缀、结果和原始分支。
+
 ## 压缩包复算
 
 解压后用 Python 3 标准库即可执行以下两条命令。第一条需要 Linux 的 sha256sum。
@@ -13,6 +15,7 @@
 ```sh
 sha256sum -c checksums.sha256
 python3 -B scripts/c20_metrics.py .
+python3 -B scripts/c20_final_metrics.py .
 ```
 
 ## 本地仓库
