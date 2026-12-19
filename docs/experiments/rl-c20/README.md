@@ -4,6 +4,8 @@
 
 先读 results.md，逐局原谱在 d10_games 和 cases，续局在 branches。每盘两种颜色按 row.side 换算学生胜和负。每手一方走一次，ply_before 与手号相差 1。原谱 turns 的每项从第 17 手开始，依次为行动者、学生根分、深度、节点和耗时。D10 访问预算记录在协议中，选子与落点每阶段 10 访问，D64 为 64。原始教师首着请求和响应见 probes.jsonl。候选逐层表见 probes、extra、divergences，无法观测兄弟排序。proof.csv 的 -1 为未知，0 为界内排除，1 为已证，证明线只展示一种遍历路径。pressure.csv 为实际和未走的候选，不能把未走的候选计入战绩。
 
+补充双次复验见 cases/follow.md 与 supplement.csv，另行执行 `$py -B -m jungle_nnue.c20_follow`。补充棋谱中的 D 或 C 只标明首着来源，后续由原学生走。
+
 ## 压缩包复算
 
 解压后用 Python 3 标准库即可执行以下两条命令。第一条需要 Linux 的 sha256sum。
