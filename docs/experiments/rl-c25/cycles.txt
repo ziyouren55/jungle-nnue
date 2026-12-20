@@ -1,0 +1,11 @@
+C24 {'R1-Misty': Counter({'draws': 81, 'loops': 81, 'four': 81, 'long': 77}), 'R2-Misty': Counter({'draws': 86, 'loops': 86, 'four': 86, 'long': 82}), 'R3-Misty': Counter({'draws': 93, 'loops': 93, 'four': 93, 'long': 91}), 'H0-Misty': Counter({'draws': 39, 'loops': 39, 'four': 39, 'long': 38})}
+R1-Misty 90400059 2421 1 33 230 4
+R2-Misty 90400007 2422 -1 35 232 4
+R3-Misty 90400007 2422 -1 107 303 4
+H0-Misty 90400043 0 -1 50 249 4
+C25 {'A-Misty': Counter({'draws': 94, 'loops': 94, 'long': 94, 'four': 94}), 'C-Misty': Counter({'draws': 93, 'loops': 93, 'four': 93, 'long': 90}), 'H0-Misty': Counter({'draws': 41, 'loops': 41, 'long': 41, 'four': 41}), 'G1-Misty': Counter({'draws': 70, 'loops': 70, 'long': 70, 'four': 69}), 'Mix-Misty': Counter({'draws': 89, 'loops': 89, 'four': 89, 'long': 86})}
+A-Misty 100400063 2522 -1 103 300 4
+C-Misty 100400037 2521 1 30 228 4
+H0-Misty 100400029 0 -1 85 281 4
+G1-Misty 100400042 2521 1 158 356 4
+Mix-Misty 100400044 2522 -1 65 263 4
