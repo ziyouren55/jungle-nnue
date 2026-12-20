@@ -79,7 +79,7 @@ def verify():
         check(r['side']==side and r['prefix']==nat['moves'][:j] and r['ply']==j,'prefix')
         m=r['choice']['moves']
         y=dict(reason=r['choice']['reason'],depth=r['depth'],changed=m['A']!=m['G'])
-        for tier in ['T100','M']:
+        for tier in ['T100','M','M2']:
             for label,move in m.items():
                 if not move:
                     continue
@@ -96,6 +96,13 @@ def verify():
         data.append(y)
     check(len(seen)+len(families)==sum(k.startswith('C') for k in records),'orphan')
     check(summary(data,len(families),len(decisions))==read('summary.json'),'score')
+    for x in table('alternate'):
+        key=x['id']
+        t=records[actions[key,'T100',x['label']]]
+        u=records[actions[key,x['tier'],x['label']]]
+        check(t['result']==int(x['t100']) and u['result']==int(x['fixed']),'alternate')
+    for k,a,m in read('extra2.json')['jobs']:
+        check(decisions[k]['choice']['moves'][a]==m and (k,'M2',a) in actions,'supplement')
     scores=table('outcomes')
     check(len(scores)==len(data),'outcome count')
     for x,y in zip(scores,data):

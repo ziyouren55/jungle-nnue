@@ -156,6 +156,8 @@ def reduce():
     require(read(OUT/'freeze.json')==dict(book=sha(book),manifest=sha(manifest)),'freeze')
     total=read(OUT/'main.json')['n']
     write('manifest.json',manifest)
+    write('report-version.json',dict(revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=f.ROOT,text=True).strip(),
+          files={p.name:f.sha256_file(p) for p in Path(__file__).parent.glob('review_c22*.py')}))
     write('freeze.json',read(OUT/'freeze.json'))
     write('initial.json',book['rows'][0]['log']['initial'])
     records={}
@@ -199,7 +201,7 @@ def reduce():
         choices.append(dict(id=k,reason=s['reason'],flags=s['flags'],depth=r['depth'],**m))
         y=dict(id=k,depth=r['depth'],reason=s['reason'],changed=m['A']!=m['G'],zone=zone(g,4),zone3=zone(g,3))
         branches={}
-        for tier in ('T100','M'):
+        for tier in ('T100','M','M2'):
             for label,move in m.items():
                 if not move:
                     continue
@@ -220,7 +222,7 @@ def reduce():
                     y[label]=rec['result']
                     branches[label]=name
                 else:
-                    alternate.append(dict(id=k,label=label,t100=y[label],fixed=rec['result'],
+                    alternate.append(dict(id=k,label=label,tier=tier,t100=y[label],fixed=rec['result'],
                         first=divergence(records[branches[label]]['moves'][j:],rec['moves'][j:])))
         ys.append(y)
         if (OUT/'done'/('top'+k+'.json')).exists():
@@ -238,6 +240,9 @@ def reduce():
             if change:
                 examples[change+k]=dict(id=k,**{q:evidence(next(t for t in r['rows'] if t['move']==m[q]),
                     read(OUT/'branches'/(branches[q]+'.json')),j) for q in 'AG'})
+    for z in coverage:
+        fixed={x['label']:x['fixed'] for x in alternate if x['id']==z['id'] and x['tier']=='M2'}
+        z['saved2']=[a for a in z['miss'] if a in fixed and fixed[a]>fixed['A']]
     stats=summary(ys,total,len(roots))
     write('summary.json',stats)
     write('examples.json',examples)
@@ -263,7 +268,11 @@ def reduce():
     budget['filter_counts']=dict(Counter(item['reason'] for row in choices for item in row['flags']))
     budget['failures']=len(list((OUT/'errors').glob('*.json')))
     budget['B_changes']=len([row for row in choices if row['A']!=row['B']])
+    budget['extra_seconds']=read(OUT/'extra-clock.json')['seconds']
+    write('extra2.json',read(OUT/'extra2.json'))
     write('budget.json',budget)
+    sheet('risks',[dict(pair=a+b,source=u,target=v,roots=[x['id'] for x in ys if x.get(a)==u and x.get(b)==v])
+                   for a,b in ['AG','AU','AB','BG'] for u in [1,0,-1] for v in [1,0,-1]])
     print(stats,budget)
 
 
@@ -275,7 +284,7 @@ def pack():
         shutil.copy(src/(mod+'.py'),p)
         (p.parent/'__init__.py').write_text('')
     shutil.copy(src/'review_c22_verify.py',DEST/'verify.py')
-    for mod in ('c22.py','c22_diagnose.py','review_c22.py','review_c22_extra.py'):
+    for mod in ('c22.py','c22_diagnose.py','review_c22.py','review_c22_extra.py','review_c22_m2.py'):
         shutil.copy(src/mod,DEST/mod)
     for name in ('plan.md','README.md','results.md'):
         if (DOCS/name).exists():

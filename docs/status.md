@@ -2,6 +2,8 @@
 
 更新日期：2026-12-20。
 
+[C22 循环变招与搜索复核](experiments/rl-c22/results.md)完成。128 族触发 64 根，G 改着 5 次，对 A 净减 1 分，与 B 持平。改着不足，保留 H0。五根漏选改善仅两根在两倍节点仍改善，优先研究应答变化。精简包 `artifacts/runs/rl-c22/20261220-v1/C22-review-compact-20261220.zip`。
+
 [C21 变招复验](experiments/rl-c21/recheck/results.md)已完成 99 条续局。五个机会中四个原胜着三次全胜，六个风险替代着三次全负。轨迹高度重复，仅作诊断。下一步优先检查 F16、F31 的短程战术。精简包 `artifacts/runs/rl-c21/20261220-v3/C21-review-compact.zip`。
 
 [C21 循环扩样](experiments/rl-c21/expansion/results.md)已核验 120 盘与 232 条续局。35 个有效循环根中 A 和 19，学生前三有 5 根赢过，固定换着 3 和转胜、6 和转负，全组净增 0 分。保留 H0，下一步优先复验变招风险。外审包 `artifacts/runs/rl-c21/20261220-v2/C21-AI-lite-20261220-v2.zip`。
