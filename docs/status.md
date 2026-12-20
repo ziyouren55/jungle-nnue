@@ -2,6 +2,8 @@
 
 更新日期：2026-12-20。
 
+[C21 变招复验](experiments/rl-c21/recheck/results.md)已完成 99 条续局。五个机会中四个原胜着三次全胜，六个风险替代着三次全负。轨迹高度重复，仅作诊断。下一步优先检查 F16、F31 的短程战术。精简包 `artifacts/runs/rl-c21/20261220-v3/C21-review-compact.zip`。
+
 [C21 循环扩样](experiments/rl-c21/expansion/results.md)已核验 120 盘与 232 条续局。35 个有效循环根中 A 和 19，学生前三有 5 根赢过，固定换着 3 和转胜、6 和转负，全组净增 0 分。保留 H0，下一步优先复验变招风险。外审包 `artifacts/runs/rl-c21/20261220-v2/C21-AI-lite-20261220-v2.zip`。
 
 [C21 多候选独立续局](experiments/rl-c21/results.md)完成。24 族中 19 触发、12 进入主表，A 4/1/7，U 3/2/7，T 4/3/5。基线仅一和，建议补充独立开局后再做训练决定。保留 H0。已核验包 `artifacts/runs/rl-c21/20261220-v1/C21-AI-lite-20261220-v1.zip`。
