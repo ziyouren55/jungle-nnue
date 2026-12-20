@@ -2,6 +2,8 @@
 
 更新日期：2026-12-20。
 
+[C22 循环中的变招选择与搜索复核](2026-12-20-ai-review-c22-cycle-search.md)已收件。[本地审阅与旧谱试算](../experiments/2026-12-20-c22-assessment.md)已完成，尚未启动新开局实验。下方为历史记录。
+
 [C21 多候选探索与独立续局施工单](2026-12-20-ai-review-c21-candidate-continuations.md)已收件。已核对四个分歧点的 C20 共同前缀和实战着，尚未启动 C21。C20 已完成，见[结果](../experiments/rl-c20/results.md)。下方收件记录为当时状态。
 
 [C20 兽穴攻防与同局面续局施工稿](2026-12-19-ai-review-c20-den-attack-defense.md)已收件。核对了 C19 三档棋谱文件数、索引条数和附录 A 的 27 个局面哈希前缀及计数。尚未启动正式实验。
