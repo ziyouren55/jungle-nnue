@@ -7,7 +7,8 @@ import subprocess
 import hashlib
 from pathlib import Path
 from collections import Counter
-from .c21 import OUT, f, read, save, require, Game, digest, TRAPS, legal_moves, act, go
+from .c21 import OUT, f, read, save, require, Game, legal_moves, act
+from .captures import TRAPS
 from .c21_analysis import sheet
 from .c21_verify import verify
 
