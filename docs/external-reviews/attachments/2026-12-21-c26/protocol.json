@@ -1,0 +1,193 @@
+{
+  "network": "PT-Terra-H512",
+  "engine": "simd-v23",
+  "tt": 50000,
+  "source_sha256": "aa351f251150557940430b02985008196c25fb3817772a05a779dd813ff4ea4d",
+  "misty": {
+    "path": "artifacts/runs/misty-linux-v0.0.7/jungle-engine",
+    "sha256": "4493c1749286e96d1b9b0dc852509b89d1b6e84bafd7e66932ee610de14de376",
+    "limits": {
+      "depth": 24,
+      "nodes": 200001,
+      "movetime": 0
+    },
+    "noise": 0,
+    "seed": 1729
+  },
+  "seeds": [
+    2521,
+    2522
+  ],
+  "collect_nodes": 8192,
+  "opening_plies": 16,
+  "optimizer": "Adam",
+  "lr": 5e-05,
+  "batch": 16,
+  "epochs": 1,
+  "power": 2.5,
+  "parents": {
+    "2521": "R2-2421",
+    "2522": "R2-2422"
+  },
+  "external_nodes": 21194,
+  "main_nodes": 3072,
+  "standard_nodes": 21194,
+  "id": "C26-v1",
+  "date": "2026-12-21",
+  "freeze25": "df1a290fd8f7d2cc6ff560914089087235a98a7c9764daf7ab6d1f0875c9e5c6",
+  "archives": {
+    "C24": {
+      "name": "C24-review-compact-20261220.zip",
+      "size": 7470803,
+      "sha256": "6fcb57a111abae942bc9ac5bd78e5be28a152a7ef8cb754f3b73e3fa896aa7a5"
+    },
+    "C25": {
+      "name": "C25-review-compact-20261221.zip",
+      "size": 13539301,
+      "sha256": "da80418d9f1e0dc8a73502040a9bfc736666a953d0ee250d5ac6c82ff1a65a96"
+    }
+  },
+  "sources": {
+    "2521": {
+      "index": "2369d4820908e5e27b61fb656b4ead79e991b60b3935d52f3d2a68dc09824afc",
+      "shuffle": "411abc770c6751ed0e6f06708f7d8a47955bdd93f6f60e2463055edae7a2e0b2",
+      "initial": "e2579c803837618b2258f260a27865c2d5d0215e619edba5a48033ea2584bac0",
+      "A_weights": "11622740b101082fcfef969611c8e0fefbed6d2b61037126a596955ba0667ade",
+      "draw_rows": 9520,
+      "review_jsonl": "18d3c140ffaf310dd2944b68ad4f8b8b131ddeb7a0a8fac102aec7bb8eae0afd"
+    },
+    "2522": {
+      "index": "9c675b578748a9bd8d24a4e377df3009dca4e4e93ea9c84c2555b6797b74d133",
+      "shuffle": "57d68b9cb6c2f8d1a1ca1ee700745aeb7b4a8508fb578a9eee2e5a03c7c0e0c0",
+      "initial": "402438afdc6946a91b26d3667cb47ac839efc2c0616189fdfc571404a4567a44",
+      "A_weights": "aea62f4c20a355f0fda50d611bfbc4aee51abc3fc5985022a1ec1debfb5bfe48",
+      "draw_rows": 9328,
+      "review_jsonl": "66750c40b53600b5fa1d235de374e58be80f756fec16ed0bf5267b508accb453"
+    }
+  },
+  "references": {
+    "H0": {
+      "source": {
+        "path": "artifacts/runs/wsl-pt-value-mixed/20261207-mixed-v1/terra-h512/selected-model.json",
+        "sha256": "aa351f251150557940430b02985008196c25fb3817772a05a779dd813ff4ea4d"
+      },
+      "artifact": {
+        "path": "artifacts/runs/engine-search/e2b-v1/models/H0/model.json",
+        "sha256": "74f89082ceea7cf958a50638e3161c9e3e4944114490836f077d13f848d3a1e8"
+      }
+    },
+    "A-2521": {
+      "source": {
+        "path": "artifacts/runs/rl-c25/20261221-v1/fit/A-2521/portable.json",
+        "sha256": "4079b605f2c9bc4cc7c3a35674603e463cc6438f1ae5ad296dcb628ac3da7f7c"
+      },
+      "artifact": {
+        "path": "artifacts/runs/rl-c25/20261221-v1/fit/A-2521/native/model.json",
+        "sha256": "a00d0e65c8940f8326e6e33d9222ec6671f1c0fea0a9afac90878f7c1be3395c"
+      }
+    },
+    "A-2522": {
+      "source": {
+        "path": "artifacts/runs/rl-c25/20261221-v1/fit/A-2522/portable.json",
+        "sha256": "c6f6a516f1c3b3ac8cd8f6b584f2e484a9c257bb9235cd08772fdc286b424bb7"
+      },
+      "artifact": {
+        "path": "artifacts/runs/rl-c25/20261221-v1/fit/A-2522/native/model.json",
+        "sha256": "82e24f84b3a57261a174f14b2aeef27795e1fc865cda700ea226186e562f4c70"
+      }
+    },
+    "G1-2521": {
+      "source": {
+        "path": "artifacts/runs/rl-c24/20261220-v1/fit/R2-2421/portable.json",
+        "sha256": "f954b7e10378a48348dee8b590f3fd473577cf27bb78149069369978b23cb3f8"
+      },
+      "artifact": {
+        "path": "artifacts/runs/rl-c24/20261220-v1/fit/R2-2421/native/model.json",
+        "sha256": "ca80fcf9808228f6c718b9c0ef59ada37c73b7e34b18c826807b41685ea5e843"
+      }
+    },
+    "Mix-2521": {
+      "source": {
+        "path": "artifacts/runs/rl-c24/20261220-v1/fit/R3-2421/portable.json",
+        "sha256": "bcecba8958a02700236d2d010eb9f39a3551099af2461024987184d63c09af8c"
+      },
+      "artifact": {
+        "path": "artifacts/runs/rl-c24/20261220-v1/fit/R3-2421/native/model.json",
+        "sha256": "33bdcdc1a39178a5af4522cba2990f10b0ec93f6600caaaa49ee8fe5c3ab23e7"
+      }
+    },
+    "G1-2522": {
+      "source": {
+        "path": "artifacts/runs/rl-c24/20261220-v1/fit/R2-2422/portable.json",
+        "sha256": "8a6b5c65dc93e0b8820f0efc5aa9fb4c01ce651f1b0f633a52fba3a7c11f56ab"
+      },
+      "artifact": {
+        "path": "artifacts/runs/rl-c24/20261220-v1/fit/R2-2422/native/model.json",
+        "sha256": "9a6842b39a44bb653bef518b6575c8e39ea9980661d7d521393731d2d4008620"
+      }
+    },
+    "Mix-2522": {
+      "source": {
+        "path": "artifacts/runs/rl-c24/20261220-v1/fit/R3-2422/portable.json",
+        "sha256": "15e604a5fd1186b60015332de5a49357293537b41ed13464539cbd594311a05c"
+      },
+      "artifact": {
+        "path": "artifacts/runs/rl-c24/20261220-v1/fit/R3-2422/native/model.json",
+        "sha256": "79740c081e3a2dbd294efdc8005e41eee4bf994bcfaf00c71c3e0bbde179d162"
+      }
+    }
+  },
+  "library": {
+    "path": "artifacts/engine/engine-v23/hash.so",
+    "sha256": "7fee5291ca3652b5181be839b795ea1b51b778aa1ae018dc6218961559b2de19"
+  },
+  "dev": "27222b5c5c386e4c4d9454565dbca33c200ea5fc6d6b5778bcbc3404cd7ef2a4",
+  "steps": 1024,
+  "adam": {
+    "lr": 5e-05,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0,
+    "foreach": false
+  },
+  "train_families": 1024,
+  "rows": 16384,
+  "internal_pairs": [
+    "B-A"
+  ],
+  "external_arms": [
+    "A",
+    "B",
+    "Mix",
+    "H0"
+  ],
+  "external_profiles": [
+    384,
+    256,
+    128
+  ],
+  "internal_families": 128,
+  "external_seed_start": 110400000,
+  "internal_seed_start": 111400000,
+  "bootstrap_seed": 260026,
+  "bootstrap_draws": 10000,
+  "seconds_limit": 43200,
+  "dispatch_limit": 41400,
+  "primary": "external score B minus A paired by family",
+  "gates": {
+    "delta_min": 0.02,
+    "lo_strict": 0,
+    "seed_delta_strict": 0,
+    "win_delta_strict": 0,
+    "loss_delta_max": 0.02,
+    "B_minus_H0_strict": 0,
+    "internal_score_min": 0.47
+  },
+  "lambda": {
+    "A": 1,
+    "B": 0.5
+  }
+}

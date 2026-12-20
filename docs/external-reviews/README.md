@@ -1,6 +1,8 @@
 # 外部分析与评审
 
-更新日期：2026-12-20。
+更新日期：2026-12-21。
+
+[C26 第二代终局反馈对照原包](2026-12-21-ai-review-c26-agent-kit.zip)已收件。[任务入口](attachments/2026-12-21-c26/00-START.md)与[本地审阅](../experiments/2026-12-21-c26-assessment.md)。原名 Jungle-NNUE-C26-agent-kit-2026-12-21.zip，SHA-256 为 a19f6448b0afbc8393562b6b7e409910892ce47208918ad943d7cbe85e1ad4fa。
 
 [C23 自主对弈与安静优先取样任务包](2026-12-20-ai-review-c23-agent-kit.zip)已收件，原包 SHA-256 为 42cef5d3272ec2b6ca2918f46c591774dc229cd89015650119a87e436f376d13。[只读解压件](attachments/2026-12-20-c23/00-START.md)校验通过。[执行与恢复](../experiments/rl-c23/RUN.md)。
 
