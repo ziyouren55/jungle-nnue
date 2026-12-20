@@ -1,0 +1,24 @@
+{
+  "gates": {
+    "R3": {
+      "replicated": true,
+      "high": false,
+      "external": true,
+      "risk": true
+    },
+    "R2": {
+      "replicated": true,
+      "high": true,
+      "external": true,
+      "risk": true
+    },
+    "R1": {
+      "replicated": true,
+      "high": true,
+      "external": true,
+      "risk": true
+    }
+  },
+  "superior": [],
+  "trial": "R2"
+}

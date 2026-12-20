@@ -1,0 +1,13 @@
+{
+  "accepted": {
+    "dev": 128,
+    "train": 1024
+  },
+  "roots": 121692,
+  "models": 6,
+  "matches": {
+    "main": 12288,
+    "standard": 1536,
+    "external": 896
+  }
+}
