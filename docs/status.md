@@ -2,6 +2,8 @@
 
 更新日期：2026-12-20。
 
+[C23 自主对弈与安静优先续训](experiments/rl-c23/results.md)已完成 L 档。1,024 训练族和 128 开发族，8 份末点，11,008 盘独立比赛。主赛 R4 对 R3 得分 47.53%（95% 区间 45.78% 至 49.32%），R3 对 H0 为 58.76%。保留正式 H0。外审包 `artifacts/runs/rl-c23/20261220-v1/C23-review-compact-20261220.zip`，两次空目录核验通过。
+
 [C22 循环变招与搜索复核](experiments/rl-c22/results.md)完成。128 族触发 64 根，G 改着 5 次，对 A 净减 1 分，与 B 持平。改着不足，保留 H0。五根漏选改善仅两根在两倍节点仍改善，优先研究应答变化。精简包 `artifacts/runs/rl-c22/20261220-v1/C22-review-compact-20261220.zip`。
 
 [C21 变招复验](experiments/rl-c21/recheck/results.md)已完成 99 条续局。五个机会中四个原胜着三次全胜，六个风险替代着三次全负。轨迹高度重复，仅作诊断。下一步优先检查 F16、F31 的短程战术。精简包 `artifacts/runs/rl-c21/20261220-v3/C21-review-compact.zip`。

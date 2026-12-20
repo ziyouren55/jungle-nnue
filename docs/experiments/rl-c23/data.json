@@ -1,0 +1,96 @@
+{
+  "all": {
+    "n": 16384,
+    "quiet": 0.92523193359375,
+    "q": 0.5066586200151101,
+    "z": {
+      "0.5": 6384,
+      "0.0": 4949,
+      "1.0": 5051
+    },
+    "pieces": 15.0484619140625,
+    "attack": 1587,
+    "defense": 1651,
+    "flags": {
+      "capture": 543,
+      "terminal": 694,
+      "direct_den": 301,
+      "recapture": 310
+    }
+  },
+  "quiet_preferred": {
+    "n": 16384,
+    "quiet": 0.99993896484375,
+    "q": 0.5040588006017154,
+    "z": {
+      "0.5": 6384,
+      "0.0": 4965,
+      "1.0": 5035
+    },
+    "pieces": 15.1741943359375,
+    "attack": 1290,
+    "defense": 1338,
+    "flags": {
+      "capture": 0,
+      "terminal": 1,
+      "direct_den": 0,
+      "recapture": 0
+    }
+  },
+  "dev": {
+    "n": 2048,
+    "quiet": 0.93603515625,
+    "q": 0.5040719265522331,
+    "z": {
+      "1.0": 605,
+      "0.0": 563,
+      "0.5": 880
+    },
+    "pieces": 14.951171875,
+    "attack": 205,
+    "defense": 204,
+    "flags": {
+      "capture": 60,
+      "terminal": 77,
+      "direct_den": 31,
+      "recapture": 35
+    }
+  },
+  "replacements": 1224,
+  "attempts": 1167,
+  "games": 1164,
+  "reasons": {
+    "accepted": 1152,
+    "too_few": 4,
+    "protected_root": 8,
+    "imbalance": 3
+  },
+  "den_triggers": 94712783,
+  "positions": 223565,
+  "eligible": {
+    "n": 120543,
+    "quiet": 0.9316675377251271,
+    "q": 0.5048951857852484,
+    "z": {
+      "1.0": 38200,
+      "0.0": 37914,
+      "0.5": 44429
+    },
+    "pieces": 14.797765112864289,
+    "attack": 12161,
+    "defense": 12772,
+    "flags": {
+      "capture": 3861,
+      "terminal": 4250,
+      "direct_den": 1765,
+      "recapture": 2179
+    }
+  },
+  "accepted": {
+    "dev": 128,
+    "train": 1024
+  },
+  "draws": 454,
+  "duplicate": 91860,
+  "roots_per_1000s": 85947.03607947675
+}
