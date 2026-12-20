@@ -1,0 +1,8 @@
+{
+  "games": 458,
+  "decisions": 64,
+  "branches": 225,
+  "families": 128,
+  "passed": true,
+  "local": "Game.replay, actors, budget commands, tokens, prefix and outcome"
+}
