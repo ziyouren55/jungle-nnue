@@ -3,9 +3,9 @@ import itertools
 from collections import Counter
 import csv
 import json
-from .c21 import (e,f,OUT,read,save,Game,Move,act,adjudicate,legal_moves,TRAPS,nearby,
+from .c21 import (e,f,OUT,read,save,Game,Move,act,adjudicate,legal_moves,nearby,
                   position_hash,remaining,go,require,BUDGET)
-from .c20_history import cycle_rows
+from .c20_history import cycle_rows, TRAPS
 from .c21_metrics import tally
 from .c21_verify import verify
 
