@@ -240,6 +240,8 @@ def train(freeze,lock,groups=(('R3','R4'),('R1','R2')),parent=None,indexer=None)
                     saved=sorted(folder.glob('step-*.json'))
                     state=restore(saved[-1].with_suffix('.pt'),key,m,opt) if saved else dict(step=0,trace=[],metrics={},examples=[])
                     trace,metrics,examples=state['trace'],state['metrics'],state['examples']
+                    if CFG.get('id')=='C26-v1' and not state['step']:
+                        metrics['0']=dev_metrics(m,dev_data,dev)
                     window=[]
                     start_time=time.monotonic()
                     for i in range(state['step'],n):
@@ -276,6 +278,11 @@ def train(freeze,lock,groups=(('R3','R4'),('R1','R2')),parent=None,indexer=None)
                     gc.collect()
                 result=read(done)
                 require(result['key']==key and all(sha(ROOT/v['path'])==v['sha256'] for v in result['ref'].values()),'model binding')
+                if CFG.get('id')=='C26-v1':
+                    ref=CFG['sources'][str(seed)]
+                    require(arm!='A' or result['weights']==ref['A_weights'],'A did not reproduce')
+                    require(orig==ref['initial'] and lock[index]==ref['index'] and
+                            params['shuffle']==ref['shuffle'],'C26 training binding')
                 specs['models'][label]=result['ref']
                 ctl.s['complete']['exports']=len(specs['models'])-1
                 ctl.tick('核验末点并继续冻结顺序',done)

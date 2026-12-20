@@ -154,6 +154,8 @@ class Workers:
                     except InterruptedError:
                         raise
                     except Exception as err:
+                        if CFG.get('id')=='C26-v1' and isinstance(err,(ValueError,AssertionError)):
+                            raise
                         attempts[key]=attempts.get(key,0)+1
                         ctl.s['failed_jobs'].append([key,str(err)[:160]])
                         ctl.tick()

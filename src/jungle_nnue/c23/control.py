@@ -132,5 +132,5 @@ def main(run=None):
         tick('恢复当前阶段' if STOP.exists() else '复核封存部分结果',status='PAUSED',error=str(err))
     except BaseException as err:
         traceback.print_exc()
-        tick('核验错误并在冻结参数下恢复',status='ERROR',error=str(err)[:240].replace('\n',' '))
+        tick('核验错误并在冻结参数下恢复',status='BLOCKED' if CFG.get('id')=='C26-v1' else 'ERROR',error=str(err)[:240].replace('\n',' '))
         raise
