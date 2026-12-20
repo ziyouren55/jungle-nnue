@@ -1,0 +1,69 @@
+{
+  "id": "C24-v1",
+  "source_sha256": "aa351f251150557940430b02985008196c25fb3817772a05a779dd813ff4ea4d",
+  "prior": "2487e02b771b562c2d8065cf1ee6c06b8b2844248a23438c592bc441b5688642",
+  "network": "PT-Terra-H512",
+  "engine": "simd-v23",
+  "tt": 50000,
+  "protocol_date": "2026-12-20",
+  "seed_base": 86400000,
+  "slot_salt": 20261223,
+  "seeds": [
+    2421,
+    2422
+  ],
+  "lambda": {
+    "R1": 0,
+    "R2": 1,
+    "R3": 0.5
+  },
+  "collect_nodes": 8192,
+  "opening_plies": 16,
+  "optimizer": "Adam",
+  "lr": 0.00005,
+  "batch": 16,
+  "epochs": 1,
+  "power": 2.5,
+  "profile": {
+    "train": 1024,
+    "dev": 128,
+    "main": 512,
+    "standard": 64,
+    "external": 64
+  },
+  "pairs": [
+    "R3-H0",
+    "R1-H0",
+    "R2-H0",
+    "R2-R1",
+    "R2-R3",
+    "R3-R1"
+  ],
+  "main_nodes": 3072,
+  "standard_nodes": 21194,
+  "external_nodes": 21194,
+  "misty": {
+    "path": "artifacts/runs/misty-linux-v0.0.7/jungle-engine",
+    "sha256": "4493c1749286e96d1b9b0dc852509b89d1b6e84bafd7e66932ee610de14de376",
+    "limits": {
+      "depth": 24,
+      "nodes": 200001,
+      "movetime": 0
+    },
+    "noise": 0,
+    "seed": 1729
+  },
+  "bootstrap_count": 10000,
+  "bootstrap_seed": 240024,
+  "active_seconds": 43200,
+  "no_new_games_after": 41400,
+  "must_play": [
+    "R3-H0",
+    "R1-H0",
+    "R2-H0",
+    "R2-R1",
+    "R2-R3",
+    "R3-R1"
+  ],
+  "secondary": []
+}
