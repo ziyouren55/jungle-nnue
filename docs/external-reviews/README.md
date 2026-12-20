@@ -2,6 +2,8 @@
 
 更新日期：2026-12-20。
 
+[C23 自主对弈与安静优先取样任务包](2026-12-20-ai-review-c23-agent-kit.zip)已收件，原包 SHA-256 为 42cef5d3272ec2b6ca2918f46c591774dc229cd89015650119a87e436f376d13。[只读解压件](attachments/2026-12-20-c23/00-START.md)校验通过。[执行与恢复](../experiments/rl-c23/RUN.md)。
+
 [C22 循环中的变招选择与搜索复核](2026-12-20-ai-review-c22-cycle-search.md)已收件。[本地审阅与旧谱试算](../experiments/2026-12-20-c22-assessment.md)已完成，尚未启动新开局实验。下方为历史记录。
 
 [C21 多候选探索与独立续局施工单](2026-12-20-ai-review-c21-candidate-continuations.md)已收件。已核对四个分歧点的 C20 共同前缀和实战着，尚未启动 C21。C20 已完成，见[结果](../experiments/rl-c20/results.md)。下方收件记录为当时状态。
