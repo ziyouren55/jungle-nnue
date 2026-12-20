@@ -18,7 +18,7 @@ def analyze(rows,ids,cfg,external):
     data={(r['pair'],r['family'],r['seed'],r['side']):r['result'] for r in rows}
     if len(data)!=len(rows):
         raise ValueError('duplicate game')
-    pairs=['H0-Misty','R1-Misty','R2-Misty','R3-Misty'] if external else cfg['pairs']
+    pairs=['H0-Misty']+[a+'-Misty' for a in cfg.get('external_arms',['R1','R2','R3'])] if external else cfg['pairs']
     seeds=cfg['seeds']
     numerical={'W':1,'D':.5,'L':0}
     scores={}
@@ -35,6 +35,7 @@ def analyze(rows,ids,cfg,external):
                                                            for c in (1,-1)) for s in group})
     comparisons=([(p,'H0-Misty') for p in pairs[1:]] if external else
                  [('R2-H0','R3-H0'),('R1-H0','R3-H0'),('R2-H0','R1-H0')])
+    comparisons=comparisons+cfg.get('external_refs',[]) if external else cfg.get('comparisons',comparisons)
     for p,b in comparisons:
         ds=[]
         mat=Counter({x+y:0 for x in 'WDL' for y in 'WDL'})
@@ -42,7 +43,7 @@ def analyze(rows,ids,cfg,external):
             local=[]
             for s in seeds:
                 for c in (1,-1):
-                    x=data[b,k,0 if external else s,c]
+                    x=data[b,k,0 if b=='H0-Misty' else s,c]
                     y=data[p,k,s,c]
                     mat[x+y]+=1
                     local.append(numerical[y]-numerical[x])

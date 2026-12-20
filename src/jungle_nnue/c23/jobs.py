@@ -126,7 +126,7 @@ class Workers:
 
     def open(self):
         self.executor=ProcessPoolExecutor(len(self.cpus),mp_context=mp.get_context('spawn'),
-            initializer=init,initargs=(self.spec,self.cpus,time.monotonic()+41400-ctl.elapsed()))
+            initializer=init,initargs=(self.spec,self.cpus,time.monotonic()+CFG.get('no_new_games_after',41400)-ctl.elapsed()))
 
     def close(self):
         self.executor.shutdown(wait=True,cancel_futures=True)

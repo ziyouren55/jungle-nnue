@@ -89,12 +89,12 @@ def report(tables):
     write(DEST/'results.md','\n'.join(text)+'\n')
 
 
-def package():
+def package(filename='C24-review-compact-20261220.zip'):
     for name in ('STATE.json','NEXT.md'):
         shutil.copy(OUT/name,DEST/name)
     write(DEST/'checksums.sha256',''.join(sha(p)+'  '+str(p.relative_to(DEST))+'\n'
           for p in sorted(DEST.rglob('*')) if p.is_file() and p.name!='checksums.sha256'))
-    path=OUT/'C24-review-compact-20261220.zip'
+    path=OUT/filename
     tmp=path.with_suffix('.part')
     with zipfile.ZipFile(tmp,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
         for p in sorted(DEST.rglob('*')):

@@ -200,7 +200,7 @@ def smoke():
                 errors=result['errors'],u=(t3-t2)/8,f=t1-t+time.monotonic()-t3,probe=t2-t1)
 
 
-def train(freeze,lock,groups=(('R3','R4'),('R1','R2'))):
+def train(freeze,lock,groups=(('R3','R4'),('R1','R2')),parent=None,indexer=None):
     from .jobs import get
     base=baseline()
     require(DEVICE==freeze['training']['device'],'training device changed')
@@ -214,12 +214,16 @@ def train(freeze,lock,groups=(('R3','R4'),('R1','R2'))):
     specs=native_spec()
     for group in groups:
         for seed in CFG['seeds']:
+            if parent:
+                parent(base,seed)
+                orig=weight_hash(base)
+                ref_norm=sum(float(p.detach().square().sum()) for p in base.parameters())**.5
             for arm in group:
                 ctl.check()
                 label=f'{arm}-{seed}'
                 folder=OUT/'fit'/label
                 folder.mkdir(parents=True,exist_ok=True)
-                index='quiet_preferred' if arm=='R4' else 'all'
+                index=indexer(arm,seed) if indexer else 'quiet_preferred' if arm=='R4' else 'all'
                 rows=get(OUT/(index+'.gz'))
                 n=len(rows)//16
                 require(n==freeze['profile']['train'],'size')

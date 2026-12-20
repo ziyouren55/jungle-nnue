@@ -14,7 +14,7 @@ def schedule(book,stage,tag):
         pending=[]
         for r in rows[i:i+16]:
             for seed in CFG['seeds']:
-                pairs=['R1-Misty','R2-Misty','R3-Misty'] if external else CFG['pairs']
+                pairs=[a+'-Misty' for a in CFG.get('external_arms',['R1','R2','R3'])] if external else CFG['pairs']
                 for pair in pairs:
                     for side in (1,-1):
                         pending.append(jobs.task(r,stage,n,tag,seed,pair,side))
@@ -80,4 +80,4 @@ def run(book,spec,tag):
                 ctl.tick(f'{tier} 完成 {i+1} 批',batch)
         finally:
             workers.close()
-    require(games==14720,'game count')
+    require(games==CFG.get('total_games',14720),'game count')

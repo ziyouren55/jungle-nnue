@@ -46,7 +46,10 @@ STOP=OUT/'STOP'
 lock=threading.RLock()
 s={}
 def elapsed():
-    return round(base+time.monotonic()-start,2)
+    value=base+time.monotonic()-start
+    if 'deadline' in CFG:
+        value=max(value,time.time()-START)
+    return round(value,2)
 
 def tick(action=None,artifact=None,**changes):
     with lock:
@@ -58,7 +61,7 @@ def tick(action=None,artifact=None,**changes):
             s.update(last_verified_artifact=str(artifact.relative_to(OUT)),last_verified_sha256=sha(artifact))
         write(STATE,s)
         write(OUT/'NEXT.md',f"""{OUT.name} / {PROTOCOL} / {s['stage']} {s['status']}
-{s['profile']} / {elapsed()} 秒 / 剩余 {max(0,43200-elapsed()):.1f} 秒
+{s['profile']} / {elapsed()} 秒 / 剩余 {max(0,CFG.get("active_seconds",43200)-elapsed()):.1f} 秒
 {s['last_verified_artifact']} / {s['last_verified_sha256']}
 {s['complete']} / {s.get('targets')} / 失败 {len(s['failed_jobs'])}
 {s['next_action']}
@@ -70,7 +73,7 @@ def tick(action=None,artifact=None,**changes):
             print(json.dumps([now,elapsed(),s['stage'],s['status'],s['next_action'],s['complete']],ensure_ascii=False),file=h)
 
 def check():
-    if STOP.exists() or elapsed()>=41400:
+    if STOP.exists() or elapsed()>=CFG.get("no_new_games_after",41400):
         raise InterruptedError('STOP' if STOP.exists() else 'budget')
 
 def heartbeat():
@@ -78,7 +81,7 @@ def heartbeat():
     while True:
         time.sleep(60)
         tick()
-        if elapsed()>=43200:
+        if elapsed()>=CFG.get("active_seconds",43200):
             tick('只读核验已完成结果',status='TIME_LIMIT')
             os.killpg(os.getpgrp(),15)
         if time.monotonic()-last>=900:

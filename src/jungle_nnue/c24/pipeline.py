@@ -17,10 +17,10 @@ OLD=ROOT/'artifacts/runs/rl-c23/20261220-v1'
 ARCHIVE=OLD/'C23-review-compact-20261220.zip'
 
 
-def old_keys():
+def old_keys(archive=ARCHIVE,stem='prior',tiers=('collection','main','standard')):
     """Read only opening/trajectory positions to extend exclusions."""
-    cache=OUT/'prior.gz'
-    stamp=OUT/'prior.json'
+    cache=OUT/(stem+'.gz')
+    stamp=OUT/(stem+'.json')
     if not stamp.exists():
         keys=set()
         def include(ms):
@@ -31,21 +31,21 @@ def old_keys():
                     keys.add(bytes.fromhex(family(p)))
         def decode(text):
             return ((ord(a)-33,ord(b)-33) for a,b in zip(text[::2],text[1::2],strict=True))
-        with zipfile.ZipFile(ARCHIVE) as z:
+        with zipfile.ZipFile(archive) as z:
             for group in json.loads(z.read('openings.json')).values():
                 for _,text in group:
                     include(decode(text))
-            for name in ('collection','main','standard'):
+            for name in tiers:
                 with z.open(name+'.jsonl') as stream:
                     for i,line in enumerate(stream):
                         if i%256==0:
                             ctl.check()
                         include(decode(json.loads(line)['moves']))
-        for kind in ('pilot','timing','highpilot','smoke'):
+        for kind in (('pilot','timing','highpilot','smoke') if archive==ARCHIVE else ()):
             for p in sorted((OLD/'raw'/kind).glob('*.gz')):
                 include(jobs.get(p)['moves'])
         write(cache,gzip.compress(b''.join(sorted(keys)),compresslevel=1,mtime=0))
-        write(stamp,dict(count=len(keys),sha256=sha(cache),source=sha(ARCHIVE)))
+        write(stamp,dict(count=len(keys),sha256=sha(cache),source=sha(archive)))
         del keys
     require(sha(cache)==read(stamp)['sha256'],'prior cache')
     raw=gzip.decompress(cache.read_bytes())
