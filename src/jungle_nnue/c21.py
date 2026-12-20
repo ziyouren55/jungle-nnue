@@ -33,6 +33,7 @@ def rank(game,model,n):
     layers=[set(x['layers']) for x in rows if 'terminal' not in x]
     common=sorted(set.intersection(*layers)) if layers else ['2','4','6']
     for x in rows:
+        x["move"]=list(x["move"])
         if 'terminal' in x:
             x['layers']={d:9999*x['score'] for d in ['2','4','6']}
         else:
