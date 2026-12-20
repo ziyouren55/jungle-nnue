@@ -85,7 +85,7 @@ def regress():
         print(gid,data['depth'],[(j+1,x['text']) for j,x in enumerate(data['rows']) if x['move'] in data['original']],flush=True)
 
 
-def openings():
+def openings(previous=None):
     cfg=read(e.BASE/'book/protocol.json')
     blocked=set(read(e.checked(cfg['blocked'])))
     def include(log):
@@ -102,7 +102,15 @@ def openings():
         for path in (PRIOR/sub).glob('*.json'):
             include(read(path)['log'])
     # make_openings checks raw keys via membership/intersection, so compare digests explicitly.
-    pool=f.make_openings(dict(opening_seed=76100000,opening_count=160,opening_plies=16))
+    count=120 if previous else 32
+    if previous:
+        for row in read(previous/'book.json')['rows']:
+            include(row['log'])
+        for sub in ('games','branches','references'):
+            for path in (previous/sub).glob('*.json'):
+                include(read(path)['log'])
+    pool=f.make_openings(dict(opening_seed=76200000 if previous else 76100000,
+                              opening_count=320 if previous else 160,opening_plies=16))
     rejected=[dict(seed=i,reason='generator') for i in pool['rejected_seeds']]
     rows=[]
     for a in sorted(pool['games'],key=lambda a:digest(SEED+str(a['seed']))):
@@ -111,11 +119,13 @@ def openings():
             rejected.append(dict(seed=a['seed'],reason='protected'))
             continue
         i=len(rows)
-        if i==32:
+        if i==count:
             break
         blocked.update(fam)
-        rows.append(dict(**a,id=f'F{i:02}',side=1 if i%2==0 else -1,tier='T100' if i<24 else 'D10'))
-    require(len(rows)==32,'opening shortage')
+        rows.append(dict(**a,id=f'F{i:02}',side=1 if i%2==0 else -1,tier='T100' if previous or i<24 else 'D10'))
+        if previous:
+            rows[-1]['cohort']='control' if i%5==4 else 'loop'
+    require(len(rows)==count,'opening shortage')
     save('book.json',dict(rows=rows,excluded=rejected,blocked=cfg['blocked']))
     return rows
 
@@ -191,6 +201,14 @@ def nearby(p,s,r):
 
 def trigger(row,game):
     s=row['side']
+    if row.get('cohort')=='loop':
+        streak=0
+        for j,p in enumerate(game.positions[20:-1],20):
+            prev=game.positions[j-4]
+            streak=streak+1 if p.board==prev.board and p.side==prev.side else 0
+            if streak>=20 and p.side==s and remaining(p)>=40 and len(legal_moves(p))>=2:
+                return j
+        return None
     for p in game.positions[16:-1]:
         if p.side!=s:
             continue
@@ -238,10 +256,10 @@ def group(row,log,key,known=None,full=True,repeat=False):
     return data['depth']>=4
 
 
-def batch(rows):
+def batch(rows,expanded=False):
     active=[]
     valid=0
-    for i,row in enumerate(rows[:24]):
+    for i,row in enumerate(rows if expanded else rows[:24]):
         key=row['id']
         nat=once('games/'+key+'.json',lambda:play(row,row['log'],key))
         game=Game.replay(nat['log'])
@@ -250,13 +268,15 @@ def batch(rows):
         if j is not None:
             log=prefix(nat['log'],j).to_dict()
             active.append((row,log))
-            if group(row,log,key):
+            if group(row,log,key) and row.get('cohort')!='control':
                 valid+=1
                 if valid<=4:
                     group(row,log,key,repeat=True)
         if i==7:
             save('pilot.json',dict(eligible=valid,trigger=len(active),seconds=time.monotonic()-start))
             print('PILOT',read(OUT/'pilot.json'),flush=True)
+    if expanded:
+        return
     follow=[]
     for row,log in active[:8]:
         key=row['id']
@@ -285,7 +305,7 @@ def batch(rows):
             group(row,prefix(nat['log'],i).to_dict(),key,full=False)
 
 
-def run():
+def run(previous=None):
     global start,deadline,sessions
     start=time.monotonic()-(read(OUT/'clock.json')['seconds'] if (OUT/'clock.json').exists() else 0)
     deadline=start+13500
@@ -302,12 +322,12 @@ def run():
         save('manifest.json',stamp)
     regress()
     rows=(
-        read(OUT/'book.json')['rows'] if (OUT/'book.json').exists() else openings())
+        read(OUT/'book.json')['rows'] if (OUT/'book.json').exists() else openings(previous))
     print('book',len(rows),flush=True)
     with ExitStack() as stack:
         sessions={v:stack.enter_context(f.TeacherSession(f.DROOT,f.TEACHER,
                   OUT/'logs'/('cuda-'+str(v)+'-'+str(time.time_ns())),deadline+90)) for v in (64,10)}
-        batch(rows)
+        batch(rows,expanded=previous is not None)
     print('FINISHED',time.monotonic()-start,flush=True)
 
 

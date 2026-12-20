@@ -7,7 +7,11 @@ from .c21_metrics import tally
 
 def verify(d):
     book=read(d/'book.json')['rows']
-    require(len(book)==32 and len({x['seed'] for x in book})==32,'book')
+    count=120 if 'cohort' in book[0] else 32
+    require(len(book)==count and len({x['seed'] for x in book})==count,'book')
+    if count==120:
+        for i,row in enumerate(book):
+            require(row['cohort']==('control' if i%5==4 else 'loop') and row['tier']=='T100','cohort')
     result={}
     for row in book:
         key=row['id']

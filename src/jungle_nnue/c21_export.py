@@ -15,6 +15,8 @@ from .c21_verify import verify
 
 def run():
     docs=f.ROOT/'docs/experiments/rl-c21'
+    if 'cohort' in read(OUT/'book.json')['rows'][0]:
+        docs=docs/'expansion'
     records={}
     calls=Counter()
     for sub in (OUT/'logs').glob('cuda-*'):
@@ -32,7 +34,7 @@ def run():
                 and t['move']==m,'teacher future or mismatch')
         used.add(t['id'])
     for path in (OUT/'teachers').glob('*.json'):
-        parent=read(OUT/('references' if 'p' in path.stem else 'games')/(path.stem[:3]+'.json'))
+        parent=read(OUT/('references' if 'p' in path.stem else 'games')/(path.stem.split('p')[0]+'.json'))
         check(read(path)['choice'],parent['log'],read(OUT/'ranks'/path.name)['ply'])
     guards=[]
     for sub in ('games','references','branches'):

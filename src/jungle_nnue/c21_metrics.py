@@ -10,6 +10,7 @@ def read(p):
 
 
 def tally(d):
+    arm={r['id']:r.get('cohort') for r in read(d/'book.json')['rows']}
     out=[]
     for path in sorted((d/'groups').glob('*.json')):
         g=read(path)
@@ -23,6 +24,8 @@ def tally(d):
             assert moves['U']==next(x['move'] for x in r['rows'] if x['move']!=r['A'])
         y={a:x['result'] for x in g['rows'] for a in x['sources']}
         stage='follow' if 'p' in key else ('main' if int(key[1:])<24 else 'defense')
+        if arm[g['family']]:
+            stage='main' if arm[g['family']]=='loop' else 'control'
         if g['repeat']:
             stage='repeat'
         def rank(m):
@@ -42,12 +45,14 @@ def tally(d):
         return [sum(x.get(a)==v for x in xs) for v in (1,0,-1)]
     def metrics(xs):
         return dict(n=len(xs),**{a:score(xs,a) for a in ('A','U','T','S1','S2','S3')})
+    control=[x for x in out if x['stage']=='control' and x['depth']>=4 and 'U' in x]
     tables=[]
     for label,xs in [('primary',primary),('distinct',[x for x in primary if x['distinct']]),
                      ('no_tie',[x for x in primary if not x['tie']]),
                      ('shallow',[x for x in groups if x['depth']==2 and 'U' in x]),
                      ('A_first',[x for x in primary if x['A_rank']==1]),
                      ('A_other',[x for x in primary if x['A_rank']!=1]),
+                     *([('control',control)] if any(arm.values()) else []),
                      ('defense',[x for x in out if x['stage']=='defense']),
                      ('follow',[x for x in out if x['stage']=='follow'])]:
         for a,b in ['AU','AT','TU']:
@@ -69,6 +74,9 @@ def tally(d):
         shallow=metrics([x for x in groups if x['depth']==2]),defense=metrics([x for x in out if x['stage']=='defense']),
         follow=metrics(follow),improved=sorted({x['family'] for x in follow if x['T']>x['A']}),
         worsened=sorted({x['family'] for x in follow if x['T']<x['A']}))
+    if any(arm.values()):
+        stats.update(control=metrics(control),control_trigger=sum(x['stage']=='control' for x in out),
+                     all_A_draw=metrics([x for x in primary if x['A']==0]))
     return out,tables,stats
 
 
