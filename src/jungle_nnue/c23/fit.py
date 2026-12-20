@@ -200,19 +200,19 @@ def smoke():
                 errors=result['errors'],u=(t3-t2)/8,f=t1-t+time.monotonic()-t3,probe=t2-t1)
 
 
-def train(freeze,lock):
+def train(freeze,lock,groups=(('R3','R4'),('R1','R2'))):
     from .jobs import get
     base=baseline()
     require(DEVICE==freeze['training']['device'],'training device changed')
     orig=weight_hash(base)
-    ref_norm=sum(float(p.square().sum()) for p in base.parameters())**.5
+    ref_norm=sum(float(p.detach().square().sum()) for p in base.parameters())**.5
     dev=get(OUT/'dev.gz')
     dev_data=tensors(dev)
     h0=engine(native_spec(),'H0')
     h_moves=[h0.search(Position.from_dict(r['state']),max_nodes=3072).move.to_list() for r in dev[:128]]
     write(OUT/'dev-H0.json',dict(metrics=dev_metrics(base,dev_data,dev),moves=h_moves))
     specs=native_spec()
-    for group in [('R3','R4'),('R1','R2')]:
+    for group in groups:
         for seed in CFG['seeds']:
             for arm in group:
                 ctl.check()

@@ -118,9 +118,10 @@ def play(job):
 
 
 class Workers:
-    def __init__(self,spec):
+    def __init__(self,spec,player=play,limit=10):
+        self.player=player
         self.spec=spec
-        self.cpus=cores()
+        self.cpus=cores()[:limit]
         self.open()
 
     def open(self):
@@ -135,7 +136,7 @@ class Workers:
         attempts={}
         while pending:
             ctl.check()
-            fs={self.executor.submit(play,j):j for j in pending}
+            fs={self.executor.submit(self.player,j):j for j in pending}
             pending=[]
             broken=False
             while fs:

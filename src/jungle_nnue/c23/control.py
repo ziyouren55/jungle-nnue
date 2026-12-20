@@ -85,7 +85,7 @@ def heartbeat():
             print(s['stage'],elapsed(),s['complete'],flush=True)
             last=time.monotonic()
 
-def main():
+def main(run=None):
     global start,base,s
     OUT.mkdir(exist_ok=True,parents=True)
     mode=sys.argv[1]
@@ -116,13 +116,14 @@ def main():
          command=sys.argv,started=time.time(),error=None)
     threading.Thread(target=heartbeat,daemon=True).start()
     try:
-        if mode=='prepare' or (mode=='resume' and not (OUT/'manifest.json').exists() and not (OUT/'READY').exists()):
+        if mode=='prepare' or (run is None and mode=='resume' and not (OUT/'manifest.json').exists() and not (OUT/'READY').exists()):
             tick('实现并检验 C23 独立入口，等待本地代码就绪')
             while not (OUT/'READY').exists():
                 check()
                 time.sleep(5)
         check()
-        from .pipeline import run
+        if run is None:
+            from .pipeline import run
         run(mode)
     except InterruptedError as err:
         tick('恢复当前阶段' if STOP.exists() else '复核封存部分结果',status='PAUSED',error=str(err))

@@ -7,14 +7,15 @@ from .jobs import compress, get, task, path
 from .logic import family, pool, slots, opening, replay, fingerprint
 
 
-def queues():
+def queues(seed_base=76400000,segments=None,extra=()):
     from .history import blocked
     protected=blocked()
+    protected.update(extra)
     pending={}
     rejected=[]
-    for split,index,size in [('main',2,512),('standard',3,64),('pilot',4,56),('dev',1,384),('train',0,4096)]:
+    for split,index,size in segments or [('main',2,512),('standard',3,64),('pilot',4,56),('dev',1,384),('train',0,4096)]:
         rows=[]
-        base=76400000+index*1000000
+        base=seed_base+index*1000000
         for seed in range(base,base+1000000):
             if seed%100==0:
                 ctl.check()
@@ -79,7 +80,7 @@ def pilot(workers,book):
                 tasks={j['key']:sha(path(j)) for j in jobs+timing})
 
 
-def collect(workers,book,freeze):
+def collect(workers,book,freeze,extra=()):
     lock=OUT/'indices.json'
     if lock.exists():
         out=read(lock)
@@ -96,6 +97,7 @@ def collect(workers,book,freeze):
     from .history import blocked
     protected.update(pilot)
     historical=blocked()
+    historical.update(extra)
     collisions=set()
     cross=set()
     ledger=[]
