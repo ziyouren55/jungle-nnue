@@ -1,0 +1,7 @@
+{
+  "protocol":"J28v1","run_id":null,"stage":"S0","status":"NEW","freeze_sha256":null,
+  "active_seconds":0,"clock_last_utc":null,"heartbeat_utc":null,"profile":null,
+  "complete":{"pilot":0,"train_families":0,"dev_families":0,"exports":0,"paired_blocks":0},
+  "last_verified_artifact":null,"last_verified_sha256":null,"pending_job":null,
+  "next_action":"Bind H0 and audit interfaces","resume_command":null,"failed_jobs":[],"retry_count":0
+}
