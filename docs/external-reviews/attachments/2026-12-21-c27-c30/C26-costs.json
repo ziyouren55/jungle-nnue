@@ -1,0 +1,38 @@
+{
+  "external": {
+    "games": 5376,
+    "wall_s": 16578.801,
+    "per_game_wall": 3.0838543526785713,
+    "games_hour": 1167.370306212132,
+    "mean_game_s": 22.187827649072915,
+    "sum_seconds_div_workers_wall": 0.8993545540583423,
+    "draw_count": 1889,
+    "draw_seconds_fraction": 0.5433382396170678,
+    "simulated_barrier_s": 15283.795463958024,
+    "simulated_rolling_s": 14924.147851173007
+  },
+  "main": {
+    "games": 512,
+    "wall_s": 375.924,
+    "per_game_wall": 0.7342265625,
+    "games_hour": 4903.118715485045,
+    "mean_game_s": 6.1167707804432965,
+    "sum_seconds_div_workers_wall": 0.8330903692200998,
+    "draw_count": 195,
+    "draw_seconds_fraction": 0.5214447256507145,
+    "simulated_barrier_s": 343.54983947200526,
+    "simulated_rolling_s": 314.72854197299785
+  },
+  "standard": {
+    "games": 512,
+    "wall_s": 2543.44,
+    "per_game_wall": 4.96765625,
+    "games_hour": 724.6878243638537,
+    "mean_game_s": 41.93178661686129,
+    "sum_seconds_div_workers_wall": 0.8440959781961822,
+    "draw_count": 267,
+    "draw_seconds_fraction": 0.6425589870434179,
+    "simulated_barrier_s": 2349.316954714999,
+    "simulated_rolling_s": 2160.126740190004
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "network": "PT-Terra-H512",
+  "engine": "simd-v23",
+  "tt": 50000,
+  "source_sha256": "aa351f251150557940430b02985008196c25fb3817772a05a779dd813ff4ea4d",
+  "misty": {
+    "path": "artifacts/runs/misty-linux-v0.0.7/jungle-engine",
+    "sha256": "4493c1749286e96d1b9b0dc852509b89d1b6e84bafd7e66932ee610de14de376",
+    "limits": {
+      "depth": 24,
+      "nodes": 200001,
+      "movetime": 0
+    },
+    "noise": 0,
+    "seed": 1729
+  },
+  "seeds": [
+    2521,
+    2522
+  ],
+  "collect_nodes": 8192,
+  "opening_plies": 16,
+  "optimizer": "Adam",
+  "lr": 5e-05,
+  "batch": 16,
+  "epochs": 1,
+  "power": 2.5,
+  "parents": {
+    "2521": "R2-2421",
+    "2522": "R2-2422"
+  },
+  "external_nodes": 21194,
+  "main_nodes": 3072,
+  "standard_nodes": 21194,
+  "library": {
+    "path": "artifacts/engine/engine-v23/hash.so",
+    "sha256": "7fee5291ca3652b5181be839b795ea1b51b778aa1ae018dc6218961559b2de19"
+  },
+  "adam": {
+    "lr": 5e-05,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0,
+    "foreach": false
+  },
+  "dev": "27222b5c5c386e4c4d9454565dbca33c200ea5fc6d6b5778bcbc3404cd7ef2a4",
+  "sources": {
+    "2521": {
+      "initial": "e2579c803837618b2258f260a27865c2d5d0215e619edba5a48033ea2584bac0",
+      "G1": {
+        "source": {
+          "path": "artifacts/runs/rl-c24/20261220-v1/fit/R2-2421/portable.json",
+          "sha256": "f954b7e10378a48348dee8b590f3fd473577cf27bb78149069369978b23cb3f8"
+        },
+        "artifact": {
+          "path": "artifacts/runs/rl-c24/20261220-v1/fit/R2-2421/native/model.json",
+          "sha256": "ca80fcf9808228f6c718b9c0ef59ada37c73b7e34b18c826807b41685ea5e843"
+        }
+      },
+      "B1_weights": "2d609a45e8a1b62cdf743debee9c13b90b0bcc46f5e091a0f1ae6cd9e2a328d4"
+    },
+    "2522": {
+      "initial": "402438afdc6946a91b26d3667cb47ac839efc2c0616189fdfc571404a4567a44",
+      "G1": {
+        "source": {
+          "path": "artifacts/runs/rl-c24/20261220-v1/fit/R2-2422/portable.json",
+          "sha256": "8a6b5c65dc93e0b8820f0efc5aa9fb4c01ce651f1b0f633a52fba3a7c11f56ab"
+        },
+        "artifact": {
+          "path": "artifacts/runs/rl-c24/20261220-v1/fit/R2-2422/native/model.json",
+          "sha256": "9a6842b39a44bb653bef518b6575c8e39ea9980661d7d521393731d2d4008620"
+        }
+      },
+      "B1_weights": "6ca5e5f6a7d1e1ad6a4c2808acb018e4a65f1d11b397ae7f3c98a5ece9fa459d"
+    }
+  },
+  "protocol": "J28v1",
+  "deadline_seconds": 86400,
+  "dispatch_stop_seconds": 82800,
+  "train_families": 4096,
+  "exposure_per_line_per_arm": 65536,
+  "steps": 4096,
+  "lambda_search": 0.5,
+  "shuffle_seeds": [
+    2521,
+    2522
+  ],
+  "seed_starts": {
+    "train": 140000000,
+    "external": 141000000,
+    "internal": 142000000,
+    "timing": 143000000,
+    "optional27internal": 144000000,
+    "optional27external": 145000000
+  },
+  "arm_order": [
+    "D",
+    "W",
+    "U",
+    "T"
+  ],
+  "sampled_fork_families": 1024,
+  "per_arm_branch_slots_max": 8,
+  "rank_child_nodes": 512,
+  "primary": "T-U vs Misty",
+  "pairs": [
+    "T-U",
+    "W-D",
+    "U-W",
+    "T-W"
+  ],
+  "bootstrap_seed": 300030,
+  "bootstrap_draws": 10000,
+  "history": "through C27 where present",
+  "C26_freeze_sha256": "c30cd9b1850a76b6d52ca47f9299e5dfeaa045675e2a0c6a05d1f9119d648ac8",
+  "C26_original": {
+    "name": "C26-review-compact-20261221.zip",
+    "size": 4163620,
+    "sha256": "81e7d01c1ab25eadf7905ebb3a2d293de88ee02dbe11feb9d86f49cf88a2a73e"
+  }
+}
