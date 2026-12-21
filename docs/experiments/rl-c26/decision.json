@@ -1,0 +1,13 @@
+{
+  "confirm": false,
+  "gates": {
+    "effect": false,
+    "positive": false,
+    "seeds": true,
+    "wins": true,
+    "losses": true,
+    "H0": true,
+    "internal": true
+  },
+  "deploy": false
+}

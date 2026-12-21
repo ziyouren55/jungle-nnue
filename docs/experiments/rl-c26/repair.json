@@ -1,0 +1,7 @@
+{
+  "stage": "S5",
+  "before": "bbf9d16c76bb76d0cf981720d9c010fcd5bb4f2367e40516d093162d06d50cd8",
+  "after": "e36532194b8b1d1ea260892c161e1fb8d434e669832c0ba2c0d281ef0d23b978",
+  "blocked": "cf5966c6f9bdf1924b194cbc47c79e4b4c6b900bdd63c105519ab5a0739a3157",
+  "message": "首次复算时案例索引在内存中为元组，JSON 解码为列表。统一为 JSON 类型后逐值比较。保留冻结源码与本地故障包，计算未更改。"
+}

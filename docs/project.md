@@ -2,6 +2,8 @@
 
 更新日期：2026-12-21。
 
+[C26 第二代终局反馈对照](experiments/rl-c26/results.md)完成 L 档 6,400 盘，空目录复核通过。对 Misty 混合 B 比纯搜索 A 多 47 胜、少 44 和、少 3 负，得分差 +1.63 个百分点（95% 区间 −1.07 至 +4.33），未通过晋级条件。保留 H0，不追加第三代。复审包 `artifacts/runs/rl-c26/20261221-v1/C26-review-compact-20261221.zip`。
+
 [C25 第二代对照与两轮汇总](experiments/rl-c25/handoff.md)已完成 8,832 盘，复算通过。常规 A 对 C 得分率 50.15%，两路对第一代均约 57%。A 对 Misty 较第一代少负 31 盘、多胜 7 盘。两轮 Misty 和棋均检出连续重复。暂缓第三代，保留正式 H0。合包位于 `artifacts/runs/rl-c25/20261221-v1/C24-C25-review-20261221.zip`。
 
 [C24 标签复验与外部赛](experiments/rl-c24/results.md)已完成 14720 盘。R3 对 H0 常规 57.96%、高节点 49.80%，对 Misty 49.41%。R2 按预设规则进入第二代试点，未部署。复审包 `artifacts/runs/rl-c24/20261220-v1/C24-review-compact-20261220.zip`。

@@ -1,0 +1,26 @@
+{
+  "2521": {
+    "file": "self-2521.gz",
+    "rows": 16384,
+    "draws": 9520,
+    "draw_families": 595,
+    "mean_abs_target_change": 0.09786691549471144,
+    "decisive_share": 0.906239123509421,
+    "verified": 16384,
+    "raw_digest": "c7d5af158491732ecc89aaefee0fe3638ae6a924dc48f67be22daafa31a1aa8d"
+  },
+  "2522": {
+    "file": "self-2522.gz",
+    "rows": 16384,
+    "draws": 9328,
+    "draw_families": 583,
+    "mean_abs_target_change": 0.10022288125321095,
+    "decisive_share": 0.8990456160336365,
+    "verified": 16384,
+    "raw_digest": "df21dcac807adb9c70a3e2a5a9e851de99752b6684b2cda147f094df8bf2aff2"
+  },
+  "0": {
+    "verified": 2048,
+    "raw_digest": "82578fe1804b3fc832a93358ea66e796712f1617a9cebeb5bc40c9b5d0531bc3"
+  }
+}
