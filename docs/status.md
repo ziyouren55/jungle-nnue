@@ -1,8 +1,26 @@
 # 项目状态
 
-更新日期：2026-12-21。
+更新日期：2026-12-23。
 
-[C27 至 C30 联合方案](experiments/2026-12-21-c27-c30-assessment.md)已审阅。旧谱选点和三档模拟计分核对通过，尚未冻结或启动新实验。
+[J30 G1 联合验证报告](experiments/rl-j30-final/results.md)和[运行说明](experiments/rl-j30-final/RUN.md)已归档。浮点 B 与整数 LOCAL 的 2,048 次自弈尝试、2,048 盘固定节点赛及 1,024 盘等时赛已完成独立复算。LOCAL 有效产能提高 52.94%，固定节点得分率 49.93%，通过非劣检验。100 ms 得分率 52.83%，校准通过，正式对局两方外层 P95 均超过 110 ms，严格等时收益待确认。正式引擎、H0 和原权重不变。单包为 `artifacts/runs/rl-j30-final/20261223-v1/J30-G1-review-full-20261223.zip`。
+
+[J30 Stack 实验接口及 12 路验证](experiments/rl-j30-stack/parallel.md)完成。8,192 节点下，LOCAL 相对整数 FULL 两线平均吞吐提高 29.86%，相对 LAST 提高 8.06%。1,872 次完整搜索回归、36 次中断恢复和 3,456 次计时验签均通过。建议下一步核对独立局面量化误差，再比较浮点 B 与 LOCAL 的实际自弈产能。正式引擎、模型与训练池未变。复核包位于 `artifacts/runs/rl-j30-stack/20261223-v1/parallel-v1/J30-stack-parallel-review-20261223.zip`。
+
+[J30 Stack 单核复测](experiments/rl-j30-stack/screen.md)完成。8,192 节点下，双向栈加局部特征维护 LOCAL 相对整数 FULL 在 G1 两线分别提速 24.52% 和 21.52%，叶视角增量率为 98.74% 和 98.77%。312 组 FULL 与上一轮交叉核验通过。正式引擎、H0 与权重未变。复审包在 `artifacts/runs/rl-j30-stack/20261223-v1/J30-stack-review-20261223.zip`。
+
+[J30-INT 首层整数化与同机搜索对照](experiments/rl-j30-int/paths.md)已完成历史根 P0～P2，接续[短预检](experiments/rl-j30-int/preflight.md)。G1 两线 8,192 节点、12 路下，AVX2 FULL 对同场浮点 B 的根吞吐为 1.211 倍。DELTA 为 1.218 倍，实际搜索的父帧增量命中为零，按 3% 规则选 FULL 做后续验证。936 组中首选着和主变无变化，5,616 次整数搜索完全复现同权重模拟。独立根、自弈产能及棋力仍待验证，未更改正式引擎与 H0。
+
+[J30 推理路径 P0、P1](experiments/rl-j30-audit/paths.md)已完成。固定节点下 15,552 次计时搜索的同根签名一致。12 路 G1 旧谱重放的有效棋局吞吐为原来的 1.97 倍，8 路 E 对 Misty 为 2.04 倍。H0 保留 A，B 仅供显式实验使用。未训练或部署，等时棋力待测。复核包位于 `artifacts/runs/rl-j30-paths/20261223-v1/J30-paths-review-20261223.zip`。
+
+[J30 四路径测速与战术复查](experiments/rl-j30-audit/results.md)已完成。H0 原路径最快，E 两线在 21,194 节点下仅重算当前帧达到原速的 2.40 至 2.70 倍，所测数值与签名一致。四倍预算独立搜索原失误后的攻击局面，四处均选中强应，两处已证胜。两组交叉续局胜负均随接手模型变化。正式引擎与 H0 保持原样，未训练。复核包位于 `artifacts/runs/rl-j30-audit/20261223-v1/J30-audit-review-20261223.zip`。
+
+[C27 至夜间追加实验复审](experiments/rl-j30-night/2026-12-23-experiment-review.md)汇总原主检验与事后对照。[性能复测](experiments/rl-j30-night/2026-12-23-performance.md)记录 128 根计时重放和 32 根跨模型测速。原外赛固定节点，等时棋力未测。[讨论纪要](experiments/rl-j30-night/2026-12-23-discussion.md)列出外部复核问题，未启动后续实验。原交接目录新增 `C27-J30-review-brief-20261223.zip` 和 `C27-J30-review-full-20261223.zip`，两包通过成员摘要和 9,664 盘外赛配对复核。
+
+[早间交接](experiments/rl-j30-night/handoff.md)已完成。[循环根诊断和跨开局复查](experiments/rl-j30-night/cycle-results.md)覆盖 176 和 96 个根，T1 相对 W 净增 4 分和 1 分，复查发生一次原胜转负。[共同开局节点对照](experiments/rl-j30-night/nodes-results.md)另跑 256 盘，E 对 R 两档得分率均为 50.39%。全部后台实验已结束。保留 H0、E 和 R，下一步建议独立复验。交接目录为 `artifacts/runs/rl-j30-night/20261222-v1/`。
+
+[J30 夜间扩训](experiments/rl-j30-night/results.md)完成 5184 盘，独立复算通过。E 对 Misty 得分率 51.51%，R 为 48.88%。E 减 R 为 +2.62 个百分点 [−0.95, +6.36]，证据不足。E 保留为研究候选，未部署。
+
+[C27 至 C30 联合实验](experiments/rl-j28/results.md)完成 C27 2816 盘、C30 L 档 7168 盘并通过独立重放。对 Misty 的主比较 T 减 U 为 +1.42 个百分点，95% 区间 [−1.86, +4.83]，两条线异向，未过确认条件。次要比较 W 减 D 为 +3.56 [0.10, 7.08]。保留正式 H0。
 
 [C26 第二代终局反馈对照](experiments/rl-c26/results.md)完成 L 档 6,400 盘，空目录复核通过。对 Misty 混合 B 比纯搜索 A 多 47 胜、少 44 和、少 3 负，得分差 +1.63 个百分点（95% 区间 −1.07 至 +4.33），未通过晋级条件。保留 H0，不追加第三代。复审包 `artifacts/runs/rl-c26/20261221-v1/C26-review-compact-20261221.zip`。
 

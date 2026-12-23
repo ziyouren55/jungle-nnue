@@ -1,6 +1,14 @@
 # 外部分析与评审
 
-更新日期：2026-12-21。
+更新日期：2026-12-23。
+
+[J30 Stack 原包](2026-12-23-ai-review-j30-stack.zip)、[原始说明](attachments/2026-12-23-j30-stack/README.md)与[本机真实权重单核复测](../experiments/rl-j30-stack/screen.md)。原名 J30-stack-20261223.zip，SHA-256 为 01d4a10bfdd88af8eccb64f2214cac0f937fc2eb6d5bf31df150cb55ada36ed1。原包保留合成演示数据。两条 G1 实测已独立归档。
+
+[J30-INT 施工原包](2026-12-23-ai-review-j30-int.zip)、[任务入口](attachments/2026-12-23-j30-int/00-START.md)及[本机审阅与短预检](../experiments/rl-j30-int/preflight.md)。原名 J30-INT-20261223.zip，SHA-256 为 5df3e8747fd1385f31ad62fefa969b3dca92c3e386a43f00e1fb1b144f0588ab。
+
+[J30 第二次反馈原包](2026-12-23-ai-review-j30-feedback.zip)、[交接入口](attachments/2026-12-23-j30-feedback/00-START.md)、[原报告](attachments/2026-12-23-j30-feedback/J30-local-review-20261223.md)及[本地审阅与复算](../experiments/rl-j30-audit/feedback.md)。原名 J30-feedback-20261223.zip，SHA-256 为 083fd5d14a18f6b7679503c4a5a7b884c42e61c6028cbd5ae305bc05424bad2c。
+
+[J30 胜负翻转复盘](2026-12-23-ai-review-j30-replay-audit.md)与[复核工具包](2026-12-23-ai-review-j30-kit.zip)已归档。[工具说明](attachments/2026-12-23-j30/README.md)及[本地复核结果](../experiments/rl-j30-audit/results.md)。原件 J30-replay-audit-20261223.md 和 J30-kit.zip 的 SHA-256 依次为 d59fcca09941af8dfdc90dc940d452eeb20bfa8e7c7bb7276079d0c92aa1737a 和 8b8310138be5ad3eea68cd71e78f88019f39317c80f85ba766f1bce2260cd530。
 
 [C27 至 C30 联合实验原包](2026-12-21-ai-review-c27-c30-agent-kit.zip)已收件。[任务入口](attachments/2026-12-21-c27-c30/00-START.md)及[本地审阅](../experiments/2026-12-21-c27-c30-assessment.md)。原名 Jungle-NNUE-C27-C30-agent-kit-2026-12-21.zip，SHA-256 为 cabc7358837115bedd224161047964c9855c8c3e593b3081d961a4665037d669。
 
