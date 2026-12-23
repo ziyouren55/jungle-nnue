@@ -1,6 +1,10 @@
 # 测试约定与入口
 
-更新日期：2026-12-17。
+更新日期：2026-12-24。
+
+## J31 批次登记
+
+运行 `python3 -B -m unittest discover -s tests -p test_j31_ledger.py -v`，用内存数据库核对重复登记、同号异批和跨族重复键事务回滚。主机真实权重及独立启动包检查见[交接记录](../docs/experiments/rl-j31-m4/handoff.md)。
 
 ## C17校准与跨阶段覆盖
 

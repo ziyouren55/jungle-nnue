@@ -1,6 +1,8 @@
 # 外部分析与评审
 
-更新日期：2026-12-23。
+更新日期：2026-12-24。
+
+[J31 M4 原包](2026-12-24-ai-review-j31-m4.zip)、[执行入口](attachments/2026-12-24-j31-m4/00-START.md)、[回收协议](attachments/2026-12-24-j31-m4/01-PRODUCTION.md)、[主机研究](attachments/2026-12-24-j31-m4/02-RESEARCH.md)和[交接记录](../experiments/rl-j31-m4/handoff.md)。原名 J31-M4-20261224.zip，SHA-256 为 32ee84587c92d508ba2f8eb64773b0deaa89174387f4d226a70a7f2ea3479412。原始任务书不含私人权重。
 
 [J30 Stack 原包](2026-12-23-ai-review-j30-stack.zip)、[原始说明](attachments/2026-12-23-j30-stack/README.md)与[本机真实权重单核复测](../experiments/rl-j30-stack/screen.md)。原名 J30-stack-20261223.zip，SHA-256 为 01d4a10bfdd88af8eccb64f2214cac0f937fc2eb6d5bf31df150cb55ada36ed1。原包保留合成演示数据。两条 G1 实测已独立归档。
 
