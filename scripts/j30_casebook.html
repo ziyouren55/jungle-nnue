@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>斗兽棋 · 循环局面对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#1b302e;font-family:system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1020px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #adbdb6}
+header span{font-weight:600;letter-spacing:.1em;color:#53716c;font-size:13px}h1{font-size:clamp(21px,3.5vw,30px);margin:10px 0}p{line-height:1.6;font-size:14px;margin:10px 0}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}button,select{background:white;border:1px solid #89a49b;border-radius:6px;color:inherit;padding:8px 12px;font-size:14px;max-width:100%;cursor:pointer}
+button:hover,button:focus,select:focus{outline:2px solid #317767}button:disabled{opacity:.45}#pick{flex:1 1 340px;width:100%}#seek{width:100%;accent-color:#206553}
+#root{color:white;background:#206553}#counter{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:bold}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:12px 0}
+article{border:1px solid #d1dbd6;border-radius:12px;background:#fffefb;padding:14px 16px}h2{font-size:17px;display:flex;justify-content:space-between;gap:4px;margin:0}h2 b{font-size:16px;color:#435f56}
+.board{display:grid;grid-template-columns:repeat(7,1fr);width:min(100%,355px);margin:10px auto;border:1px solid #c1b391;box-shadow:0 2px 8px #20292014}
+.cell{position:relative;display:grid;place-items:center;aspect-ratio:1;line-height:1;border:.5px solid #cec2a0;background:#f3e9cd}
+.cell.water{background:#afd1dd;border-color:#97bbc8}.cell.trap{background:#edc9aa}.cell.den{background:#b5cbaa}
+.cell i{position:absolute;top:2px;left:2px;font-size:9px;color:#626550;font-style:normal}
+.cell strong{display:grid;place-items:center;border-radius:50%;width:77%;height:77%;font-size:clamp(13px,3.6vw,21px);color:white;background:#9f4028;box-shadow:inset 0 0 0 2px #ffffff48,0 2px 2px #25211a30}
+.cell strong.neg{background:#214960}.cell small{color:#7e684c;font-size:14px}
+.cell.src{outline:3px solid #b47720;outline-offset:-3px}.cell.dst{outline:3px solid #007254;outline-offset:-3px;background:#c0e0a3}
+.note{color:#516662}#meta{font-weight:600}.detail{min-height:2.7em}footer{font-size:13px;border-top:1px solid #c7d4cc;padding-top:10px;line-height:1.7}
+@media(max-width:590px){main{padding:10px}article{padding:10px 4px}section{gap:5px}h2,h2 b{font-size:13px}.cell i{display:none}button,select{padding:7px}.detail{font-size:12px}header span{font-size:10px}}
+</style>
+<main>
+<header><h1>循环局面 · 同一根的两条走法</h1><span>J30 / 2026-12-23</span></header>
+<p>仅列出 T1 或 U1 改变首着的实例，优先展示改变结果的局面。这里不能估算整体胜率。胜和负均从学生一方计算。</p>
+<div class="controls"><select id="pick" aria-label="选择棋谱"></select><select id="mode" aria-label="接手方式"></select></div>
+<p id="meta"></p>
+<div class="controls"><button id="begin">开局</button><button id="repeat">循环开始</button><button id="root">回到决策点</button><button id="back">上一步</button><button id="next">下一步</button><button id="end">终局</button><span id="counter"></span></div>
+<input type="range" id="seek" aria-label="已走半步" min="0" step="1">
+<section><article id="left"></article><article id="right"></article></section>
+<footer>左侧始终是 W。T 在训练中优先采循环分支，U 用普通分支。T1 和 U1 仅在决策点走一步，随后交回 W。C30 案例还可选择持续接手。复查批次仅测单步。<br>
+正方为红，负方为蓝。格号与 Misty 记谱一致，a1 在左下。蓝色水域，橙色陷阱，绿色兽穴。橙框为下一步起点，绿框为终点。两条线同步到相同半步，较短的一条会停在终局。可使用键盘左右方向键。</footer>
+</main>
+<script>
+const data=/*RECORDS*/;
+const el=id=>document.getElementById(id),pick=el('pick'),mode=el('mode'),seek=el('seek');
+const xy=i=>'abcdefg'[i%7]+(Math.floor(i/7)+1);
+let rec;
+data.cases.forEach((r,i)=>pick.add(new Option(r.batch+' · '+r.family+' · '+r.arm+' · '+r.states.W.outcome+' → '+r.states[r.arm].outcome,i)));
+function panel(id,name,ply){
+ const s=rec.states[name], n=Math.min(s.moves.length,ply), b=data.start.slice();
+ for(let j=0;j<n;j++){const [from,to]=s.moves[j];b[to]=b[from];b[from]=0}
+ const next=s.moves[n], end={no_moves:'无合法着',den:'入穴',max_plies:'总步数上限',no_capture:'无吃子上限'};
+ const role=n%2===0?1:-1;
+ const text=next?((rec.side===role?'学生':'Misty')+' · '+data.pieces[Math.abs(b[next[0]])]+' '+xy(next[0])+' → '+xy(next[1])):('终局 · '+(end[s.reason]||s.reason));
+ let html='<h2>'+name+'<b>'+s.outcome+' · '+s.moves.length+' 半步</b></h2><p class="detail">根着 '+s.piece+' '+s.action+'<br>'+text+'</p><div class="board">';
+ for(let y=8;y>=0;y--)for(let x=0;x<7;x++){
+  const i=y*7+x, v=b[i], land=data.river.includes(i)?'water':data.traps.includes(i)?'trap':data.dens.includes(i)?'den':'';
+  html+='<div title="'+xy(i)+'" class="cell '+land+(next&&next[0]===i?' src':next&&next[1]===i?' dst':'')+'"><i>'+xy(i)+'</i>';
+  html+=v?'<strong class="'+(v<0?'neg':'')+'">'+data.pieces[Math.abs(v)]+'</strong>':'<small>'+({den:'穴',trap:'陷'}[land]||'')+'</small>';
+  html+='</div>'
+ }
+ el(id).innerHTML=html+'</div>'
+}
+function draw(p){
+ const max=Math.max(rec.states.W.moves.length,rec.states[mode.value].moves.length);
+ p=Math.max(0,Math.min(max,p));seek.max=max;seek.value=p;
+ el('counter').textContent='已走 '+p+' / '+max+' 半步';
+ el('back').disabled=p===0;el('next').disabled=p===max;
+ panel('left','W',p);panel('right',mode.value,p);
+}
+function selectCase(){
+ rec=data.cases[Number(pick.value)];mode.innerHTML='';
+ mode.add(new Option(rec.arm+' · 只走一步',rec.arm));
+ if(rec.states[rec.arm[0]])mode.add(new Option(rec.arm[0]+' · 持续接手',rec.arm[0]));
+ el('meta').textContent='训练线 '+rec.seed+' · 学生执'+(rec.side===1?'正方':'负方')+' · 周期 '+rec.loop[1]+' 半步 · 第 '+rec.loop[2]+' 半步确认 · 第 '+(rec.root+1)+' 半步干预';
+ draw(rec.root)
+}
+pick.onchange=selectCase;mode.onchange=()=>draw(rec.root);seek.oninput=()=>draw(+seek.value);
+el('begin').onclick=()=>draw(0);el('repeat').onclick=()=>draw(rec.loop[0]);el('root').onclick=()=>draw(rec.root);
+el('back').onclick=()=>draw(+seek.value-1);el('next').onclick=()=>draw(+seek.value+1);el('end').onclick=()=>draw(+seek.max);
+document.addEventListener('keydown',e=>{if(['SELECT','INPUT'].includes(e.target.tagName))return;if(e.key==='ArrowLeft')draw(+seek.value-1);if(e.key==='ArrowRight')draw(+seek.value+1)});
+selectCase()
+</script></html>
