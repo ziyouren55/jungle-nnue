@@ -1,0 +1,23 @@
+{
+  "name": "J30-INT-host-v1",
+  "scope": "host_experiment_only",
+  "train": false,
+  "production_write": false,
+  "migration": false,
+  "models": ["G1-2521", "G1-2522"],
+  "secondary": ["E-2521", "E-2522"],
+  "reference": "B-f64",
+  "front": "j30-front-i16-i32-f64-v1",
+  "search": {"production_nodes":8192,"secondary_nodes":21194,"threads_per_game":1,"depth":64,"tt":50000,"den_extension_plies":2,"tactical_override":false,"max_plies":400,"max_no_capture":200,"opening_plies":16},
+  "functional": {"standard":144,"sparse":12,"trajectory_radius":3,"orientations":2,"max_exact_mismatches":0},
+  "speed": {"primary_widths":[1,12],"secondary_width":8,"blocks":6,"roots_per_block":24,"repetitions":3,"sparse_timed":false,"host_speed_min":1.15,"min_each_seed_speed":1.0,"p95_ratio_max":1.10},
+  "holdout":{"opening_seed":302351,"families":256,"roots_per_family":3},
+  "pilot":{"opening_seed":302352,"families":256,"trial_pairs":2,"family_accept_diff_abs_max":0.03,"draw_rate_diff_abs_max":0.03},
+  "matches":{
+    "fixed":{"opening_seed":302353,"families":512,"nodes":8192,"games_per_family":4},
+    "clock":{"opening_seed":302354,"families":256,"ms_per_move":100,"games_per_family":4},
+    "bootstrap_seed":302355,"resamples":20000,"noninferiority_margin":0.02
+  },
+  "screening":{"holdout_static_q_abs_p95_max":0.001,"holdout_move_rate_max":0.02,"per_seed_fixed_score_min":0.48},
+  "decision":"candidate_or_hold_only"
+}
