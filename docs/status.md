@@ -2,6 +2,8 @@
 
 更新日期：2026-12-24。
 
+[J31 WSL 主机研究](experiments/rl-j31-m4/results.md)和[执行方案](experiments/rl-j31-m4/plan.md)已归档。独立 512 盘自弈与 1,024 盘近似等时换色赛均完成复演，LOCAL 对同权重浮点 B 得分 54.64%，整族 95% 区间 [52.44%, 56.84%]。全程 P95 分别为 103.45 和 102.94 毫秒。扩大 SIMD 分块仍为临时验证，未启用冲突早停。不含模型的主机复核包保存在 `artifacts/runs/rl-j31-m4/20261224-g1-a/J31-WSL-review-20261224.zip`。Mac 验收待设备回执。
+
 [J31 Mac M4 启动包交接](experiments/rl-j31-m4/handoff.md)已完成 WSL 真实权重和仓库外重编译验证。64 族队列已登记，待 Mac 回执。私人权重和启动包只保留在本机。
 
 [J30 G1 联合验证报告](experiments/rl-j30-final/results.md)和[运行说明](experiments/rl-j30-final/RUN.md)已归档。浮点 B 与整数 LOCAL 的 2,048 次自弈尝试、2,048 盘固定节点赛及 1,024 盘等时赛已完成独立复算。LOCAL 有效产能提高 52.94%，固定节点得分率 49.93%，通过非劣检验。100 ms 得分率 52.83%，校准通过，正式对局两方外层 P95 均超过 110 ms，严格等时收益待确认。正式引擎、H0 和原权重不变。单包为 `artifacts/runs/rl-j30-final/20261223-v1/J30-G1-review-full-20261223.zip`。
