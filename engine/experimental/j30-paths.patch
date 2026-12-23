@@ -1,0 +1,53 @@
+--- terra_acc_f64.cpp
++++ terra_acc_f64.cpp
+@@ -69,9 +69,15 @@
+     void ensure(size_t depth) {
+         if(frames[depth].ready) return;
++#ifndef J30_CURRENT_ONLY
+         if(depth) ensure(depth-1);
++#endif
+         auto& frame=frames[depth];
+         std::array<std::array<int,S>,2> boards{frame.position.board,opposite(frame.position.board)};
+         for(int v=0;v<2;++v) {
+             auto& out=frame.views[v]; out.ids=features(model,boards[v],out.mirrored); ++counts.feature_extractions;
++#ifdef J30_CURRENT_ONLY
++            full(out);
++            continue;
++#else
+             if(!depth) { full(out); continue; }
+             const auto& parent=frames[depth-1].views[v];
+@@ -110,4 +116,5 @@
+             ++counts.delta_views; counts.delta_rows+=nr+na;
+             if(!model.unsafe_columns.empty()) counts.unsafe_rows+=int64_t(out.ids.size());
++#endif
+         }
+         frame.ready=true; ++counts.frames_ready;
+@@ -133,4 +140,11 @@
+     JungleAccStats stats() const {
+         auto out=counts; out.restored=frames.size()==1 && frames.front().position==original; return out;
++    }
++    void raw_views(double* out) {
++        ensure(frames.size()-1);
++        for(int v=0;v<2;++v) {
++            const auto& values=frames.back().views[v].raw;
++            std::copy(values.begin(),values.end(),out+v*H);
++        }
+     }
+     void evaluate(double* out,Trace* trace) {
+@@ -176,4 +190,16 @@
+ }
+ extern "C" {
++int j30_current_only() {
++#ifdef J30_CURRENT_ONLY
++    return 1;
++#else
++    return 0;
++#endif
++}
++int j30_raw(void* handle, double* out, size_t n) {
++    if(!handle || !out || n!=2*H) return 1;
++    try { static_cast<Accumulator*>(handle)->raw_views(out); return 0; }
++    catch(...) { return 1; }
++}
+ const char* jungle_terra_acc_abi() { return "jungle-terra-acc-exact-f64-v1"; }
+ size_t jungle_terra_acc_stats_size() { return sizeof(JungleAccStats); }
