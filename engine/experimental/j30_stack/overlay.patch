@@ -1,0 +1,176 @@
+--- search_f64.cpp
++++ search_f64.cpp
+@@ -998,7 +998,7 @@
+ #endif
+ const char* jungle_search_abi() {
+ #ifdef JUNGLE_DIRECT_DEN
+-    return "j30-search-int16-int32-f64-v1";
++    return "j30-stack-search-v1";
+ #elif defined(JUNGLE_ASPIRATION)
+     return "jungle-search-native-acc-history-aspiration-f64-v1";
+ #elif defined(JUNGLE_PVS)
+--- api.inc
++++ api.inc
+@@ -1,5 +1,12 @@
+-const char* jungle_terra_acc_abi() { return "j30-int16-int32-acc-v1"; }
++const char* jungle_terra_acc_abi() { return "j30-stack-acc-v1"; }
+ size_t jungle_terra_acc_stats_size() { return sizeof(JungleAccStats); }
++const char* j30_stack_mode() {
++#ifdef LOCAL_ROWS
++    return "LOCAL";
++#else
++    return "LAST";
++#endif
++}
+ size_t j30_trace_size() { return sizeof(Trace); }
+ const char* j30_backend() { return jq::fastest().name; }
+ int j30_diagnostic() {
+@@ -14,7 +21,7 @@
+                  int mode,char* err,size_t ne) {
+     try {
+         uint16_t one=1;
+-        if(!q || nq!=N*H || !s || ns!=H || (mode!=0 && mode!=1) ||
++        if(!q || nq!=N*H || !s || ns!=H || mode!=1 ||
+            *reinterpret_cast<const unsigned char*>(&one)!=1)
+             throw std::runtime_error("incorrect front layout, mode or endian");
+ #ifdef JQ_AVX2
+--- terra_acc_f64.h
++++ terra_acc_f64.h
+@@ -2,9 +2,11 @@
+ #include <cstddef>
+ #include <cstdint>
+ struct JungleAccStats {
+-    int64_t pushes, pops, frames_ready, full_views, delta_views, mirror_refreshes, cost_refreshes;
+-    int64_t full_rows, delta_rows, no_parent, full_mode, feature_extractions, copy_bytes;
+-    int64_t state_copy_bytes, peak_frames, restored, feature_ns, by_view[2][8];
++    int64_t pushes, pops, requests, full_views, delta_views, full_rows, delta_rows;
++    int64_t feature_extractions, copy_bytes, state_copy_bytes, peak_frames, restored;
++    // Per fixed side: requested forward, refresh, intermediate forward, backward,
++    // already ready, mirror boundary, cold start, cost fallback.
++    int64_t by_view[2][8];
+ };
+ extern "C" {
+ void* jungle_terra_acc_create(void*, const int*, int, int, int64_t, int64_t, int64_t, int64_t, int, char*, size_t);
+--- terra_acc_f64.cpp
++++ terra_acc_f64.cpp
+@@ -15,16 +15,27 @@
+     p.side=side; p.ply=ply; p.nc=nc; p.mp=mp; p.mn=mn; return p;
+ }
+ struct AccView {
+-    std::vector<int> ids; jq::Sum raw; bool mirrored;
++    std::vector<int> ids; jq::Sum raw; bool mirrored=false;
++#ifdef LOCAL_ROWS
++    bool done=false;
++#endif
+ };
+ struct AccFrame {
+-    AccState position; std::array<AccView,2> views; bool ready;
+-    explicit AccFrame(const AccState& p) : position(p), ready(false) {}
++    AccState position; std::array<AccView,2> views;
++#ifdef LOCAL_ROWS
++    bool info=false;
++    uint64_t occ=0,changed=0;
++#endif
++    explicit AccFrame(const AccState& p) : position(p) {}
+ };
+ class Accumulator {
+     const AccModel& model; AccState original; size_t capacity;
+     std::vector<AccFrame> frames; JungleAccStats counts{};
+-#include "update.inc"
++#ifdef LOCAL_ROWS
++#include "stack.inc"
++#else
++#include "last.inc"
++#endif
+     Accumulator(const AccModel& m,const AccState& p,size_t cap) : model(m), original(p), capacity(cap) {
+         frames.reserve(cap); frames.emplace_back(p); counts.peak_frames=1;
+         counts.state_copy_bytes=sizeof(AccState);
+@@ -50,12 +61,28 @@
+         std::array<double,H+17> input{}; std::array<double,32> first{},second{};
+         std::array<double,64> h0{},h1{}; std::array<double,128> tail{}; std::array<double,3> logits{};
+         for(int view=0;view<2;++view) {
+-            int fixed_view=p.side==1 ? view : 1-view; const auto& cache=frame.views[fixed_view];
++            int fixed_view=p.side==1 ? view : 1-view;
++#ifdef LOCAL_ROWS
++            const auto& cache=frame.views[fixed_view];
++#else
++            const auto& cache=last_[fixed_view];
++#endif
+             std::array<double,H> front{};
+             front_layer(cache.raw,model.scale.data(),bias,front.data(),input.data()+view*(H/2));
+             if(trace) {
+-                trace->count[view]=int(cache.ids.size()); trace->mirrored[view]=cache.mirrored;
+-                std::copy(cache.ids.begin(),cache.ids.end(),trace->ids[view]); std::copy(front.begin(),front.end(),trace->front[view]);
++#ifdef LOCAL_ROWS
++                // Incremental frames do not own a complete ID list. Never mutate
++                // the live stack or charge explicit trace work to inference.
++                bool mirrored=false;
++                auto ids=features(model,fixed_view?opposite(p.board):p.board,mirrored);
++                if(mirrored!=cache.mirrored) throw std::runtime_error("trace mirror mismatch");
++#else
++                const auto& ids=cache.ids;
++#endif
++                trace->count[view]=int(ids.size());
++                trace->mirrored[view]=cache.mirrored;
++                std::copy(ids.begin(),ids.end(),trace->ids[view]);
++                std::copy(front.begin(),front.end(),trace->front[view]);
+             }
+         }
+         context_block(input.data()+H,p.mp,p.ply); context_block(input.data()+H+7,p.mn,p.nc);
+--- last.inc
++++ last.inc
+@@ -16,8 +16,8 @@
+             jq::check(ids);
+ #endif
+             bool used=false;
+-            if(!valid_[v]) { ++counts.no_parent; ++view[5]; } // cold start
+-            else if(x.mirrored!=mirror) { ++counts.mirror_refreshes; ++view[6]; }
++            if(!valid_[v]) { ++view[6]; } // cold start
++            else if(x.mirrored!=mirror) { ++view[5]; }
+             else {
+                 std::array<int,ACTIVE> rem,add;
+                 int nr=0,na=0;
+@@ -32,15 +32,15 @@
+                     valid_[v]=false;
+                     add_rows(x.raw,model.codes.data(),rem.data(),nr,true);
+                     add_rows(x.raw,model.codes.data(),add.data(),na,false);
+-                    ++counts.delta_views; ++view[1]; view[3]+=nr+na;
++                    ++counts.delta_views; ++view[0];
+                     counts.delta_rows+=nr+na; used=true;
+-                } else { ++counts.cost_refreshes; ++view[7]; }
++                } else { ++view[7]; }
+             }
+             if(!used) {
+                 valid_[v]=false;
+                 x.raw.fill(0);
+                 add_rows(x.raw,model.codes.data(),ids.data(),int(ids.size()),false);
+-                ++counts.full_views; ++view[0]; view[2]+=int64_t(ids.size());
++                ++counts.full_views; ++view[1];
+                 counts.full_rows+=int64_t(ids.size());
+             }
+             x.ids.swap(ids);
+@@ -55,7 +55,7 @@
+ #endif
+             valid_[v]=true;
+         }
+-        ++counts.frames_ready; // preparations, not number of resident frames
++        ++counts.requests; // preparations, not number of resident frames
+     }
+ public:
+ #ifdef JQ_DIAGNOSTIC
+--- stack.inc
++++ stack.inc
+@@ -90,11 +90,12 @@
+             if(frames[k].views[v].done) {
+                 for(size_t i=k+1;i<=depth;++i) fill(i,i-1,v,i==depth?0:2);
+             } else {
++                if(k==0) ++counts.by_view[v][6];
+                 fill(depth,depth,v,1);
+                 for(size_t i=depth;i>k;--i) fill(i-1,i,v,3);
+             }
+         }
+-        ++counts.frames_ready;
++        ++counts.requests;
+     }
+ public:
+ #ifdef JQ_DIAGNOSTIC
